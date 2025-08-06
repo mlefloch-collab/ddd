@@ -784,45 +784,65 @@ export const OpportunityDetails = () => {
     // In a real implementation, this could trigger API calls to update the assessment
   };
 
-  const MetricCard = ({ title, value, subtitle, trend, icon: Icon, tooltip }: {
+  const MetricCard = ({ title, value, subtitle, trend, icon: Icon, tooltip, visibilityLevel }: {
     title: string;
     value: string | number;
     subtitle?: string;
     trend?: 'up' | 'down' | 'neutral';
     icon: any;
     tooltip?: string;
-  }) => (
-    <Card className="p-4 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between">
-        <div className="flex items-center space-x-3">
-          <div className={`p-2 rounded-lg ${
-            trend === 'up' ? 'bg-green-100 text-green-600' :
-            trend === 'down' ? 'bg-red-100 text-red-600' :
-            'bg-blue-100 text-blue-600'
-          }`}>
-            <Icon className="h-4 w-4" />
-          </div>
-          <div>
-            <div className="flex items-center space-x-1">
-              <span className="text-sm font-medium text-muted-foreground">{title}</span>
-              {tooltip && (
-                <Tooltip>
-                  <TooltipTrigger>
-                    <Info className="h-3 w-3 text-muted-foreground" />
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p className="max-w-xs">{tooltip}</p>
-                  </TooltipContent>
-                </Tooltip>
-              )}
+    visibilityLevel: 'L0' | 'L1' | 'L2';
+  }) => {
+    // Check if card should be visible based on current visibility level
+    const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+    const shouldShow = levelOrder[visibilityLevel] <= levelOrder[visibilityLevel];
+    
+    if (!shouldShow) return null;
+    
+    
+    return (
+      <Card className="p-4 hover:shadow-md transition-shadow">
+        <div className="flex items-start justify-between">
+          <div className="flex items-center space-x-3">
+            <div className={`p-2 rounded-lg ${
+              trend === 'up' ? 'bg-green-100 text-green-600' :
+              trend === 'down' ? 'bg-red-100 text-red-600' :
+              'bg-blue-100 text-blue-600'
+            }`}>
+              <Icon className="h-4 w-4" />
             </div>
-            <div className="text-xl font-bold">{value}</div>
-            {subtitle && <div className="text-xs text-muted-foreground">{subtitle}</div>}
+            <div>
+              <div className="flex items-center space-x-1">
+                <span className="text-sm font-medium text-muted-foreground">{title}</span>
+                {tooltip && (
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Info className="h-3 w-3 text-muted-foreground" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="max-w-xs">{tooltip}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                )}
+              </div>
+              <div className="text-xl font-bold">{value}</div>
+              {subtitle && <div className="text-xs text-muted-foreground">{subtitle}</div>}
+            </div>
           </div>
+          <Badge 
+            variant="outline" 
+            className={`text-xs ${
+              visibilityLevel === 'L0' ? 'bg-green-50 text-green-700 border-green-200' :
+              visibilityLevel === 'L1' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+              'bg-purple-50 text-purple-700 border-purple-200'
+            }`}
+          >
+            {visibilityLevel}
+          </Badge>
         </div>
-      </div>
-    </Card>
-  );
+      </Card>
+    );
+  };
 
   const SectionHeader = ({ title, subtitle, isExpanded, onToggle, count, hasVisibleFields }: {
     title: string;
@@ -1010,6 +1030,7 @@ export const OpportunityDetails = () => {
               icon={Banknote}
               trend="neutral"
               tooltip="Total available allocation amount for this opportunity"
+              visibilityLevel="L0"
             />
             <MetricCard
               title="Target Return"
@@ -1018,6 +1039,7 @@ export const OpportunityDetails = () => {
               icon={TrendingUp}
               trend="up"
               tooltip="Expected internal rate of return based on fund projections"
+              visibilityLevel="L1"
             />
             <MetricCard
               title="Investment Type"
@@ -1026,6 +1048,7 @@ export const OpportunityDetails = () => {
               icon={Shield}
               trend="neutral"
               tooltip="Type of investment structure (Co-investment, Fund, Direct)"
+              visibilityLevel="L0"
             />
             <MetricCard
               title="Fund Term"
@@ -1034,25 +1057,35 @@ export const OpportunityDetails = () => {
               icon={Clock}
               trend="neutral"
               tooltip="Total fund lifecycle including investment and exit periods"
+              visibilityLevel="L2"
             />
           </div>
         </div>
 
-        {/* Strategic Fit Section */}
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-semibold">Strategic Fit Assessment</h2>
-              <p className="text-muted-foreground">Alignment with investment target criteria and portfolio strategy</p>
+        {/* Strategic Fit Section - L1 Level */}
+        {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="flex items-center space-x-2">
+                  <h2 className="text-xl font-semibold">Strategic Fit Assessment</h2>
+                  <Badge 
+                    variant="outline" 
+                    className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                  >
+                    L1
+                  </Badge>
+                </div>
+                <p className="text-muted-foreground">Alignment with investment target criteria and portfolio strategy</p>
+              </div>
             </div>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Investment Target */}
-            <Card className="lg:col-span-1">
-              <CardHeader>
-                <CardTitle className="text-lg">Investment Target</CardTitle>
-              </CardHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Investment Target */}
+              <Card className="lg:col-span-1">
+                <CardHeader>
+                  <CardTitle className="text-lg">Investment Target</CardTitle>
+                </CardHeader>
               <CardContent>
                 <Select 
                   value={selectedInvestmentTarget || "IT-2025-004"} 
@@ -1102,6 +1135,7 @@ export const OpportunityDetails = () => {
             </Card>
           </div>
         </div>
+        )}
 
         {/* Content Sections */}
         <Form {...form}>

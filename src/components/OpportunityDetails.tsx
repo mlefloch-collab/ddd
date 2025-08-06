@@ -67,6 +67,7 @@ import {
   CheckSquare,
   Sparkles,
   Upload,
+  Download,
   MoreHorizontal,
   Activity,
   StickyNote
@@ -1370,70 +1371,226 @@ export const OpportunityDetails = () => {
             <div className="space-y-4">
               <SectionHeader
                 title="Deal Documentation"
-                subtitle="Documents and legal information"
+                subtitle="Documents provided by fund or company"
                 isExpanded={expandedSection === 'documentation'}
                 onToggle={() => toggleSectionExpansion('documentation')}
-                count={4}
+                count={5}
                 hasVisibleFields={true}
                 icon={FileText}
               />
               
               <Collapsible open={expandedSection === 'documentation'}>
                 <CollapsibleContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <Label className="text-sm font-medium text-muted-foreground">Documentation Status</Label>
-                          <div className="font-medium mt-1">{opportunityData.documentationStatus}</div>
-                        </div>
-                        <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
-                          L1
-                        </Badge>
-                      </div>
-                    </Card>
-                    
-                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <Label className="text-sm font-medium text-muted-foreground">Due Diligence Report</Label>
-                          <div className="font-medium mt-1">
-                            {opportunityData.dueDiligenceReport ? 'Available' : 'Pending'}
+                  <div className="flex justify-between items-center mb-4">
+                    <p className="text-sm text-muted-foreground">
+                      Documents shared via email or uploaded directly
+                    </p>
+                    <Button variant="outline" size="sm" onClick={() => setShowUploadDialog(true)}>
+                      <Upload className="h-4 w-4 mr-2" />
+                      Upload Document
+                    </Button>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {/* Sample Documents */}
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-blue-600" />
+                        <div>
+                          <div className="font-medium">Investment Memorandum.pdf</div>
+                          <div className="text-sm text-muted-foreground">
+                            Received via email • 2.3 MB • Jan 15, 2025
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
-                          L1
-                        </Badge>
                       </div>
-                    </Card>
-                    
-                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <Label className="text-sm font-medium text-muted-foreground">Legal Review</Label>
-                          <div className="font-medium mt-1">
-                            {opportunityData.legalReview ? 'Complete' : 'In Progress'}
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                          From Email
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <MessageSquare className="h-4 w-4 mr-2" />
+                              View Email Thread
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-red-600" />
+                        <div>
+                          <div className="font-medium">Financial Statements Q3.xlsx</div>
+                          <div className="text-sm text-muted-foreground">
+                            Uploaded manually • 1.8 MB • Jan 12, 2025
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700 border-amber-200">
-                          L2
-                        </Badge>
                       </div>
-                    </Card>
-                    
-                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <Label className="text-sm font-medium text-muted-foreground">Compliance Check</Label>
-                          <div className="font-medium mt-1">
-                            {opportunityData.complianceCheck ? 'Approved' : 'Under Review'}
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                          Manual Upload
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="text-red-600">
+                              <X className="h-4 w-4 mr-2" />
+                              Remove
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-green-600" />
+                        <div>
+                          <div className="font-medium">Legal Opinion Letter.pdf</div>
+                          <div className="text-sm text-muted-foreground">
+                            Received via email • 945 KB • Jan 10, 2025
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700 border-amber-200">
-                          L2
-                        </Badge>
                       </div>
-                    </Card>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                          From Email
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <MessageSquare className="h-4 w-4 mr-2" />
+                              View Email Thread
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-purple-600" />
+                        <div>
+                          <div className="font-medium">Management Presentation.pptx</div>
+                          <div className="text-sm text-muted-foreground">
+                            Received via email • 4.2 MB • Jan 8, 2025
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                          From Email
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <MessageSquare className="h-4 w-4 mr-2" />
+                              View Email Thread
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-orange-600" />
+                        <div>
+                          <div className="font-medium">Due Diligence Checklist.docx</div>
+                          <div className="text-sm text-muted-foreground">
+                            Uploaded manually • 156 KB • Jan 5, 2025
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                          Manual Upload
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="text-red-600">
+                              <X className="h-4 w-4 mr-2" />
+                              Remove
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    {/* Empty State */}
+                    {/* Uncomment if no documents exist
+                    <div className="text-center py-8 text-muted-foreground">
+                      <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                      <p>No documents uploaded yet</p>
+                      <p className="text-sm">Documents will appear here when shared via email or uploaded manually</p>
+                    </div>
+                    */}
                   </div>
                 </CollapsibleContent>
               </Collapsible>

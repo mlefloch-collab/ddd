@@ -1062,23 +1062,29 @@ export const OpportunityDetails = () => {
             <Card className="lg:col-span-2">
               <CardHeader>
                 <CardTitle className="text-lg">Fit Assessment</CardTitle>
+                <p className="text-sm text-muted-foreground">Assessment based on selected investment target</p>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <p className="text-sm leading-relaxed">
-                      {getStrategicFitAssessment(selectedInvestmentTarget)}
-                    </p>
-                  </div>
-                  
+                <div className="space-y-4">
+                  {/* Rating Badge */}
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">Qualitative Rating:</span>
+                    <span className="text-sm font-medium">Strategic Fit Rating:</span>
                     <Badge 
                       variant="outline" 
-                      className={`${getQualitativeRatingColor(selectedInvestmentTarget)} border-current`}
+                      className={`${getQualitativeRatingColor(selectedInvestmentTarget)} border-current px-3 py-1`}
                     >
                       {getQualitativeRating(selectedInvestmentTarget)}
                     </Badge>
+                  </div>
+                  
+                  {/* Assessment Description */}
+                  <div>
+                    <h4 className="text-sm font-medium mb-2">Assessment Details:</h4>
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <p className="text-sm leading-relaxed">
+                        {getStrategicFitAssessment(selectedInvestmentTarget)}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </CardContent>

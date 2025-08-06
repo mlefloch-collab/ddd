@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Select,
   SelectContent,
@@ -50,9 +51,16 @@ import {
   Plus,
   Table,
   BarChart,
+  Zap,
+  FileCheck,
+  Clock,
+  HelpCircle
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Canvas as FabricCanvas, Rect, Circle, Textbox } from 'fabric';
+import { MemoSectionRefiner } from '@/components/ui/memo-section-refiner';
+import { VisualCreator } from '@/components/ui/visual-creator';
+import { MemoPreview } from '@/components/ui/memo-preview';
 
 interface InvestmentMemoWizardProps {
   isOpen: boolean;
@@ -63,12 +71,15 @@ interface InvestmentMemoWizardProps {
 
 interface MemoData {
   keyInvestmentTerms: string;
+  investmentOverview: string;
   assetManager: string;
-  investment: string;
   marketCompetition: string;
   foundersManagement: string;
   uspDifferentiator: string;
   productMarketFit: string;
+  swotAnalysis: string;
+  keyMerits: string;
+  keyRisks: string;
   financials: string;
   businessPlan: string;
   valuation: string;
@@ -101,7 +112,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
     
     assetManager: `Nordic Capital Partners is the lead investor, a €2.5B healthcare-focused fund with 15+ years of sector expertise. Investment team led by Partner Sarah Lindqvist (former McKinsey healthcare practice) and Principal Erik Andersen (ex-Johnson & Johnson Digital). Strong track record with 8 healthcare technology exits averaging 3.2x returns. Co-investors include existing investor Northzone and strategic partner Telenor Health. Management team retains 45% ownership post-investment with expanded option pool.`,
     
-    investment: `Nordic Digital Health Solutions operates a B2B SaaS platform for healthcare workflow optimization across the Nordic region. The company has achieved 65% market share in its core markets with €45M ARR growing at 35% annually. Business model based on annual subscriptions with 95% customer retention rate. Expansion strategy focuses on Central European markets and AI-enhanced product capabilities. Strong unit economics with improving EBITDA margins from 15% to 25% over two years.`,
+    investmentOverview: `Nordic Digital Health Solutions operates a B2B SaaS platform for healthcare workflow optimization across the Nordic region. The company has achieved 65% market share in its core markets with €45M ARR growing at 35% annually. Business model based on annual subscriptions with 95% customer retention rate. Expansion strategy focuses on Central European markets and AI-enhanced product capabilities. Strong unit economics with improving EBITDA margins from 15% to 25% over two years.`,
     
     marketCompetition: `European digital health market valued at €15B+ with projected 12-15% CAGR through 2030. Nordic Digital Health competes in the workflow optimization segment (25% of total market). Key competitors include Epic Systems (enterprise focus), emerging SaaS providers, and regional players. Competitive advantages: regional market knowledge, regulatory compliance expertise, deep healthcare provider relationships, and specialized Nordic language support. Market drivers include regulatory digitization mandates and post-pandemic acceleration.`,
     
@@ -110,6 +121,12 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
     uspDifferentiator: `Unique value proposition: Only platform offering full Nordic language support with local regulatory compliance built-in. Proprietary workflow engine reduces administrative burden by 40% based on customer studies. Deep integration with Nordic healthcare systems and government databases. White-label partnerships with major healthcare providers creating switching costs. AI-powered analytics providing population health insights unavailable from competitors.`,
     
     productMarketFit: `Strong product-market fit evidenced by 95% customer retention, 130% net revenue retention, and 65% market share in core Nordic markets. Customer base includes 85% of major healthcare providers in target regions. Average customer relationship duration of 4.2 years with expanding use cases. NPS score of 72 indicating strong customer satisfaction. Organic growth through word-of-mouth referrals represents 40% of new customer acquisition.`,
+    
+    swotAnalysis: `STRENGTHS: Market-leading position (65% market share), strong customer retention (95%), proprietary technology with regulatory compliance, experienced management team with proven exits. WEAKNESSES: Limited geographic presence, dependency on Nordic markets, currency exposure to NOK/SEK. OPPORTUNITIES: European expansion (€15B+ market), AI integration, strategic partnerships, consolidation potential. THREATS: Big Tech entry, regulatory changes, competitive pricing pressure, economic downturn impact on healthcare spending.`,
+    
+    keyMerits: `1. MARKET LEADERSHIP: Dominant 65% market share in Nordic healthcare workflow optimization with sustainable competitive advantages. 2. STRONG FINANCIALS: €45M ARR growing 35% annually with improving EBITDA margins from 15% to 25%. 3. PROVEN TEAM: Management with 2 previous successful exits and deep healthcare domain expertise. 4. EXPANSION READY: Clear path to €15B+ European market with localized product strategy. 5. DEFENSIVE MOATS: Regulatory compliance, language localization, and deep system integrations create high switching costs.`,
+    
+    keyRisks: `1. CUSTOMER CONCENTRATION: Top 3 clients represent 45% of revenue creating vulnerability to churn. 2. GEOGRAPHIC DEPENDENCY: Heavy reliance on Nordic markets limits diversification. 3. COMPETITIVE PRESSURE: Big Tech companies entering healthcare technology with greater resources. 4. REGULATORY RISK: Changes in healthcare data privacy regulations could require significant compliance investments. 5. CURRENCY EXPOSURE: NOK/SEK fluctuations affecting financial performance and valuation multiples.`,
     
     financials: `€45M ARR with 35% YoY growth, improving to 25% EBITDA margins. Revenue composition: 70% recurring subscriptions, 20% professional services, 10% data analytics. Gross margins of 85% with strong unit economics. Customer acquisition cost of €15K with lifetime value of €180K (12:1 ratio). Negative net working capital due to annual billing. Cash flow positive with €8M cash generation annually. Financial projections show path to €100M ARR within 3 years.`,
     
@@ -124,11 +141,14 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
     sources: {
       keyInvestmentTerms: 'Term Sheet Template.docx, Valuation Analysis.xlsx, Legal Documents.pdf',
       assetManager: 'Fund Overview.pdf, Team Bios.pdf, Portfolio Performance.xlsx',
-      investment: 'Company Overview.pptx, Business Model Analysis.pdf, Financial Statements.pdf',
+      investmentOverview: 'Company Overview.pptx, Business Model Analysis.pdf, Financial Statements.pdf',
       marketCompetition: 'Market Research Report.pdf, Competitive Analysis.xlsx, Industry Reports.pdf',
       foundersManagement: 'Management Bios.pdf, Reference Call Notes.docx, Board Materials.pdf',
       uspDifferentiator: 'Product Demo.mp4, Customer Case Studies.pdf, Feature Comparison.xlsx',
       productMarketFit: 'Customer Survey Results.pdf, Retention Analysis.xlsx, NPS Reports.pdf',
+      swotAnalysis: 'SWOT Analysis.xlsx, Strategic Assessment.pdf, Market Position.docx',
+      keyMerits: 'Investment Highlights.pdf, Competitive Advantages.docx, Success Factors.xlsx',
+      keyRisks: 'Risk Assessment Matrix.xlsx, Legal Due Diligence Report.pdf, Market Risks.pdf',
       financials: 'Financial Statements Q1-Q3 2024.pdf, Financial Model.xlsx, Audit Reports.pdf',
       businessPlan: 'Business Plan 2025-2027.pdf, Use of Proceeds.docx, Hiring Plan.xlsx',
       valuation: 'Valuation Analysis.xlsx, Comparable Transactions.pdf, Public Comps.xlsx',
@@ -448,7 +468,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
 
                 {renderField(
                   'Investment Overview',
-                  'investment',
+                  'investmentOverview',
                   <Target className="h-5 w-5 text-purple-600" />,
                   'Provide overview of the investment opportunity...'
                 )}
@@ -479,6 +499,27 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                   'productMarketFit',
                   <Award className="h-5 w-5 text-pink-600" />,
                   'Evaluate product-market fit and customer validation...'
+                )}
+
+                {renderField(
+                  'SWOT Analysis',
+                  'swotAnalysis',
+                  <Zap className="h-5 w-5 text-blue-600" />,
+                  'Analyze strengths, weaknesses, opportunities, and threats...'
+                )}
+
+                {renderField(
+                  'Key Merits',
+                  'keyMerits',
+                  <CheckCircle2 className="h-5 w-5 text-green-600" />,
+                  'Highlight key investment merits and competitive advantages...'
+                )}
+
+                {renderField(
+                  'Key Risks',
+                  'keyRisks',
+                  <AlertTriangle className="h-5 w-5 text-red-600" />,
+                  'Identify and assess key investment risks...'
                 )}
 
                 {renderField(
@@ -520,63 +561,11 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
           )}
 
           {currentStep === 1 && (
-            <div className="p-6 space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Eye className="h-5 w-5 mr-2" />
-                    Visual Creation for Investment Memo
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    Create tables, charts, and visual elements to enhance your memo sections
-                  </p>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <Label>Select Section for Visual</Label>
-                      <Select value={selectedSection} onValueChange={setSelectedSection}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Choose a memo section..." />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="financials">Financials</SelectItem>
-                          <SelectItem value="metrics">Metrics</SelectItem>
-                          <SelectItem value="marketCompetition">Market & Competition</SelectItem>
-                          <SelectItem value="valuation">Valuation</SelectItem>
-                          <SelectItem value="businessPlan">Business Plan</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    
-                    <div className="flex space-x-2">
-                      <Button
-                        variant="outline"
-                        onClick={handleCreateTable}
-                        disabled={!selectedSection}
-                        className="flex-1"
-                      >
-                        <Table className="h-4 w-4 mr-2" />
-                        Add Table
-                      </Button>
-                      <Button
-                        variant="outline"
-                        onClick={handleCreateChart}
-                        disabled={!selectedSection}
-                        className="flex-1"
-                      >
-                        <BarChart className="h-4 w-4 mr-2" />
-                        Add Chart
-                      </Button>
-                    </div>
-                  </div>
-                  
-                  <div className="border border-gray-200 rounded-lg overflow-hidden">
-                    <canvas ref={canvasRef} className="max-w-full" />
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            <VisualCreator 
+              canvasRef={canvasRef}
+              fabricCanvas={fabricCanvas}
+              setFabricCanvas={setFabricCanvas}
+            />
           )}
 
           {currentStep === 2 && (
@@ -743,7 +732,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                       </div>
                       <div className="border-l-4 border-purple-500 pl-4">
                         <h3 className="text-lg font-semibold mb-2">Investment Overview</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.investment}</p>
+                        <p className="text-sm text-muted-foreground">{memoData.investmentOverview}</p>
                       </div>
                       <div className="border-l-4 border-orange-500 pl-4">
                         <h3 className="text-lg font-semibold mb-2">Market & Competition</h3>

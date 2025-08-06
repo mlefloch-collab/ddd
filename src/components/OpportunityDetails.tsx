@@ -79,7 +79,13 @@ import {
   Contact,
   UserCheck,
   MapPin,
-  Phone
+  Phone,
+  Briefcase,
+  PieChart,
+  ShieldCheck,
+  Globe,
+  Crown,
+  Zap
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
@@ -928,9 +934,9 @@ export const OpportunityDetails = () => {
   const getSectionIcon = (sectionName: string) => {
     switch (sectionName.toLowerCase()) {
       case 'team & contacts':
-        return Contact;
+        return Users;
       case 'legal and compliance':
-        return Shield;
+        return ShieldCheck;
       case 'investment details':
         return TrendingUp;
       case 'contact information':
@@ -938,11 +944,11 @@ export const OpportunityDetails = () => {
       case 'additional information':
         return Info;
       case 'geography':
-        return MapPin;
+        return Globe;
       case 'team':
         return UserCheck;
       default:
-        return Eye;
+        return Zap;
     }
   };
 
@@ -1220,7 +1226,7 @@ export const OpportunityDetails = () => {
                 onToggle={() => toggleSectionExpansion('overview')}
                 count={6}
                 hasVisibleFields={true}
-                icon={Search}
+                icon={Briefcase}
               />
               
               <Collapsible open={expandedSection === 'overview'}>
@@ -1389,7 +1395,7 @@ export const OpportunityDetails = () => {
                 onToggle={() => toggleSectionExpansion('documentation')}
                 count={5}
                 hasVisibleFields={true}
-                icon={FolderOpen}
+                icon={FileText}
               />
               
               <Collapsible open={expandedSection === 'documentation'}>
@@ -1618,7 +1624,7 @@ export const OpportunityDetails = () => {
                 onToggle={() => toggleSectionExpansion('financials')}
                 count={8}
                 hasVisibleFields={true}
-                icon={Calculator}
+                icon={PieChart}
               />
               
               <Collapsible open={expandedSection === 'financials'}>
@@ -1807,7 +1813,7 @@ export const OpportunityDetails = () => {
                 onToggle={() => toggleSectionExpansion('risks')}
                 count={4}
                 hasVisibleFields={true}
-                icon={Scale}
+                icon={AlertTriangle}
               />
               
               <Collapsible open={expandedSection === 'risks'}>
@@ -2366,7 +2372,7 @@ export const OpportunityDetails = () => {
             onToggle={() => toggleSectionExpansion('ic_outcomes')}
             count={2}
             hasVisibleFields={true}
-            icon={Gavel}
+            icon={Crown}
           />
           
           <Collapsible open={expandedSection === 'ic_outcomes'}>

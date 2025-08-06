@@ -93,7 +93,8 @@ import {
   Mail,
   Layers,
   FileCheck,
-  Database
+  Database,
+  Megaphone
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 

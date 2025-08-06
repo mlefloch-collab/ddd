@@ -697,6 +697,7 @@ export const OpportunityDetails = () => {
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
   const [activeDialog, setActiveDialog] = useState<string | null>(null);
   const [sniffTestWizardOpen, setSniffTestWizardOpen] = useState(false);
+  const [memoWizardOpen, setMemoWizardOpen] = useState(false);
   const [deliverablesViewerOpen, setDeliverablesViewerOpen] = useState(false);
   const [selectedDeliverable, setSelectedDeliverable] = useState<any>(null);
 
@@ -2333,17 +2334,17 @@ export const OpportunityDetails = () => {
                                     <p className="text-sm text-muted-foreground">Comprehensive investment committee document</p>
                                   </div>
                                 </div>
-                                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
-                                  Available to Generate
+                                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+                                  Ready for Review
                                 </Badge>
                               </div>
                             </CardHeader>
                             <CardContent className="space-y-4">
                               <div className="flex items-center justify-between text-sm">
                                 <span className="text-muted-foreground">Progress</span>
-                                <span className="font-medium">0%</span>
+                                <span className="font-medium">100%</span>
                               </div>
-                              <Progress value={0} className="h-2" />
+                              <Progress value={100} className="h-2" />
                               
                               <div className="space-y-2">
                                 <div className="flex items-center space-x-2 text-sm">
@@ -2351,29 +2352,29 @@ export const OpportunityDetails = () => {
                                   <span>Sniff test approved</span>
                                 </div>
                                 <div className="flex items-center space-x-2 text-sm">
-                                  <Clock className="h-4 w-4 text-amber-500" />
-                                  <span>Ready for generation</span>
+                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                  <span>Memo auto-generated</span>
+                                </div>
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                  <span>Ready for review</span>
                                 </div>
                               </div>
                               
                               <div className="flex space-x-2 pt-2">
                                 <Button 
                                   size="sm" 
+                                  variant="outline" 
                                   className="flex-1"
-                                  onClick={() => {
-                                    // Auto-generate IC memo based on asset class
-                                    console.log('Auto-generating IC Investment Memo...');
-                                    // Here you would call an API to generate the memo based on opportunity data
-                                  }}
+                                  onClick={() => setMemoWizardOpen(true)}
                                 >
-                                  <Wand2 className="h-4 w-4 mr-2" />
-                                  Auto-Generate Memo
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit
                                 </Button>
                                 <Button 
                                   size="sm" 
                                   variant="outline" 
-                                  className="flex-1" 
-                                  disabled
+                                  className="flex-1"
                                   onClick={() => {
                                     setSelectedDeliverable({
                                       id: 'investment-memo-001',
@@ -3042,6 +3043,16 @@ export const OpportunityDetails = () => {
         opportunityId={opportunityData.id}
         opportunityName={opportunityData.opportunityName}
       />
+
+      <Dialog open={memoWizardOpen} onOpenChange={setMemoWizardOpen}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
+          <MemoWizard 
+            opportunityId={opportunityData.id}
+            opportunityName={opportunityData.opportunityName}
+            onClose={() => setMemoWizardOpen(false)}
+          />
+        </DialogContent>
+      </Dialog>
 
       <DeliverablesViewer
         isOpen={deliverablesViewerOpen}

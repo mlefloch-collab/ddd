@@ -223,8 +223,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
   };
 
   const handleNextAction = (opportunity: any) => {
-    // Navigate to the to-do tab of the specific opportunity
-    navigate(`/opportunities/${opportunity.id}`, { state: { activeTab: 'activity', activeActivityTab: 'todo' } });
+    // Navigate to the Tasks & Client Requests page (to-do page)
+    navigate('/to-do');
   };
 
   // Filter and sort opportunities

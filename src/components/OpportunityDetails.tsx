@@ -2005,20 +2005,20 @@ export const OpportunityDetails = () => {
                 {activeActivityTab === 'dashboard' && (
                   <div className="space-y-6">
                     {/* Analysis Progress - Hero Section */}
-                    <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10">
+                    <Card className="border-border bg-background">
                       <CardHeader className="pb-4">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-3">
-                            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                              <BarChart3 className="h-5 w-5 text-white" />
+                            <div className="w-10 h-10 bg-foreground rounded-lg flex items-center justify-center">
+                              <BarChart3 className="h-5 w-5 text-background" />
                             </div>
                             <div>
-                              <CardTitle className="text-xl text-primary">Analysis Progress</CardTitle>
+                              <CardTitle className="text-xl">Analysis Progress</CardTitle>
                               <p className="text-sm text-muted-foreground">Due Diligence Phase</p>
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="text-2xl font-bold text-primary">60%</div>
+                            <div className="text-2xl font-bold">60%</div>
                             <div className="text-xs text-muted-foreground">Overall Complete</div>
                           </div>
                         </div>
@@ -2028,98 +2028,110 @@ export const OpportunityDetails = () => {
                         <div className="flex items-center justify-between">
                           <div className="flex flex-col items-center space-y-1">
                             <div className="flex items-center space-x-2">
-                              <CheckCircle className="h-5 w-5 text-green-500" />
+                              <CheckCircle className="h-5 w-5 text-foreground" />
                               <span className="text-sm font-medium">Pre-Screening</span>
                             </div>
-                            <div className="text-xs text-green-600 font-semibold">100%</div>
+                            <div className="text-xs font-semibold">100%</div>
                           </div>
                           <div className="flex flex-col items-center space-y-1">
                             <div className="flex items-center space-x-2">
-                              <CheckCircle className="h-5 w-5 text-green-500" />
+                              <CheckCircle className="h-5 w-5 text-foreground" />
                               <span className="text-sm font-medium">Sniff Test</span>
                             </div>
-                            <div className="text-xs text-green-600 font-semibold">100%</div>
+                            <div className="text-xs font-semibold">100%</div>
                           </div>
                           <div className="flex flex-col items-center space-y-1">
                             <div className="flex items-center space-x-2">
-                              <div className="w-5 h-5 bg-blue-500 rounded-full border-2 border-blue-300 animate-pulse"></div>
-                              <span className="text-sm font-medium text-blue-700">Due Diligence</span>
+                              <div className="w-5 h-5 bg-foreground rounded-full border-2 border-muted animate-pulse"></div>
+                              <span className="text-sm font-medium">Due Diligence</span>
                             </div>
-                            <div className="text-xs text-blue-600 font-semibold">60%</div>
+                            <div className="text-xs font-semibold">60%</div>
                           </div>
                           <div className="flex flex-col items-center space-y-1">
                             <div className="flex items-center space-x-2">
-                              <Clock className="h-5 w-5 text-gray-400" />
-                              <span className="text-sm text-gray-500">IC Review</span>
+                              <Clock className="h-5 w-5 text-muted-foreground" />
+                              <span className="text-sm text-muted-foreground">IC Review</span>
                             </div>
-                            <div className="text-xs text-gray-500 font-semibold">0%</div>
+                            <div className="text-xs text-muted-foreground font-semibold">0%</div>
                           </div>
                         </div>
                         
                         {/* Progress Bar */}
-                        <div className="w-full bg-gray-200 rounded-full h-3">
-                          <div className="bg-gradient-to-r from-green-500 to-blue-500 h-3 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
+                        <div className="w-full bg-muted rounded-full h-3">
+                          <div className="bg-foreground h-3 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
+                        </div>
+                        
+                        {/* Latest Activity Summary */}
+                        <div className="bg-muted/50 border border-border rounded-lg p-3">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <Activity className="h-4 w-4 text-foreground" />
+                            <span className="text-sm font-medium">Latest Activity</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            Completed financial model review with management team. Legal documentation review in progress. 
+                            Scheduled reference calls with three industry contacts. Management presentation confirmed for tomorrow at 2 PM.
+                          </p>
                         </div>
                         
                         {/* Next Action */}
-                        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center justify-between bg-muted border border-border rounded-lg p-3">
                           <div className="flex items-center space-x-2">
-                            <Target className="h-4 w-4 text-blue-600" />
-                            <span className="text-sm font-medium text-blue-800">Next: IC Presentation</span>
+                            <Target className="h-4 w-4 text-foreground" />
+                            <span className="text-sm font-medium">Next: IC Presentation</span>
                           </div>
-                          <span className="text-xs text-blue-600">Due: Mar 15, 2025</span>
+                          <span className="text-xs text-muted-foreground">Due: Mar 15, 2025</span>
                         </div>
                       </CardContent>
                     </Card>
 
                     {/* Activity Summary Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                      {/* To Do Items - Ordered by urgency/priority */}
-                      <Card className="border-destructive/20">
+                      {/* To Do Items */}
+                      <Card className="border-border">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
-                            <AlertTriangle className="h-5 w-5 text-destructive" />
-                            <CardTitle className="text-lg text-destructive">To Do</CardTitle>
+                            <AlertTriangle className="h-5 w-5" />
+                            <CardTitle className="text-lg">To Do</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div 
-                            className="flex items-center justify-between p-2 bg-destructive/5 rounded-lg cursor-pointer hover:bg-destructive/10 transition-colors"
+                            className="flex items-center justify-between p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('tasks')}
                           >
                             <span className="text-sm font-medium">Management Reference</span>
-                            <Badge variant="destructive" className="text-xs">Today</Badge>
+                            <Badge variant="outline" className="text-xs">Today</Badge>
                           </div>
                           <div 
-                            className="flex items-center justify-between p-2 bg-orange-50 rounded-lg cursor-pointer hover:bg-orange-100 transition-colors"
+                            className="flex items-center justify-between p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('tasks')}
                           >
                             <span className="text-sm font-medium">Financial Review</span>
-                            <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Tomorrow</Badge>
+                            <Badge variant="outline" className="text-xs">Tomorrow</Badge>
                           </div>
                           <div 
-                            className="flex items-center justify-between p-2 bg-amber-50 rounded-lg cursor-pointer hover:bg-amber-100 transition-colors"
+                            className="flex items-center justify-between p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('tasks')}
                           >
                             <span className="text-sm font-medium">IC Prep</span>
-                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-700">This Week</Badge>
+                            <Badge variant="outline" className="text-xs">This Week</Badge>
                           </div>
                         </CardContent>
                       </Card>
 
-                      {/* Deliverables - In progress first, completed last */}
-                      <Card className="border-purple-200/50">
+                      {/* Deliverables */}
+                      <Card className="border-border">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
-                            <FileText className="h-5 w-5 text-purple-600" />
-                            <CardTitle className="text-lg text-purple-800">Deliverables</CardTitle>
+                            <FileText className="h-5 w-5" />
+                            <CardTitle className="text-lg">Deliverables</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="flex items-center justify-between p-2 bg-blue-50 rounded-lg">
+                          <div className="flex items-center justify-between p-2 bg-muted/50 rounded-lg">
                             <span className="text-sm font-medium">Financial Model</span>
                             <div className="flex items-center space-x-2">
-                              <Badge variant="secondary" className="text-xs bg-blue-100 text-blue-700">In Review</Badge>
+                              <Badge variant="outline" className="text-xs">In Review</Badge>
                               <div className="flex space-x-1">
                                 <Button 
                                   size="sm" 
@@ -2140,10 +2152,10 @@ export const OpportunityDetails = () => {
                               </div>
                             </div>
                           </div>
-                          <div className="flex items-center justify-between p-2 bg-orange-50 rounded-lg">
+                          <div className="flex items-center justify-between p-2 bg-muted/30 rounded-lg">
                             <span className="text-sm font-medium">IC Presentation</span>
                             <div className="flex items-center space-x-2">
-                              <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Draft</Badge>
+                              <Badge variant="outline" className="text-xs">Draft</Badge>
                               <div className="flex space-x-1">
                                 <Button 
                                   size="sm" 
@@ -2164,10 +2176,10 @@ export const OpportunityDetails = () => {
                               </div>
                             </div>
                           </div>
-                          <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                          <div className="flex items-center justify-between p-2 bg-muted/20 rounded-lg">
                             <span className="text-sm font-medium">DD Report</span>
                             <div className="flex items-center space-x-2">
-                              <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">Complete</Badge>
+                              <Badge variant="outline" className="text-xs">Complete</Badge>
                               <div className="flex space-x-1">
                                 <Button 
                                   size="sm" 
@@ -2183,35 +2195,35 @@ export const OpportunityDetails = () => {
                         </CardContent>
                       </Card>
 
-                      {/* Recent Communications - Most recent first */}
-                      <Card className="border-blue-200/50">
+                      {/* Recent Communications */}
+                      <Card className="border-border">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
-                            <MessageCircle className="h-5 w-5 text-blue-600" />
-                            <CardTitle className="text-lg text-blue-800">Communications</CardTitle>
+                            <MessageCircle className="h-5 w-5" />
+                            <CardTitle className="text-lg">Communications</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div 
-                            className="flex items-center justify-between p-2 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                            className="flex items-center justify-between p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('communication')}
                           >
                             <span className="text-sm font-medium">CEO Follow-up</span>
-                            <span className="text-xs text-blue-600">2h ago</span>
+                            <span className="text-xs text-muted-foreground">2h ago</span>
                           </div>
                           <div 
-                            className="flex items-center justify-between p-2 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                            className="flex items-center justify-between p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('communication')}
                           >
                             <span className="text-sm font-medium">Legal Update</span>
-                            <span className="text-xs text-green-600">Yesterday</span>
+                            <span className="text-xs text-muted-foreground">Yesterday</span>
                           </div>
                           <div 
-                            className="flex items-center justify-between p-2 bg-purple-50 rounded-lg cursor-pointer hover:bg-purple-100 transition-colors"
+                            className="flex items-center justify-between p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('communication')}
                           >
                             <span className="text-sm font-medium">Reference Setup</span>
-                            <span className="text-xs text-purple-600">2 days ago</span>
+                            <span className="text-xs text-muted-foreground">2 days ago</span>
                           </div>
                         </CardContent>
                       </Card>
@@ -2219,84 +2231,84 @@ export const OpportunityDetails = () => {
 
                     {/* Second Row - Meetings and Notes */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      {/* Meetings - Ordered by date/urgency */}
-                      <Card className="border-indigo-200/50">
+                      {/* Meetings */}
+                      <Card className="border-border">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
-                            <Calendar className="h-5 w-5 text-indigo-600" />
-                            <CardTitle className="text-lg text-indigo-800">Meetings</CardTitle>
+                            <Calendar className="h-5 w-5" />
+                            <CardTitle className="text-lg">Meetings</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div 
-                            className="p-2 bg-indigo-50 rounded-lg cursor-pointer hover:bg-indigo-100 transition-colors"
+                            className="p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('meetings')}
                           >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Management Presentation</span>
-                              <span className="text-xs text-indigo-600">Tomorrow 2 PM</span>
+                              <span className="text-xs text-muted-foreground">Tomorrow 2 PM</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Q4 results and strategy discussion</p>
                           </div>
                           <div 
-                            className="p-2 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                            className="p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('meetings')}
                           >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Legal Review Meeting</span>
-                              <span className="text-xs text-blue-600">Thu 10 AM</span>
+                              <span className="text-xs text-muted-foreground">Thu 10 AM</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Contract terms finalization</p>
                           </div>
                           <div 
-                            className="p-2 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                            className="p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('meetings')}
                           >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">IC Pre-Meeting</span>
-                              <span className="text-xs text-green-600">Next Week</span>
+                              <span className="text-xs text-muted-foreground">Next Week</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Final prep before committee</p>
                           </div>
                         </CardContent>
                       </Card>
 
-                      {/* Recent Notes - Most recent first */}
-                      <Card className="border-green-200/50">
+                      {/* Recent Notes */}
+                      <Card className="border-border">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
-                            <StickyNote className="h-5 w-5 text-green-600" />
-                            <CardTitle className="text-lg text-green-800">Notes</CardTitle>
+                            <StickyNote className="h-5 w-5" />
+                            <CardTitle className="text-lg">Notes</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
                           <div 
-                            className="p-2 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                            className="p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('notes')}
                           >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Market Analysis</span>
-                              <span className="text-xs text-green-600">3h ago</span>
+                              <span className="text-xs text-muted-foreground">3h ago</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Strong competitive position...</p>
                           </div>
                           <div 
-                            className="p-2 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                            className="p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('notes')}
                           >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Financial Review</span>
-                              <span className="text-xs text-blue-600">Yesterday</span>
+                              <span className="text-xs text-muted-foreground">Yesterday</span>
                             </div>
                             <p className="text-xs text-muted-foreground">EBITDA margins improving...</p>
                           </div>
                           <div 
-                            className="p-2 bg-amber-50 rounded-lg cursor-pointer hover:bg-amber-100 transition-colors"
+                            className="p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
                             onClick={() => setActiveActivityTab('notes')}
                           >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Team Assessment</span>
-                              <span className="text-xs text-amber-600">2 days ago</span>
+                              <span className="text-xs text-muted-foreground">2 days ago</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Exceptional leadership...</p>
                           </div>

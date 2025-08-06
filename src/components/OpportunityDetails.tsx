@@ -2003,318 +2003,213 @@ export const OpportunityDetails = () => {
               {/* Main Content Area */}
               <div className="flex-1">
                 {activeActivityTab === 'dashboard' && (
-                  <div className="space-y-6">
-                    {/* Analysis Progress - Hero Section */}
-                    <Card className="border-border bg-background">
-                      <CardHeader className="pb-4">
-                        <div className="flex items-center justify-between">
+                  <div className="space-y-8">
+                    {/* Analysis Progress - Clean Hero Section */}
+                    <Card className="border-border">
+                      <CardContent className="p-6">
+                        <div className="flex items-center justify-between mb-6">
                           <div className="flex items-center space-x-3">
-                            <div className="w-10 h-10 bg-foreground rounded-lg flex items-center justify-center">
-                              <BarChart3 className="h-5 w-5 text-background" />
-                            </div>
+                            <BarChart3 className="h-6 w-6" />
                             <div>
-                              <CardTitle className="text-xl">Analysis Progress</CardTitle>
+                              <h2 className="text-lg font-semibold">Analysis Progress</h2>
                               <p className="text-sm text-muted-foreground">Due Diligence Phase</p>
                             </div>
                           </div>
                           <div className="text-right">
                             <div className="text-2xl font-bold">60%</div>
-                            <div className="text-xs text-muted-foreground">Overall Complete</div>
+                            <div className="text-xs text-muted-foreground">Complete</div>
                           </div>
                         </div>
-                      </CardHeader>
-                      <CardContent className="space-y-4">
-                        {/* Progress Timeline with Percentages */}
-                        <div className="flex items-center justify-between">
-                          <div className="flex flex-col items-center space-y-1">
-                            <div className="flex items-center space-x-2">
-                              <CheckCircle className="h-5 w-5 text-foreground" />
-                              <span className="text-sm font-medium">Pre-Screening</span>
-                            </div>
-                            <div className="text-xs font-semibold">100%</div>
+
+                        {/* Minimal Progress Steps */}
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center space-x-1 group cursor-pointer">
+                            <CheckCircle className="h-4 w-4" />
+                            <span className="text-sm">Pre-Screening</span>
+                            <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">100%</span>
                           </div>
-                          <div className="flex flex-col items-center space-y-1">
-                            <div className="flex items-center space-x-2">
-                              <CheckCircle className="h-5 w-5 text-foreground" />
-                              <span className="text-sm font-medium">Sniff Test</span>
-                            </div>
-                            <div className="text-xs font-semibold">100%</div>
+                          <div className="flex items-center space-x-1 group cursor-pointer">
+                            <CheckCircle className="h-4 w-4" />
+                            <span className="text-sm">Sniff Test</span>
+                            <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">100%</span>
                           </div>
-                          <div className="flex flex-col items-center space-y-1">
-                            <div className="flex items-center space-x-2">
-                              <div className="w-5 h-5 bg-foreground rounded-full border-2 border-muted animate-pulse"></div>
-                              <span className="text-sm font-medium">Due Diligence</span>
-                            </div>
-                            <div className="text-xs font-semibold">60%</div>
+                          <div className="flex items-center space-x-1 group cursor-pointer">
+                            <div className="w-4 h-4 bg-foreground rounded-full"></div>
+                            <span className="text-sm font-medium">Due Diligence</span>
+                            <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">60%</span>
                           </div>
-                          <div className="flex flex-col items-center space-y-1">
-                            <div className="flex items-center space-x-2">
-                              <Clock className="h-5 w-5 text-muted-foreground" />
-                              <span className="text-sm text-muted-foreground">IC Review</span>
-                            </div>
-                            <div className="text-xs text-muted-foreground font-semibold">0%</div>
+                          <div className="flex items-center space-x-1 group cursor-pointer">
+                            <div className="w-4 h-4 border-2 border-muted rounded-full"></div>
+                            <span className="text-sm text-muted-foreground">IC Review</span>
+                            <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">0%</span>
                           </div>
                         </div>
                         
                         {/* Progress Bar */}
-                        <div className="w-full bg-muted rounded-full h-3">
-                          <div className="bg-foreground h-3 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
+                        <div className="w-full bg-muted rounded-full h-1 mb-4">
+                          <div className="bg-foreground h-1 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
                         </div>
                         
-                        {/* Latest Activity Summary */}
-                        <div className="bg-muted/50 border border-border rounded-lg p-3">
-                          <div className="flex items-center space-x-2 mb-2">
-                            <Activity className="h-4 w-4 text-foreground" />
-                            <span className="text-sm font-medium">Latest Activity</span>
+                        {/* Latest Activity - Minimal */}
+                        <div className="text-sm text-muted-foreground mb-3 group">
+                          <div className="flex items-center space-x-2 cursor-pointer">
+                            <Activity className="h-3 w-3" />
+                            <span className="group-hover:text-foreground transition-colors">Financial model review completed, legal docs in progress...</span>
                           </div>
-                          <p className="text-sm text-muted-foreground">
-                            Completed financial model review with management team. Legal documentation review in progress. 
-                            Scheduled reference calls with three industry contacts. Management presentation confirmed for tomorrow at 2 PM.
-                          </p>
                         </div>
                         
-                        {/* Next Action */}
-                        <div className="flex items-center justify-between bg-muted border border-border rounded-lg p-3">
+                        {/* Next Action - Clean */}
+                        <div className="flex items-center justify-between text-sm border-t pt-3">
                           <div className="flex items-center space-x-2">
-                            <Target className="h-4 w-4 text-foreground" />
-                            <span className="text-sm font-medium">Next: IC Presentation</span>
+                            <Target className="h-3 w-3" />
+                            <span className="font-medium">IC Presentation</span>
                           </div>
-                          <span className="text-xs text-muted-foreground">Due: Mar 15, 2025</span>
+                          <span className="text-muted-foreground">Mar 15, 2025</span>
                         </div>
                       </CardContent>
                     </Card>
 
-                    {/* Activity Summary Grid */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                      {/* To Do Items */}
-                      <Card className="border-border">
-                        <CardHeader className="pb-3">
-                          <div className="flex items-center space-x-2">
-                            <AlertTriangle className="h-5 w-5" />
-                            <CardTitle className="text-lg">To Do</CardTitle>
+                    {/* Activity Grid - Simplified */}
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                      {/* To Do */}
+                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('tasks')}>
+                        <CardContent className="p-4">
+                          <div className="flex items-center space-x-2 mb-3">
+                            <AlertTriangle className="h-4 w-4" />
+                            <span className="font-medium">To Do</span>
+                            <span className="text-xs text-muted-foreground">3</span>
                           </div>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                          <div 
-                            className="flex items-center justify-between p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('tasks')}
-                          >
-                            <span className="text-sm font-medium">Management Reference</span>
-                            <Badge variant="outline" className="text-xs">Today</Badge>
-                          </div>
-                          <div 
-                            className="flex items-center justify-between p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('tasks')}
-                          >
-                            <span className="text-sm font-medium">Financial Review</span>
-                            <Badge variant="outline" className="text-xs">Tomorrow</Badge>
-                          </div>
-                          <div 
-                            className="flex items-center justify-between p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('tasks')}
-                          >
-                            <span className="text-sm font-medium">IC Prep</span>
-                            <Badge variant="outline" className="text-xs">This Week</Badge>
+                          <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                            <div className="flex justify-between text-sm">
+                              <span>Management Reference</span>
+                              <span className="text-xs text-muted-foreground">Today</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span>Financial Review</span>
+                              <span className="text-xs text-muted-foreground">Tomorrow</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span>IC Prep</span>
+                              <span className="text-xs text-muted-foreground">This Week</span>
+                            </div>
                           </div>
                         </CardContent>
                       </Card>
 
                       {/* Deliverables */}
-                      <Card className="border-border">
-                        <CardHeader className="pb-3">
-                          <div className="flex items-center space-x-2">
-                            <FileText className="h-5 w-5" />
-                            <CardTitle className="text-lg">Deliverables</CardTitle>
+                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('deliverables')}>
+                        <CardContent className="p-4">
+                          <div className="flex items-center space-x-2 mb-3">
+                            <FileText className="h-4 w-4" />
+                            <span className="font-medium">Deliverables</span>
+                            <span className="text-xs text-muted-foreground">3</span>
                           </div>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                          <div className="flex items-center justify-between p-2 bg-muted/50 rounded-lg">
-                            <span className="text-sm font-medium">Financial Model</span>
-                            <div className="flex items-center space-x-2">
-                              <Badge variant="outline" className="text-xs">In Review</Badge>
-                              <div className="flex space-x-1">
-                                <Button 
-                                  size="sm" 
-                                  variant="ghost" 
-                                  className="h-6 px-2 text-xs"
-                                  onClick={() => setActiveActivityTab('deliverables')}
-                                >
-                                  View
-                                </Button>
-                                <Button 
-                                  size="sm" 
-                                  variant="ghost" 
-                                  className="h-6 px-2 text-xs"
-                                  onClick={() => setActiveActivityTab('deliverables')}
-                                >
-                                  Edit
-                                </Button>
+                          <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                            <div className="flex justify-between text-sm">
+                              <span>Financial Model</span>
+                              <div className="flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Button size="sm" variant="ghost" className="h-5 px-1 text-xs">View</Button>
+                                <Button size="sm" variant="ghost" className="h-5 px-1 text-xs">Edit</Button>
                               </div>
                             </div>
-                          </div>
-                          <div className="flex items-center justify-between p-2 bg-muted/30 rounded-lg">
-                            <span className="text-sm font-medium">IC Presentation</span>
-                            <div className="flex items-center space-x-2">
-                              <Badge variant="outline" className="text-xs">Draft</Badge>
-                              <div className="flex space-x-1">
-                                <Button 
-                                  size="sm" 
-                                  variant="ghost" 
-                                  className="h-6 px-2 text-xs"
-                                  onClick={() => setActiveActivityTab('deliverables')}
-                                >
-                                  View
-                                </Button>
-                                <Button 
-                                  size="sm" 
-                                  variant="ghost" 
-                                  className="h-6 px-2 text-xs"
-                                  onClick={() => setActiveActivityTab('deliverables')}
-                                >
-                                  Edit
-                                </Button>
+                            <div className="flex justify-between text-sm">
+                              <span>IC Presentation</span>
+                              <div className="flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Button size="sm" variant="ghost" className="h-5 px-1 text-xs">View</Button>
+                                <Button size="sm" variant="ghost" className="h-5 px-1 text-xs">Edit</Button>
                               </div>
                             </div>
-                          </div>
-                          <div className="flex items-center justify-between p-2 bg-muted/20 rounded-lg">
-                            <span className="text-sm font-medium">DD Report</span>
-                            <div className="flex items-center space-x-2">
-                              <Badge variant="outline" className="text-xs">Complete</Badge>
-                              <div className="flex space-x-1">
-                                <Button 
-                                  size="sm" 
-                                  variant="ghost" 
-                                  className="h-6 px-2 text-xs"
-                                  onClick={() => setActiveActivityTab('deliverables')}
-                                >
-                                  View
-                                </Button>
+                            <div className="flex justify-between text-sm">
+                              <span>DD Report</span>
+                              <div className="flex space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Button size="sm" variant="ghost" className="h-5 px-1 text-xs">View</Button>
                               </div>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
 
-                      {/* Recent Communications */}
-                      <Card className="border-border">
-                        <CardHeader className="pb-3">
-                          <div className="flex items-center space-x-2">
-                            <MessageCircle className="h-5 w-5" />
-                            <CardTitle className="text-lg">Communications</CardTitle>
+                      {/* Communications */}
+                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('communication')}>
+                        <CardContent className="p-4">
+                          <div className="flex items-center space-x-2 mb-3">
+                            <MessageCircle className="h-4 w-4" />
+                            <span className="font-medium">Communications</span>
+                            <span className="text-xs text-muted-foreground">3</span>
                           </div>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                          <div 
-                            className="flex items-center justify-between p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('communication')}
-                          >
-                            <span className="text-sm font-medium">CEO Follow-up</span>
-                            <span className="text-xs text-muted-foreground">2h ago</span>
-                          </div>
-                          <div 
-                            className="flex items-center justify-between p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('communication')}
-                          >
-                            <span className="text-sm font-medium">Legal Update</span>
-                            <span className="text-xs text-muted-foreground">Yesterday</span>
-                          </div>
-                          <div 
-                            className="flex items-center justify-between p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('communication')}
-                          >
-                            <span className="text-sm font-medium">Reference Setup</span>
-                            <span className="text-xs text-muted-foreground">2 days ago</span>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </div>
-
-                    {/* Second Row - Meetings and Notes */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      {/* Meetings */}
-                      <Card className="border-border">
-                        <CardHeader className="pb-3">
-                          <div className="flex items-center space-x-2">
-                            <Calendar className="h-5 w-5" />
-                            <CardTitle className="text-lg">Meetings</CardTitle>
-                          </div>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                          <div 
-                            className="p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('meetings')}
-                          >
-                            <div className="flex justify-between items-start mb-1">
-                              <span className="text-sm font-medium">Management Presentation</span>
-                              <span className="text-xs text-muted-foreground">Tomorrow 2 PM</span>
+                          <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                            <div className="flex justify-between text-sm">
+                              <span>CEO Follow-up</span>
+                              <span className="text-xs text-muted-foreground">2h ago</span>
                             </div>
-                            <p className="text-xs text-muted-foreground">Q4 results and strategy discussion</p>
-                          </div>
-                          <div 
-                            className="p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('meetings')}
-                          >
-                            <div className="flex justify-between items-start mb-1">
-                              <span className="text-sm font-medium">Legal Review Meeting</span>
-                              <span className="text-xs text-muted-foreground">Thu 10 AM</span>
-                            </div>
-                            <p className="text-xs text-muted-foreground">Contract terms finalization</p>
-                          </div>
-                          <div 
-                            className="p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('meetings')}
-                          >
-                            <div className="flex justify-between items-start mb-1">
-                              <span className="text-sm font-medium">IC Pre-Meeting</span>
-                              <span className="text-xs text-muted-foreground">Next Week</span>
-                            </div>
-                            <p className="text-xs text-muted-foreground">Final prep before committee</p>
-                          </div>
-                        </CardContent>
-                      </Card>
-
-                      {/* Recent Notes */}
-                      <Card className="border-border">
-                        <CardHeader className="pb-3">
-                          <div className="flex items-center space-x-2">
-                            <StickyNote className="h-5 w-5" />
-                            <CardTitle className="text-lg">Notes</CardTitle>
-                          </div>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                          <div 
-                            className="p-2 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('notes')}
-                          >
-                            <div className="flex justify-between items-start mb-1">
-                              <span className="text-sm font-medium">Market Analysis</span>
-                              <span className="text-xs text-muted-foreground">3h ago</span>
-                            </div>
-                            <p className="text-xs text-muted-foreground">Strong competitive position...</p>
-                          </div>
-                          <div 
-                            className="p-2 bg-muted/30 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('notes')}
-                          >
-                            <div className="flex justify-between items-start mb-1">
-                              <span className="text-sm font-medium">Financial Review</span>
+                            <div className="flex justify-between text-sm">
+                              <span>Legal Update</span>
                               <span className="text-xs text-muted-foreground">Yesterday</span>
                             </div>
-                            <p className="text-xs text-muted-foreground">EBITDA margins improving...</p>
-                          </div>
-                          <div 
-                            className="p-2 bg-muted/20 rounded-lg cursor-pointer hover:bg-muted transition-colors"
-                            onClick={() => setActiveActivityTab('notes')}
-                          >
-                            <div className="flex justify-between items-start mb-1">
-                              <span className="text-sm font-medium">Team Assessment</span>
+                            <div className="flex justify-between text-sm">
+                              <span>Reference Setup</span>
                               <span className="text-xs text-muted-foreground">2 days ago</span>
                             </div>
-                            <p className="text-xs text-muted-foreground">Exceptional leadership...</p>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Meetings */}
+                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('meetings')}>
+                        <CardContent className="p-4">
+                          <div className="flex items-center space-x-2 mb-3">
+                            <Calendar className="h-4 w-4" />
+                            <span className="font-medium">Meetings</span>
+                            <span className="text-xs text-muted-foreground">3</span>
+                          </div>
+                          <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                            <div className="text-sm">
+                              <div className="font-medium">Management Presentation</div>
+                              <div className="text-xs text-muted-foreground">Tomorrow 2 PM</div>
+                            </div>
+                            <div className="text-sm">
+                              <div className="font-medium">Legal Review</div>
+                              <div className="text-xs text-muted-foreground">Thu 10 AM</div>
+                            </div>
+                            <div className="text-sm">
+                              <div className="font-medium">IC Pre-Meeting</div>
+                              <div className="text-xs text-muted-foreground">Next Week</div>
+                            </div>
                           </div>
                         </CardContent>
                       </Card>
                     </div>
+
+                    {/* Notes Section */}
+                    <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('notes')}>
+                      <CardContent className="p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center space-x-2">
+                            <StickyNote className="h-4 w-4" />
+                            <span className="font-medium">Recent Notes</span>
+                            <span className="text-xs text-muted-foreground">3</span>
+                          </div>
+                          <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">View all</span>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 opacity-60 group-hover:opacity-100 transition-opacity">
+                          <div className="text-sm">
+                            <div className="font-medium">Market Analysis</div>
+                            <div className="text-xs text-muted-foreground mb-1">3h ago</div>
+                            <p className="text-xs text-muted-foreground">Strong competitive position in Nordic digital health...</p>
+                          </div>
+                          <div className="text-sm">
+                            <div className="font-medium">Financial Review</div>
+                            <div className="text-xs text-muted-foreground mb-1">Yesterday</div>
+                            <p className="text-xs text-muted-foreground">EBITDA margins improving due to operational efficiency...</p>
+                          </div>
+                          <div className="text-sm">
+                            <div className="font-medium">Team Assessment</div>
+                            <div className="text-xs text-muted-foreground mb-1">2 days ago</div>
+                            <p className="text-xs text-muted-foreground">Exceptional leadership team with proven track record...</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                 )}
 

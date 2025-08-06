@@ -1154,44 +1154,110 @@ export const OpportunityDetails = () => {
               <Collapsible open={expandedSection === 'overview'}>
                 <CollapsibleContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {/* L0 fields */}
                     <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <Label className="text-sm font-medium text-muted-foreground">Asset Manager</Label>
-                      <div className="flex items-center space-x-2 mt-1">
-                        <Building2 className="h-4 w-4 text-muted-foreground" />
-                        <span className="font-medium">{opportunityData.assetManager}</span>
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Asset Manager</Label>
+                          <div className="flex items-center space-x-2 mt-1">
+                            <Building2 className="h-4 w-4 text-muted-foreground" />
+                            <span className="font-medium">{opportunityData.assetManager}</span>
+                          </div>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
+                          L0
+                        </Badge>
                       </div>
                     </Card>
                     
                     <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <Label className="text-sm font-medium text-muted-foreground">Geography</Label>
-                      <div className="font-medium mt-1">{formatGeography(opportunityData.geography)}</div>
-                    </Card>
-                    
-                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <Label className="text-sm font-medium text-muted-foreground">Sector Focus</Label>
-                      <div className="font-medium mt-1">{opportunityData.sector}</div>
-                    </Card>
-                    
-                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <Label className="text-sm font-medium text-muted-foreground">Investment Type</Label>
-                      <div className="font-medium mt-1">{opportunityData.investmentType}</div>
-                    </Card>
-                    
-                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <Label className="text-sm font-medium text-muted-foreground">Closing Date</Label>
-                      <div className="font-medium mt-1">
-                        {opportunityData.closingDate ? format(opportunityData.closingDate, "dd/MM/yyyy") : 'TBD'}
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Geography</Label>
+                          <div className="font-medium mt-1">{formatGeography(opportunityData.geography)}</div>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
+                          L0
+                        </Badge>
                       </div>
                     </Card>
                     
                     <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
-                      <Label className="text-sm font-medium text-muted-foreground">Min/Max Commitment</Label>
-                      <div className="font-medium mt-1">
-                        {opportunityData.minMaxCommitment ? 
-                          `${formatCurrency(opportunityData.minMaxCommitment.min)} - ${formatCurrency(opportunityData.minMaxCommitment.max)}` : 
-                          'TBD'}
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Sector Focus</Label>
+                          <div className="font-medium mt-1">{opportunityData.sector}</div>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
+                          L0
+                        </Badge>
                       </div>
                     </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Investment Type</Label>
+                          <div className="font-medium mt-1">{opportunityData.investmentType}</div>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
+                          L0
+                        </Badge>
+                      </div>
+                    </Card>
+                    
+                    {/* L1+ fields */}
+                    {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                      <>
+                        <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <Label className="text-sm font-medium text-muted-foreground">Closing Date</Label>
+                              <div className="font-medium mt-1">
+                                {opportunityData.closingDate ? format(opportunityData.closingDate, "dd/MM/yyyy") : 'TBD'}
+                              </div>
+                            </div>
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
+                              L1
+                            </Badge>
+                          </div>
+                        </Card>
+                        
+                        <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <Label className="text-sm font-medium text-muted-foreground">Min/Max Commitment</Label>
+                              <div className="font-medium mt-1">
+                                {opportunityData.minMaxCommitment ? 
+                                  `${formatCurrency(opportunityData.minMaxCommitment.min)} - ${formatCurrency(opportunityData.minMaxCommitment.max)}` : 
+                                  'TBD'}
+                              </div>
+                            </div>
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
+                              L1
+                            </Badge>
+                          </div>
+                        </Card>
+                      </>
+                    )}
                   </div>
                   
                   <Card className="p-4">
@@ -1256,70 +1322,151 @@ export const OpportunityDetails = () => {
               <Collapsible open={expandedSection === 'financials'}>
                 <CollapsibleContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {/* L0 fields - always visible */}
                     <Card className="p-4">
-                      <Label className="text-sm font-medium text-muted-foreground">Management Fee</Label>
-                      <div className="text-lg font-bold text-green-600 mt-1">{opportunityData.managementFee ? `${opportunityData.managementFee}%` : 'TBD'}</div>
-                      <div className="text-xs text-muted-foreground">Annual fee</div>
-                    </Card>
-                    
-                    <Card className="p-4">
-                      <Label className="text-sm font-medium text-muted-foreground">Carried Interest</Label>
-                      <div className="text-lg font-bold text-blue-600 mt-1">{opportunityData.carriedInterest ? `${opportunityData.carriedInterest}%` : 'TBD'}</div>
-                      <div className="text-xs text-muted-foreground">Above {opportunityData.hurdleRate || 8}% hurdle</div>
-                    </Card>
-                    
-                    <Card className="p-4">
-                      <Label className="text-sm font-medium text-muted-foreground">Hurdle Rate</Label>
-                      <div className="text-lg font-bold mt-1">{opportunityData.hurdleRate ? `${opportunityData.hurdleRate}%` : 'TBD'}</div>
-                      <div className="text-xs text-muted-foreground">Preferred return</div>
-                    </Card>
-                    
-                    <Card className="p-4">
-                      <Label className="text-sm font-medium text-muted-foreground">Fund Term</Label>
-                      <div className="text-lg font-bold mt-1">{opportunityData.fundTerm ? `${opportunityData.fundTerm} years` : 'TBD'}</div>
-                      <div className="text-xs text-muted-foreground">+2 extensions</div>
-                    </Card>
-                    
-                    <Card className="p-4">
-                      <Label className="text-sm font-medium text-muted-foreground">Target IRR</Label>
-                      <div className="text-lg font-bold text-green-600 mt-1">
-                        {opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : 'TBD'}
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Management Fee</Label>
+                          <div className="text-lg font-bold text-green-600 mt-1">{opportunityData.managementFee ? `${opportunityData.managementFee}%` : 'TBD'}</div>
+                          <div className="text-xs text-muted-foreground">Annual fee</div>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
+                          L0
+                        </Badge>
                       </div>
-                      <div className="text-xs text-muted-foreground">Net to investors</div>
                     </Card>
                     
                     <Card className="p-4">
-                      <Label className="text-sm font-medium text-muted-foreground">Target Multiple</Label>
-                      <div className="text-lg font-bold text-green-600 mt-1">
-                        {opportunityData.targetMOICRange ? `${opportunityData.targetMOICRange.min}-${opportunityData.targetMOICRange.max}x` : 'TBD'}
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Carried Interest</Label>
+                          <div className="text-lg font-bold text-blue-600 mt-1">{opportunityData.carriedInterest ? `${opportunityData.carriedInterest}%` : 'TBD'}</div>
+                          <div className="text-xs text-muted-foreground">Above {opportunityData.hurdleRate || 8}% hurdle</div>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
+                          L0
+                        </Badge>
                       </div>
-                      <div className="text-xs text-muted-foreground">MOIC projection</div>
                     </Card>
-
-                    {/* Additional fields based on visibility level */}
-                    {(() => {
-                      const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
-                      const currentLevel = levelOrder[visibilityLevel];
-                      const fields = [];
-                      
-                      // L1+ fields (visible at L1 and L2)
-                      if (currentLevel >= 1) {
-                        fields.push(
-                          <Card key="revenue" className="p-4">
-                            <Label className="text-sm font-medium text-muted-foreground">Revenue</Label>
-                            <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.revenue)}</div>
-                            <div className="text-xs text-muted-foreground">Annual revenue</div>
-                          </Card>,
-                          <Card key="ebitda" className="p-4">
-                            <Label className="text-sm font-medium text-muted-foreground">EBITDA</Label>
-                            <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.ebitda)}</div>
-                            <div className="text-xs text-muted-foreground">Annual EBITDA</div>
-                          </Card>
-                        );
-                      }
-                      
-                      return fields;
-                    })()}
+                    
+                    {/* L1+ fields */}
+                    {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                      <>
+                        <Card className="p-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <Label className="text-sm font-medium text-muted-foreground">Hurdle Rate</Label>
+                              <div className="text-lg font-bold mt-1">{opportunityData.hurdleRate ? `${opportunityData.hurdleRate}%` : 'TBD'}</div>
+                              <div className="text-xs text-muted-foreground">Preferred return</div>
+                            </div>
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
+                              L1
+                            </Badge>
+                          </div>
+                        </Card>
+                        
+                        <Card className="p-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <Label className="text-sm font-medium text-muted-foreground">Target IRR</Label>
+                              <div className="text-lg font-bold text-green-600 mt-1">
+                                {opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : 'TBD'}
+                              </div>
+                              <div className="text-xs text-muted-foreground">Net to investors</div>
+                            </div>
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
+                              L1
+                            </Badge>
+                          </div>
+                        </Card>
+                        
+                        <Card className="p-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <Label className="text-sm font-medium text-muted-foreground">Target Multiple</Label>
+                              <div className="text-lg font-bold text-green-600 mt-1">
+                                {opportunityData.targetMOICRange ? `${opportunityData.targetMOICRange.min}-${opportunityData.targetMOICRange.max}x` : 'TBD'}
+                              </div>
+                              <div className="text-xs text-muted-foreground">MOIC projection</div>
+                            </div>
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
+                              L1
+                            </Badge>
+                          </div>
+                        </Card>
+                      </>
+                    )}
+                    
+                    {/* L2 fields */}
+                    {visibilityLevel === 'L2' && (
+                      <Card className="p-4">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <Label className="text-sm font-medium text-muted-foreground">Fund Term</Label>
+                            <div className="text-lg font-bold mt-1">{opportunityData.fundTerm ? `${opportunityData.fundTerm} years` : 'TBD'}</div>
+                            <div className="text-xs text-muted-foreground">+2 extensions</div>
+                          </div>
+                          <Badge 
+                            variant="outline" 
+                            className="text-xs bg-purple-50 text-purple-700 border-purple-200"
+                          >
+                            L2
+                          </Badge>
+                        </div>
+                      </Card>
+                     )}
+                     
+                     {/* L1+ additional fields */}
+                     {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                       <>
+                         <Card className="p-4">
+                           <div className="flex items-start justify-between">
+                             <div className="flex-1">
+                               <Label className="text-sm font-medium text-muted-foreground">Revenue</Label>
+                               <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.revenue)}</div>
+                               <div className="text-xs text-muted-foreground">Annual revenue</div>
+                             </div>
+                             <Badge 
+                               variant="outline" 
+                               className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                             >
+                               L1
+                             </Badge>
+                           </div>
+                         </Card>
+                         
+                         <Card className="p-4">
+                           <div className="flex items-start justify-between">
+                             <div className="flex-1">
+                               <Label className="text-sm font-medium text-muted-foreground">EBITDA</Label>
+                               <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.ebitda)}</div>
+                               <div className="text-xs text-muted-foreground">Annual EBITDA</div>
+                             </div>
+                             <Badge 
+                               variant="outline" 
+                               className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                             >
+                               L1
+                             </Badge>
+                           </div>
+                         </Card>
+                       </>
+                     )}
                   </div>
 
                   {/* Additional configurable fields for financial section based on visibility level */}

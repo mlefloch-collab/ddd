@@ -2100,9 +2100,51 @@ export const OpportunityDetails = () => {
                           <div className="flex flex-col items-center text-center mb-3">
                             <FileText className="h-6 w-6 mb-2" />
                             <span className="font-medium">Deliverables</span>
-                            <span className="text-xs text-muted-foreground">3 documents</span>
+                            <span className="text-xs text-muted-foreground">6 documents</span>
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                            <div className="flex justify-between items-center text-xs">
+                              <div className="flex items-center space-x-1">
+                                 <span>Sniff Test Review</span>
+                                 <div className="w-8 bg-muted rounded-full h-1">
+                                   <div className="bg-green-500 h-1 rounded-full" style={{ width: '100%' }}></div>
+                                 </div>
+                               </div>
+                               <Dialog>
+                                 <DialogTrigger asChild>
+                                   <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); }}>Edit</Button>
+                                 </DialogTrigger>
+                                 <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                                   <DialogHeader>
+                                     <DialogTitle>Auto-Generated Sniff Test Review</DialogTitle>
+                                   </DialogHeader>
+                                   <SniffTestReview />
+                                 </DialogContent>
+                               </Dialog>
+                            </div>
+                            <div className="flex justify-between items-center text-xs">
+                              <div className="flex items-center space-x-1">
+                                 <span>Investment Memo</span>
+                                 <div className="w-8 bg-muted rounded-full h-1">
+                                   <div className="bg-primary h-1 rounded-full" style={{ width: '85%' }}></div>
+                                 </div>
+                               </div>
+                               <Dialog>
+                                 <DialogTrigger asChild>
+                                   <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); }}>Edit</Button>
+                                 </DialogTrigger>
+                                 <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+                                   <DialogHeader>
+                                     <DialogTitle>Auto-Generated Investment Memo</DialogTitle>
+                                   </DialogHeader>
+                                   <MemoWizard 
+                                     opportunityId="OP-2025-001" 
+                                     startStep={0}
+                                     hideTemplateSelection={true}
+                                   />
+                                 </DialogContent>
+                               </Dialog>
+                            </div>
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
                                  <span>Financial Model</span>
@@ -2126,6 +2168,15 @@ export const OpportunityDetails = () => {
                                  <span>DD Report</span>
                                  <div className="w-8 bg-muted rounded-full h-1">
                                    <div className="bg-foreground h-1 rounded-full" style={{ width: '100%' }}></div>
+                                 </div>
+                               </div>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>
+                            </div>
+                            <div className="flex justify-between items-center text-xs">
+                              <div className="flex items-center space-x-1">
+                                 <span>Legal Review</span>
+                                 <div className="w-8 bg-muted rounded-full h-1">
+                                   <div className="bg-orange-500 h-1 rounded-full" style={{ width: '30%' }}></div>
                                  </div>
                                </div>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>

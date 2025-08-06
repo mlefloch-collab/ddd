@@ -7,18 +7,13 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import {
   X,
   Eye,
   EyeOff,
-  Users,
   Clock,
-  MessageCircle,
-  Edit3,
-  Check,
   FileText,
   Target,
   Download,
@@ -325,92 +320,11 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
         </DialogHeader>
 
         <div className="flex-1 min-h-0">
-          <Tabs defaultValue="content" className="h-full flex flex-col">
-            <TabsList className="flex-shrink-0">
-              <TabsTrigger value="content">Document Content</TabsTrigger>
-              <TabsTrigger value="edits">
-                Edit History ({(currentDeliverable?.edits || []).length})
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="content" className="flex-1 min-h-0">
-              <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
-                <div className="py-4 pr-4">
-                  {(currentDeliverable?.type || 'sniff-test') === 'sniff-test' && renderSniffTestContent()}
-                </div>
-              </ScrollArea>
-            </TabsContent>
-
-            <TabsContent value="edits" className="flex-1 min-h-0">
-              <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
-                <div className="py-4 pr-4 space-y-4">
-                  {(currentDeliverable?.edits || []).map(edit => (
-                    <div key={edit.id} className="p-4 border rounded-lg">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center space-x-3">
-                          <span className="font-medium">{edit.author}</span>
-                          <Badge 
-                            variant="outline"
-                            className={`${
-                              edit.type === 'addition' ? 'bg-green-100 text-green-700' :
-                              edit.type === 'deletion' ? 'bg-red-100 text-red-700' :
-                              'bg-blue-100 text-blue-700'
-                            }`}
-                          >
-                            {edit.type}
-                          </Badge>
-                          <span className="text-sm text-muted-foreground">{edit.section}</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <span className="text-sm text-muted-foreground">
-                            {new Date(edit.timestamp).toLocaleString()}
-                          </span>
-                          <Badge 
-                            variant="outline"
-                            className={`${
-                              edit.status === 'accepted' ? 'bg-green-100 text-green-700' :
-                              edit.status === 'rejected' ? 'bg-red-100 text-red-700' :
-                              'bg-amber-100 text-amber-700'
-                            }`}
-                          >
-                            {edit.status}
-                          </Badge>
-                        </div>
-                      </div>
-                      
-                      {edit.comment && (
-                        <p className="text-sm text-muted-foreground mb-2">{edit.comment}</p>
-                      )}
-                      
-                      <div className="space-y-1">
-                        {edit.originalText && (
-                          <div className="text-sm text-red-600 line-through bg-red-50 p-2 rounded">
-                            {edit.originalText}
-                          </div>
-                        )}
-                        <div className="text-sm text-green-600 bg-green-50 p-2 rounded">
-                          {edit.newText}
-                        </div>
-                      </div>
-                      
-                      {edit.status === 'pending' && (
-                        <div className="flex space-x-2 mt-3">
-                          <Button size="sm" variant="outline" className="text-green-600">
-                            <Check className="h-4 w-4 mr-1" />
-                            Accept
-                          </Button>
-                          <Button size="sm" variant="outline" className="text-red-600">
-                            <X className="h-4 w-4 mr-1" />
-                            Reject
-                          </Button>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </ScrollArea>
-            </TabsContent>
-          </Tabs>
+          <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+            <div className="py-4 pr-4">
+              {(currentDeliverable?.type || 'sniff-test') === 'sniff-test' && renderSniffTestContent()}
+            </div>
+          </ScrollArea>
         </div>
       </DialogContent>
     </Dialog>

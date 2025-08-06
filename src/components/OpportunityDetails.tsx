@@ -1039,31 +1039,25 @@ export const OpportunityDetails = () => {
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Investment Target - Pre-filled */}
+            {/* Investment Target */}
             <Card className="lg:col-span-1">
               <CardHeader>
-                <CardTitle className="text-lg flex items-center justify-between">
-                  Investment Target
-                  <Badge variant="secondary" className="bg-green-100 text-green-800">
-                    Pre-filled
-                  </Badge>
-                </CardTitle>
+                <CardTitle className="text-lg">Investment Target</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-2">
-                  <div className="font-medium">
-                    {selectedInvestmentTarget === "IT-2025-001" && "European Growth Equity"}
-                    {selectedInvestmentTarget === "IT-2025-004" && "Infrastructure Transformation"}
-                    {selectedInvestmentTarget === "IT-2025-005" && "Healthcare Innovation Fund"}
-                    {!selectedInvestmentTarget && "European Growth Equity"}
-                  </div>
-                  <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                    Active
-                  </Badge>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    Assigned during opportunity creation
-                  </p>
-                </div>
+                <Select 
+                  value={selectedInvestmentTarget || "IT-2025-004"} 
+                  onValueChange={setSelectedInvestmentTarget}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select investment target" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="IT-2025-001">European Growth Equity (Active)</SelectItem>
+                    <SelectItem value="IT-2025-004">Infrastructure Transformation (Active)</SelectItem>
+                    <SelectItem value="IT-2025-005">Healthcare Innovation Fund (Active)</SelectItem>
+                  </SelectContent>
+                </Select>
               </CardContent>
             </Card>
 
@@ -1073,42 +1067,27 @@ export const OpportunityDetails = () => {
                 <CardTitle className="text-lg">Fit Assessment</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                {/* Fit Rating */}
-                <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
-                  <Label className="font-medium">Strategic Fit Rating</Label>
-                  <div className="flex items-center space-x-2">
-                    <Badge 
-                      variant="secondary" 
-                      className={cn(
-                        "text-sm font-medium",
-                        getQualitativeRating(selectedInvestmentTarget) === "Excellent" && "bg-green-100 text-green-800",
-                        getQualitativeRating(selectedInvestmentTarget) === "Very Good" && "bg-blue-100 text-blue-800",
-                        getQualitativeRating(selectedInvestmentTarget) === "Good" && "bg-amber-100 text-amber-800"
-                      )}
-                    >
-                      {getQualitativeRating(selectedInvestmentTarget)}
-                    </Badge>
-                  </div>
+                {/* Fit Description */}
+                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                  <p className="text-sm leading-relaxed">
+                    {getStrategicFitAssessment(selectedInvestmentTarget || "IT-2025-004")}
+                  </p>
                 </div>
 
-                {/* Fit Description */}
-                <div className="space-y-3">
-                  <Label className="font-medium">Assessment Description</Label>
-                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <p className="text-sm leading-relaxed">
-                      {getStrategicFitAssessment(selectedInvestmentTarget)}
-                    </p>
-                  </div>
-                  
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">Qualitative Rating:</span>
-                    <Badge 
-                      variant="outline" 
-                      className={`${getQualitativeRatingColor(selectedInvestmentTarget)} border-current`}
-                    >
-                      {getQualitativeRating(selectedInvestmentTarget)}
-                    </Badge>
-                  </div>
+                {/* Qualitative Rating */}
+                <div className="flex items-center justify-between">
+                  <Label className="font-medium">Qualitative Rating:</Label>
+                  <Badge 
+                    variant="secondary" 
+                    className={cn(
+                      "text-sm font-medium",
+                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Excellent" && "bg-green-100 text-green-800",
+                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Very Good" && "bg-blue-100 text-blue-800",
+                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Good" && "bg-amber-100 text-amber-800"
+                    )}
+                  >
+                    {getQualitativeRating(selectedInvestmentTarget || "IT-2025-004")}
+                  </Badge>
                 </div>
               </CardContent>
             </Card>

@@ -2019,17 +2019,19 @@ export const OpportunityDetails = () => {
                         {/* Minimal Progress Steps */}
                         <div className="flex items-center justify-between mb-4">
                           <div className="flex items-center space-x-1 group cursor-pointer">
-                            <CheckCircle className="h-4 w-4" />
+                            <CheckCircle className="h-4 w-4 text-emerald-500" />
                             <span className="text-sm">Pre-Screening</span>
                             <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">100%</span>
                           </div>
                           <div className="flex items-center space-x-1 group cursor-pointer">
-                            <CheckCircle className="h-4 w-4" />
+                            <CheckCircle className="h-4 w-4 text-emerald-500" />
                             <span className="text-sm">Sniff Test</span>
                             <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">100%</span>
                           </div>
                           <div className="flex items-center space-x-1 group cursor-pointer">
-                            <div className="w-4 h-4 bg-foreground rounded-full"></div>
+                            <div className="w-4 h-4 border-2 border-blue-500 rounded-full bg-blue-500 flex items-center justify-center">
+                              <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                            </div>
                             <span className="text-sm font-medium">Due Diligence</span>
                             <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">60%</span>
                           </div>
@@ -2053,9 +2055,9 @@ export const OpportunityDetails = () => {
                               <span className="text-sm font-medium">Recent Activity</span>
                             </div>
                              <p className="text-sm text-muted-foreground leading-relaxed">
-                               • Management call completed by Sarah Chen<br/>
-                               • Financial review updated by Mike Johnson<br/>
-                               • IC memo in progress by Alex Thompson
+                               • Nordic Digital Health DD call completed by Sarah Chen<br/>
+                               • Financial review of Q3 metrics updated by Mike Johnson<br/>
+                               • IC memo for Nordic Digital Health in progress by Alex Thompson
                              </p>
                           </div>
                           
@@ -2067,9 +2069,9 @@ export const OpportunityDetails = () => {
                               </div>
                             </div>
                              <div className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                               • Complete management reference<br/>
-                               • Finalize IC memo<br/>
-                               • Schedule committee review
+                               • Complete Nordic Digital Health management references<br/>
+                               • Finalize IC memo for Nordic Digital Health<br/>
+                               • Schedule Nordic Digital Health committee review
                              </div>
                           </div>
                         </div>
@@ -2144,24 +2146,24 @@ export const OpportunityDetails = () => {
                       </Card>
 
                       {/* Communications */}
-                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('communication')}>
+                      <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('communication')}>
                         <CardContent className="p-4">
                           <div className="flex flex-col items-center text-center mb-3">
-                            <MessageCircle className="h-6 w-6 mb-2" />
+                            <MessageCircle className="h-6 w-6 mb-2 text-blue-600" />
                             <span className="font-medium">Communications</span>
-                            <span className="text-xs text-muted-foreground">3 recent</span>
+                            <span className="text-xs text-muted-foreground">3 recent for Nordic Digital Health</span>
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                               <span>CEO Follow-up</span>
+                               <span>CEO Follow-up - Anna Lindberg</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Legal Update</span>
+                               <span>Legal Update - IP Portfolio</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Reference Setup</span>
+                               <span>Reference Setup - CTO Erik Hansen</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                           </div>
@@ -2169,24 +2171,24 @@ export const OpportunityDetails = () => {
                       </Card>
 
                       {/* Meetings */}
-                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('meetings')}>
+                      <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('meetings')}>
                         <CardContent className="p-4">
                           <div className="flex flex-col items-center text-center mb-3">
-                            <Calendar className="h-6 w-6 mb-2" />
+                            <Calendar className="h-6 w-6 mb-2 text-green-600" />
                             <span className="font-medium">Meetings</span>
-                            <span className="text-xs text-muted-foreground">3 scheduled</span>
+                            <span className="text-xs text-muted-foreground">3 scheduled for Nordic Digital Health</span>
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                              <span>Management Presentation</span>
+                              <span>Management Presentation - Anna & Erik</span>
                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Legal Review</span>
+                               <span>Legal Review - IP & Contracts</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>IC Pre-Meeting</span>
+                               <span>IC Pre-Meeting - Nordic Digital Health</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                           </div>
@@ -2195,40 +2197,40 @@ export const OpportunityDetails = () => {
                     </div>
 
                     {/* Notes Section */}
-                    <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('notes')}>
+                    <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('notes')}>
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex flex-col items-center text-center">
-                            <StickyNote className="h-6 w-6 mb-2" />
+                            <StickyNote className="h-6 w-6 mb-2 text-yellow-600" />
                             <span className="font-medium">Recent Notes</span>
-                            <span className="text-xs text-muted-foreground">3 entries</span>
+                            <span className="text-xs text-muted-foreground">3 entries for Nordic Digital Health</span>
                           </div>
                           <Button size="sm" variant="ghost" className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View All</Button>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 opacity-60 group-hover:opacity-100 transition-opacity">
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                               <span className="font-medium">Market Analysis</span>
+                               <span className="font-medium">Nordic Market Analysis</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">3h ago</div>
-                            <p className="text-xs text-muted-foreground">Strong competitive position in Nordic digital health...</p>
+                            <p className="text-xs text-muted-foreground">Strong competitive position in Nordic digital health with 65% market share...</p>
                           </div>
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                               <span className="font-medium">Financial Review</span>
+                               <span className="font-medium">Financial Review Q3</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">Yesterday</div>
-                            <p className="text-xs text-muted-foreground">EBITDA margins improving due to operational efficiency...</p>
+                            <p className="text-xs text-muted-foreground">€45M ARR with 35% growth, EBITDA margins improving to 25%...</p>
                           </div>
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                               <span className="font-medium">Team Assessment</span>
+                               <span className="font-medium">Leadership Assessment</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">2 days ago</div>
-                            <p className="text-xs text-muted-foreground">Exceptional leadership team with proven track record...</p>
+                            <p className="text-xs text-muted-foreground">Anna Lindberg and Erik Hansen demonstrate exceptional leadership capabilities...</p>
                           </div>
                         </div>
                       </CardContent>

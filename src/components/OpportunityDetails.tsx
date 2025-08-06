@@ -882,13 +882,14 @@ export const OpportunityDetails = () => {
     );
   };
 
-  const SectionHeader = ({ title, subtitle, isExpanded, onToggle, count, hasVisibleFields }: {
+  const SectionHeader = ({ title, subtitle, isExpanded, onToggle, count, hasVisibleFields, icon: Icon }: {
     title: string;
     subtitle?: string;
     isExpanded: boolean;
     onToggle: () => void;
     count?: number;
     hasVisibleFields: boolean;
+    icon?: React.ComponentType<any>;
   }) => {
     if (!hasVisibleFields) return null;
     
@@ -901,7 +902,8 @@ export const OpportunityDetails = () => {
         }}
       >
         <div>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-3">
+            {Icon && <Icon className="h-5 w-5 text-muted-foreground" />}
             <h3 className="text-lg font-semibold">{title}</h3>
             {count && <Badge variant="secondary">{count} fields</Badge>}
           </div>
@@ -910,6 +912,24 @@ export const OpportunityDetails = () => {
         {isExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
       </div>
     );
+  };
+
+  // Helper function to get icons for sections
+  const getSectionIcon = (sectionName: string) => {
+    switch (sectionName.toLowerCase()) {
+      case 'team & contacts':
+        return Users;
+      case 'legal and compliance':
+        return Shield;
+      case 'investment details':
+        return TrendingUp;
+      case 'contact information':
+        return MessageSquare;
+      case 'additional information':
+        return Info;
+      default:
+        return Info;
+    }
   };
 
   return (
@@ -1186,6 +1206,7 @@ export const OpportunityDetails = () => {
                 onToggle={() => toggleSectionExpansion('overview')}
                 count={6}
                 hasVisibleFields={true}
+                icon={Target}
               />
               
               <Collapsible open={expandedSection === 'overview'}>
@@ -1345,6 +1366,79 @@ export const OpportunityDetails = () => {
               </Collapsible>
             </div>
 
+            {/* Deal Documentation Section */}
+            <div className="space-y-4">
+              <SectionHeader
+                title="Deal Documentation"
+                subtitle="Documents and legal information"
+                isExpanded={expandedSection === 'documentation'}
+                onToggle={() => toggleSectionExpansion('documentation')}
+                count={4}
+                hasVisibleFields={true}
+                icon={FileText}
+              />
+              
+              <Collapsible open={expandedSection === 'documentation'}>
+                <CollapsibleContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Documentation Status</Label>
+                          <div className="font-medium mt-1">{opportunityData.documentationStatus}</div>
+                        </div>
+                        <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                          L1
+                        </Badge>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Due Diligence Report</Label>
+                          <div className="font-medium mt-1">
+                            {opportunityData.dueDiligenceReport ? 'Available' : 'Pending'}
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                          L1
+                        </Badge>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Legal Review</Label>
+                          <div className="font-medium mt-1">
+                            {opportunityData.legalReview ? 'Complete' : 'In Progress'}
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700 border-amber-200">
+                          L2
+                        </Badge>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <Label className="text-sm font-medium text-muted-foreground">Compliance Check</Label>
+                          <div className="font-medium mt-1">
+                            {opportunityData.complianceCheck ? 'Approved' : 'Under Review'}
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700 border-amber-200">
+                          L2
+                        </Badge>
+                      </div>
+                    </Card>
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+
             {/* Financial Terms Section */}
             <div className="space-y-4">
               <SectionHeader
@@ -1354,6 +1448,7 @@ export const OpportunityDetails = () => {
                 onToggle={() => toggleSectionExpansion('financials')}
                 count={8}
                 hasVisibleFields={true}
+                icon={DollarSign}
               />
               
               <Collapsible open={expandedSection === 'financials'}>
@@ -1542,6 +1637,7 @@ export const OpportunityDetails = () => {
                 onToggle={() => toggleSectionExpansion('risks')}
                 count={4}
                 hasVisibleFields={true}
+                icon={AlertTriangle}
               />
               
               <Collapsible open={expandedSection === 'risks'}>
@@ -1624,14 +1720,15 @@ export const OpportunityDetails = () => {
 
                 return (
                   <div key={sectionName} className="space-y-4">
-                    <SectionHeader
-                      title={sectionName}
-                      subtitle={`Additional ${sectionName.toLowerCase()} information`}
-                      isExpanded={expandedSection === sectionName}
-                      onToggle={() => toggleSectionExpansion(sectionName)}
-                      count={sectionFields.length}
-                      hasVisibleFields={sectionFields.length > 0}
-                    />
+                     <SectionHeader
+                       title={sectionName}
+                       subtitle={`Additional ${sectionName.toLowerCase()} information`}
+                       isExpanded={expandedSection === sectionName}
+                       onToggle={() => toggleSectionExpansion(sectionName)}
+                       count={sectionFields.length}
+                       hasVisibleFields={sectionFields.length > 0}
+                       icon={getSectionIcon(sectionName)}
+                     />
                     
                     <Collapsible open={expandedSection === sectionName}>
                        <CollapsibleContent className="space-y-4">
@@ -2099,6 +2196,7 @@ export const OpportunityDetails = () => {
             onToggle={() => toggleSectionExpansion('ic_outcomes')}
             count={2}
             hasVisibleFields={true}
+            icon={Users}
           />
           
           <Collapsible open={expandedSection === 'ic_outcomes'}>

@@ -22,6 +22,7 @@ import { MemoWizard } from '@/components/MemoWizard';
 import { TasksAndRequests } from '@/components/TasksAndRequests';
 import { SniffTestReview } from '@/components/SniffTestReview';
 import { SniffTestWizard } from '@/components/SniffTestWizard';
+import { InvestmentMemoWizard } from '@/components/InvestmentMemoWizard';
 import { DeliverablesViewer } from '@/components/DeliverablesViewer';
 import { DDQManagement } from '@/components/DDQManagement';
 import { CommunicationCenter } from '@/components/CommunicationCenter';
@@ -697,7 +698,7 @@ export const OpportunityDetails = () => {
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
   const [activeDialog, setActiveDialog] = useState<string | null>(null);
   const [sniffTestWizardOpen, setSniffTestWizardOpen] = useState(false);
-  const [memoWizardOpen, setMemoWizardOpen] = useState(false);
+  const [investmentMemoWizardOpen, setInvestmentMemoWizardOpen] = useState(false);
   const [deliverablesViewerOpen, setDeliverablesViewerOpen] = useState(false);
   const [selectedDeliverable, setSelectedDeliverable] = useState<any>(null);
 
@@ -2366,7 +2367,7 @@ export const OpportunityDetails = () => {
                                   size="sm" 
                                   variant="outline" 
                                   className="flex-1"
-                                  onClick={() => setMemoWizardOpen(true)}
+                                  onClick={() => setInvestmentMemoWizardOpen(true)}
                                 >
                                   <Edit className="h-4 w-4 mr-2" />
                                   Edit
@@ -3044,16 +3045,12 @@ export const OpportunityDetails = () => {
         opportunityName={opportunityData.opportunityName}
       />
 
-      <Dialog open={memoWizardOpen} onOpenChange={setMemoWizardOpen}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
-          <MemoWizard 
-            opportunityId={opportunityData.id}
-            opportunityName={opportunityData.opportunityName}
-            onClose={() => setMemoWizardOpen(false)}
-            isInvestmentMemo={true}
-          />
-        </DialogContent>
-      </Dialog>
+      <InvestmentMemoWizard
+        isOpen={investmentMemoWizardOpen}
+        onClose={() => setInvestmentMemoWizardOpen(false)}
+        opportunityId={opportunityData.id}
+        opportunityName={opportunityData.opportunityName}
+      />
 
       <DeliverablesViewer
         isOpen={deliverablesViewerOpen}

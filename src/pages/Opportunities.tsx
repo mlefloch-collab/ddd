@@ -13,17 +13,13 @@ import { LayoutGrid, Kanban, Search, Plus, Target, Clock, CheckCircle, FileText,
 
 // Mock data for opportunities
 const mockOpportunities = [
-  { status: 'Pre-Screening', owner: 'Sarah Chen', investmentType: 'Growth Equity' },
-  { status: 'Pre-Screening', owner: 'Mike Johnson', investmentType: 'Private Equity' },
-  { status: 'Pre-Screening', owner: 'Lisa Wang', investmentType: 'Venture Capital' },
-  { status: 'Due Diligence', owner: 'Sarah Chen', investmentType: 'Real Estate' },
-  { status: 'Due Diligence', owner: 'Emma Rodriguez', investmentType: 'Infrastructure' },
-  { status: 'Due Diligence', owner: 'David Kim', investmentType: 'Private Equity' },
-  { status: 'IC Review', owner: 'Lisa Wang', investmentType: 'Growth Equity' },
-  { status: 'IC Review', owner: 'Mike Johnson', investmentType: 'Venture Capital' },
-  { status: 'Approved', owner: 'David Kim', investmentType: 'Private Equity' },
-  { status: 'Approved', owner: 'Sarah Chen', investmentType: 'Real Estate' },
-  { status: 'Rejected', owner: 'Emma Rodriguez', investmentType: 'Infrastructure' }
+  { id: 'OP-2025-001', status: 'Due Diligence', owner: 'Sarah Chen', investmentType: 'Growth Equity' },
+  { id: 'OP-2025-002', status: 'IC Review', owner: 'Michael Chen', investmentType: 'Private Equity Fund' },
+  { id: 'OP-2025-003', status: 'Sniff Test', owner: 'Lisa Wang', investmentType: 'Infrastructure Debt' },
+  { id: 'OP-2025-004', status: 'Due Diligence', owner: 'David Kim', investmentType: 'Venture Capital' },
+  { id: 'OP-2025-005', status: 'Pre-Screening', owner: 'Emma Rodriguez', investmentType: 'Real Estate Fund' },
+  { id: 'OP-2025-006', status: 'Approved', owner: 'James Wilson', investmentType: 'Private Credit' },
+  { id: 'OP-2025-007', status: 'Rejected', owner: 'Maria Garcia', investmentType: 'Infrastructure Equity' }
 ];
 
 export const Opportunities: React.FC = () => {

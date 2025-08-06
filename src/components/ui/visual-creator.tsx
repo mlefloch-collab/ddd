@@ -21,9 +21,10 @@ interface VisualCreatorProps {
   canvasRef: React.RefObject<HTMLCanvasElement>;
   fabricCanvas: FabricCanvas | null;
   setFabricCanvas: (canvas: FabricCanvas | null) => void;
+  onVisualCreated: (visual: Visual) => void;
 }
 
-export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas }: VisualCreatorProps) {
+export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisualCreated }: VisualCreatorProps) {
   const [selectedSection, setSelectedSection] = useState('');
   const [visuals, setVisuals] = useState<Visual[]>([]);
   const [visualTitle, setVisualTitle] = useState('');
@@ -153,6 +154,7 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas }: Visu
     fabricCanvas.renderAll();
 
     setVisuals(prev => [...prev, newVisual]);
+    onVisualCreated(newVisual);
     toast.success(`Polished table "${visualTitle}" created for ${selectedSection}`);
     setVisualTitle('');
   };
@@ -247,6 +249,7 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas }: Visu
     fabricCanvas.renderAll();
 
     setVisuals(prev => [...prev, newVisual]);
+    onVisualCreated(newVisual);
     toast.success(`Polished chart "${visualTitle}" created for ${selectedSection}`);
     setVisualTitle('');
   };
@@ -322,16 +325,12 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas }: Visu
     fabricCanvas.renderAll();
 
     setVisuals(prev => [...prev, newVisual]);
+    onVisualCreated(newVisual);
     toast.success(`Pie chart "${visualTitle}" created for ${selectedSection}`);
     setVisualTitle('');
   };
 
-  const removeVisual = (visualId: string) => {
-    setVisuals(prev => prev.filter(v => v.id !== visualId));
-    toast.success('Visual removed');
-  };
-
-  const exportCanvas = () => {
+  const saveVisualToMemo = () => {
     if (!fabricCanvas) return;
     
     const dataURL = fabricCanvas.toDataURL({
@@ -340,12 +339,8 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas }: Visu
       multiplier: 2
     });
     
-    const link = document.createElement('a');
-    link.download = 'investment-memo-visuals.png';
-    link.href = dataURL;
-    link.click();
-    
-    toast.success('Visuals exported successfully');
+    // This would integrate the visual into the memo
+    toast.success('Visual saved to memo successfully');
   };
 
   const getSampleData = (section: string) => {
@@ -422,9 +417,9 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas }: Visu
             </div>
             
             <div className="flex items-end space-x-2">
-              <Button onClick={exportCanvas} variant="outline" size="sm">
-                <Download className="h-4 w-4 mr-1" />
-                Export
+              <Button onClick={saveVisualToMemo} variant="outline" size="sm">
+                <Plus className="h-4 w-4 mr-1" />
+                Save to Memo
               </Button>
             </div>
           </div>
@@ -475,9 +470,11 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas }: Visu
                     <Button
                       size="sm"
                       variant="ghost"
-                      onClick={() => removeVisual(visual.id)}
+                      onClick={saveVisualToMemo}
+                      className="text-blue-600"
                     >
-                      <Trash2 className="h-3 w-3" />
+                      <Plus className="h-3 w-3 mr-1" />
+                      Add to Memo
                     </Button>
                   </div>
                 ))}

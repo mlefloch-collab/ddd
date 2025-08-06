@@ -1161,7 +1161,7 @@ export const OpportunityDetails = () => {
               {/* Investment Target */}
               <Card className="lg:col-span-1">
                 <CardHeader>
-                  <CardTitle className="text-lg">Investment Target</CardTitle>
+                  <CardTitle className="text-lg">Investment Target <span className="text-red-500">*</span></CardTitle>
                 </CardHeader>
               <CardContent>
                 <Select 

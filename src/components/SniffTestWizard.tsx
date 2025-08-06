@@ -39,13 +39,14 @@ interface SniffTestStep {
 
 interface SniffTestData {
   opportunitySummary: string;
-  keyMerits: string[];
-  keyRisks: string[];
+  keyMerits: Array<{ text: string; source: string }>;
+  keyRisks: Array<{ text: string; source: string }>;
   recommendation: 'proceed' | 'hold' | 'pass' | '';
   rationale: string;
   reviewers: string[];
   approvalStatus: 'draft' | 'review' | 'approved' | 'rejected';
   reviewComments: string;
+  sources: string[];
 }
 
 export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
@@ -56,14 +57,27 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
 }) => {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [sniffTestData, setSniffTestData] = useState<SniffTestData>({
-    opportunitySummary: '',
-    keyMerits: [],
-    keyRisks: [],
-    recommendation: '',
-    rationale: '',
+    opportunitySummary: 'Nordic Healthcare Platform is a leading digital healthcare ecosystem serving 2M+ patients across Scandinavia. The company operates an integrated platform combining telemedicine, EHR, and patient management solutions with 35% market share in Sweden/Norway. Key value proposition centers on AI-powered diagnostic tools (94% accuracy) and strong network effects with 500+ healthcare providers.',
+    keyMerits: [
+      { text: 'Market-leading position with 35% share in core Nordic markets and strong competitive moats', source: 'Company Presentation (Q3 2024)' },
+      { text: 'Proven AI technology platform with 94% diagnostic accuracy creating differentiation', source: 'Technical Due Diligence Report' },
+      { text: 'Recurring revenue model with 95%+ retention and network effects driving growth', source: 'Financial Model & Metrics' },
+      { text: 'Experienced management team with track record of healthcare technology exits', source: 'Management Presentations' },
+      { text: 'Secular growth drivers from aging demographics and digital health adoption', source: 'Market Research Report' }
+    ],
+    keyRisks: [
+      { text: 'Geographic concentration risk with limited presence outside Nordic region', source: 'Revenue Breakdown Analysis' },
+      { text: 'Regulatory risk from evolving healthcare data privacy requirements', source: 'Legal & Regulatory Review' },
+      { text: 'Competition from Big Tech players (Google Health, Amazon) entering market', source: 'Competitive Landscape Study' },
+      { text: 'Customer concentration with top 5 clients representing 45% of revenue', source: 'Customer Analysis Report' },
+      { text: 'Technology infrastructure requires significant modernization investment', source: 'Technical Architecture Review' }
+    ],
+    recommendation: 'proceed',
+    rationale: 'Strong proceed recommendation based on market leadership, defensible technology platform, and attractive growth profile. The opportunity combines defensive healthcare characteristics with secular digitization trends. While geographic concentration and competition risks exist, the company\'s strong market position and proven technology provide competitive advantages.',
     reviewers: [],
     approvalStatus: 'draft',
-    reviewComments: ''
+    reviewComments: '',
+    sources: ['Company Presentation (Q3 2024)', 'Technical Due Diligence Report', 'Financial Model & Metrics', 'Management Presentations', 'Market Research Report', 'Revenue Breakdown Analysis', 'Legal & Regulatory Review', 'Competitive Landscape Study', 'Customer Analysis Report', 'Technical Architecture Review']
   });
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -79,14 +93,14 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
       id: 'merits',
       title: 'Key Merits',
       description: 'Identify the strongest investment positives',
-      completed: sniffTestData.keyMerits.length > 0,
+        completed: sniffTestData.keyMerits.length > 0,
       icon: TrendingUp
     },
     {
       id: 'risks',
       title: 'Key Risks',
       description: 'Highlight potential investment concerns',
-      completed: sniffTestData.keyRisks.length > 0,
+        completed: sniffTestData.keyRisks.length > 0,
       icon: AlertTriangle
     },
     {
@@ -137,11 +151,11 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
         setSniffTestData(prev => ({
           ...prev,
           keyMerits: [
-            'Market-leading position with 35% share in core Nordic markets and strong competitive moats',
-            'Proven AI technology platform with 94% diagnostic accuracy creating differentiation',
-            'Recurring revenue model with 95%+ retention and network effects driving growth',
-            'Experienced management team with track record of healthcare technology exits',
-            'Secular growth drivers from aging demographics and digital health adoption'
+            { text: 'Market-leading position with 35% share in core Nordic markets and strong competitive moats', source: 'Company Presentation (Q3 2024)' },
+            { text: 'Proven AI technology platform with 94% diagnostic accuracy creating differentiation', source: 'Technical Due Diligence Report' },
+            { text: 'Recurring revenue model with 95%+ retention and network effects driving growth', source: 'Financial Model & Metrics' },
+            { text: 'Experienced management team with track record of healthcare technology exits', source: 'Management Presentations' },
+            { text: 'Secular growth drivers from aging demographics and digital health adoption', source: 'Market Research Report' }
           ]
         }));
         break;
@@ -149,11 +163,11 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
         setSniffTestData(prev => ({
           ...prev,
           keyRisks: [
-            'Geographic concentration risk with limited presence outside Nordic region',
-            'Regulatory risk from evolving healthcare data privacy requirements',
-            'Competition from Big Tech players (Google Health, Amazon) entering market',
-            'Customer concentration with top 5 clients representing 45% of revenue',
-            'Technology infrastructure requires significant modernization investment'
+            { text: 'Geographic concentration risk with limited presence outside Nordic region', source: 'Revenue Breakdown Analysis' },
+            { text: 'Regulatory risk from evolving healthcare data privacy requirements', source: 'Legal & Regulatory Review' },
+            { text: 'Competition from Big Tech players (Google Health, Amazon) entering market', source: 'Competitive Landscape Study' },
+            { text: 'Customer concentration with top 5 clients representing 45% of revenue', source: 'Customer Analysis Report' },
+            { text: 'Technology infrastructure requires significant modernization investment', source: 'Technical Architecture Review' }
           ]
         }));
         break;
@@ -182,6 +196,14 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
       case 'summary':
         return (
           <div className="space-y-4">
+            <div className="p-3 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
+              <div className="text-sm text-blue-700 dark:text-blue-300 mb-2">
+                <strong>Auto-generated Summary</strong> - Based on deal documentation
+              </div>
+              <div className="text-xs text-muted-foreground mb-2">
+                Sources: Company Presentation (Q3 2024), Financial Model & Metrics, Market Research Report
+              </div>
+            </div>
             <Textarea
               placeholder="Enter opportunity summary..."
               value={sniffTestData.opportunitySummary}
@@ -197,12 +219,12 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
               {isGenerating ? (
                 <>
                   <Sparkles className="h-4 w-4 mr-2 animate-spin" />
-                  Generating Summary...
+                  Refining with AI...
                 </>
               ) : (
                 <>
                   <Wand2 className="h-4 w-4 mr-2" />
-                  Generate AI Summary
+                  Refine with AI Assistant
                 </>
               )}
             </Button>
@@ -214,9 +236,31 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
           <div className="space-y-4">
             <div className="space-y-2">
               {sniffTestData.keyMerits.map((merit, index) => (
-                <div key={index} className="flex items-start space-x-2 p-3 bg-emerald-50 dark:bg-emerald-950/20 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                  <CheckCircle className="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-sm">{merit}</span>
+                <div key={index} className="p-3 bg-emerald-50 dark:bg-emerald-950/20 rounded-lg border border-emerald-200 dark:border-emerald-800">
+                  <div className="flex items-start space-x-2">
+                    <CheckCircle className="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <div className="flex-1">
+                      <div className="text-sm mb-1">{merit.text}</div>
+                      <div className="text-xs text-muted-foreground italic">Source: {merit.source}</div>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        const newText = prompt('Edit merit:', merit.text);
+                        if (newText) {
+                          setSniffTestData(prev => ({
+                            ...prev,
+                            keyMerits: prev.keyMerits.map((m, i) => 
+                              i === index ? { ...m, text: newText } : m
+                            )
+                          }));
+                        }
+                      }}
+                    >
+                      <Wand2 className="h-3 w-3" />
+                    </Button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -229,12 +273,12 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
               {isGenerating ? (
                 <>
                   <Sparkles className="h-4 w-4 mr-2 animate-spin" />
-                  Analyzing Merits...
+                  Refining with AI...
                 </>
               ) : (
                 <>
                   <Wand2 className="h-4 w-4 mr-2" />
-                  Generate Key Merits
+                  Refine with AI Assistant
                 </>
               )}
             </Button>
@@ -246,9 +290,31 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
           <div className="space-y-4">
             <div className="space-y-2">
               {sniffTestData.keyRisks.map((risk, index) => (
-                <div key={index} className="flex items-start space-x-2 p-3 bg-amber-50 dark:bg-amber-950/20 rounded-lg border border-amber-200 dark:border-amber-800">
-                  <AlertTriangle className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
-                  <span className="text-sm">{risk}</span>
+                <div key={index} className="p-3 bg-amber-50 dark:bg-amber-950/20 rounded-lg border border-amber-200 dark:border-amber-800">
+                  <div className="flex items-start space-x-2">
+                    <AlertTriangle className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
+                    <div className="flex-1">
+                      <div className="text-sm mb-1">{risk.text}</div>
+                      <div className="text-xs text-muted-foreground italic">Source: {risk.source}</div>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        const newText = prompt('Edit risk:', risk.text);
+                        if (newText) {
+                          setSniffTestData(prev => ({
+                            ...prev,
+                            keyRisks: prev.keyRisks.map((r, i) => 
+                              i === index ? { ...r, text: newText } : r
+                            )
+                          }));
+                        }
+                      }}
+                    >
+                      <Wand2 className="h-3 w-3" />
+                    </Button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -261,12 +327,12 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
               {isGenerating ? (
                 <>
                   <Sparkles className="h-4 w-4 mr-2 animate-spin" />
-                  Identifying Risks...
+                  Refining with AI...
                 </>
               ) : (
                 <>
                   <Wand2 className="h-4 w-4 mr-2" />
-                  Generate Key Risks
+                  Refine with AI Assistant
                 </>
               )}
             </Button>
@@ -298,6 +364,14 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
               onChange={(e) => setSniffTestData(prev => ({ ...prev, rationale: e.target.value }))}
               className="min-h-24"
             />
+            <div className="p-3 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
+              <div className="text-sm text-green-700 dark:text-green-300 mb-1">
+                <strong>Auto-generated Recommendation</strong> - Based on analysis above
+              </div>
+              <div className="text-xs text-muted-foreground">
+                Sources: All deal documentation and analysis above
+              </div>
+            </div>
             <Button 
               onClick={generateAIContent} 
               disabled={isGenerating}
@@ -307,12 +381,12 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
               {isGenerating ? (
                 <>
                   <Sparkles className="h-4 w-4 mr-2 animate-spin" />
-                  Generating Recommendation...
+                  Refining with AI...
                 </>
               ) : (
                 <>
                   <Wand2 className="h-4 w-4 mr-2" />
-                  Generate Recommendation
+                  Refine with AI Assistant
                 </>
               )}
             </Button>

@@ -2344,82 +2344,41 @@ export const OpportunityDetails = () => {
                                       onClick={() => exportToPDF({
                                         title: 'Sniff Test Report - Nordic Digital Health Solutions',
                                         type: 'sniff-test',
-                                        status: 'draft',
+                                        status: 'final', // Automatically determined from 100% completion
                                         opportunityName: 'Nordic Digital Health Solutions',
                                         createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
+                                        createdDate: new Date('2025-01-20'),
                                         version: 'v1.0',
                                         content: {
-                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
-                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
-                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
-                                          recommendation: 'Recommend proceeding to due diligence phase...'
+                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity in the rapidly growing digital health sector across the Nordic region. The company has established itself as the market leader with a 35% market share in Sweden and Norway, serving over 2 million patients through its integrated telemedicine and EHR platform.',
+                                          keyMerits: '• Market-leading position with 35% market share in core Nordic markets\n• Proprietary AI diagnostic platform with 94% accuracy rate\n• Strong network effects with 500+ healthcare providers integrated\n• Experienced management team with proven track record in healthcare exits\n• Defensive healthcare sector with secular growth drivers',
+                                          keyRisks: '• High customer concentration with top 5 clients representing 45% of revenue\n• Limited geographic presence outside Nordic region\n• Technology infrastructure requires modernization investment\n• Competitive threat from Big Tech players entering healthcare\n• Regulatory changes affecting data privacy and healthcare IT',
+                                          recommendation: 'PROCEED TO DUE DILIGENCE - The investment opportunity presents attractive risk-adjusted returns in a defensive sector with strong secular tailwinds. Recommend proceeding to formal due diligence phase with focus on customer concentration risk mitigation and technology modernization roadmap.'
                                         }
                                       })}
                                     >
                                       <Download className="h-4 w-4 mr-2" />
-                                      Draft PDF
+                                      Export as PDF
                                     </DropdownMenuItem>
                                     <DropdownMenuItem 
                                       onClick={() => exportToWord({
                                         title: 'Sniff Test Report - Nordic Digital Health Solutions',
                                         type: 'sniff-test',
-                                        status: 'draft',
+                                        status: 'final', // Automatically determined from 100% completion
                                         opportunityName: 'Nordic Digital Health Solutions',
                                         createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
+                                        createdDate: new Date('2025-01-20'),
                                         version: 'v1.0',
                                         content: {
-                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
-                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
-                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
-                                          recommendation: 'Recommend proceeding to due diligence phase...'
+                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity in the rapidly growing digital health sector across the Nordic region. The company has established itself as the market leader with a 35% market share in Sweden and Norway, serving over 2 million patients through its integrated telemedicine and EHR platform.',
+                                          keyMerits: '• Market-leading position with 35% market share in core Nordic markets\n• Proprietary AI diagnostic platform with 94% accuracy rate\n• Strong network effects with 500+ healthcare providers integrated\n• Experienced management team with proven track record in healthcare exits\n• Defensive healthcare sector with secular growth drivers',
+                                          keyRisks: '• High customer concentration with top 5 clients representing 45% of revenue\n• Limited geographic presence outside Nordic region\n• Technology infrastructure requires modernization investment\n• Competitive threat from Big Tech players entering healthcare\n• Regulatory changes affecting data privacy and healthcare IT',
+                                          recommendation: 'PROCEED TO DUE DILIGENCE - The investment opportunity presents attractive risk-adjusted returns in a defensive sector with strong secular tailwinds. Recommend proceeding to formal due diligence phase with focus on customer concentration risk mitigation and technology modernization roadmap.'
                                         }
                                       })}
                                     >
                                       <Download className="h-4 w-4 mr-2" />
-                                      Draft Word
-                                    </DropdownMenuItem>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem 
-                                      onClick={() => exportToPDF({
-                                        title: 'Sniff Test Report - Nordic Digital Health Solutions',
-                                        type: 'sniff-test',
-                                        status: 'final',
-                                        opportunityName: 'Nordic Digital Health Solutions',
-                                        createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
-                                        version: 'v1.0',
-                                        content: {
-                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
-                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
-                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
-                                          recommendation: 'Recommend proceeding to due diligence phase...'
-                                        }
-                                      })}
-                                    >
-                                      <Download className="h-4 w-4 mr-2" />
-                                      Final PDF
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem 
-                                      onClick={() => exportToWord({
-                                        title: 'Sniff Test Report - Nordic Digital Health Solutions',
-                                        type: 'sniff-test',
-                                        status: 'final',
-                                        opportunityName: 'Nordic Digital Health Solutions',
-                                        createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
-                                        version: 'v1.0',
-                                        content: {
-                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
-                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
-                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
-                                          recommendation: 'Recommend proceeding to due diligence phase...'
-                                        }
-                                      })}
-                                    >
-                                      <Download className="h-4 w-4 mr-2" />
-                                      Final Word
+                                      Export as Word
                                     </DropdownMenuItem>
                                   </DropdownMenuContent>
                                 </DropdownMenu>
@@ -2525,94 +2484,73 @@ export const OpportunityDetails = () => {
                                       onClick={() => exportToPDF({
                                         title: 'IC Investment Memo - Nordic Digital Health Solutions',
                                         type: 'investment-memo',
-                                        status: 'draft',
+                                        status: 'draft', // Automatically determined from 25% completion
                                         opportunityName: 'Nordic Digital Health Solutions',
                                         createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
+                                        createdDate: new Date('2025-01-22'),
                                         version: 'v1.0',
                                         content: {
-                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
+                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem serving over 2M+ patients across Scandinavia. The platform integrates telemedicine, electronic health records (EHR), and patient management solutions with cutting-edge AI/ML capabilities for predictive analytics and automated diagnosis support.\n\nThe company has established market leadership in Sweden and Norway with 35% market share and is expanding into Denmark and Finland. Strategic partnerships with 150+ healthcare providers and 25 hospital networks provide strong network effects and competitive moats.',
                                           keyInvestmentTerms: {
                                             'Investment Size': '€85M',
-                                            'Ownership': '25%',
+                                            'Ownership %': '25%',
                                             'Target IRR': '18-22%',
-                                            'Target Multiple': '2.2x-2.8x'
+                                            'Target Multiple': '2.2x-2.8x',
+                                            'Investment Type': 'Primary Growth',
+                                            'Valuation': '€340M pre-money',
+                                            'Board Seats': '2 of 7 seats',
+                                            'Anti-dilution': 'Weighted average',
+                                            'Liquidation Preference': '1x non-participating preferred'
+                                          },
+                                          financialMetrics: {
+                                            'Revenue (2024E)': '€45M',
+                                            'EBITDA (2024E)': '€12M',
+                                            'Revenue Growth': '35% CAGR',
+                                            'EBITDA Margin': '27%',
+                                            'ARR': '€38M',
+                                            'Net Revenue Retention': '118%'
                                           }
                                         }
                                       })}
                                     >
                                       <Download className="h-4 w-4 mr-2" />
-                                      Draft PDF
+                                      Export as PDF
                                     </DropdownMenuItem>
                                     <DropdownMenuItem 
                                       onClick={() => exportToWord({
                                         title: 'IC Investment Memo - Nordic Digital Health Solutions',
                                         type: 'investment-memo',
-                                        status: 'draft',
+                                        status: 'draft', // Automatically determined from 25% completion
                                         opportunityName: 'Nordic Digital Health Solutions',
                                         createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
+                                        createdDate: new Date('2025-01-22'),
                                         version: 'v1.0',
                                         content: {
-                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
+                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem serving over 2M+ patients across Scandinavia. The platform integrates telemedicine, electronic health records (EHR), and patient management solutions with cutting-edge AI/ML capabilities for predictive analytics and automated diagnosis support.\n\nThe company has established market leadership in Sweden and Norway with 35% market share and is expanding into Denmark and Finland. Strategic partnerships with 150+ healthcare providers and 25 hospital networks provide strong network effects and competitive moats.',
                                           keyInvestmentTerms: {
                                             'Investment Size': '€85M',
-                                            'Ownership': '25%',
+                                            'Ownership %': '25%',
                                             'Target IRR': '18-22%',
-                                            'Target Multiple': '2.2x-2.8x'
+                                            'Target Multiple': '2.2x-2.8x',
+                                            'Investment Type': 'Primary Growth',
+                                            'Valuation': '€340M pre-money',
+                                            'Board Seats': '2 of 7 seats',
+                                            'Anti-dilution': 'Weighted average',
+                                            'Liquidation Preference': '1x non-participating preferred'
+                                          },
+                                          financialMetrics: {
+                                            'Revenue (2024E)': '€45M',
+                                            'EBITDA (2024E)': '€12M',
+                                            'Revenue Growth': '35% CAGR',
+                                            'EBITDA Margin': '27%',
+                                            'ARR': '€38M',
+                                            'Net Revenue Retention': '118%'
                                           }
                                         }
                                       })}
                                     >
                                       <Download className="h-4 w-4 mr-2" />
-                                      Draft Word
-                                    </DropdownMenuItem>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem 
-                                      onClick={() => exportToPDF({
-                                        title: 'IC Investment Memo - Nordic Digital Health Solutions',
-                                        type: 'investment-memo',
-                                        status: 'final',
-                                        opportunityName: 'Nordic Digital Health Solutions',
-                                        createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
-                                        version: 'v1.0',
-                                        content: {
-                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
-                                          keyInvestmentTerms: {
-                                            'Investment Size': '€85M',
-                                            'Ownership': '25%',
-                                            'Target IRR': '18-22%',
-                                            'Target Multiple': '2.2x-2.8x'
-                                          }
-                                        }
-                                      })}
-                                    >
-                                      <Download className="h-4 w-4 mr-2" />
-                                      Final PDF
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem 
-                                      onClick={() => exportToWord({
-                                        title: 'IC Investment Memo - Nordic Digital Health Solutions',
-                                        type: 'investment-memo',
-                                        status: 'final',
-                                        opportunityName: 'Nordic Digital Health Solutions',
-                                        createdBy: 'Sarah Johnson',
-                                        createdDate: new Date(),
-                                        version: 'v1.0',
-                                        content: {
-                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
-                                          keyInvestmentTerms: {
-                                            'Investment Size': '€85M',
-                                            'Ownership': '25%',
-                                            'Target IRR': '18-22%',
-                                            'Target Multiple': '2.2x-2.8x'
-                                          }
-                                        }
-                                      })}
-                                    >
-                                      <Download className="h-4 w-4 mr-2" />
-                                      Final Word
+                                      Export as Word
                                     </DropdownMenuItem>
                                   </DropdownMenuContent>
                                 </DropdownMenu>

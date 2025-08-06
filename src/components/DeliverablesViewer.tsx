@@ -169,7 +169,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             {sectionEdits.map(edit => (
               <div
                 key={edit.id}
-                className={`p-2 rounded text-xs border-l-2 cursor-pointer transition-colors ${
+                className={`p-2 rounded text-xs border-l-2 cursor-pointer transition-colors group relative ${
                   edit.status === 'accepted' ? 'border-green-400 bg-green-50' :
                   edit.status === 'rejected' ? 'border-red-400 bg-red-50' :
                   'border-amber-400 bg-amber-50'
@@ -189,7 +189,14 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
                     {edit.status}
                   </Badge>
                 </div>
-                <p className="text-muted-foreground mt-1">{edit.comment}</p>
+                
+                {edit.comment && (
+                  <div className="absolute z-10 invisible group-hover:visible bg-gray-900 text-white text-xs p-2 rounded shadow-lg -top-2 left-full ml-2 w-64">
+                    <div className="absolute -left-1 top-3 w-2 h-2 bg-gray-900 rotate-45"></div>
+                    {edit.comment}
+                  </div>
+                )}
+                
                 {edit.type === 'modification' && (
                   <div className="mt-2 space-y-1">
                     {edit.originalText && (
@@ -288,11 +295,6 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
               </Badge>
               
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                <Users className="h-4 w-4" />
-                <span>{(currentDeliverable?.contributors || []).join(', ')}</span>
-              </div>
-              
-              <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <Clock className="h-4 w-4" />
                 <span>Last modified {currentDeliverable?.lastModified ? new Date(currentDeliverable.lastModified).toLocaleDateString() : 'Unknown'}</span>
               </div>
@@ -328,9 +330,6 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
               <TabsTrigger value="content">Document Content</TabsTrigger>
               <TabsTrigger value="edits">
                 Edit History ({(currentDeliverable?.edits || []).length})
-              </TabsTrigger>
-              <TabsTrigger value="comments">
-                Comments ({(currentDeliverable?.edits || []).filter(e => e.comment).length})
               </TabsTrigger>
             </TabsList>
 
@@ -406,27 +405,6 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
                           </Button>
                         </div>
                       )}
-                    </div>
-                  ))}
-                </div>
-              </ScrollArea>
-            </TabsContent>
-
-            <TabsContent value="comments" className="flex-1 min-h-0">
-              <ScrollArea className="h-full pr-4">
-                <div className="py-4 space-y-4">
-                  {(currentDeliverable?.edits || []).filter(edit => edit.comment).map(edit => (
-                    <div key={edit.id} className="p-4 border rounded-lg">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center space-x-3">
-                          <span className="font-medium">{edit.author}</span>
-                          <span className="text-sm text-muted-foreground">{edit.section}</span>
-                        </div>
-                        <span className="text-sm text-muted-foreground">
-                          {new Date(edit.timestamp).toLocaleString()}
-                        </span>
-                      </div>
-                      <p className="text-sm">{edit.comment}</p>
                     </div>
                   ))}
                 </div>

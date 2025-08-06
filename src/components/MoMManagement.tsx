@@ -251,7 +251,7 @@ export const MoMManagement = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">IC Meetings & Minutes</h1>
+          <h1 className="text-3xl font-bold">IC Meetings</h1>
           <p className="text-muted-foreground">Manage Investment Committee meetings, minutes, and action items</p>
         </div>
         <div className="flex gap-2">

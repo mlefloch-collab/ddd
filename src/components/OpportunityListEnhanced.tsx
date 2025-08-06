@@ -387,7 +387,7 @@ export const OpportunityListEnhanced = ({
       {/* Header with Actions */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Investment Opportunities</h1>
+          <h1 className="text-3xl font-bold">Opportunities</h1>
           <p className="text-muted-foreground">
             Manage and track your investment pipeline
           </p>

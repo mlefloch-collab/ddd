@@ -238,7 +238,7 @@ export const TasksAndRequests = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Tasks & Client Requests</h1>
+          <h1 className="text-3xl font-bold">To-Do</h1>
           <p className="text-muted-foreground">Manage tasks and client requests for opportunity activities</p>
         </div>
         <div className="flex items-center gap-2">

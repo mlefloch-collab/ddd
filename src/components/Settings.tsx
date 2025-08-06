@@ -13,7 +13,7 @@ export const Settings = () => {
   return <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-slate-900">Deals Settings</h1>
+        <h1 className="text-3xl font-bold text-slate-900">Settings</h1>
         <Button>
           <Save className="h-4 w-4 mr-2" />
           Save Changes

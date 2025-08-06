@@ -213,7 +213,7 @@ export const DocumentManagementEnhanced = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Document Management</h1>
+          <h1 className="text-3xl font-bold">Documents</h1>
           <p className="text-muted-foreground">Manage investment documents, memos, and templates</p>
         </div>
         <div className="flex gap-2">

@@ -1,6 +1,6 @@
-
 import React from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
+import { LayoutDashboard, Target, FileText, CheckCircle, Shield, Folder, CheckSquare, Newspaper, Settings as SettingsIcon, TrendingUp, Building2, Users, Calendar, Mail } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -12,55 +12,92 @@ import {
   SidebarMenuItem,
   SidebarHeader,
   SidebarFooter,
-} from "@/components/ui/sidebar";
-import {
-  Home,
-  Target,
-  FileText,
-  CheckSquare,
-  MessageSquare,
-  Building2,
-  Settings,
-  TrendingUp,
-  Users,
-  Calendar,
-  BarChart3,
-  Mail,
-} from "lucide-react";
+  SidebarTrigger,
+  useSidebar,
+} from '@/components/ui/sidebar';
 
-const menuItems = [
-  { title: "Dashboard", url: "/dashboard", icon: Home },
-  { title: "Opportunities", url: "/opportunities", icon: Target },
-  { title: "Investment Targets", url: "/investment-targets", icon: TrendingUp },
-  { title: "Documents", url: "/documents", icon: FileText },
-  { title: "To-Do", url: "/to-do", icon: CheckSquare },
-  { title: "Communications", url: "/communications", icon: Mail },
-  { title: "Asset Managers", url: "/asset-managers", icon: Building2 },
-  { title: "News & Updates", url: "/news", icon: BarChart3 },
-  { title: "Settings", url: "/settings", icon: Settings },
+const navItems = [
+  {
+    path: '/dashboard',
+    icon: LayoutDashboard,
+    label: 'Dashboard'
+  },
+  {
+    path: '/investment-targets',
+    icon: Target,
+    label: 'Investment Targets'
+  },
+  {
+    path: '/opportunities',
+    icon: TrendingUp,
+    label: 'Opportunities'
+  },
+  {
+    path: '/documents-enhanced',
+    icon: Folder,
+    label: 'Documents'
+  },
+  {
+    path: '/mom-management',
+    icon: Calendar,
+    label: 'IC Meetings'
+  },
+  {
+    path: '/to-do',
+    icon: CheckSquare,
+    label: 'To-Do'
+  },
+  {
+    path: '/communications',
+    icon: Mail,
+    label: 'Communications'
+  },
+  {
+    path: '/news',
+    icon: Newspaper,
+    label: 'News Feed'
+  },
+  {
+    path: '/asset-managers',
+    icon: Building2,
+    label: 'Asset Managers'
+  },
+  {
+    path: '/settings',
+    icon: SettingsIcon,
+    label: 'Settings'
+  }
 ];
 
-export const AppSidebar = () => {
+export function AppSidebar() {
+  const { state } = useSidebar();
   const location = useLocation();
+  const currentPath = location.pathname;
+
+  const isActive = (path: string) => currentPath === path;
+  const isExpanded = navItems.some((item) => isActive(item.path));
 
   return (
-    <Sidebar>
-      <SidebarHeader className="p-4">
-        <h2 className="text-lg font-semibold">Nordic Capital</h2>
+    <Sidebar className="border-r border-slate-200" collapsible="icon">
+      <SidebarHeader className="bg-slate-900 text-white">
+        <div className="flex items-center gap-2 px-2 py-2">
+          {state === "expanded" && (
+            <h1 className="text-lg font-bold text-slate-100">INVICTUS DEALS</h1>
+          )}
+        </div>
       </SidebarHeader>
-      
-      <SidebarContent>
+
+      <SidebarContent className="bg-slate-900">
         <SidebarGroup>
-          <SidebarGroupLabel>Main Menu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {menuItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={location.pathname === item.url}>
-                    <Link to={item.url}>
-                      <item.icon className="h-4 w-4" />
-                      <span>{item.title}</span>
-                    </Link>
+              {navItems.map((item) => (
+                <SidebarMenuItem key={item.path}>
+                  <SidebarMenuButton asChild className="text-slate-300 hover:bg-slate-800 hover:text-blue-400 data-[active=true]:bg-slate-800 data-[active=true]:text-blue-400 data-[active=true]:border-r-2 data-[active=true]:border-blue-400">
+                    <NavLink to={item.path}>
+                      <item.icon className="h-5 w-5" />
+                      {state === "expanded" && <span className="ml-3">{item.label}</span>}
+                    </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -68,12 +105,16 @@ export const AppSidebar = () => {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      
-      <SidebarFooter className="p-4">
-        <p className="text-xs text-muted-foreground">
-          © 2024 Nordic Capital
-        </p>
+
+      <SidebarFooter className="bg-slate-900 border-t border-slate-700">
+        {state === "expanded" && (
+          <div className="px-4 py-2">
+            <div className="text-xs text-slate-400 text-center">
+              Investment Management Platform
+            </div>
+          </div>
+        )}
       </SidebarFooter>
     </Sidebar>
   );
-};
+}

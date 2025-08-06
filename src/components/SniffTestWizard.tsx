@@ -16,7 +16,10 @@ import {
   FileText,
   CheckCircle,
   X,
-  Sparkles
+  Sparkles,
+  Users,
+  Send,
+  Clock
 } from 'lucide-react';
 
 interface SniffTestWizardProps {
@@ -40,6 +43,9 @@ interface SniffTestData {
   keyRisks: string[];
   recommendation: 'proceed' | 'hold' | 'pass' | '';
   rationale: string;
+  reviewers: string[];
+  approvalStatus: 'draft' | 'review' | 'approved' | 'rejected';
+  reviewComments: string;
 }
 
 export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
@@ -54,7 +60,10 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
     keyMerits: [],
     keyRisks: [],
     recommendation: '',
-    rationale: ''
+    rationale: '',
+    reviewers: [],
+    approvalStatus: 'draft',
+    reviewComments: ''
   });
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -86,6 +95,13 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
       description: 'Provide investment decision and rationale',
       completed: !!sniffTestData.recommendation,
       icon: ShieldCheck
+    },
+    {
+      id: 'review',
+      title: 'Review & Approval',
+      description: 'Send for review and validation',
+      completed: sniffTestData.approvalStatus === 'approved',
+      icon: CheckCircle
     }
   ];
 
@@ -145,7 +161,9 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
         setSniffTestData(prev => ({
           ...prev,
           recommendation: 'proceed',
-          rationale: 'Strong proceed recommendation based on market leadership, defensible technology platform, and attractive growth profile. The opportunity combines defensive healthcare characteristics with secular digitization trends. While geographic concentration and competition risks exist, the company\'s strong market position and proven technology provide competitive advantages. Recommend advancing to full due diligence with focus on expansion strategy and technology scalability.'
+          rationale: 'Strong proceed recommendation based on market leadership, defensible technology platform, and attractive growth profile. The opportunity combines defensive healthcare characteristics with secular digitization trends. While geographic concentration and competition risks exist, the company\'s strong market position and proven technology provide competitive advantages. Recommend advancing to full due diligence with focus on expansion strategy and technology scalability.',
+          reviewers: ['john.smith@fund.com', 'sarah.johnson@fund.com'],
+          approvalStatus: 'draft'
         }));
         break;
     }
@@ -298,6 +316,113 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
                 </>
               )}
             </Button>
+          </div>
+        );
+
+      case 'review':
+        return (
+          <div className="space-y-6">
+            <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+              <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-2">Ready for Review</h4>
+              <p className="text-sm text-blue-700 dark:text-blue-300">
+                The sniff test analysis is complete and ready to be sent for review and approval.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="text-sm font-medium mb-2 block">Select Reviewers</label>
+                <div className="space-y-2">
+                  {['john.smith@fund.com', 'sarah.johnson@fund.com', 'michael.chen@fund.com'].map((email, index) => (
+                    <div key={index} className="flex items-center space-x-2">
+                      <input 
+                        type="checkbox" 
+                        id={`reviewer-${index}`}
+                        checked={sniffTestData.reviewers.includes(email)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSniffTestData(prev => ({
+                              ...prev,
+                              reviewers: [...prev.reviewers, email]
+                            }));
+                          } else {
+                            setSniffTestData(prev => ({
+                              ...prev,
+                              reviewers: prev.reviewers.filter(r => r !== email)
+                            }));
+                          }
+                        }}
+                        className="rounded border-gray-300"
+                      />
+                      <label htmlFor={`reviewer-${index}`} className="text-sm">{email}</label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="text-sm font-medium mb-2 block">Review Comments (Optional)</label>
+                <Textarea
+                  placeholder="Add any specific notes for reviewers..."
+                  value={sniffTestData.reviewComments}
+                  onChange={(e) => setSniffTestData(prev => ({ ...prev, reviewComments: e.target.value }))}
+                  className="min-h-20"
+                />
+              </div>
+
+              <div className="flex space-x-2">
+                <Button 
+                  onClick={() => {
+                    setSniffTestData(prev => ({ ...prev, approvalStatus: 'review' }));
+                    // Here you would send for review
+                  }}
+                  className="flex-1"
+                  disabled={sniffTestData.reviewers.length === 0}
+                >
+                  <Send className="h-4 w-4 mr-2" />
+                  Send for Review
+                </Button>
+                <Button 
+                  variant="outline"
+                  onClick={() => {
+                    setSniffTestData(prev => ({ ...prev, approvalStatus: 'approved' }));
+                    // Self-approve for demo purposes
+                  }}
+                  className="flex-1"
+                >
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Self-Approve
+                </Button>
+              </div>
+
+              {sniffTestData.approvalStatus === 'review' && (
+                <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
+                  <div className="flex items-center space-x-2">
+                    <Clock className="h-4 w-4 text-amber-500" />
+                    <span className="text-sm font-medium text-amber-700 dark:text-amber-300">
+                      Pending Review
+                    </span>
+                  </div>
+                  <p className="text-sm text-amber-600 dark:text-amber-400 mt-1">
+                    Sent to {sniffTestData.reviewers.length} reviewer(s) for approval.
+                  </p>
+                </div>
+              )}
+
+              {sniffTestData.approvalStatus === 'approved' && (
+                <div className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 rounded-lg p-4">
+                  <div className="flex items-center space-x-2">
+                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                    <span className="text-sm font-medium text-emerald-700 dark:text-emerald-300">
+                      Approved
+                    </span>
+                  </div>
+                  <p className="text-sm text-emerald-600 dark:text-emerald-400 mt-1">
+                    Sniff test has been approved. Investment memo generation is now available.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         );
 

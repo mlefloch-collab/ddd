@@ -694,6 +694,8 @@ export const OpportunityDetails = () => {
   ]);
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
   const [activeDialog, setActiveDialog] = useState<string | null>(null);
+  const [sniffTestWizardOpen, setSniffTestWizardOpen] = useState(false);
+  const [memoWizardOpen, setMemoWizardOpen] = useState(false);
 
   // Handler functions for deliverables
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -2236,182 +2238,284 @@ export const OpportunityDetails = () => {
                         <CardTitle className="text-lg">Deliverables</CardTitle>
                       </div>
                     </CardHeader>
-                    <CardContent className="space-y-6">
-                      {/* Sniff Test Report */}
-                      <div className="border rounded-lg p-6 bg-gradient-to-br from-blue-50 to-indigo-50">
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex items-center gap-3">
-                            <div className="p-2 bg-blue-100 rounded-lg">
-                              <Search className="h-5 w-5 text-blue-600" />
-                            </div>
-                            <div>
-                              <h3 className="text-lg font-semibold text-gray-900">Sniff Test Report</h3>
-                              <p className="text-sm text-gray-600">Initial investment screening and assessment</p>
-                            </div>
-                          </div>
-                          <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
-                            In Progress
-                          </Badge>
+                    <CardContent className="space-y-8">
+                      {/* Due Diligence Documents */}
+                      <div>
+                        <div className="flex items-center space-x-2 mb-4">
+                          <ShieldCheck className="h-5 w-5 text-primary" />
+                          <h3 className="text-lg font-semibold">Due Diligence Documents</h3>
                         </div>
                         
-                        <div className="mb-4">
-                          <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
-                            <span>Progress</span>
-                            <span>3 of 5 steps</span>
-                          </div>
-                          <Progress value={60} className="h-2" />
-                        </div>
-
-                        <div className="grid grid-cols-5 gap-2 mb-6">
-                          {[
-                            { step: 1, title: "Generate Review", status: "completed" },
-                            { step: 2, title: "Data Collection", status: "completed" },
-                            { step: 3, title: "Analysis", status: "current" },
-                            { step: 4, title: "Review", status: "pending" },
-                            { step: 5, title: "Submit", status: "pending" }
-                          ].map((item) => (
-                            <div key={item.step} className="text-center">
-                              <div className={cn(
-                                "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium mb-1",
-                                item.status === "completed" ? "bg-green-500 text-white" :
-                                item.status === "current" ? "bg-blue-500 text-white" :
-                                "bg-gray-200 text-gray-500"
-                              )}>
-                                {item.status === "completed" ? <CheckCircle className="h-4 w-4" /> : item.step}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          {/* Sniff Test Report */}
+                          <Card className="border-2 border-primary/20 hover:border-primary/40 transition-colors">
+                            <CardHeader className="pb-4">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-3">
+                                  <div className="p-2 bg-primary/10 rounded-lg">
+                                    <Target className="h-5 w-5 text-primary" />
+                                  </div>
+                                  <div>
+                                    <CardTitle className="text-lg">Sniff Test Report</CardTitle>
+                                    <p className="text-sm text-muted-foreground">Initial opportunity assessment</p>
+                                  </div>
+                                </div>
+                                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+                                  Ready for Review
+                                </Badge>
                               </div>
-                              <div className="text-xs text-gray-600">{item.title}</div>
-                            </div>
-                          ))}
-                        </div>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-muted-foreground">Progress</span>
+                                <span className="font-medium">100%</span>
+                              </div>
+                              <Progress value={100} className="h-2" />
+                              
+                              <div className="space-y-2">
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                  <span>Summary completed</span>
+                                </div>
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                  <span>Key merits identified</span>
+                                </div>
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                  <span>Recommendation: Proceed</span>
+                                </div>
+                              </div>
+                              
+                              <div className="flex space-x-2 pt-2">
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1"
+                                  onClick={() => setSniffTestWizardOpen(true)}
+                                >
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit
+                                </Button>
+                                <Button size="sm" variant="outline" className="flex-1">
+                                  <Users className="h-4 w-4 mr-2" />
+                                  Review
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
 
-                        <div className="flex gap-3">
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <Button className="flex-1">
-                                <FileCheck className="h-4 w-4 mr-2" />
-                                Continue Review
-                              </Button>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
-                              <SniffTestReview />
-                            </DialogContent>
-                          </Dialog>
-                          <Button variant="outline" size="sm">
-                            <Eye className="h-4 w-4 mr-1" />
-                            Preview
-                          </Button>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="outline" size="sm">
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                              <DropdownMenuItem>
-                                <Download className="h-4 w-4 mr-2" />
-                                Download Draft
-                              </DropdownMenuItem>
-                              <DropdownMenuItem>
-                                <Save className="h-4 w-4 mr-2" />
-                                Save Progress
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem>
-                                <Wand2 className="h-4 w-4 mr-2" />
-                                Auto-Generate Sections
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
+                          {/* Investment Memo */}
+                          <Card className="border-2 border-blue-200 hover:border-blue-300 transition-colors">
+                            <CardHeader className="pb-4">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-3">
+                                  <div className="p-2 bg-blue-100 rounded-lg">
+                                    <FileText className="h-5 w-5 text-blue-600" />
+                                  </div>
+                                  <div>
+                                    <CardTitle className="text-lg">IC Investment Memo</CardTitle>
+                                    <p className="text-sm text-muted-foreground">Comprehensive investment committee document</p>
+                                  </div>
+                                </div>
+                                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
+                                  Available to Generate
+                                </Badge>
+                              </div>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-muted-foreground">Progress</span>
+                                <span className="font-medium">0%</span>
+                              </div>
+                              <Progress value={0} className="h-2" />
+                              
+                              <div className="space-y-2">
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                  <span>Sniff test approved</span>
+                                </div>
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <Clock className="h-4 w-4 text-amber-500" />
+                                  <span>Ready for generation</span>
+                                </div>
+                              </div>
+                              
+                              <div className="flex space-x-2 pt-2">
+                                <Button 
+                                  size="sm" 
+                                  className="flex-1"
+                                  onClick={() => setMemoWizardOpen(true)}
+                                >
+                                  <Wand2 className="h-4 w-4 mr-2" />
+                                  Generate Memo
+                                </Button>
+                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                  <Eye className="h-4 w-4 mr-2" />
+                                  Review
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
                         </div>
                       </div>
 
-                      {/* Investment Memo */}
-                      <div className="border rounded-lg p-6 bg-gradient-to-br from-purple-50 to-pink-50">
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex items-center gap-3">
-                            <div className="p-2 bg-purple-100 rounded-lg">
-                              <FileText className="h-5 w-5 text-purple-600" />
-                            </div>
-                            <div>
-                              <h3 className="text-lg font-semibold text-gray-900">Investment Memo</h3>
-                              <p className="text-sm text-gray-600">Comprehensive investment analysis and recommendation</p>
-                            </div>
+                      {/* Other Supporting Documents */}
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center space-x-2">
+                            <Upload className="h-5 w-5 text-muted-foreground" />
+                            <h3 className="text-lg font-semibold">Other Supporting Documents</h3>
                           </div>
-                          <Badge variant="outline" className="border-gray-300 text-gray-600">
-                            Not Started
-                          </Badge>
+                          <Button size="sm" variant="outline">
+                            <Upload className="h-4 w-4 mr-2" />
+                            Upload Document
+                          </Button>
                         </div>
                         
-                        <div className="mb-4">
-                          <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
-                            <span>Progress</span>
-                            <span>0 of 5 steps</span>
-                          </div>
-                          <Progress value={0} className="h-2" />
-                        </div>
-
-                        <div className="grid grid-cols-5 gap-2 mb-6">
-                          {[
-                            { step: 1, title: "Select Template", status: "pending" },
-                            { step: 2, title: "Generate & Review", status: "pending" },
-                            { step: 3, title: "Data Collection", status: "pending" },
-                            { step: 4, title: "Edit Document", status: "pending" },
-                            { step: 5, title: "Submit for Approval", status: "pending" }
-                          ].map((item) => (
-                            <div key={item.step} className="text-center">
-                              <div className={cn(
-                                "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium mb-1",
-                                "bg-gray-200 text-gray-500"
-                              )}>
-                                {item.step}
+                        <Card>
+                          <CardContent className="p-6">
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div className="flex items-center space-x-3">
+                                  <FileText className="h-4 w-4 text-gray-500" />
+                                  <div>
+                                    <span className="font-medium">Financial Statements Q3 2024.pdf</span>
+                                    <p className="text-sm text-muted-foreground">Uploaded 2 days ago</p>
+                                  </div>
+                                </div>
+                                <Button size="sm" variant="ghost">
+                                  <Download className="h-4 w-4" />
+                                </Button>
                               </div>
-                              <div className="text-xs text-gray-600">{item.title}</div>
+                              
+                              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div className="flex items-center space-x-3">
+                                  <FileText className="h-4 w-4 text-gray-500" />
+                                  <div>
+                                    <span className="font-medium">Management Presentation.pptx</span>
+                                    <p className="text-sm text-muted-foreground">Uploaded 1 week ago</p>
+                                  </div>
+                                </div>
+                                <Button size="sm" variant="ghost">
+                                  <Download className="h-4 w-4" />
+                                </Button>
+                              </div>
+                              
+                              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div className="flex items-center space-x-3">
+                                  <FileText className="h-4 w-4 text-gray-500" />
+                                  <div>
+                                    <span className="font-medium">Legal Structure Overview.docx</span>
+                                    <p className="text-sm text-muted-foreground">Uploaded 1 week ago</p>
+                                  </div>
+                                </div>
+                                <Button size="sm" variant="ghost">
+                                  <Download className="h-4 w-4" />
+                                </Button>
+                              </div>
                             </div>
-                          ))}
-                        </div>
+                          </CardContent>
+                        </Card>
+                      </div>
 
-                        <div className="flex gap-3">
-                          <Dialog>
-                            <DialogTrigger asChild>
-                              <Button className="flex-1" variant="outline">
-                                <Sparkles className="h-4 w-4 mr-2" />
-                                Start Memo Wizard
-                              </Button>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
-                              <MemoWizard 
-                                opportunityId={opportunityData.id}
-                                opportunityName={opportunityData.opportunityName}
-                                onClose={() => {}}
-                              />
-                            </DialogContent>
-                          </Dialog>
-                          <Button variant="outline" size="sm" disabled>
-                            <Eye className="h-4 w-4 mr-1" />
-                            Preview
-                          </Button>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="outline" size="sm">
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                              <DropdownMenuItem disabled>
-                                <Download className="h-4 w-4 mr-2" />
-                                Download Draft
-                              </DropdownMenuItem>
-                              <DropdownMenuItem disabled>
-                                <Save className="h-4 w-4 mr-2" />
-                                Save Progress
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem>
-                                <Wand2 className="h-4 w-4 mr-2" />
-                                Auto-Generate from Template
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
+                      {/* Marketing Documents */}
+                      <div>
+                        <div className="flex items-center space-x-2 mb-4">
+                          <Megaphone className="h-5 w-5 text-purple-600" />
+                          <h3 className="text-lg font-semibold">Marketing Documents</h3>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          {/* Investor Memo */}
+                          <Card className="border-2 border-purple-200 hover:border-purple-300 transition-colors">
+                            <CardHeader className="pb-4">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-3">
+                                  <div className="p-2 bg-purple-100 rounded-lg">
+                                    <Users className="h-5 w-5 text-purple-600" />
+                                  </div>
+                                  <div>
+                                    <CardTitle className="text-lg">Investor Memo</CardTitle>
+                                    <p className="text-sm text-muted-foreground">LP presentation document</p>
+                                  </div>
+                                </div>
+                                <Badge variant="outline" className="bg-gray-50 text-gray-600 border-gray-200">
+                                  Not Started
+                                </Badge>
+                              </div>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-muted-foreground">Progress</span>
+                                <span className="font-medium">0%</span>
+                              </div>
+                              <Progress value={0} className="h-2" />
+                              
+                              <div className="space-y-2">
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <Clock className="h-4 w-4 text-gray-400" />
+                                  <span className="text-muted-foreground">Pending IC approval</span>
+                                </div>
+                              </div>
+                              
+                              <div className="flex space-x-2 pt-2">
+                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                  <Wand2 className="h-4 w-4 mr-2" />
+                                  Generate
+                                </Button>
+                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                  <Eye className="h-4 w-4 mr-2" />
+                                  Review
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          {/* Teaser */}
+                          <Card className="border-2 border-orange-200 hover:border-orange-300 transition-colors">
+                            <CardHeader className="pb-4">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-3">
+                                  <div className="p-2 bg-orange-100 rounded-lg">
+                                    <Sparkles className="h-5 w-5 text-orange-600" />
+                                  </div>
+                                  <div>
+                                    <CardTitle className="text-lg">Teaser</CardTitle>
+                                    <p className="text-sm text-muted-foreground">Marketing overview document</p>
+                                  </div>
+                                </div>
+                                <Badge variant="outline" className="bg-gray-50 text-gray-600 border-gray-200">
+                                  Not Started
+                                </Badge>
+                              </div>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-muted-foreground">Progress</span>
+                                <span className="font-medium">0%</span>
+                              </div>
+                              <Progress value={0} className="h-2" />
+                              
+                              <div className="space-y-2">
+                                <div className="flex items-center space-x-2 text-sm">
+                                  <Clock className="h-4 w-4 text-gray-400" />
+                                  <span className="text-muted-foreground">Pending IC approval</span>
+                                </div>
+                              </div>
+                              
+                              <div className="flex space-x-2 pt-2">
+                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                  <Wand2 className="h-4 w-4 mr-2" />
+                                  Generate
+                                </Button>
+                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                  <Eye className="h-4 w-4 mr-2" />
+                                  Review
+                                </Button>
+                              </div>
+                            </CardContent>
+                          </Card>
                         </div>
                       </div>
                     </CardContent>
@@ -2884,7 +2988,25 @@ export const OpportunityDetails = () => {
           open={showDDQ} 
           onOpenChange={setShowDDQ} 
         />
-      </div>
+        </div>
+
+      {/* Wizards */}
+      <SniffTestWizard
+        isOpen={sniffTestWizardOpen}
+        onClose={() => setSniffTestWizardOpen(false)}
+        opportunityId={opportunityData.id}
+        opportunityName={opportunityData.opportunityName}
+      />
+
+      <Dialog open={memoWizardOpen} onOpenChange={setMemoWizardOpen}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
+          <MemoWizard 
+            opportunityId={opportunityData.id}
+            opportunityName={opportunityData.opportunityName}
+            onClose={() => setMemoWizardOpen(false)}
+          />
+        </DialogContent>
+      </Dialog>
     </TooltipProvider>
   );
 };

@@ -927,7 +927,7 @@ export const OpportunityDetails = () => {
       >
         <div>
           <div className="flex items-center space-x-3">
-            {Icon && <Icon className="h-5 w-5 text-muted-foreground" />}
+            {Icon && <Clock className="h-5 w-5 text-muted-foreground" />}
             <h3 className="text-lg font-semibold">{title}</h3>
             {count && <Badge variant="secondary">{count} fields</Badge>}
           </div>

@@ -210,7 +210,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
 
   const renderField = (
     title: string,
-    field: keyof Omit<MemoData, 'sources'>,
+    field: keyof Omit<MemoData, 'sources' | 'missingData'>,
     icon: React.ReactNode,
     placeholder: string
   ) => (
@@ -229,24 +229,12 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
           </p>
         )}
       </CardHeader>
-      <CardContent className="space-y-3">
-        <Textarea
-          value={memoData[field]}
-          onChange={(e) => handleFieldChange(field, e.target.value)}
-          placeholder={placeholder}
-          className="min-h-[120px] resize-y"
+      <CardContent>
+        <MemoSectionRefiner
+          content={memoData[field]}
+          onContentChange={(newContent) => handleFieldChange(field, newContent)}
+          sectionName={title}
         />
-        <div className="flex justify-end">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handleAIRefinement(field)}
-            className="text-blue-600 border-blue-200 hover:bg-blue-50"
-          >
-            <Wand2 className="h-4 w-4 mr-2" />
-            AI Refine
-          </Button>
-        </div>
       </CardContent>
     </Card>
   );
@@ -577,130 +565,247 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                     Data Collection & Missing Information
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">
-                    Identify and collect missing data to strengthen the investment memo
+                    Identify missing data, send DDQ, and validate sources following the Generate Memo flow
                   </p>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center text-base">
-                          <AlertTriangle className="h-5 w-5 mr-2 text-amber-500" />
-                          Missing Information
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          {!memoData.missingData || memoData.missingData.length === 0 ? (
-                            <div className="text-center py-8">
-                              <CheckCircle2 className="h-12 w-12 mx-auto mb-4 text-green-500" />
-                              <p className="text-muted-foreground">No missing data identified</p>
-                              <Button onClick={identifyMissingData} variant="outline" className="mt-4">
-                                <Bot className="h-4 w-4 mr-2" />
-                                Identify Missing Data
-                              </Button>
+                <CardContent>
+                  <Tabs defaultValue="missing-data" className="w-full">
+                    <TabsList className="grid w-full grid-cols-3">
+                      <TabsTrigger value="missing-data">Missing Data</TabsTrigger>
+                      <TabsTrigger value="ddq">DDQ</TabsTrigger>
+                      <TabsTrigger value="sources">Data Sources</TabsTrigger>
+                    </TabsList>
+                    
+                    <TabsContent value="missing-data" className="space-y-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <Card>
+                          <CardHeader>
+                            <CardTitle className="flex items-center text-base">
+                              <AlertTriangle className="h-5 w-5 mr-2 text-amber-500" />
+                              Missing Information
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-3">
+                              {!memoData.missingData || memoData.missingData.length === 0 ? (
+                                <div className="text-center py-8">
+                                  <CheckCircle2 className="h-12 w-12 mx-auto mb-4 text-green-500" />
+                                  <p className="text-muted-foreground">No missing data identified</p>
+                                  <Button onClick={identifyMissingData} variant="outline" className="mt-4">
+                                    <Bot className="h-4 w-4 mr-2" />
+                                    Identify Missing Data
+                                  </Button>
+                                </div>
+                              ) : (
+                                <>
+                                  {memoData.missingData.map((item, index) => (
+                                    <Card key={index} className="p-3">
+                                      <div className="flex items-start justify-between">
+                                        <div className="flex items-center space-x-2">
+                                          <AlertTriangle className="h-4 w-4 text-amber-500 mt-1" />
+                                          <span className="text-sm font-medium">{item}</span>
+                                        </div>
+                                      </div>
+                                      <div className="mt-3 space-y-2">
+                                        <Input
+                                          placeholder="Fill manually..."
+                                          onKeyPress={(e) => {
+                                            if (e.key === 'Enter' && e.currentTarget.value) {
+                                              fillMissingDataManually(item, e.currentTarget.value);
+                                              e.currentTarget.value = '';
+                                            }
+                                          }}
+                                        />
+                                        <Button 
+                                          size="sm" 
+                                          variant="outline"
+                                          onClick={() => fillMissingDataManually(item, 'Manual entry completed')}
+                                          className="w-full"
+                                        >
+                                          Mark Complete
+                                        </Button>
+                                      </div>
+                                    </Card>
+                                  ))}
+                                </>
+                              )}
                             </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card>
+                          <CardHeader>
+                            <CardTitle>Data Collection Progress</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="space-y-4">
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm">Completion Progress</span>
+                                <span className="text-sm font-medium">
+                                  {Math.round(((15 - (memoData.missingData?.length || 0)) / 15) * 100)}%
+                                </span>
+                              </div>
+                              <Progress value={((15 - (memoData.missingData?.length || 0)) / 15) * 100} className="h-2" />
+                              
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span>Financial Data</span>
+                                  <CheckCircle2 className="h-4 w-4 text-green-500" />
+                                </div>
+                                <div className="flex justify-between">
+                                  <span>Market Analysis</span>
+                                  <CheckCircle2 className="h-4 w-4 text-green-500" />
+                                </div>
+                                <div className="flex justify-between">
+                                  <span>Team Information</span>
+                                  {memoData.missingData?.some(item => item.includes('team')) ? 
+                                    <AlertTriangle className="h-4 w-4 text-amber-500" /> : 
+                                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                                  }
+                                </div>
+                                <div className="flex justify-between">
+                                  <span>Competitive Data</span>
+                                  {memoData.missingData?.some(item => item.includes('competitive')) ? 
+                                    <AlertTriangle className="h-4 w-4 text-amber-500" /> : 
+                                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                                  }
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </div>
+                      
+                      <div className="flex justify-center">
+                        <Button
+                          onClick={handleDataCollection}
+                          disabled={isCollecting}
+                          className="bg-blue-600 hover:bg-blue-700"
+                        >
+                          {isCollecting ? (
+                            <>
+                              <Bot className="h-4 w-4 mr-2 animate-spin" />
+                              Analyzing Memo...
+                            </>
                           ) : (
                             <>
-                              {memoData.missingData.map((item, index) => (
-                                <Card key={index} className="p-3">
-                                  <div className="flex items-start justify-between">
-                                    <div className="flex items-center space-x-2">
-                                      <AlertTriangle className="h-4 w-4 text-amber-500 mt-1" />
-                                      <span className="text-sm font-medium">{item}</span>
-                                    </div>
-                                  </div>
-                                  <div className="mt-3 space-y-2">
-                                    <Input
-                                      placeholder="Fill manually..."
-                                      onKeyPress={(e) => {
-                                        if (e.key === 'Enter' && e.currentTarget.value) {
-                                          fillMissingDataManually(item, e.currentTarget.value);
-                                          e.currentTarget.value = '';
-                                        }
-                                      }}
-                                    />
-                                    <Button 
-                                      size="sm" 
-                                      variant="outline"
-                                      onClick={() => fillMissingDataManually(item, 'Manual entry completed')}
-                                      className="w-full"
-                                    >
-                                      Mark Complete
-                                    </Button>
-                                  </div>
-                                </Card>
-                              ))}
+                              <Database className="h-4 w-4 mr-2" />
+                              Start AI Data Analysis
                             </>
                           )}
-                        </div>
-                      </CardContent>
-                    </Card>
+                        </Button>
+                      </div>
+                    </TabsContent>
 
-                    <Card>
-                      <CardHeader>
-                        <CardTitle>Data Collection Progress</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm">Completion Progress</span>
-                            <span className="text-sm font-medium">
-                              {Math.round(((12 - (memoData.missingData?.length || 0)) / 12) * 100)}%
-                            </span>
+                    <TabsContent value="ddq" className="space-y-6">
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <FileCheck className="h-5 w-5 mr-2" />
+                            Due Diligence Questionnaire (DDQ)
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="p-4 border rounded-lg">
+                              <div className="flex items-center space-x-2 mb-2">
+                                <FileCheck className="h-4 w-4 text-blue-500" />
+                                <span className="font-medium text-sm">Financial DDQ</span>
+                                <Badge variant="outline" className="text-xs">25 questions</Badge>
+                              </div>
+                              <p className="text-xs text-muted-foreground mb-3">
+                                Comprehensive financial metrics, cash flow, and accounting practices
+                              </p>
+                              <Button size="sm" variant="outline" className="w-full">
+                                <Send className="h-3 w-3 mr-1" />
+                                Send to CFO
+                              </Button>
+                            </div>
+                            
+                            <div className="p-4 border rounded-lg">
+                              <div className="flex items-center space-x-2 mb-2">
+                                <FileCheck className="h-4 w-4 text-green-500" />
+                                <span className="font-medium text-sm">Operational DDQ</span>
+                                <Badge variant="outline" className="text-xs">18 questions</Badge>
+                              </div>
+                              <p className="text-xs text-muted-foreground mb-3">
+                                Business operations, processes, and operational metrics
+                              </p>
+                              <Button size="sm" variant="outline" className="w-full">
+                                <Send className="h-3 w-3 mr-1" />
+                                Send to COO
+                              </Button>
+                            </div>
+
+                            <div className="p-4 border rounded-lg">
+                              <div className="flex items-center space-x-2 mb-2">
+                                <FileCheck className="h-4 w-4 text-purple-500" />
+                                <span className="font-medium text-sm">Legal DDQ</span>
+                                <Badge variant="outline" className="text-xs">12 questions</Badge>
+                              </div>
+                              <p className="text-xs text-muted-foreground mb-3">
+                                Legal structure, compliance, and regulatory matters
+                              </p>
+                              <Button size="sm" variant="outline" className="w-full">
+                                <Send className="h-3 w-3 mr-1" />
+                                Send to Legal
+                              </Button>
+                            </div>
+
+                            <div className="p-4 border rounded-lg">
+                              <div className="flex items-center space-x-2 mb-2">
+                                <FileCheck className="h-4 w-4 text-orange-500" />
+                                <span className="font-medium text-sm">Technical DDQ</span>
+                                <Badge variant="outline" className="text-xs">15 questions</Badge>
+                              </div>
+                              <p className="text-xs text-muted-foreground mb-3">
+                                Technology stack, security, and technical capabilities
+                              </p>
+                              <Button size="sm" variant="outline" className="w-full">
+                                <Send className="h-3 w-3 mr-1" />
+                                Send to CTO
+                              </Button>
+                            </div>
                           </div>
-                          <Progress value={((12 - (memoData.missingData?.length || 0)) / 12) * 100} className="h-2" />
-                          
-                          <div className="space-y-2 text-sm">
-                            <div className="flex justify-between">
-                              <span>Financial Data</span>
-                              <CheckCircle2 className="h-4 w-4 text-green-500" />
-                            </div>
-                            <div className="flex justify-between">
-                              <span>Market Analysis</span>
-                              <CheckCircle2 className="h-4 w-4 text-green-500" />
-                            </div>
-                            <div className="flex justify-between">
-                              <span>Team Information</span>
-                              {memoData.missingData?.some(item => item.includes('team')) ? 
-                                <AlertTriangle className="h-4 w-4 text-amber-500" /> : 
-                                <CheckCircle2 className="h-4 w-4 text-green-500" />
-                              }
-                            </div>
-                            <div className="flex justify-between">
-                              <span>Competitive Data</span>
-                              {memoData.missingData?.some(item => item.includes('competitive')) ? 
-                                <AlertTriangle className="h-4 w-4 text-amber-500" /> : 
-                                <CheckCircle2 className="h-4 w-4 text-green-500" />
-                              }
-                            </div>
+
+                          <Separator />
+
+                          <div className="flex justify-center">
+                            <Button className="bg-green-600 hover:bg-green-700">
+                              <Send className="h-4 w-4 mr-2" />
+                              Send Complete DDQ Package
+                            </Button>
                           </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div className="flex justify-center">
-                    <Button
-                      onClick={handleDataCollection}
-                      disabled={isCollecting}
-                      className="bg-blue-600 hover:bg-blue-700"
-                    >
-                      {isCollecting ? (
-                        <>
-                          <Bot className="h-4 w-4 mr-2 animate-spin" />
-                          Analyzing Memo...
-                        </>
-                      ) : (
-                        <>
-                          <Database className="h-4 w-4 mr-2" />
-                          Start AI Data Analysis
-                        </>
-                      )}
-                    </Button>
-                  </div>
+                        </CardContent>
+                      </Card>
+                    </TabsContent>
+
+                    <TabsContent value="sources" className="space-y-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {Object.entries(memoData.sources).map(([field, sources]) => (
+                          <Card key={field} className="p-4">
+                            <div className="flex items-center justify-between mb-2">
+                              <h4 className="font-medium text-sm capitalize">
+                                {field.replace(/([A-Z])/g, ' $1').toLowerCase()}
+                              </h4>
+                              <Badge variant="secondary" className="text-xs">
+                                {sources.split(',').length} sources
+                              </Badge>
+                            </div>
+                            <p className="text-xs text-muted-foreground mb-3">{sources}</p>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="w-full text-blue-600 border-blue-200 hover:bg-blue-50"
+                            >
+                              <Bot className="h-3 w-3 mr-1" />
+                              Refresh
+                            </Button>
+                          </Card>
+                        ))}
+                      </div>
+                    </TabsContent>
+                  </Tabs>
                 </CardContent>
               </Card>
             </div>
@@ -709,84 +814,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
 
           {currentStep === 3 && (
             <div className="p-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <FileText className="h-5 w-5 mr-2" />
-                    Final Memo Preview & Last Edits
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    Review the complete investment memo before submitting for approval
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  <div className="prose max-w-none">
-                    <div className="space-y-8">
-                      <div className="border-l-4 border-blue-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Key Investment Terms</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.keyInvestmentTerms}</p>
-                      </div>
-                      <div className="border-l-4 border-green-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Asset Manager</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.assetManager}</p>
-                      </div>
-                      <div className="border-l-4 border-purple-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Investment Overview</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.investmentOverview}</p>
-                      </div>
-                      <div className="border-l-4 border-orange-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Market & Competition</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.marketCompetition}</p>
-                      </div>
-                      <div className="border-l-4 border-indigo-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Founders & Management</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.foundersManagement}</p>
-                      </div>
-                      <div className="border-l-4 border-yellow-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">USP/Differentiator</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.uspDifferentiator}</p>
-                      </div>
-                      <div className="border-l-4 border-pink-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Product Market Fit</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.productMarketFit}</p>
-                      </div>
-                      <div className="border-l-4 border-emerald-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Financials</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.financials}</p>
-                      </div>
-                      <div className="border-l-4 border-blue-400 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Business Plan & Use of Proceeds</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.businessPlan}</p>
-                      </div>
-                      <div className="border-l-4 border-red-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Valuation</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.valuation}</p>
-                      </div>
-                      <div className="border-l-4 border-teal-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Metrics</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.metrics}</p>
-                      </div>
-                      <div className="border-l-4 border-green-600 pl-4">
-                        <h3 className="text-lg font-semibold mb-2 text-green-700">Investment Decision</h3>
-                        <p className="text-sm text-muted-foreground font-medium">{memoData.investmentDecision}</p>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <Separator className="my-6" />
-                  
-                  <div className="flex justify-center">
-                    <Button
-                      variant="outline"
-                      onClick={() => setCurrentStep(0)}
-                      className="text-blue-600 border-blue-200 hover:bg-blue-50"
-                    >
-                      <Edit className="h-4 w-4 mr-2" />
-                      Make Final Edits
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+              <MemoPreview memoData={memoData} />
             </div>
           )}
 

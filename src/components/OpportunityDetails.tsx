@@ -136,6 +136,7 @@ const MOCK_OPPORTUNITY: Opportunity = {
   carriedInterest: 20,
   hurdleRate: 8,
   fundTerm: 10,
+  investingPeriod: 5,
   assetManager: 'Nordic Capital Partners',
   fundSize: 500000000,
   vintageYear: 2025,
@@ -1119,7 +1120,7 @@ export const OpportunityDetails = () => {
               icon={TrendingUp}
               trend="up"
               tooltip="Expected internal rate of return based on fund projections"
-              visibilityLevel="L1"
+              visibilityLevel="L0"
             />
             <MetricCard
               title="Investment Type"
@@ -1131,13 +1132,13 @@ export const OpportunityDetails = () => {
               visibilityLevel="L0"
             />
             <MetricCard
-              title="Fund Term"
-              value={opportunityData.fundTerm ? `${opportunityData.fundTerm} years` : 'TBD'}
+              title="Investment Period"
+              value={opportunityData.investingPeriod ? `${opportunityData.investingPeriod} years` : 'TBD'}
               subtitle="Investment period"
               icon={Clock}
               trend="neutral"
-              tooltip="Total fund lifecycle including investment and exit periods"
-              visibilityLevel="L2"
+              tooltip="Active investment period for deploying capital"
+              visibilityLevel="L0"
             />
           </div>
         </div>

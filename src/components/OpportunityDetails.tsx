@@ -985,6 +985,68 @@ export const OpportunityDetails = () => {
           </div>
         </div>
 
+        {/* Analysis Progress Bar */}
+        <div className="mb-6">
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-muted-foreground" />
+                  <h3 className="text-lg font-semibold">Analysis Progress</h3>
+                </div>
+                <div className="text-sm text-muted-foreground">Overall: 75%</div>
+              </div>
+              
+              <div className="space-y-4">
+                {/* Progress Steps */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                    <span className="text-sm font-medium">Sniff Test</span>
+                  </div>
+                  <div className="flex-1 mx-4">
+                    <Progress value={100} className="h-2" />
+                  </div>
+                  <div className="text-xs text-muted-foreground">Complete</div>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                    <span className="text-sm font-medium">Due Diligence</span>
+                  </div>
+                  <div className="flex-1 mx-4">
+                    <Progress value={60} className="h-2" />
+                  </div>
+                  <div className="text-xs text-muted-foreground">In Progress</div>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
+                    <span className="text-sm font-medium">IC Review</span>
+                  </div>
+                  <div className="flex-1 mx-4">
+                    <Progress value={0} className="h-2" />
+                  </div>
+                  <div className="text-xs text-muted-foreground">Pending</div>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
+                    <span className="text-sm font-medium">Decision</span>
+                  </div>
+                  <div className="flex-1 mx-4">
+                    <Progress value={0} className="h-2" />
+                  </div>
+                  <div className="text-xs text-muted-foreground">Pending</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Tabs */}
         <Tabs defaultValue="information" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
@@ -1621,9 +1683,18 @@ export const OpportunityDetails = () => {
           </TabsContent>
 
           <TabsContent value="activity" className="space-y-6 mt-6">
-            <div className="space-y-6">
-              <h2 className="text-xl font-semibold">Activity Feed</h2>
-              <div className="space-y-4">
+            <Tabs defaultValue="activity-feed" className="w-full">
+              <TabsList className="grid w-full grid-cols-7">
+                <TabsTrigger value="activity-feed">Activity Feed</TabsTrigger>
+                <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
+                <TabsTrigger value="tasks">Tasks</TabsTrigger>
+                <TabsTrigger value="communication">Communication</TabsTrigger>
+                <TabsTrigger value="meetings">Meetings</TabsTrigger>
+                <TabsTrigger value="notes">Notes</TabsTrigger>
+                <TabsTrigger value="team">Team</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="activity-feed" className="space-y-4 mt-6">
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-lg">Recent Activity</CardTitle>
@@ -1658,8 +1729,211 @@ export const OpportunityDetails = () => {
                     </div>
                   </CardContent>
                 </Card>
-              </div>
-            </div>
+              </TabsContent>
+
+              <TabsContent value="deliverables" className="space-y-4 mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Deliverables</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <FileText className="h-5 w-5 text-blue-600" />
+                          <div>
+                            <p className="text-sm font-medium">Investment Memo</p>
+                            <p className="text-xs text-muted-foreground">Due: Jan 30, 2025</p>
+                          </div>
+                        </div>
+                        <Badge variant="secondary">In Progress</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <FileText className="h-5 w-5 text-green-600" />
+                          <div>
+                            <p className="text-sm font-medium">Due Diligence Report</p>
+                            <p className="text-xs text-muted-foreground">Completed: Jan 15, 2025</p>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Complete</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="tasks" className="space-y-4 mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Tasks</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <CheckSquare className="h-5 w-5 text-blue-600" />
+                          <div>
+                            <p className="text-sm font-medium">Legal review of contracts</p>
+                            <p className="text-xs text-muted-foreground">Assigned to: Legal Team</p>
+                          </div>
+                        </div>
+                        <Badge variant="secondary">Open</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                          <div>
+                            <p className="text-sm font-medium">Financial model validation</p>
+                            <p className="text-xs text-muted-foreground">Assigned to: Finance Team</p>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Complete</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="communication" className="space-y-4 mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Communication Log</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-start space-x-3 p-3 border rounded-lg">
+                        <MessageSquare className="h-5 w-5 text-blue-600 mt-1" />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">Email to management team</p>
+                          <p className="text-xs text-muted-foreground">Jan 20, 2025 - Follow-up on Q4 numbers</p>
+                          <p className="text-xs text-muted-foreground mt-1">From: sarah.johnson@firm.com</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start space-x-3 p-3 border rounded-lg">
+                        <MessageSquare className="h-5 w-5 text-green-600 mt-1" />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">Call with CEO</p>
+                          <p className="text-xs text-muted-foreground">Jan 18, 2025 - Strategy discussion</p>
+                          <p className="text-xs text-muted-foreground mt-1">Duration: 45 minutes</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="meetings" className="space-y-4 mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Meetings</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <Calendar className="h-5 w-5 text-blue-600" />
+                          <div>
+                            <p className="text-sm font-medium">IC Presentation</p>
+                            <p className="text-xs text-muted-foreground">Jan 25, 2025 at 2:00 PM</p>
+                          </div>
+                        </div>
+                        <Badge variant="secondary">Scheduled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <Calendar className="h-5 w-5 text-green-600" />
+                          <div>
+                            <p className="text-sm font-medium">Management Presentation</p>
+                            <p className="text-xs text-muted-foreground">Jan 15, 2025 at 10:00 AM</p>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Complete</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="notes" className="space-y-4 mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Notes</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 border rounded-lg">
+                        <div className="flex items-start justify-between mb-2">
+                          <p className="text-sm font-medium">Meeting notes - Management call</p>
+                          <p className="text-xs text-muted-foreground">Jan 18, 2025</p>
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          Discussed Q4 performance and 2025 roadmap. Strong growth in Nordic markets, 
+                          expansion to DACH region on track...
+                        </p>
+                      </div>
+                      <div className="p-3 border rounded-lg">
+                        <div className="flex items-start justify-between mb-2">
+                          <p className="text-sm font-medium">Due diligence findings</p>
+                          <p className="text-xs text-muted-foreground">Jan 15, 2025</p>
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          Technical review completed. Platform architecture is robust and scalable...
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="team" className="space-y-4 mt-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Deal Team</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <Users className="h-4 w-4 text-blue-600" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">Sarah Johnson</p>
+                            <p className="text-xs text-muted-foreground">sarah.johnson@firm.com</p>
+                          </div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-800">Deal Owner</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <Users className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">John Doe</p>
+                            <p className="text-xs text-muted-foreground">john.doe@firm.com</p>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Reviewer</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <Users className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">Maria Garcia</p>
+                            <p className="text-xs text-muted-foreground">maria.garcia@firm.com</p>
+                          </div>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-800">Legal Counsel</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
           </TabsContent>
         </Tabs>
 

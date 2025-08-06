@@ -2272,25 +2272,37 @@ export const OpportunityDetails = () => {
                             </CardHeader>
                             <CardContent className="space-y-4">
                               <div className="flex items-center justify-between text-sm">
-                                <span className="text-muted-foreground">Progress</span>
-                                <span className="font-medium">100%</span>
+                                <span className="text-muted-foreground">Status</span>
+                                <span className="font-medium">Approved</span>
                               </div>
-                              <Progress value={100} className="h-2" />
                               
-                              <div className="space-y-2">
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Summary completed</span>
+                              {/* Generated, Reviewed, Approved Progress */}
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Generated</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Key merits identified</span>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Reviewed</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Recommendation: Proceed</span>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Approved</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
                               </div>
+                              
+                              {/* Progress Bar */}
+                              <Progress value={100} className="h-2" />
                               
                               <div className="flex space-x-2 pt-2">
                                 <Button 
@@ -2342,25 +2354,39 @@ export const OpportunityDetails = () => {
                             </CardHeader>
                             <CardContent className="space-y-4">
                               <div className="flex items-center justify-between text-sm">
-                                <span className="text-muted-foreground">Progress</span>
-                                <span className="font-medium">100%</span>
+                                <span className="text-muted-foreground">Status</span>
+                                <span className="font-medium">Ready for Review</span>
                               </div>
-                              <Progress value={100} className="h-2" />
                               
-                              <div className="space-y-2">
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Sniff test approved</span>
+                              {/* Generated, Reviewed, Approved Progress */}
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Generated</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Memo auto-generated</span>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-4 h-4 border-2 border-blue-500 rounded-full bg-blue-500 flex items-center justify-center">
+                                      <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                                    </div>
+                                    <span className="text-sm font-medium">Reviewed</span>
+                                  </div>
+                                  <span className="text-xs text-blue-600">In Progress</span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Ready for review</span>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-4 h-4 border-2 border-muted rounded-full"></div>
+                                    <span className="text-sm text-muted-foreground">Approved</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Pending</span>
                                 </div>
                               </div>
+                              
+                              {/* Progress Bar */}
+                              <Progress value={50} className="h-2" />
                               
                               <div className="flex space-x-2 pt-2">
                                 <Button 

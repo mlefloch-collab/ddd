@@ -30,6 +30,7 @@ import { OPPORTUNITY_FIELDS, getFieldsBySection, OPPORTUNITY_SECTIONS } from '@/
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   ArrowLeft,
   Edit,
@@ -990,8 +991,16 @@ export const OpportunityDetails = () => {
           </div>
         </div>
 
-        {/* Key Metrics Overview */}
-        <div className="space-y-4">
+        {/* Tabs */}
+        <Tabs defaultValue="information" className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="information">Information</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="information" className="space-y-6 mt-6">
+            {/* Key Metrics Overview */}
+            <div className="space-y-4">
           <h2 className="text-xl font-semibold">Key Investment Metrics</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <MetricCard
@@ -1427,13 +1436,57 @@ export const OpportunityDetails = () => {
           </form>
         </Form>
 
-        {/* Commenting System - Distinct Jira-like Feature */}
-        <div className="mt-8">
-          <CommentingSystem 
-            opportunityId={opportunityData.id || 'new'} 
-            mode={mode}
-          />
-        </div>
+            {/* Commenting System - Distinct Jira-like Feature */}
+            <div className="mt-8">
+              <CommentingSystem 
+                opportunityId={opportunityData.id || 'new'} 
+                mode={mode}
+              />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="activity" className="space-y-6 mt-6">
+            <div className="space-y-6">
+              <h2 className="text-xl font-semibold">Activity Feed</h2>
+              <div className="space-y-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">Recent Activity</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-start space-x-3 p-3 border rounded-lg">
+                      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        <FileText className="h-4 w-4 text-blue-600" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Investment memo draft generated</p>
+                        <p className="text-xs text-muted-foreground">2 hours ago by Sarah Johnson</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-3 p-3 border rounded-lg">
+                      <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Due diligence checklist completed</p>
+                        <p className="text-xs text-muted-foreground">1 day ago by John Doe</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start space-x-3 p-3 border rounded-lg">
+                      <div className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                        <MessageSquare className="h-4 w-4 text-yellow-600" />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium">Comment added to investment thesis</p>
+                        <p className="text-xs text-muted-foreground">2 days ago by Maria Garcia</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
 
         {/* AI Populate Dialog */}
         <Dialog open={showAIDialog} onOpenChange={setShowAIDialog}>

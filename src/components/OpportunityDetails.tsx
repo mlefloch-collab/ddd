@@ -1011,12 +1011,12 @@ export const OpportunityDetails = () => {
               tooltip="Expected internal rate of return based on fund projections"
             />
             <MetricCard
-              title="Risk Profile"
-              value={opportunityData.riskProfile || 'TBD'}
-              subtitle="Risk assessment"
+              title="Investment Type"
+              value={opportunityData.investmentType || 'TBD'}
+              subtitle="Deal structure"
               icon={Shield}
               trend="neutral"
-              tooltip="Overall risk assessment based on multiple factors"
+              tooltip="Type of investment structure (Co-investment, Fund, Direct)"
             />
             <MetricCard
               title="Fund Term"

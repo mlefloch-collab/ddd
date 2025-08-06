@@ -1044,19 +1044,15 @@ export const OpportunityDetails = () => {
               <CardHeader>
                 <CardTitle className="text-lg">
                   Investment Target
-                  <Badge variant="secondary" className="ml-2 text-xs">Pre-filled</Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="p-3 bg-muted rounded-lg border">
                   <div className="font-medium text-sm">
-                    {selectedInvestmentTarget === 'IT-2025-001' && 'European Growth Equity (Active)'}
-                    {selectedInvestmentTarget === 'IT-2025-004' && 'Infrastructure Transformation (Active)'}
-                    {selectedInvestmentTarget === 'IT-2025-005' && 'Healthcare Innovation Fund (Active)'}
-                    {!selectedInvestmentTarget && 'European Growth Equity (Active)'}
-                  </div>
-                  <div className="text-xs text-muted-foreground mt-1">
-                    Assigned during opportunity creation
+                    {selectedInvestmentTarget === "IT-2025-001" && "European Growth Equity (Active)"}
+                    {selectedInvestmentTarget === "IT-2025-004" && "Infrastructure Transformation (Active)"}
+                    {selectedInvestmentTarget === "IT-2025-005" && "Healthcare Innovation Fund (Active)"}
+                    {!selectedInvestmentTarget && "European Growth Equity (Active)"}
                   </div>
                 </div>
               </CardContent>

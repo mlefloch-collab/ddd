@@ -427,13 +427,20 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
                        
                        {/* To-Do Action Button */}
                        {(() => {
-                         // For prototyping: show first 2 opportunities as complete
-                         const oppIndex = opportunities.findIndex(opp => opp.id === opportunity.id);
-                         const isComplete = oppIndex < 2;
-                         const actionCount = isComplete ? 0 : Math.floor(Math.random() * 3) + 1;
+                         // Don't show to-do button for approved opportunities
+                         if (opportunity.status === 'Approved') return null;
                          
-                         // Don't render button if no pending items
-                         if (isComplete) return null;
+                         // Show to-do for pre-screening and other active statuses with pending items
+                         const isPrescreening = opportunity.status === 'Pre-Screening';
+                         const hasOtherPendingItems = opportunity.status !== 'Pre-Screening' && 
+                           opportunities.findIndex(opp => opp.id === opportunity.id) >= 2; // Current logic for other statuses
+                         
+                         // Show button if it's pre-screening OR has other pending items
+                         const shouldShowButton = isPrescreening || hasOtherPendingItems;
+                         
+                         if (!shouldShowButton) return null;
+                         
+                         const actionCount = isPrescreening ? 2 : Math.floor(Math.random() * 3) + 1;
                          
                          return (
                            <div className="relative">

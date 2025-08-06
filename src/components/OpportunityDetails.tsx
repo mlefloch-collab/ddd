@@ -7,11 +7,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form } from '@/components/ui/form';
@@ -648,7 +648,6 @@ export const OpportunityDetails = () => {
     }
   ]);
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
-  const [activeTab, setActiveTab] = useState<string>('overview');
 
   const handleMemoGenerated = (memo: any) => {
     const newMemo = {
@@ -1095,16 +1094,6 @@ export const OpportunityDetails = () => {
           </div>
         </div>
 
-        {/* Tabs for different sections */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="due-diligence">Due Diligence</TabsTrigger>
-            <TabsTrigger value="activity">Activity</TabsTrigger>
-            <TabsTrigger value="documentation">Documentation</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview" className="space-y-6">
         {/* Content Sections */}
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSave)} className="space-y-6">
@@ -1692,123 +1681,6 @@ export const OpportunityDetails = () => {
           open={showDDQ} 
           onOpenChange={setShowDDQ} 
         />
-          </TabsContent>
-
-          <TabsContent value="activity" className="space-y-6">
-            <div className="space-y-4">
-              <h2 className="text-xl font-semibold">Activity Feed</h2>
-              <div className="space-y-4">
-                {/* Recent Activities */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Recent Activity</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="space-y-3">
-                      <div className="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg">
-                        <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">IC Meeting #2 Scheduled</p>
-                          <p className="text-xs text-muted-foreground">Scheduled for February 5, 2025 at 2:00 PM</p>
-                          <p className="text-xs text-muted-foreground">2 hours ago</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
-                        <div className="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Due Diligence Report Updated</p>
-                          <p className="text-xs text-muted-foreground">Financial analysis section completed by Michael Chen</p>
-                          <p className="text-xs text-muted-foreground">4 hours ago</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start space-x-3 p-3 bg-amber-50 rounded-lg">
-                        <div className="w-2 h-2 bg-amber-500 rounded-full mt-2"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Legal Review Initiated</p>
-                          <p className="text-xs text-muted-foreground">Contract review started by external counsel</p>
-                          <p className="text-xs text-muted-foreground">Yesterday at 3:15 PM</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start space-x-3 p-3 bg-slate-50 rounded-lg">
-                        <div className="w-2 h-2 bg-slate-500 rounded-full mt-2"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Investment Memo v2.0 Generated</p>
-                          <p className="text-xs text-muted-foreground">Updated thesis and risk assessment sections</p>
-                          <p className="text-xs text-muted-foreground">2 days ago</p>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Timeline */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Deal Timeline</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Opportunity Received</p>
-                          <p className="text-xs text-muted-foreground">January 10, 2025</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-4">
-                        <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Initial Screening Completed</p>
-                          <p className="text-xs text-muted-foreground">January 15, 2025</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-4">
-                        <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Due Diligence in Progress</p>
-                          <p className="text-xs text-muted-foreground">Started January 20, 2025</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-4">
-                        <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium text-muted-foreground">IC Review</p>
-                          <p className="text-xs text-muted-foreground">Expected March 15, 2025</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-4">
-                        <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium text-muted-foreground">Expected Closing</p>
-                          <p className="text-xs text-muted-foreground">April 30, 2025</p>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="due-diligence" className="space-y-6">
-            <div className="text-center text-muted-foreground py-8">
-              Due Diligence content will be available here.
-            </div>
-          </TabsContent>
-
-          <TabsContent value="documentation" className="space-y-6">
-            <div className="text-center text-muted-foreground py-8">
-              Documentation content will be available here.
-            </div>
-          </TabsContent>
-        </Tabs>
       </div>
     </TooltipProvider>
   );

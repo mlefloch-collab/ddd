@@ -2003,262 +2003,142 @@ export const OpportunityDetails = () => {
               {/* Main Content Area */}
               <div className="flex-1">
                 {activeActivityTab === 'dashboard' && (
-                  <div className="space-y-8">
-                    {/* Dashboard Header */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary/80 rounded-lg flex items-center justify-center">
-                          <BarChart3 className="h-5 w-5 text-white" />
-                        </div>
-                        <div>
-                          <h2 className="text-xl font-bold text-foreground">Activity Dashboard</h2>
-                          <p className="text-sm text-muted-foreground">Overview of recent activity and progress</p>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-xs">
-                        Last updated: {format(new Date(), 'MMM d, HH:mm')}
-                      </Badge>
-                    </div>
-
-                    {/* Top Section - Golden Ratio 1.618 spacing */}
-                    <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
-                      {/* Urgent To-Dos - Takes 3/5 width */}
-                      <div className="xl:col-span-3 space-y-5">
-                        <Card className="border-destructive/20 bg-destructive/5">
-                          <CardHeader className="pb-4">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-8 h-8 bg-destructive/10 rounded-lg flex items-center justify-center">
-                                <AlertTriangle className="h-4 w-4 text-destructive" />
-                              </div>
-                              <div>
-                                <CardTitle className="text-lg text-destructive">Urgent To-Dos</CardTitle>
-                                <p className="text-sm text-muted-foreground">Items requiring immediate attention</p>
-                              </div>
-                            </div>
-                          </CardHeader>
-                          <CardContent className="space-y-3">
-                            <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-destructive/10">
-                              <div className="w-6 h-6 bg-destructive/10 rounded-full flex items-center justify-center mt-0.5">
-                                <Clock className="h-3 w-3 text-destructive" />
-                              </div>
-                              <div className="flex-1">
-                                <div className="flex items-center justify-between">
-                                  <p className="text-sm font-medium">Management Reference Call</p>
-                                  <Badge variant="destructive" className="text-xs">Due Today</Badge>
-                                </div>
-                                <p className="text-xs text-muted-foreground mt-1">Schedule call with previous portfolio CEO</p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-orange-200">
-                              <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center mt-0.5">
-                                <FileText className="h-3 w-3 text-orange-600" />
-                              </div>
-                              <div className="flex-1">
-                                <div className="flex items-center justify-between">
-                                  <p className="text-sm font-medium">Financial Model Review</p>
-                                  <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Tomorrow</Badge>
-                                </div>
-                                <p className="text-xs text-muted-foreground mt-1">Complete sensitivity analysis review</p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-amber-200">
-                              <div className="w-6 h-6 bg-amber-100 rounded-full flex items-center justify-center mt-0.5">
-                                <Users className="h-3 w-3 text-amber-600" />
-                              </div>
-                              <div className="flex-1">
-                                <div className="flex items-center justify-between">
-                                  <p className="text-sm font-medium">IC Presentation Prep</p>
-                                  <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-700">This Week</Badge>
-                                </div>
-                                <p className="text-xs text-muted-foreground mt-1">Finalize investment committee slides</p>
-                              </div>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </div>
-
-                      {/* Analysis Progress - Takes 2/5 width */}
-                      <div className="xl:col-span-2 space-y-5">
-                        <Card className="border-primary/20 bg-primary/5">
-                          <CardHeader className="pb-4">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
-                                <BarChart3 className="h-4 w-4 text-primary" />
-                              </div>
-                              <div>
-                                <CardTitle className="text-lg text-primary">Analysis Progress</CardTitle>
-                                <p className="text-sm text-muted-foreground">Current stage completion</p>
-                              </div>
-                            </div>
-                          </CardHeader>
-                          <CardContent className="space-y-4">
-                            {/* Progress Timeline */}
-                            <div className="space-y-3">
-                              <div className="flex items-center justify-between text-sm">
-                                <div className="flex items-center space-x-2">
-                                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                                  <span className="text-green-700 font-medium">Pre-Screening</span>
-                                </div>
-                                <CheckCircle className="h-4 w-4 text-green-500" />
-                              </div>
-                              <div className="flex items-center justify-between text-sm">
-                                <div className="flex items-center space-x-2">
-                                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                                  <span className="text-green-700 font-medium">Sniff Test</span>
-                                </div>
-                                <CheckCircle className="h-4 w-4 text-green-500" />
-                              </div>
-                              <div className="flex items-center justify-between text-sm">
-                                <div className="flex items-center space-x-2">
-                                  <div className="w-3 h-3 bg-blue-500 rounded-full border-2 border-blue-300 animate-pulse"></div>
-                                  <span className="text-blue-700 font-medium">Due Diligence</span>
-                                </div>
-                                <div className="text-blue-600 text-xs">60%</div>
-                              </div>
-                              <div className="flex items-center justify-between text-sm">
-                                <div className="flex items-center space-x-2">
-                                  <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-                                  <span className="text-gray-500">IC Review</span>
-                                </div>
-                                <Clock className="h-4 w-4 text-gray-400" />
-                              </div>
-                            </div>
-                            
-                            {/* Progress Bar */}
-                            <div className="space-y-2">
-                              <div className="w-full bg-gray-200 rounded-full h-2">
-                                <div className="bg-gradient-to-r from-green-500 to-blue-500 h-2 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
-                              </div>
-                              <div className="flex justify-between text-xs text-muted-foreground">
-                                <span>Overall Progress</span>
-                                <span>60%</span>
-                              </div>
-                            </div>
-                            
-                            {/* Next Milestone */}
-                            <div className="bg-background border border-primary/20 rounded-lg p-3">
-                              <div className="flex items-center space-x-2 mb-1">
-                                <Target className="h-3 w-3 text-primary" />
-                                <span className="text-xs font-medium text-primary">Next Milestone</span>
-                              </div>
-                              <p className="text-sm font-medium">IC Presentation</p>
-                              <p className="text-xs text-muted-foreground">Expected: Mar 15, 2025</p>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </div>
-                    </div>
-
-                    {/* Bottom Section - Golden Ratio spacing */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                      {/* Latest Communications */}
-                      <Card className="border-blue-200 bg-blue-50/50">
-                        <CardHeader className="pb-4">
+                  <div className="space-y-6">
+                    {/* Analysis Progress - Hero Section */}
+                    <Card className="border-primary/20 bg-gradient-to-r from-primary/5 to-primary/10">
+                      <CardHeader className="pb-4">
+                        <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-3">
-                            <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
-                              <MessageCircle className="h-4 w-4 text-blue-600" />
+                            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                              <BarChart3 className="h-5 w-5 text-white" />
                             </div>
                             <div>
-                              <CardTitle className="text-lg text-blue-800">Latest Communications</CardTitle>
-                              <p className="text-sm text-muted-foreground">Recent email exchanges and calls</p>
+                              <CardTitle className="text-xl text-primary">Analysis Progress</CardTitle>
+                              <p className="text-sm text-muted-foreground">Due Diligence Phase</p>
                             </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-2xl font-bold text-primary">60%</div>
+                            <div className="text-xs text-muted-foreground">Complete</div>
+                          </div>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {/* Progress Timeline */}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="h-5 w-5 text-green-500" />
+                            <span className="text-sm font-medium">Pre-Screening</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <CheckCircle className="h-5 w-5 text-green-500" />
+                            <span className="text-sm font-medium">Sniff Test</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-5 h-5 bg-blue-500 rounded-full border-2 border-blue-300 animate-pulse"></div>
+                            <span className="text-sm font-medium text-blue-700">Due Diligence</span>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Clock className="h-5 w-5 text-gray-400" />
+                            <span className="text-sm text-gray-500">IC Review</span>
+                          </div>
+                        </div>
+                        
+                        {/* Progress Bar */}
+                        <div className="w-full bg-gray-200 rounded-full h-3">
+                          <div className="bg-gradient-to-r from-green-500 to-blue-500 h-3 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
+                        </div>
+                        
+                        {/* Next Action */}
+                        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg p-3">
+                          <div className="flex items-center space-x-2">
+                            <Target className="h-4 w-4 text-blue-600" />
+                            <span className="text-sm font-medium text-blue-800">Next: IC Presentation</span>
+                          </div>
+                          <span className="text-xs text-blue-600">Due: Mar 15, 2025</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Activity Summary Grid */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                      {/* Urgent Items */}
+                      <Card className="border-destructive/20">
+                        <CardHeader className="pb-3">
+                          <div className="flex items-center space-x-2">
+                            <AlertTriangle className="h-5 w-5 text-destructive" />
+                            <CardTitle className="text-lg text-destructive">Urgent</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-blue-100">
-                            <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mt-0.5">
-                              <MessageSquare className="h-3 w-3 text-blue-600" />
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium">CEO Follow-up Call</p>
-                                <span className="text-xs text-blue-600">2 hours ago</span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">Discussion on Q4 performance metrics</p>
-                            </div>
+                          <div className="flex items-center justify-between p-2 bg-destructive/5 rounded-lg">
+                            <span className="text-sm font-medium">Management Reference</span>
+                            <Badge variant="destructive" className="text-xs">Today</Badge>
                           </div>
-
-                          <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-blue-100">
-                            <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
-                              <Phone className="h-3 w-3 text-green-600" />
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium">Legal Team Update</p>
-                                <span className="text-xs text-blue-600">Yesterday</span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">Contract review completed successfully</p>
-                            </div>
+                          <div className="flex items-center justify-between p-2 bg-orange-50 rounded-lg">
+                            <span className="text-sm font-medium">Financial Review</span>
+                            <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Tomorrow</Badge>
                           </div>
+                          <div className="flex items-center justify-between p-2 bg-amber-50 rounded-lg">
+                            <span className="text-sm font-medium">IC Prep</span>
+                            <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-700">This Week</Badge>
+                          </div>
+                        </CardContent>
+                      </Card>
 
-                          <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-blue-100">
-                            <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mt-0.5">
-                              <Contact className="h-3 w-3 text-purple-600" />
-                            </div>
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium">Reference Call Setup</p>
-                                <span className="text-xs text-blue-600">2 days ago</span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">Scheduled with former board member</p>
-                            </div>
+                      {/* Recent Communications */}
+                      <Card className="border-blue-200/50">
+                        <CardHeader className="pb-3">
+                          <div className="flex items-center space-x-2">
+                            <MessageCircle className="h-5 w-5 text-blue-600" />
+                            <CardTitle className="text-lg text-blue-800">Communications</CardTitle>
+                          </div>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-blue-50 rounded-lg">
+                            <span className="text-sm font-medium">CEO Follow-up</span>
+                            <span className="text-xs text-blue-600">2h ago</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                            <span className="text-sm font-medium">Legal Update</span>
+                            <span className="text-xs text-green-600">Yesterday</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-purple-50 rounded-lg">
+                            <span className="text-sm font-medium">Reference Setup</span>
+                            <span className="text-xs text-purple-600">2 days ago</span>
                           </div>
                         </CardContent>
                       </Card>
 
                       {/* Recent Notes */}
-                      <Card className="border-green-200 bg-green-50/50">
-                        <CardHeader className="pb-4">
-                          <div className="flex items-center space-x-3">
-                            <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
-                              <StickyNote className="h-4 w-4 text-green-600" />
-                            </div>
-                            <div>
-                              <CardTitle className="text-lg text-green-800">Recent Notes</CardTitle>
-                              <p className="text-sm text-muted-foreground">Key observations and insights</p>
-                            </div>
+                      <Card className="border-green-200/50">
+                        <CardHeader className="pb-3">
+                          <div className="flex items-center space-x-2">
+                            <StickyNote className="h-5 w-5 text-green-600" />
+                            <CardTitle className="text-lg text-green-800">Notes</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-green-100">
-                            <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
-                              <Sparkles className="h-3 w-3 text-green-600" />
+                          <div className="p-2 bg-green-50 rounded-lg">
+                            <div className="flex justify-between items-start mb-1">
+                              <span className="text-sm font-medium">Market Analysis</span>
+                              <span className="text-xs text-green-600">3h ago</span>
                             </div>
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium">Market Analysis Update</p>
-                                <span className="text-xs text-green-600">3 hours ago</span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">"Strong competitive positioning in Nordic digital health sector..."</p>
-                            </div>
+                            <p className="text-xs text-muted-foreground">Strong competitive position...</p>
                           </div>
-
-                          <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-green-100">
-                            <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mt-0.5">
-                              <Calculator className="h-3 w-3 text-blue-600" />
+                          <div className="p-2 bg-blue-50 rounded-lg">
+                            <div className="flex justify-between items-start mb-1">
+                              <span className="text-sm font-medium">Financial Review</span>
+                              <span className="text-xs text-blue-600">Yesterday</span>
                             </div>
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium">Financial Deep Dive</p>
-                                <span className="text-xs text-green-600">Yesterday</span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">"EBITDA margins improving due to operational efficiency gains..."</p>
-                            </div>
+                            <p className="text-xs text-muted-foreground">EBITDA margins improving...</p>
                           </div>
-
-                          <div className="flex items-start space-x-3 p-3 bg-background rounded-lg border border-green-100">
-                            <div className="w-6 h-6 bg-amber-100 rounded-full flex items-center justify-center mt-0.5">
-                              <Users className="h-3 w-3 text-amber-600" />
+                          <div className="p-2 bg-amber-50 rounded-lg">
+                            <div className="flex justify-between items-start mb-1">
+                              <span className="text-sm font-medium">Team Assessment</span>
+                              <span className="text-xs text-amber-600">2 days ago</span>
                             </div>
-                            <div className="flex-1">
-                              <div className="flex items-center justify-between">
-                                <p className="text-sm font-medium">Management Assessment</p>
-                                <span className="text-xs text-green-600">2 days ago</span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">"Exceptional leadership team with proven healthcare track record..."</p>
-                            </div>
+                            <p className="text-xs text-muted-foreground">Exceptional leadership...</p>
                           </div>
                         </CardContent>
                       </Card>

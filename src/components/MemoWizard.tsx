@@ -63,25 +63,21 @@ interface MemoData {
 
 interface MemoWizardProps {
   opportunityId: string;
-  opportunityName?: string;
-  onClose?: () => void;
+  opportunityName: string;
+  onClose: () => void;
   onMemoGenerated?: (memo: any) => void;
-  startStep?: number;
-  hideTemplateSelection?: boolean;
 }
 
 export const MemoWizard: React.FC<MemoWizardProps> = ({ 
   opportunityId, 
-  opportunityName = "Nordic Healthcare Platform", 
+  opportunityName, 
   onClose,
-  onMemoGenerated,
-  startStep = 0,
-  hideTemplateSelection = false
+  onMemoGenerated
 }) => {
-  const [currentStep, setCurrentStep] = useState(startStep);
+  const [currentStep, setCurrentStep] = useState(0);
   const [memoData, setMemoData] = useState<MemoData>({
     title: `Investment Memo - ${opportunityName}`,
-    template: hideTemplateSelection ? 'private_equity' : '', // Auto-select template when hiding selection
+    template: '',
     sections: {},
     approvalStatus: 'draft',
     reviewers: [],
@@ -92,36 +88,7 @@ export const MemoWizard: React.FC<MemoWizardProps> = ({
   const [missingDataQuestions, setMissingDataQuestions] = useState<string[]>([]);
   const [showQuestionDialog, setShowQuestionDialog] = useState(false);
 
-  const wizardSteps: WizardStep[] = hideTemplateSelection ? [
-    {
-      id: 'content-review-visuals',
-      title: 'Generate, Review & Visuals',
-      description: 'AI-generate content, review/edit, and add visual elements',
-      completed: Object.keys(memoData.sections).length > 0,
-      required: true
-    },
-    {
-      id: 'questions',
-      title: 'Data Collection',
-      description: 'Identify missing information with diagrams and tables',
-      completed: memoData.missingData.length === 0,
-      required: false
-    },
-    {
-      id: 'edit-document',
-      title: 'Edit Memo Document',
-      description: 'Review and edit the complete memo document',
-      completed: memoData.isComplete,
-      required: true
-    },
-    {
-      id: 'approval',
-      title: 'Submit for Approval',
-      description: 'Send memo for review and approval',
-      completed: memoData.approvalStatus !== 'draft',
-      required: true
-    }
-  ] : [
+  const wizardSteps: WizardStep[] = [
     {
       id: 'template',
       title: 'Select Template',

@@ -89,7 +89,9 @@ import {
   Zap,
   PiggyBank,
   Mail,
-  Layers
+  Layers,
+  FileCheck,
+  Database
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
@@ -956,6 +958,24 @@ export const OpportunityDetails = () => {
         return Globe;
       case 'fund structure':
         return Building2;
+      case 'asset manager':
+        return UserCheck;
+      case 'analysis & scoring':
+        return TrendingUp;
+      case 'timeline & process':
+        return Clock;
+      case 'financials':
+        return Calculator;
+      case 'general information':
+        return FileText;
+      case 'investment terms':
+        return Target;
+      case 'deal documentation':
+        return FileCheck;
+      case 'documentation & checklist':
+        return CheckSquare;
+      case 'source & metadata':
+        return Database;
       default:
         return Info;
     }

@@ -1746,29 +1746,160 @@ export const OpportunityDetails = () => {
               <TabsContent value="deliverables" className="space-y-4 mt-6">
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-lg">Deliverables</CardTitle>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-lg">Deliverables</CardTitle>
+                      <div className="flex items-center space-x-2">
+                        <Button size="sm" variant="outline">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Add Deliverable
+                        </Button>
+                        <Button size="sm" variant="outline">
+                          <Wand2 className="h-4 w-4 mr-2" />
+                          Generate Deliverable
+                        </Button>
+                      </div>
+                    </div>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
+                      {/* Sniff Test - Always Present */}
+                      <div className="flex items-center justify-between p-3 border rounded-lg bg-green-50">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">Sniff Test Report</p>
+                            <p className="text-xs text-muted-foreground">Auto-generated • Completed: Jan 10, 2025</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Badge className="bg-green-100 text-green-800">Complete</Badge>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button size="sm" variant="ghost">
+                                <Settings className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem>
+                                <Eye className="h-4 w-4 mr-2" />
+                                View Report
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Edit className="h-4 w-4 mr-2" />
+                                Edit Report
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Send className="h-4 w-4 mr-2" />
+                                Send for Validation
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+
+                      {/* Investment Memo */}
                       <div className="flex items-center justify-between p-3 border rounded-lg">
                         <div className="flex items-center space-x-3">
-                          <FileText className="h-5 w-5 text-blue-600" />
+                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <FileText className="h-4 w-4 text-blue-600" />
+                          </div>
                           <div>
                             <p className="text-sm font-medium">Investment Memo</p>
-                            <p className="text-xs text-muted-foreground">Due: Jan 30, 2025</p>
+                            <p className="text-xs text-muted-foreground">Due: Jan 30, 2025 • Last updated: Jan 20, 2025</p>
                           </div>
                         </div>
-                        <Badge variant="secondary">In Progress</Badge>
+                        <div className="flex items-center space-x-2">
+                          <Badge variant="secondary">In Progress</Badge>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button size="sm" variant="ghost">
+                                <Settings className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem>
+                                <Eye className="h-4 w-4 mr-2" />
+                                View Draft
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Edit className="h-4 w-4 mr-2" />
+                                Edit Memo
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Wand2 className="h-4 w-4 mr-2" />
+                                AI Enhance
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem>
+                                <Send className="h-4 w-4 mr-2" />
+                                Send for Validation
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
                       </div>
+
+                      {/* Due Diligence Report */}
                       <div className="flex items-center justify-between p-3 border rounded-lg">
                         <div className="flex items-center space-x-3">
-                          <FileText className="h-5 w-5 text-green-600" />
+                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <FileText className="h-4 w-4 text-green-600" />
+                          </div>
                           <div>
                             <p className="text-sm font-medium">Due Diligence Report</p>
-                            <p className="text-xs text-muted-foreground">Completed: Jan 15, 2025</p>
+                            <p className="text-xs text-muted-foreground">Completed: Jan 15, 2025 • Validated by Legal</p>
                           </div>
                         </div>
-                        <Badge className="bg-green-100 text-green-800">Complete</Badge>
+                        <div className="flex items-center space-x-2">
+                          <Badge className="bg-green-100 text-green-800">Complete</Badge>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button size="sm" variant="ghost">
+                                <Settings className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem>
+                                <Eye className="h-4 w-4 mr-2" />
+                                View Report
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                <Edit className="h-4 w-4 mr-2" />
+                                Edit Report
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem disabled>
+                                <CheckCircle className="h-4 w-4 mr-2" />
+                                Already Validated
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+
+                      {/* Financial Model */}
+                      <div className="flex items-center justify-between p-3 border rounded-lg border-dashed">
+                        <div className="flex items-center space-x-3">
+                          <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                            <BarChart3 className="h-4 w-4 text-gray-600" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-muted-foreground">Financial Model</p>
+                            <p className="text-xs text-muted-foreground">Not started</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <Button size="sm" variant="outline">
+                            <Plus className="h-4 w-4 mr-2" />
+                            Create Model
+                          </Button>
+                          <Button size="sm" variant="outline">
+                            <Wand2 className="h-4 w-4 mr-2" />
+                            Generate AI Model
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </CardContent>

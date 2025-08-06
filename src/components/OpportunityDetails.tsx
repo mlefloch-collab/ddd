@@ -942,23 +942,22 @@ export const OpportunityDetails = () => {
   const getSectionIcon = (sectionName: string) => {
     switch (sectionName.toLowerCase()) {
       case 'team & contacts':
-        return UserCheck;
+      case 'team':
+        return Users;
       case 'legal and compliance':
         return Scale;
       case 'investment details':
-        return PiggyBank;
+        return Banknote;
       case 'contact information':
-        return Mail;
+        return Phone;
       case 'additional information':
-        return Layers;
+        return FileText;
       case 'geography':
-        return MapPin;
-      case 'team':
-        return Users;
+        return Globe;
       case 'fund structure':
         return Building2;
       default:
-        return Sparkles;
+        return Info;
     }
   };
 

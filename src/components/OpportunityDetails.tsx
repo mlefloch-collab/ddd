@@ -637,6 +637,7 @@ export const OpportunityDetails = () => {
   const [selectedTemplate, setSelectedTemplate] = useState('');
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [memoStatus, setMemoStatus] = useState<'none' | 'draft' | 'review' | 'approved' | 'final'>('draft');
+  const [activeTab, setActiveTab] = useState<'information' | 'activity'>('information');
   const [generatedMemos, setGeneratedMemos] = useState<Array<{
     id: string;
     title: string;
@@ -944,6 +945,34 @@ export const OpportunityDetails = () => {
               </div>
             )}
 
+            {/* Information and Activity Tabs */}
+            <div className="flex-1 max-w-xs">
+              <div className="flex bg-muted p-1 rounded-md">
+                <button 
+                  className={cn(
+                    "flex-1 px-3 py-1.5 text-sm font-medium rounded-sm transition-all",
+                    activeTab === "information" 
+                      ? "bg-background text-foreground shadow-sm" 
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                  onClick={() => setActiveTab("information")}
+                >
+                  Information
+                </button>
+                <button 
+                  className={cn(
+                    "flex-1 px-3 py-1.5 text-sm font-medium rounded-sm transition-all",
+                    activeTab === "activity" 
+                      ? "bg-background text-foreground shadow-sm" 
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                  onClick={() => setActiveTab("activity")}
+                >
+                  Activity
+                </button>
+              </div>
+            </div>
+
             {/* Actions Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -1011,14 +1040,9 @@ export const OpportunityDetails = () => {
           </div>
         </div>
 
-        {/* Tabs */}
-        <Tabs defaultValue="information" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="information">Information</TabsTrigger>
-            <TabsTrigger value="activity">Activity</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="information" className="space-y-6 mt-6">
+        {/* Tab Content */}
+        {activeTab === "information" && (
+          <div className="space-y-6 mt-6">
             {/* Visibility Level Filter */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center space-x-2">
@@ -1644,9 +1668,12 @@ export const OpportunityDetails = () => {
                 mode={mode}
               />
             </div>
-          </TabsContent>
+          </div>
+        )}
 
-          <TabsContent value="activity" className="space-y-6 mt-6">
+        {/* Tab Content for Activity */}
+        {activeTab === "activity" && (
+          <div className="space-y-6 mt-6">
             {/* Analysis Progress - Horizontal Timeline */}
             <div className="mb-6">
               <Card>
@@ -2103,8 +2130,8 @@ export const OpportunityDetails = () => {
                 </Card>
               </TabsContent>
             </Tabs>
-          </TabsContent>
-        </Tabs>
+          </div>
+        )}
 
         {/* AI Populate Dialog */}
         <Dialog open={showAIDialog} onOpenChange={setShowAIDialog}>

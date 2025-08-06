@@ -13,6 +13,7 @@ import { useTeamRequestManagement } from '@/hooks/useTeamRequestManagement';
 import { CheckSquare, Clock, User, AlertTriangle, Calendar, Plus, Filter, Search, Mail, Phone, Building, MessageSquare, FileText, CheckCircle, Zap, XCircle, Eye, Send } from 'lucide-react';
 import { InvestmentTargetReviewModal } from '@/components/InvestmentTargetReviewModal';
 import { toast } from 'sonner';
+
 interface Task {
   id: string;
   title: string;
@@ -25,6 +26,7 @@ interface Task {
   category: string;
   completed: boolean;
 }
+
 interface ClientRequest {
   id: string;
   clientName: string;
@@ -41,6 +43,7 @@ interface ClientRequest {
   opportunityId?: string;
   clientTier: string;
 }
+
 export const TasksAndRequests = () => {
   const {
     requests: teamRequests,
@@ -206,11 +209,12 @@ export const TasksAndRequests = () => {
       setIsReviewModalOpen(true);
     }
   };
+
   return <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">To-DoTasks & Client Requests</h1>
+          <h1 className="text-3xl font-bold">To-Do Tasks & Client Requests</h1>
           
         </div>
         <div className="flex items-center gap-2">

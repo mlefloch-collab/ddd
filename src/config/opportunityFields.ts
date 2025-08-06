@@ -543,6 +543,18 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     acceptedFileTypes: ['.pdf', '.doc', '.docx'],
     fullWidth: true
   },
+  {
+    name: 'otherDocuments',
+    label: 'Other Documents',
+    type: 'file',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
+    tooltip: 'Additional documents and materials related to the opportunity',
+    acceptedFileTypes: ['.pdf', '.doc', '.docx', '.xlsx', '.xls', '.ppt', '.pptx'],
+    fullWidth: true
+  },
 
   // Additional Financial Fields
   {

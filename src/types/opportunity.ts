@@ -180,6 +180,7 @@ export interface Opportunity {
   informationMemorandum?: File | string;
   capTable?: File | string;
   companyProfile?: File | string;
+  otherDocuments?: File | string;
   
   // Tags & Metadata
   tags?: string[];

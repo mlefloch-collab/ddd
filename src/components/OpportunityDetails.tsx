@@ -35,6 +35,7 @@ import { OPPORTUNITY_FIELDS, getFieldsBySection, OPPORTUNITY_SECTIONS } from '@/
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { DocumentExporter } from '@/utils/documentExport';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   ArrowLeft,
@@ -98,7 +99,7 @@ import {
   Database,
   Megaphone
 } from 'lucide-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
 
 // Form schema for editing
 const opportunitySchema = z.object({
@@ -982,6 +983,29 @@ export const OpportunityDetails = () => {
     } catch (error) {
       console.error('AI generation failed:', error);
       alert('AI generation failed: ' + (error as Error).message);
+    }
+  };
+
+  const handleExport = async (type: string, version: 'draft' | 'final', format: 'pdf' | 'word') => {
+    try {
+      const deliverable = {
+        id: `${type}-001`,
+        title: `${type === 'sniff-test' ? 'Sniff Test Report' : 'IC Investment Memo'} - Nordic Digital Health Solutions`,
+        type: type as 'sniff-test' | 'investment-memo'
+      };
+      
+      const exportData = DocumentExporter.getExportData(deliverable, version);
+      
+      if (format === 'pdf') {
+        await DocumentExporter.exportToPDF(exportData);
+      } else {
+        await DocumentExporter.exportToWord(exportData);
+      }
+      
+      toast.success(`${version.charAt(0).toUpperCase() + version.slice(1)} ${format.toUpperCase()} exported successfully!`);
+    } catch (error) {
+      console.error('Export failed:', error);
+      toast.error('Export failed. Please try again.');
     }
   };
 
@@ -2332,6 +2356,36 @@ export const OpportunityDetails = () => {
                                   <Eye className="h-4 w-4 mr-2" />
                                   View
                                 </Button>
+                                <DropdownMenu>
+                                  <DropdownMenuTrigger asChild>
+                                    <Button size="sm" variant="outline">
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Export
+                                      <ChevronDown className="h-3 w-3 ml-1" />
+                                    </Button>
+                                  </DropdownMenuTrigger>
+                                  <DropdownMenuContent align="end" className="w-48">
+                                    <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">Export Options</DropdownMenuLabel>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem onClick={() => handleExport('sniff-test', 'draft', 'pdf')}>
+                                      <FileText className="h-4 w-4 mr-2" />
+                                      Draft PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleExport('sniff-test', 'draft', 'word')}>
+                                      <FileText className="h-4 w-4 mr-2" />
+                                      Draft Word
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem onClick={() => handleExport('sniff-test', 'final', 'pdf')}>
+                                      <CheckCircle className="h-4 w-4 mr-2 text-green-600" />
+                                      Final PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleExport('sniff-test', 'final', 'word')}>
+                                      <CheckCircle className="h-4 w-4 mr-2 text-green-600" />
+                                      Final Word
+                                    </DropdownMenuItem>
+                                  </DropdownMenuContent>
+                                </DropdownMenu>
                               </div>
                             </CardContent>
                           </Card>
@@ -2423,6 +2477,36 @@ export const OpportunityDetails = () => {
                                   <Eye className="h-4 w-4 mr-2" />
                                   View
                                 </Button>
+                                <DropdownMenu>
+                                  <DropdownMenuTrigger asChild>
+                                    <Button size="sm" variant="outline">
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Export
+                                      <ChevronDown className="h-3 w-3 ml-1" />
+                                    </Button>
+                                  </DropdownMenuTrigger>
+                                  <DropdownMenuContent align="end" className="w-48">
+                                    <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">Export Options</DropdownMenuLabel>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem onClick={() => handleExport('investment-memo', 'draft', 'pdf')}>
+                                      <FileText className="h-4 w-4 mr-2" />
+                                      Draft PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleExport('investment-memo', 'draft', 'word')}>
+                                      <FileText className="h-4 w-4 mr-2" />
+                                      Draft Word
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem onClick={() => handleExport('investment-memo', 'final', 'pdf')}>
+                                      <CheckCircle className="h-4 w-4 mr-2 text-green-600" />
+                                      Final PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleExport('investment-memo', 'final', 'word')}>
+                                      <CheckCircle className="h-4 w-4 mr-2 text-green-600" />
+                                      Final Word
+                                    </DropdownMenuItem>
+                                  </DropdownMenuContent>
+                                </DropdownMenu>
                               </div>
                             </CardContent>
                           </Card>

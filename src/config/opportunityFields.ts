@@ -422,7 +422,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L1',
     required: false,
     stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.TEAM,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     options: ['Complete', 'Mostly Complete', 'In Progress', 'Incomplete'],
     tooltip: 'Calculated from predefined checklist',
     autoCalculated: true
@@ -434,7 +434,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L2',
     required: false,
     stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.TEAM,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'DD report completed'
   },
   {
@@ -444,7 +444,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L2',
     required: false,
     stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.TEAM,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'Legal review completed'
   },
   {
@@ -454,7 +454,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L2',
     required: false,
     stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.TEAM,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'Compliance review completed'
   },
   {

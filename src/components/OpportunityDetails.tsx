@@ -2057,11 +2057,11 @@ export const OpportunityDetails = () => {
                             <Activity className="h-4 w-4" />
                             <span className="text-sm font-medium">Recent Activity</span>
                           </div>
-                          <p className="text-sm text-muted-foreground leading-relaxed">
-                            • Financial model review completed with management team<br/>
-                            • Legal documentation review currently in progress<br/>
-                            • Three industry reference calls scheduled and confirmed
-                          </p>
+                           <p className="text-sm text-muted-foreground leading-relaxed">
+                             • Management call completed<br/>
+                             • Financial review updated<br/>
+                             • IC memo in progress
+                           </p>
                         </div>
                         
                         {/* Next Steps - Clear and Actionable */}
@@ -2072,11 +2072,11 @@ export const OpportunityDetails = () => {
                               <span className="text-sm font-medium">Next Steps</span>
                             </div>
                           </div>
-                          <div className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                            • Complete IC presentation preparation<br/>
-                            • Finalize legal documentation review<br/>
-                            • Present to Investment Committee on Mar 15, 2025
-                          </div>
+                           <div className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                             • Complete management reference<br/>
+                             • Finalize IC memo<br/>
+                             • Schedule committee review
+                           </div>
                         </div>
                       </CardContent>
                     </Card>

@@ -334,16 +334,16 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             </TabsList>
 
             <TabsContent value="content" className="flex-1 min-h-0">
-              <ScrollArea className="h-full pr-4">
-                <div className="py-4">
+              <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+                <div className="py-4 pr-4">
                   {(currentDeliverable?.type || 'sniff-test') === 'sniff-test' && renderSniffTestContent()}
                 </div>
               </ScrollArea>
             </TabsContent>
 
             <TabsContent value="edits" className="flex-1 min-h-0">
-              <ScrollArea className="h-full pr-4">
-                <div className="py-4 space-y-4">
+              <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+                <div className="py-4 pr-4 space-y-4">
                   {(currentDeliverable?.edits || []).map(edit => (
                     <div key={edit.id} className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between mb-2">

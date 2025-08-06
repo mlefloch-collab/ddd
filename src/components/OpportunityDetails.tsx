@@ -697,7 +697,6 @@ export const OpportunityDetails = () => {
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
   const [activeDialog, setActiveDialog] = useState<string | null>(null);
   const [sniffTestWizardOpen, setSniffTestWizardOpen] = useState(false);
-  const [memoWizardOpen, setMemoWizardOpen] = useState(false);
   const [deliverablesViewerOpen, setDeliverablesViewerOpen] = useState(false);
   const [selectedDeliverable, setSelectedDeliverable] = useState<any>(null);
 
@@ -2361,10 +2360,14 @@ export const OpportunityDetails = () => {
                                 <Button 
                                   size="sm" 
                                   className="flex-1"
-                                  onClick={() => setMemoWizardOpen(true)}
+                                  onClick={() => {
+                                    // Auto-generate IC memo based on asset class
+                                    console.log('Auto-generating IC Investment Memo...');
+                                    // Here you would call an API to generate the memo based on opportunity data
+                                  }}
                                 >
                                   <Wand2 className="h-4 w-4 mr-2" />
-                                  Generate Memo
+                                  Auto-Generate Memo
                                 </Button>
                                 <Button 
                                   size="sm" 
@@ -3039,16 +3042,6 @@ export const OpportunityDetails = () => {
         opportunityId={opportunityData.id}
         opportunityName={opportunityData.opportunityName}
       />
-
-      <Dialog open={memoWizardOpen} onOpenChange={setMemoWizardOpen}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
-          <MemoWizard 
-            opportunityId={opportunityData.id}
-            opportunityName={opportunityData.opportunityName}
-            onClose={() => setMemoWizardOpen(false)}
-          />
-        </DialogContent>
-      </Dialog>
 
       <DeliverablesViewer
         isOpen={deliverablesViewerOpen}

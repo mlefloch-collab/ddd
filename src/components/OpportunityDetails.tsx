@@ -2232,139 +2232,181 @@ export const OpportunityDetails = () => {
                     <CardHeader className="pb-4">
                       <div className="flex items-center justify-between">
                         <CardTitle className="text-lg">Deliverables</CardTitle>
-                        <div className="flex gap-2">
-                          <Dialog open={showUploadDialog} onOpenChange={setShowUploadDialog}>
-                            <DialogTrigger asChild>
-                              <Button variant="outline" size="sm">
-                                <Upload className="h-4 w-4 mr-2" />
-                                Upload Deliverable
-                              </Button>
-                            </DialogTrigger>
-                            <DialogContent>
-                              <DialogHeader>
-                                <DialogTitle>Upload Deliverable</DialogTitle>
-                              </DialogHeader>
-                              <div className="space-y-4 py-4">
-                                <div className="space-y-2">
-                                  <Label htmlFor="file-upload">Select File</Label>
-                                  <Input
-                                    id="file-upload"
-                                    type="file"
-                                    onChange={(e) => {
-                                      const file = e.target.files?.[0];
-                                      if (file) {
-                                        setUploadedFile(file);
-                                      }
-                                    }}
-                                  />
-                                </div>
-                                {uploadedFile && (
-                                  <div className="text-sm text-muted-foreground">
-                                    Selected: {uploadedFile.name}
-                                  </div>
-                                )}
-                              </div>
-                              <div className="flex gap-2">
-                                <Button
-                                  onClick={() => {
-                                    if (uploadedFile) {
-                                      toast.success(`Uploaded ${uploadedFile.name}`);
-                                      setShowUploadDialog(false);
-                                      setUploadedFile(null);
-                                    }
-                                  }}
-                                  disabled={!uploadedFile}
-                                >
-                                  Upload
-                                </Button>
-                                <Button variant="outline" onClick={() => setShowUploadDialog(false)}>
-                                  Cancel
-                                </Button>
-                              </div>
-                            </DialogContent>
-                          </Dialog>
-                          
-                          <Dialog open={showTemplateDialog} onOpenChange={setShowTemplateDialog}>
-                            <DialogTrigger asChild>
-                              <Button variant="outline" size="sm">
-                                <Plus className="h-4 w-4 mr-2" />
-                                Generate Deliverable
-                              </Button>
-                            </DialogTrigger>
-                            <DialogContent>
-                              <DialogHeader>
-                                <DialogTitle>Generate Deliverable</DialogTitle>
-                              </DialogHeader>
-                              <div className="space-y-4 py-4">
-                                <div className="space-y-2">
-                                  <Label>Select Template</Label>
-                                  <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
-                                    <SelectTrigger>
-                                      <SelectValue placeholder="Choose a template" />
-                                    </SelectTrigger>
-                                    <SelectContent className="bg-white border shadow-lg z-50">
-                                      <SelectItem value="private-equity">Private Equity</SelectItem>
-                                      <SelectItem value="venture-capital">Venture Capital</SelectItem>
-                                      <SelectItem value="private-debt">Private Debt</SelectItem>
-                                      <SelectItem value="real-estate">Real Estate</SelectItem>
-                                      <SelectItem value="other">Other</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                              </div>
-                              <div className="flex gap-2">
-                                <Button
-                                  onClick={() => {
-                                    if (selectedTemplate) {
-                                      toast.success(`Generating ${selectedTemplate} template...`);
-                                      setShowTemplateDialog(false);
-                                    }
-                                  }}
-                                  disabled={!selectedTemplate}
-                                >
-                                  Generate
-                                </Button>
-                                <Button variant="outline" onClick={() => setShowTemplateDialog(false)}>
-                                  Cancel
-                                </Button>
-                              </div>
-                            </DialogContent>
-                          </Dialog>
-                        </div>
                       </div>
                     </CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardContent className="space-y-6">
                       {/* Sniff Test Report */}
-                      <div className="flex items-center justify-between p-4 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <FileText className="h-8 w-8 text-blue-600" />
-                          <div>
-                            <h4 className="font-medium">Sniff Test Report</h4>
-                            <p className="text-sm text-muted-foreground">Auto-generated analysis</p>
+                      <div className="border rounded-lg p-6 bg-gradient-to-br from-blue-50 to-indigo-50">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 bg-blue-100 rounded-lg">
+                              <Search className="h-5 w-5 text-blue-600" />
+                            </div>
+                            <div>
+                              <h3 className="text-lg font-semibold text-gray-900">Sniff Test Report</h3>
+                              <p className="text-sm text-gray-600">Initial investment screening and assessment</p>
+                            </div>
                           </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                            Complete
+                          <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
+                            In Progress
                           </Badge>
+                        </div>
+                        
+                        <div className="mb-4">
+                          <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
+                            <span>Progress</span>
+                            <span>3 of 5 steps</span>
+                          </div>
+                          <Progress value={60} className="h-2" />
+                        </div>
+
+                        <div className="grid grid-cols-5 gap-2 mb-6">
+                          {[
+                            { step: 1, title: "Generate Review", status: "completed" },
+                            { step: 2, title: "Data Collection", status: "completed" },
+                            { step: 3, title: "Analysis", status: "current" },
+                            { step: 4, title: "Review", status: "pending" },
+                            { step: 5, title: "Submit", status: "pending" }
+                          ].map((item) => (
+                            <div key={item.step} className="text-center">
+                              <div className={cn(
+                                "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium mb-1",
+                                item.status === "completed" ? "bg-green-500 text-white" :
+                                item.status === "current" ? "bg-blue-500 text-white" :
+                                "bg-gray-200 text-gray-500"
+                              )}>
+                                {item.status === "completed" ? <CheckCircle className="h-4 w-4" /> : item.step}
+                              </div>
+                              <div className="text-xs text-gray-600">{item.title}</div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="flex gap-3">
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button className="flex-1">
+                                <FileCheck className="h-4 w-4 mr-2" />
+                                Continue Review
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
+                              <SniffTestReview />
+                            </DialogContent>
+                          </Dialog>
+                          <Button variant="outline" size="sm">
+                            <Eye className="h-4 w-4 mr-1" />
+                            Preview
+                          </Button>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="sm">
+                              <Button variant="outline" size="sm">
                                 <MoreHorizontal className="h-4 w-4" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuContent>
                               <DropdownMenuItem>
-                                <Eye className="h-4 w-4 mr-2" />
-                                View Document
+                                <Download className="h-4 w-4 mr-2" />
+                                Download Draft
                               </DropdownMenuItem>
                               <DropdownMenuItem>
-                                <Edit className="h-4 w-4 mr-2" />
-                                Edit Document
+                                <Save className="h-4 w-4 mr-2" />
+                                Save Progress
                               </DropdownMenuItem>
+                              <DropdownMenuSeparator />
                               <DropdownMenuItem>
-                                <Send className="h-4 w-4 mr-2" />
-                                Send for Validation
+                                <Wand2 className="h-4 w-4 mr-2" />
+                                Auto-Generate Sections
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+
+                      {/* Investment Memo */}
+                      <div className="border rounded-lg p-6 bg-gradient-to-br from-purple-50 to-pink-50">
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 bg-purple-100 rounded-lg">
+                              <FileText className="h-5 w-5 text-purple-600" />
+                            </div>
+                            <div>
+                              <h3 className="text-lg font-semibold text-gray-900">Investment Memo</h3>
+                              <p className="text-sm text-gray-600">Comprehensive investment analysis and recommendation</p>
+                            </div>
+                          </div>
+                          <Badge variant="outline" className="border-gray-300 text-gray-600">
+                            Not Started
+                          </Badge>
+                        </div>
+                        
+                        <div className="mb-4">
+                          <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
+                            <span>Progress</span>
+                            <span>0 of 5 steps</span>
+                          </div>
+                          <Progress value={0} className="h-2" />
+                        </div>
+
+                        <div className="grid grid-cols-5 gap-2 mb-6">
+                          {[
+                            { step: 1, title: "Select Template", status: "pending" },
+                            { step: 2, title: "Generate & Review", status: "pending" },
+                            { step: 3, title: "Data Collection", status: "pending" },
+                            { step: 4, title: "Edit Document", status: "pending" },
+                            { step: 5, title: "Submit for Approval", status: "pending" }
+                          ].map((item) => (
+                            <div key={item.step} className="text-center">
+                              <div className={cn(
+                                "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium mb-1",
+                                "bg-gray-200 text-gray-500"
+                              )}>
+                                {item.step}
+                              </div>
+                              <div className="text-xs text-gray-600">{item.title}</div>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="flex gap-3">
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button className="flex-1" variant="outline">
+                                <Sparkles className="h-4 w-4 mr-2" />
+                                Start Memo Wizard
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
+                              <MemoWizard 
+                                opportunityId={opportunityData.id}
+                                opportunityName={opportunityData.opportunityName}
+                                onClose={() => {}}
+                              />
+                            </DialogContent>
+                          </Dialog>
+                          <Button variant="outline" size="sm" disabled>
+                            <Eye className="h-4 w-4 mr-1" />
+                            Preview
+                          </Button>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="outline" size="sm">
+                                <MoreHorizontal className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                              <DropdownMenuItem disabled>
+                                <Download className="h-4 w-4 mr-2" />
+                                Download Draft
+                              </DropdownMenuItem>
+                              <DropdownMenuItem disabled>
+                                <Save className="h-4 w-4 mr-2" />
+                                Save Progress
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem>
+                                <Wand2 className="h-4 w-4 mr-2" />
+                                Auto-Generate from Template
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>

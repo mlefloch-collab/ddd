@@ -308,12 +308,6 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
                       {opportunity.source}
                     </Badge>
 
-                    {/* Only show priority if not approved or rejected */}
-                    {opportunity.status !== 'Approved' && opportunity.status !== 'Rejected' && (
-                      <Badge className={getPriorityColor(opportunity.priority)}>
-                        {opportunity.priority}
-                      </Badge>
-                    )}
                   </div>
                   
                   {editingOpportunity === opportunity.id ? (

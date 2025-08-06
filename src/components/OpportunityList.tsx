@@ -88,7 +88,7 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       strategicFit: 'good',
       sizeAlignment: 'Medium',
       geoAlignment: 'Good',
-      status: 'Sniff Test',
+      status: 'Pre-Screening',
       assetClass: 'Real Estate',
       value: '$195M',
       analyst: 'Lisa Wang',

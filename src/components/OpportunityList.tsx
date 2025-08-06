@@ -222,8 +222,14 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
   };
 
   const handleNextAction = (opportunity: any) => {
-    // Navigate to the opportunity page and show the To-Do activity subsection
-    navigate(`/opportunities/${opportunity.id}#activity-todo`);
+    // Navigate to the opportunity page Activity tab and show the To-Do subsection
+    navigate(`/opportunities/${opportunity.id}`, { 
+      state: { 
+        activeTab: 'Activity',
+        activeSubsection: 'to-do',
+        scrollToTodo: true
+      } 
+    });
   };
 
   // Filter and sort opportunities

@@ -203,14 +203,7 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
     switch (currentStep.id) {
       case 'summary':
         return <div className="space-y-4">
-            <div className="p-3 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
-              <div className="text-sm text-blue-700 dark:text-blue-300 mb-2">
-                <strong>Auto-generated Summary</strong> - Based on deal documentation
-              </div>
-              <div className="text-xs text-muted-foreground mb-2">
-                Sources: Company Presentation (Q3 2024), Financial Model & Metrics, Market Research Report
-              </div>
-            </div>
+            
             <Textarea placeholder="Enter opportunity summary..." value={sniffTestData.opportunitySummary} onChange={e => setSniffTestData(prev => ({
             ...prev,
             opportunitySummary: e.target.value

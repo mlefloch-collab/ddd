@@ -88,7 +88,7 @@ export const Opportunities: React.FC = () => {
       </div>
 
       {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {(() => {
           const statusCounts = mockOpportunities.reduce((acc, opp) => {
             acc[opp.status] = (acc[opp.status] || 0) + 1;

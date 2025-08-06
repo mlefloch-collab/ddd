@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -47,6 +47,7 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
   const [showEditDialog, setShowEditDialog] = useState(false);
   const { addTask } = useTaskManagement();
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const opportunities = [
     {
@@ -207,17 +208,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
   };
 
   const handleNextAction = (opportunity: any) => {
-    const nextAction = getNextAction(opportunity.status);
-    if (!nextAction) return;
-
-    // Create task from the action
-    const newTask = createTaskFromOpportunity(opportunity, nextAction, opportunity.analyst);
-    addTask(newTask);
-
-    toast({
-      title: "Task Created",
-      description: `${nextAction.taskTemplate.title} has been created and assigned to ${opportunity.analyst}`,
-    });
+    // Navigate to the to-do tab of the specific opportunity
+    navigate(`/opportunities/${opportunity.id}#to-do`);
   };
 
   // Filter opportunities based on search and filters
@@ -402,32 +394,31 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
                         </Link>
                       </Button>
                        
-                       {/* Intelligent Action Button */}
+                       {/* To-Do Action Button */}
                        {(() => {
                          // For prototyping: show first 2 opportunities as complete
                          const oppIndex = opportunities.findIndex(opp => opp.id === opportunity.id);
                          const isComplete = oppIndex < 2;
                          const actionCount = isComplete ? 0 : Math.floor(Math.random() * 3) + 1;
                          
+                         // Don't render button if no pending items
+                         if (isComplete) return null;
+                         
                          return (
-                           <Button 
-                             size="sm" 
-                             variant={isComplete ? "default" : "destructive"}
-                             onClick={() => handleNextAction(opportunity)}
-                             className={`w-full ${isComplete ? 'bg-green-600 hover:bg-green-700' : ''}`}
-                           >
-                             {isComplete ? (
-                               <>
-                                 <CheckCircle className="h-3 w-3 mr-1" />
-                                 No Pending Items
-                               </>
-                             ) : (
-                               <>
-                                 <Clock className="h-3 w-3 mr-1" />
-                                 Complete Pending ({actionCount})
-                               </>
-                             )}
-                           </Button>
+                           <div className="relative">
+                             <Button 
+                               size="sm" 
+                               onClick={() => handleNextAction(opportunity)}
+                               className="w-full bg-black hover:bg-gray-800 text-white relative"
+                             >
+                               <Clock className="h-3 w-3 mr-1" />
+                               To-Do
+                               {/* Red notification badge */}
+                               <div className="absolute -top-1 -right-1 h-5 w-5 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold text-white">
+                                 {actionCount}
+                               </div>
+                             </Button>
+                           </div>
                          );
                        })()}
                     </>

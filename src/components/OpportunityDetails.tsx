@@ -927,33 +927,15 @@ export const OpportunityDetails = () => {
           <div className="flex items-center space-x-2">
 
             {/* Memo Status Indicator */}
-            {generatedMemos.length > 0 && (
-              <div 
-                className="flex items-center space-x-2 px-3 py-1 bg-green-50 rounded-lg border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
-                onClick={() => {
-                  toast.success("Opening latest memo draft...");
-                  // Here you would typically open the memo viewer
-                }}
-              >
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span className="text-sm font-medium text-green-700">
-                  {generatedMemos.length} Memo{generatedMemos.length > 1 ? 's' : ''} Generated
-                </span>
-                <Badge variant="outline" className="text-green-600 border-green-300 bg-green-50">
-                  {memoStatus.charAt(0).toUpperCase() + memoStatus.slice(1)}
-                </Badge>
-              </div>
-            )}
-
             {/* Information and Activity Tabs */}
-            <div className="flex-1 max-w-xs">
-              <div className="flex bg-muted p-1 rounded-md">
+            <div className="flex-1 max-w-md">
+              <div className="flex bg-gray-100 p-1 rounded-lg border">
                 <button 
                   className={cn(
-                    "flex-1 px-3 py-1.5 text-sm font-medium rounded-sm transition-all",
+                    "flex-1 px-6 py-3 text-base font-semibold rounded-md transition-all",
                     activeTab === "information" 
-                      ? "bg-background text-foreground shadow-sm" 
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-white text-black shadow-md border" 
+                      : "text-black hover:bg-gray-50"
                   )}
                   onClick={() => setActiveTab("information")}
                 >
@@ -961,10 +943,10 @@ export const OpportunityDetails = () => {
                 </button>
                 <button 
                   className={cn(
-                    "flex-1 px-3 py-1.5 text-sm font-medium rounded-sm transition-all",
+                    "flex-1 px-6 py-3 text-base font-semibold rounded-md transition-all",
                     activeTab === "activity" 
-                      ? "bg-background text-foreground shadow-sm" 
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-white text-black shadow-md border" 
+                      : "text-black hover:bg-gray-50"
                   )}
                   onClick={() => setActiveTab("activity")}
                 >

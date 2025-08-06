@@ -2061,13 +2061,13 @@ export const OpportunityDetails = () => {
                     </Card>
 
                     {/* Activity Summary Grid */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                      {/* Urgent Items */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                      {/* To Do Items */}
                       <Card className="border-destructive/20">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
                             <AlertTriangle className="h-5 w-5 text-destructive" />
-                            <CardTitle className="text-lg text-destructive">Urgent</CardTitle>
+                            <CardTitle className="text-lg text-destructive">To Do</CardTitle>
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
@@ -2082,6 +2082,30 @@ export const OpportunityDetails = () => {
                           <div className="flex items-center justify-between p-2 bg-amber-50 rounded-lg">
                             <span className="text-sm font-medium">IC Prep</span>
                             <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-700">This Week</Badge>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Deliverables */}
+                      <Card className="border-purple-200/50">
+                        <CardHeader className="pb-3">
+                          <div className="flex items-center space-x-2">
+                            <FileText className="h-5 w-5 text-purple-600" />
+                            <CardTitle className="text-lg text-purple-800">Deliverables</CardTitle>
+                          </div>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                            <span className="text-sm font-medium">DD Report</span>
+                            <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">Complete</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-blue-50 rounded-lg">
+                            <span className="text-sm font-medium">Financial Model</span>
+                            <Badge variant="secondary" className="text-xs bg-blue-100 text-blue-700">In Review</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-orange-50 rounded-lg">
+                            <span className="text-sm font-medium">IC Presentation</span>
+                            <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Draft</Badge>
                           </div>
                         </CardContent>
                       </Card>
@@ -2106,6 +2130,42 @@ export const OpportunityDetails = () => {
                           <div className="flex items-center justify-between p-2 bg-purple-50 rounded-lg">
                             <span className="text-sm font-medium">Reference Setup</span>
                             <span className="text-xs text-purple-600">2 days ago</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Second Row - Meetings and Notes */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Meetings */}
+                      <Card className="border-indigo-200/50">
+                        <CardHeader className="pb-3">
+                          <div className="flex items-center space-x-2">
+                            <Calendar className="h-5 w-5 text-indigo-600" />
+                            <CardTitle className="text-lg text-indigo-800">Meetings</CardTitle>
+                          </div>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <div className="p-2 bg-indigo-50 rounded-lg">
+                            <div className="flex justify-between items-start mb-1">
+                              <span className="text-sm font-medium">Management Presentation</span>
+                              <span className="text-xs text-indigo-600">Tomorrow 2 PM</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground">Q4 results and strategy discussion</p>
+                          </div>
+                          <div className="p-2 bg-blue-50 rounded-lg">
+                            <div className="flex justify-between items-start mb-1">
+                              <span className="text-sm font-medium">Legal Review Meeting</span>
+                              <span className="text-xs text-blue-600">Thu 10 AM</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground">Contract terms finalization</p>
+                          </div>
+                          <div className="p-2 bg-green-50 rounded-lg">
+                            <div className="flex justify-between items-start mb-1">
+                              <span className="text-sm font-medium">IC Pre-Meeting</span>
+                              <span className="text-xs text-green-600">Next Week</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground">Final prep before committee</p>
                           </div>
                         </CardContent>
                       </Card>

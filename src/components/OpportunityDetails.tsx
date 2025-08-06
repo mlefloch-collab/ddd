@@ -727,9 +727,214 @@ export const OpportunityDetails = () => {
     setShowMemoWizard(false);
     toast.success("Investment memo generated successfully!");
   };
+  // Mock opportunities data - in a real app, this would come from an API
+  const MOCK_OPPORTUNITIES: Opportunity[] = [
+    {
+      id: 'OP-2025-001',
+      opportunityName: 'Nordic Healthcare Platform',
+      fullLegalName: 'Nordic Healthcare Digital Solutions AB',
+      opportunityOwner: 'sarah.johnson@firm.com',
+      createdBy: 'john.doe@firm.com',
+      createdOn: new Date('2024-12-10'),
+      receiveDate: new Date('2024-12-15'),
+      expectedICDate: new Date('2025-02-15'),
+      dealStatus: 'Due Diligence',
+      assetClass: 'Private Equity',
+      geography: [
+        { region: 'Nordic Region', percentage: 60 },
+        { region: 'DACH', percentage: 40 }
+      ],
+      sector: 'Healthcare',
+      subSector: 'Digital Health',
+      opportunityDescription: `<h2>Platform Overview</h2>
+<p>Nordic Healthcare Platform represents a leading digital healthcare ecosystem serving over <strong>2M+ patients</strong> across Scandinavia with integrated telemedicine, electronic health records (EHR), and patient management solutions.</p>
 
-  // Use the mock data - in real app, fetch based on id
-  const opportunityData = MOCK_OPPORTUNITY;
+<h3>Market Position</h3>
+<ul>
+<li><strong>Market Share:</strong> 35% in Sweden and Norway combined</li>
+<li><strong>Customer Base:</strong> 500+ healthcare providers, 2M+ active patients</li>
+<li><strong>Geographic Coverage:</strong> Dominant positions in Stockholm, Oslo, Copenhagen metropolitan areas</li>
+</ul>
+
+<h3>Technology Infrastructure</h3>
+<p>The platform operates on a proprietary cloud-native architecture with AI-powered diagnostic tools achieving <strong>94% accuracy rates</strong> in preliminary health assessments. Key technological differentiators include:</p>
+<ul>
+<li>Real-time patient monitoring and alert systems</li>
+<li>Seamless integration with existing hospital management systems</li>
+<li>GDPR-compliant data management with advanced encryption</li>
+<li>Mobile-first patient interface with 4.8/5 user satisfaction ratings</li>
+</ul>`,
+      assetManager: 'Nordic Ventures',
+      vintageYear: 2024,
+      investmentType: 'Growth Equity',
+      investmentSize: 45000000,
+      targetIRR: { min: 18, max: 25 },
+      targetHoldingPeriod: { min: 4, max: 7 },
+      fitScore: 94,
+      riskProfile: 'Medium',
+      investmentThesis: "Nordic Healthcare Platform represents a compelling investment opportunity at the intersection of healthcare digitization and demographic tailwinds across the Nordic region. The company has established itself as the leading digital health platform with 35% market share in Sweden and Norway, serving over 2 million patients and 500+ healthcare providers. The investment thesis centers on three key pillars: 1) Market Leadership in a fragmented but rapidly consolidating healthcare IT market, 2) Technology Differentiation through proprietary AI-powered diagnostic tools with 94% accuracy rates, and 3) Demographic and Regulatory Tailwinds including aging populations driving healthcare demand and supportive regulatory frameworks promoting digital health adoption. The platform's network effects create a defensible moat, with integration complexity and switching costs providing customer retention advantages. Management has a proven track record with previous successful exits totaling over €500M in aggregate value creation. The investment offers an attractive risk-adjusted return profile in a defensive healthcare sector with secular growth drivers.",
+      swotAnalysis: `
+        <div class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-green-600 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                Strengths
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start"><span class="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Market leading position with 35% market share in core Nordic markets</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Proprietary AI technology with 94% diagnostic accuracy</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Strong network effects and high switching costs create customer stickiness</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Experienced management team with proven track record</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>GDPR-compliant infrastructure providing competitive advantage</li>
+              </ul>
+            </div>
+            
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-blue-600 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+                Opportunities
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start"><span class="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>European expansion beyond Nordic region</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>AI-powered predictive analytics and preventive care solutions</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Strategic partnerships with pharmaceutical companies</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Aging population demographics driving demand</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Post-COVID digital health adoption acceleration</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-orange-600 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+                Weaknesses
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start"><span class="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Limited geographic diversification concentrated in Nordic markets</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Dependence on regulatory framework changes</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>High customer acquisition costs in new markets</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Technology integration complexity with legacy healthcare systems</li>
+              </ul>
+            </div>
+            
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold text-red-600 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                </svg>
+                Threats
+              </h3>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start"><span class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Big Tech companies (Google, Microsoft) entering healthcare space</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Data privacy regulations becoming more stringent</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Cybersecurity threats in healthcare sector</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Economic downturn reducing healthcare IT spending</li>
+                <li class="flex items-start"><span class="w-2 h-2 bg-red-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>Competition from well-funded healthcare technology startups</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `,
+      tags: ['1', '2', '7'],
+      investmentTargets: ['IT-2025-001', 'IT-2025-004', 'IT-2025-005'],
+      investmentTeam: ['sarah.johnson@firm.com', 'michael.chen@firm.com', 'david.kim@firm.com'],
+      priority: 'High',
+      source: 'Manual Entry'
+    },
+    {
+      id: 'OP-2025-002',
+      opportunityName: 'European Healthcare Partners V',
+      fullLegalName: 'European Healthcare Partners V LP',
+      opportunityOwner: 'michael.chen@firm.com',
+      createdBy: 'michael.chen@firm.com',
+      createdOn: new Date('2024-11-15'),
+      receiveDate: new Date('2024-11-20'),
+      expectedICDate: new Date('2025-01-30'),
+      dealStatus: 'IC Review',
+      assetClass: 'Private Equity',
+      geography: [
+        { region: 'Europe', percentage: 80 },
+        { region: 'North America', percentage: 20 }
+      ],
+      sector: 'Healthcare',
+      subSector: 'Healthcare Services',
+      opportunityDescription: `<h2>Fund Overview</h2>
+<p>European Healthcare Partners V is a €2.5 billion healthcare-focused private equity fund targeting mid-market healthcare services companies across Europe.</p>`,
+      assetManager: 'EQT Partners',
+      vintageYear: 2024,
+      investmentType: 'Private Equity Fund',
+      investmentSize: 75000000,
+      targetIRR: { min: 12, max: 18 },
+      targetHoldingPeriod: { min: 4, max: 6 },
+      fitScore: 92,
+      riskProfile: 'Medium',
+      investmentThesis: 'Strong healthcare services platform with expansion opportunities.',
+      swotAnalysis: '',
+      tags: ['4', '8'],
+      investmentTargets: ['IT-2025-002'],
+      priority: 'High',
+      source: 'Referral'
+    },
+    {
+      id: 'OP-2025-003',
+      opportunityName: 'Asia Infrastructure Debt Fund',
+      fullLegalName: 'Asia Infrastructure Debt Fund III',
+      opportunityOwner: 'lisa.wang@firm.com',
+      createdBy: 'lisa.wang@firm.com',
+      createdOn: new Date('2024-11-25'),
+      receiveDate: new Date('2024-12-01'),
+      expectedICDate: new Date('2025-03-15'),
+      dealStatus: 'Sniff Test',
+      assetClass: 'Infrastructure',
+      geography: [
+        { region: 'Asia-Pacific', percentage: 100 }
+      ],
+      sector: 'Infrastructure',
+      subSector: 'Transportation',
+      opportunityDescription: `<h2>Fund Overview</h2>
+<p>Asia Infrastructure Debt Fund focuses on senior debt investments in core infrastructure assets across Asia-Pacific.</p>`,
+      assetManager: 'Macquarie Infrastructure',
+      vintageYear: 2024,
+      investmentType: 'Infrastructure Debt',
+      investmentSize: 25000000,
+      targetIRR: { min: 8, max: 12 },
+      targetHoldingPeriod: { min: 7, max: 10 },
+      fitScore: 78,
+      riskProfile: 'Low',
+      investmentThesis: 'Defensive infrastructure debt with stable returns.',
+      swotAnalysis: '',
+      tags: ['5', '9'],
+      investmentTargets: ['IT-2025-003'],
+      priority: 'Medium',
+      source: 'AI Sourced'
+    }
+  ];
+
+  // Find the opportunity by ID or show not found
+  const opportunityData = MOCK_OPPORTUNITIES.find(opp => opp.id === id);
+  
+  if (!opportunityData) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-slate-900 mb-2">Opportunity Not Found</h1>
+          <p className="text-muted-foreground mb-4">The opportunity with ID "{id}" could not be found.</p>
+          <Button onClick={() => navigate('/opportunities')}>
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Opportunities
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   const form = useForm({
     resolver: zodResolver(opportunitySchema),

@@ -22,6 +22,7 @@ import { MemoWizard } from '@/components/MemoWizard';
 import { TasksAndRequests } from '@/components/TasksAndRequests';
 import { SniffTestReview } from '@/components/SniffTestReview';
 import { SniffTestWizard } from '@/components/SniffTestWizard';
+import { DeliverablesViewer } from '@/components/DeliverablesViewer';
 import { DDQManagement } from '@/components/DDQManagement';
 import { CommunicationCenter } from '@/components/CommunicationCenter';
 import { FieldRenderer } from '@/components/ui/field-renderer';
@@ -697,6 +698,8 @@ export const OpportunityDetails = () => {
   const [activeDialog, setActiveDialog] = useState<string | null>(null);
   const [sniffTestWizardOpen, setSniffTestWizardOpen] = useState(false);
   const [memoWizardOpen, setMemoWizardOpen] = useState(false);
+  const [deliverablesViewerOpen, setDeliverablesViewerOpen] = useState(false);
+  const [selectedDeliverable, setSelectedDeliverable] = useState<any>(null);
 
   // Handler functions for deliverables
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -2298,9 +2301,21 @@ export const OpportunityDetails = () => {
                                   <Edit className="h-4 w-4 mr-2" />
                                   Edit
                                 </Button>
-                                <Button size="sm" variant="outline" className="flex-1">
-                                  <Users className="h-4 w-4 mr-2" />
-                                  Review
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1"
+                                  onClick={() => {
+                                    setSelectedDeliverable({
+                                      id: 'sniff-test-001',
+                                      title: 'Sniff Test Report - Nordic Digital Health Solutions',
+                                      type: 'sniff-test'
+                                    });
+                                    setDeliverablesViewerOpen(true);
+                                  }}
+                                >
+                                  <Eye className="h-4 w-4 mr-2" />
+                                  View
                                 </Button>
                               </div>
                             </CardContent>
@@ -2351,9 +2366,22 @@ export const OpportunityDetails = () => {
                                   <Wand2 className="h-4 w-4 mr-2" />
                                   Generate Memo
                                 </Button>
-                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1" 
+                                  disabled
+                                  onClick={() => {
+                                    setSelectedDeliverable({
+                                      id: 'investment-memo-001',
+                                      title: 'IC Investment Memo - Nordic Digital Health Solutions',
+                                      type: 'investment-memo'
+                                    });
+                                    setDeliverablesViewerOpen(true);
+                                  }}
+                                >
                                   <Eye className="h-4 w-4 mr-2" />
-                                  Review
+                                  View
                                 </Button>
                               </div>
                             </CardContent>
@@ -2465,9 +2493,22 @@ export const OpportunityDetails = () => {
                                   <Wand2 className="h-4 w-4 mr-2" />
                                   Generate
                                 </Button>
-                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1" 
+                                  disabled
+                                  onClick={() => {
+                                    setSelectedDeliverable({
+                                      id: 'investor-memo-001',
+                                      title: 'Investor Memo - Nordic Digital Health Solutions',
+                                      type: 'investor-memo'
+                                    });
+                                    setDeliverablesViewerOpen(true);
+                                  }}
+                                >
                                   <Eye className="h-4 w-4 mr-2" />
-                                  Review
+                                  View
                                 </Button>
                               </div>
                             </CardContent>
@@ -3008,6 +3049,15 @@ export const OpportunityDetails = () => {
           />
         </DialogContent>
       </Dialog>
+
+      <DeliverablesViewer
+        isOpen={deliverablesViewerOpen}
+        onClose={() => {
+          setDeliverablesViewerOpen(false);
+          setSelectedDeliverable(null);
+        }}
+        deliverable={selectedDeliverable}
+      />
     </TooltipProvider>
   );
 };

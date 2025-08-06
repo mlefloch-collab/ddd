@@ -64,19 +64,19 @@ interface OpportunityListEnhancedProps {
 const MOCK_OPPORTUNITIES: Opportunity[] = [
   {
     id: 'OP-2025-001',
-    opportunityName: 'Nordic Tech Growth Fund III',
+    opportunityName: 'Nordic Healthcare Platform',
     dealStatus: 'Due Diligence',
     assetClass: 'Private Equity',
     geography: [
       { region: 'Nordic Region', percentage: 60 },
       { region: 'DACH', percentage: 40 }
     ],
-    investmentSize: 50000000,
-    targetIRR: { min: 15, max: 20 },
-    assetManager: 'Nordic Capital',
+    investmentSize: 45000000,
+    targetIRR: { min: 18, max: 25 },
+    assetManager: 'Nordic Ventures',
     receiveDate: new Date('2024-01-15'),
     expectedICDate: new Date('2024-03-15'),
-    fitScore: 85,
+    fitScore: 94,
     tags: ['1', '2', '7'],
     assignedTo: 'Sarah Johnson',
     lastUpdated: new Date('2024-01-20'),
@@ -117,13 +117,57 @@ const MOCK_OPPORTUNITIES: Opportunity[] = [
     investmentSize: 25000000,
     targetIRR: { min: 8, max: 12 },
     assetManager: 'Macquarie Infrastructure',
-    receiveDate: new Date('2024-01-08'),
-    fitScore: 72,
-    tags: ['6'],
+    receiveDate: new Date('2024-12-01'),
+    expectedICDate: new Date('2025-03-15'),
+    fitScore: 78,
+    tags: ['5', '9'],
+    assignedTo: 'Lisa Wang',
+    lastUpdated: new Date('2024-12-15'),
+    commentsCount: 5,
+    documentsCount: 8,
+    priority: 'medium'
+  },
+  {
+    id: 'OP-2025-004',
+    opportunityName: 'US Tech Growth Fund IV',
+    dealStatus: 'Due Diligence',
+    assetClass: 'Venture Capital',
+    geography: [
+      { region: 'North America', percentage: 70 },
+      { region: 'Europe', percentage: 30 }
+    ],
+    investmentSize: 60000000,
+    targetIRR: { min: 20, max: 30 },
+    assetManager: 'Sequoia Capital',
+    receiveDate: new Date('2024-12-08'),
+    expectedICDate: new Date('2025-02-20'),
+    fitScore: 88,
+    tags: ['1', '3'],
     assignedTo: 'David Kim',
-    lastUpdated: new Date('2024-01-16'),
+    lastUpdated: new Date('2024-12-22'),
+    commentsCount: 10,
+    documentsCount: 9,
+    priority: 'high'
+  },
+  {
+    id: 'OP-2025-005',
+    opportunityName: 'Global Real Estate Partners',
+    dealStatus: 'Pre-Screening',
+    assetClass: 'Real Estate',
+    geography: [
+      { region: 'Global', percentage: 100 }
+    ],
+    investmentSize: 100000000,
+    targetIRR: { min: 10, max: 15 },
+    assetManager: 'Blackstone',
+    receiveDate: new Date('2024-12-03'),
+    expectedICDate: new Date('2025-04-10'),
+    fitScore: 85,
+    tags: ['6', '10'],
+    assignedTo: 'Emma Rodriguez',
+    lastUpdated: new Date('2024-12-19'),
     commentsCount: 3,
-    documentsCount: 4,
+    documentsCount: 5,
     priority: 'medium'
   }
 ];

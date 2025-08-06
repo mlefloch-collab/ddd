@@ -279,10 +279,6 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
                       {opportunity.source}
                     </Badge>
 
-                    {/* Action Items Count */}
-                    <Badge variant="secondary" className="bg-blue-100 text-blue-800">
-                      {Math.floor(Math.random() * 5) + 1} Actions
-                    </Badge>
                   </div>
                   
                   {editingOpportunity === opportunity.id ? (

@@ -632,6 +632,10 @@ export const OpportunityDetails = () => {
   const [showTasksAndRequests, setShowTasksAndRequests] = useState(false);
   const [showSniffTest, setShowSniffTest] = useState(false);
   const [showDDQ, setShowDDQ] = useState(false);
+  const [showUploadDialog, setShowUploadDialog] = useState(false);
+  const [showGenerateDialog, setShowGenerateDialog] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState('');
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [memoStatus, setMemoStatus] = useState<'none' | 'draft' | 'review' | 'approved' | 'final'>('draft');
   const [generatedMemos, setGeneratedMemos] = useState<Array<{
     id: string;
@@ -649,6 +653,28 @@ export const OpportunityDetails = () => {
     }
   ]);
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
+
+  // Handler functions for deliverables
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setUploadedFile(file);
+      // Here you would typically upload the file to your storage service
+      toast.success(`File "${file.name}" uploaded successfully`);
+      setShowUploadDialog(false);
+    }
+  };
+
+  const handleGenerateDeliverable = () => {
+    if (!selectedTemplate) {
+      toast.error('Please select a template');
+      return;
+    }
+    // Here you would generate the deliverable based on the selected template
+    toast.success(`Generating ${selectedTemplate} deliverable...`);
+    setShowGenerateDialog(false);
+    setSelectedTemplate('');
+  };
 
   const handleMemoGenerated = (memo: any) => {
     const newMemo = {
@@ -1749,11 +1775,11 @@ export const OpportunityDetails = () => {
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-lg">Deliverables</CardTitle>
                       <div className="flex items-center space-x-2">
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="outline" onClick={() => setShowUploadDialog(true)}>
                           <Plus className="h-4 w-4 mr-2" />
-                          Add Deliverable
+                          Upload Deliverable
                         </Button>
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="outline" onClick={() => setShowGenerateDialog(true)}>
                           <Wand2 className="h-4 w-4 mr-2" />
                           Generate Deliverable
                         </Button>
@@ -2316,6 +2342,103 @@ export const OpportunityDetails = () => {
         <Dialog open={showSniffTest} onOpenChange={setShowSniffTest}>
           <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
             <SniffTestReview />
+          </DialogContent>
+        </Dialog>
+
+        {/* Upload Deliverable Dialog */}
+        <Dialog open={showUploadDialog} onOpenChange={setShowUploadDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Upload Deliverable</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="deliverable-upload" className="text-sm font-medium">
+                  Select File
+                </Label>
+                <Input
+                  id="deliverable-upload"
+                  type="file"
+                  accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                  onChange={handleFileUpload}
+                  className="mt-2"
+                />
+                <p className="text-xs text-muted-foreground mt-1">
+                  Supported formats: PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX
+                </p>
+              </div>
+              <div className="flex justify-end space-x-2">
+                <Button variant="outline" onClick={() => setShowUploadDialog(false)}>
+                  Cancel
+                </Button>
+                <Button onClick={() => {
+                  const fileInput = document.getElementById('deliverable-upload') as HTMLInputElement;
+                  fileInput?.click();
+                }}>
+                  Upload
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Generate Deliverable Dialog */}
+        <Dialog open={showGenerateDialog} onOpenChange={setShowGenerateDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Generate Deliverable</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label className="text-sm font-medium">Select Template Type</Label>
+                <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Choose a template..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="private-equity">
+                      <div className="flex items-center space-x-2">
+                        <Building2 className="h-4 w-4" />
+                        <span>Private Equity</span>
+                      </div>
+                    </SelectItem>
+                    <SelectItem value="venture-capital">
+                      <div className="flex items-center space-x-2">
+                        <TrendingUp className="h-4 w-4" />
+                        <span>Venture Capital</span>
+                      </div>
+                    </SelectItem>
+                    <SelectItem value="private-debt">
+                      <div className="flex items-center space-x-2">
+                        <DollarSign className="h-4 w-4" />
+                        <span>Private Debt</span>
+                      </div>
+                    </SelectItem>
+                    <SelectItem value="real-estate">
+                      <div className="flex items-center space-x-2">
+                        <Building2 className="h-4 w-4" />
+                        <span>Real Estate</span>
+                      </div>
+                    </SelectItem>
+                    <SelectItem value="other">
+                      <div className="flex items-center space-x-2">
+                        <FileText className="h-4 w-4" />
+                        <span>Other</span>
+                      </div>
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex justify-end space-x-2">
+                <Button variant="outline" onClick={() => setShowGenerateDialog(false)}>
+                  Cancel
+                </Button>
+                <Button onClick={handleGenerateDeliverable} disabled={!selectedTemplate}>
+                  <Wand2 className="h-4 w-4 mr-2" />
+                  Generate
+                </Button>
+              </div>
+            </div>
           </DialogContent>
         </Dialog>
 

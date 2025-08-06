@@ -1,4 +1,6 @@
+
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { Opportunity } from '@/types/opportunity';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -14,22 +16,40 @@ import {
   Users,
   FileCheck,
   Database,
-  Info
+  Info,
+  BarChart3,
+  Calendar,
+  DollarSign
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator"
 import { DocumentationChecklist } from './DocumentationChecklist';
 
-interface OpportunityDetailsProps {
-  opportunity: Opportunity;
-}
+export const OpportunityDetails: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
 
-export const OpportunityDetails: React.FC<OpportunityDetailsProps> = ({ opportunity }) => {
+  // Mock opportunity data - in a real app, you'd fetch this based on the ID
+  const opportunity: Opportunity = {
+    id: id || 'mock-id',
+    opportunityName: 'Sample Opportunity',
+    opportunityOwner: 'John Doe',
+    createdBy: 'System',
+    createdOn: new Date(),
+    dealStatus: 'Pre-Screening',
+    assetClass: 'Private Equity',
+    geography: [{ region: 'North America', percentage: 100 }],
+    sector: 'Technology',
+    investmentType: 'Growth',
+    investmentSize: 50000000,
+    assetManager: 'Sample Asset Manager',
+    receiveDate: new Date(),
+    source: 'Manual Entry'
+  };
 
   const getSectionIcon = (sectionName: string) => {
     const normalizedSection = sectionName.toLowerCase();
     switch (normalizedSection) {
       case 'general information':
-        return FileText;
+        return Info;
       case 'investment terms':
         return Target;
       case 'fund structure':
@@ -37,11 +57,11 @@ export const OpportunityDetails: React.FC<OpportunityDetailsProps> = ({ opportun
       case 'asset manager':
         return UserCheck;
       case 'financials':
-        return Calculator;
+        return DollarSign;
       case 'analysis & scoring':
-        return TrendingUp;
+        return BarChart3;
       case 'timeline & process':
-        return Clock;
+        return Calendar;
       case 'team':
         return Users;
       case 'documentation':
@@ -49,7 +69,7 @@ export const OpportunityDetails: React.FC<OpportunityDetailsProps> = ({ opportun
       case 'source & metadata':
         return Database;
       default:
-        return Info;
+        return FileText;
     }
   };
 

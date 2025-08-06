@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -223,8 +222,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
   };
 
   const handleNextAction = (opportunity: any) => {
-    // Navigate to the Tasks & Client Requests page (to-do page)
-    navigate('/to-do');
+    // Navigate to the Tasks & Client Requests page with the opportunity ID as a parameter
+    navigate(`/to-do?opportunity=${opportunity.id}`);
   };
 
   // Filter and sort opportunities

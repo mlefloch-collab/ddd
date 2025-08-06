@@ -22,6 +22,8 @@ import { MemoWizard } from '@/components/MemoWizard';
 import { TasksAndRequests } from '@/components/TasksAndRequests';
 import { SniffTestReview } from '@/components/SniffTestReview';
 import { SniffTestWizard } from '@/components/SniffTestWizard';
+import { InvestmentMemoWizard } from '@/components/InvestmentMemoWizard';
+import { DeliverablesViewer } from '@/components/DeliverablesViewer';
 import { DDQManagement } from '@/components/DDQManagement';
 import { CommunicationCenter } from '@/components/CommunicationCenter';
 import { FieldRenderer } from '@/components/ui/field-renderer';
@@ -34,7 +36,68 @@ import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, ArrowRight, Edit, Archive, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Info, Banknote, Building2, Clock, Shield, TrendingUp, TrendingDown, Target, Users, FileText, Calendar, DollarSign, AlertTriangle, Eye, Settings, Save, X, MessageSquare, MessageCircle, Plus, Wand2, Send, BarChart3, CheckCircle, CheckSquare, Sparkles, Upload, Download, MoreHorizontal, Activity, StickyNote, Search, FolderOpen, Calculator, Scale, Gavel, Contact, UserCheck, MapPin, Phone, Briefcase, PieChart, ShieldCheck, Globe, Crown, Zap, PiggyBank, Mail, Layers, FileCheck, Database, Megaphone } from 'lucide-react';
+import { 
+  ArrowLeft,
+  ArrowRight,
+  Edit,
+  Archive,
+  ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  Info,
+  Banknote,
+  Building2,
+  Clock,
+  Shield,
+  TrendingUp,
+  TrendingDown,
+  Target,
+  Users,
+  FileText,
+  Calendar,
+  DollarSign,
+  AlertTriangle,
+  Eye,
+  Settings,
+  Save,
+  X,
+  MessageSquare,
+  MessageCircle,
+  Plus,
+  Wand2,
+  Send,
+  BarChart3,
+  CheckCircle,
+  CheckSquare,
+  Sparkles,
+  Upload,
+  Download,
+  MoreHorizontal,
+  Activity,
+  StickyNote,
+  Search,
+  FolderOpen,
+  Calculator,
+  Scale,
+  Gavel,
+  Contact,
+  UserCheck,
+  MapPin,
+  Phone,
+  Briefcase,
+  PieChart,
+  ShieldCheck,
+  Globe,
+  Crown,
+  Zap,
+  PiggyBank,
+  Mail,
+  Layers,
+  FileCheck,
+  Database,
+  Megaphone
+} from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 // Form schema for editing
@@ -42,7 +105,7 @@ const opportunitySchema = z.object({
   opportunityName: z.string().min(1, 'Opportunity name is required'),
   dealStatus: z.enum(['New', 'Pre-Screening', 'Sniff Test', 'Due Diligence', 'IC Review', 'Approved', 'Rejected']),
   assetClass: z.string().min(1, 'Asset class is required'),
-  investmentSize: z.number().min(0, 'Investment size must be positive')
+  investmentSize: z.number().min(0, 'Investment size must be positive'),
 }).passthrough();
 
 // Mock data - replace with actual data fetching
@@ -56,13 +119,10 @@ const MOCK_OPPORTUNITY: Opportunity = {
   dealStatus: 'Due Diligence',
   assetClass: 'Private Equity',
   subAssetClass: 'Healthcare Technology',
-  geography: [{
-    region: 'Nordic Region',
-    percentage: 60
-  }, {
-    region: 'DACH',
-    percentage: 40
-  }],
+  geography: [
+    { region: 'Nordic Region', percentage: 60 },
+    { region: 'DACH', percentage: 40 }
+  ],
   sector: 'Healthcare',
   subSector: 'Digital Health',
   opportunityDescription: `<h2>Platform Overview</h2>
@@ -79,22 +139,10 @@ const MOCK_OPPORTUNITY: Opportunity = {
 <p>The platform leverages cutting-edge AI/ML capabilities for predictive analytics, automated diagnosis support, and personalized treatment recommendations, positioning it as a next-generation healthcare solution.</p>`,
   investmentType: 'Primary',
   investmentSize: 85000000,
-  targetIRR: {
-    min: 15,
-    max: 20
-  },
-  targetMOICRange: {
-    min: 2.0,
-    max: 2.5
-  },
-  targetYieldRange: {
-    min: 6,
-    max: 8
-  },
-  minMaxCommitment: {
-    min: 10000000,
-    max: 50000000
-  },
+  targetIRR: { min: 15, max: 20 },
+  targetMOICRange: { min: 2.0, max: 2.5 },
+  targetYieldRange: { min: 6, max: 8 },
+  minMaxCommitment: { min: 10000000, max: 50000000 },
   gpInvestmentPercent: 2.5,
   carriedInterest: 20,
   hurdleRate: 8,
@@ -426,6 +474,7 @@ const MOCK_OPPORTUNITY: Opportunity = {
   complianceCheck: true,
   icMeetingScheduled: true,
   icMeetingDate: new Date('2025-03-15'),
+  
   // Additional Financial Fields
   netIncome: 8500000,
   cashFlow: 15200000,
@@ -436,6 +485,7 @@ const MOCK_OPPORTUNITY: Opportunity = {
   workingCapital: 12000000,
   burnRate: 2800000,
   runway: 18,
+  
   // Additional Investment Terms
   managementFee: 2.0,
   performanceFee: 20,
@@ -448,38 +498,44 @@ const MOCK_OPPORTUNITY: Opportunity = {
 <li><strong>Distribution Frequency:</strong> Quarterly distributions subject to available cash</li>
 <li><strong>Reinvestment:</strong> Up to 25% of distributions may be reinvested during investment period</li>
 </ul>`,
-  liquidityTerms: [{
-    id: '1',
-    type: 'redemption',
-    frequency: 'quarterly',
-    noticePeriod: 90,
-    noticePeriodUnit: 'days',
-    fees: 1.0,
-    enabled: true
-  }, {
-    id: '2',
-    type: 'secondary_sale',
-    frequency: 'annually',
-    noticePeriod: 180,
-    noticePeriodUnit: 'days',
-    fees: 2.0,
-    enabled: true
-  }],
-  lockupPeriod: [{
-    id: '1',
-    type: 'hard_lockup',
-    duration: 3,
-    durationUnit: 'years',
-    startDate: 'first_close',
-    enabled: true
-  }, {
-    id: '2',
-    type: 'soft_lockup',
-    duration: 2,
-    durationUnit: 'years',
-    startDate: 'custom',
-    enabled: true
-  }],
+  liquidityTerms: [
+    {
+      id: '1',
+      type: 'redemption',
+      frequency: 'quarterly',
+      noticePeriod: 90,
+      noticePeriodUnit: 'days',
+      fees: 1.0,
+      enabled: true
+    },
+    {
+      id: '2',
+      type: 'secondary_sale',
+      frequency: 'annually',
+      noticePeriod: 180,
+      noticePeriodUnit: 'days',
+      fees: 2.0,
+      enabled: true
+    }
+  ],
+  lockupPeriod: [
+    {
+      id: '1',
+      type: 'hard_lockup',
+      duration: 3,
+      durationUnit: 'years',
+      startDate: 'first_close',
+      enabled: true
+    },
+    {
+      id: '2',
+      type: 'soft_lockup',
+      duration: 2,
+      durationUnit: 'years',
+      startDate: 'custom',
+      enabled: true
+    }
+  ],
   exitStrategy: `<h2>Exit Strategy</h2>
 <p>Multi-path exit strategy leveraging platform's strategic value and market consolidation trends:</p>
 
@@ -514,6 +570,7 @@ const MOCK_OPPORTUNITY: Opportunity = {
 <li><strong>M&A Strategy:</strong> Roll-up of complementary healthtech companies</li>
 </ul>`,
   investmentHorizon: 5,
+  
   // Additional Analysis Fields
   esgScore: 85,
   marketPosition: 'Leader',
@@ -541,17 +598,20 @@ const MOCK_OPPORTUNITY: Opportunity = {
 </ul>`,
   marketSize: 2800000000,
   marketGrowthRate: 12.5,
+  
   // Additional Manager Fields
   firmAUM: 2500000000,
   yearsInBusiness: 15,
   numberOfFunds: 4,
   investmentTeamSize: 12,
   keyPersonRisk: 'Low',
+  
   // Additional Timeline Fields
   firstClose: new Date('2025-02-15'),
   finalClose: new Date('2025-06-30'),
   subscriptionDeadline: new Date('2025-04-15'),
   capitalCallSchedule: '6-24 months',
+  
   // Source & Metadata
   source: 'AI Sourced',
   referralSource: 'Goldman Sachs Healthcare Investment Banking',
@@ -566,33 +626,38 @@ const MOCK_OPPORTUNITY: Opportunity = {
 <li><strong>Risk Mitigation:</strong> Diversified revenue streams and strong balance sheet</li>
 <li><strong>Next Steps:</strong> Schedule management presentation and site visit to Stockholm HQ</li>
 </ul>`,
+  
   // Comments system (new addition)
-  comments: [{
-    id: '1',
-    author: 'Sarah Johnson',
-    content: 'Exceptional opportunity - management team presentation was outstanding. Strong conviction on this investment.',
-    timestamp: new Date('2025-01-20T10:30:00'),
-    section: 'general'
-  }, {
-    id: '2',
-    author: 'Michael Chen',
-    content: 'Technology stack review completed. AI capabilities are genuinely differentiated vs competitors.',
-    timestamp: new Date('2025-01-22T14:15:00'),
-    section: 'due_diligence'
-  }, {
-    id: '3',
-    author: 'Lisa Anderson',
-    content: 'Legal review in progress. Some concerns around data privacy regulations in new markets.',
-    timestamp: new Date('2025-01-23T09:45:00'),
-    section: 'legal'
-  }],
+  comments: [
+    {
+      id: '1',
+      author: 'Sarah Johnson',
+      content: 'Exceptional opportunity - management team presentation was outstanding. Strong conviction on this investment.',
+      timestamp: new Date('2025-01-20T10:30:00'),
+      section: 'general'
+    },
+    {
+      id: '2', 
+      author: 'Michael Chen',
+      content: 'Technology stack review completed. AI capabilities are genuinely differentiated vs competitors.',
+      timestamp: new Date('2025-01-22T14:15:00'),
+      section: 'due_diligence'
+    },
+    {
+      id: '3',
+      author: 'Lisa Anderson',
+      content: 'Legal review in progress. Some concerns around data privacy regulations in new markets.',
+      timestamp: new Date('2025-01-23T09:45:00'),
+      section: 'legal'
+    }
+  ],
+  
   // Priority field (L0)
   priority: 'High'
 };
+
 export const OpportunityDetails = () => {
-  const {
-    id
-  } = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'view' | 'edit'>('view');
   const [visibilityLevel, setVisibilityLevel] = useState<VisibilityLevel>('L2');
@@ -621,17 +686,21 @@ export const OpportunityDetails = () => {
     status: 'draft' | 'review' | 'approved' | 'final';
     createdAt: Date;
     version: number;
-  }>>([{
-    id: 'memo-001',
-    title: 'Nordic Healthcare Platform - Investment Memo v1.0',
-    status: 'draft',
-    createdAt: new Date('2025-01-20T14:30:00'),
-    version: 1
-  }]);
+  }>>([
+    {
+      id: 'memo-001',
+      title: 'Nordic Healthcare Platform - Investment Memo v1.0',
+      status: 'draft',
+      createdAt: new Date('2025-01-20T14:30:00'),
+      version: 1
+    }
+  ]);
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
   const [activeDialog, setActiveDialog] = useState<string | null>(null);
   const [sniffTestWizardOpen, setSniffTestWizardOpen] = useState(false);
-  const [memoWizardOpen, setMemoWizardOpen] = useState(false);
+  const [investmentMemoWizardOpen, setInvestmentMemoWizardOpen] = useState(false);
+  const [deliverablesViewerOpen, setDeliverablesViewerOpen] = useState(false);
+  const [selectedDeliverable, setSelectedDeliverable] = useState<any>(null);
 
   // Handler functions for deliverables
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -643,6 +712,7 @@ export const OpportunityDetails = () => {
       setShowUploadDialog(false);
     }
   };
+
   const handleGenerateDeliverable = () => {
     if (!selectedTemplate) {
       toast.error('Please select a template');
@@ -653,6 +723,7 @@ export const OpportunityDetails = () => {
     setShowGenerateDialog(false);
     setSelectedTemplate('');
   };
+
   const handleMemoGenerated = (memo: any) => {
     const newMemo = {
       id: `memo-${Date.now()}`,
@@ -667,220 +738,185 @@ export const OpportunityDetails = () => {
     toast.success("Investment memo generated successfully!");
   };
   // Mock opportunities data - in a real app, this would come from an API
-  const MOCK_OPPORTUNITIES: Opportunity[] = [{
-    id: 'OP-2025-001',
-    opportunityName: 'Nordic Healthcare Platform',
-    fullLegalName: 'Nordic Healthcare Digital Solutions AB',
-    opportunityOwner: 'sarah.johnson@firm.com',
-    createdBy: 'john.doe@firm.com',
-    createdOn: new Date('2024-12-10'),
-    receiveDate: new Date('2024-12-15'),
-    expectedICDate: new Date('2025-02-15'),
-    dealStatus: 'Due Diligence',
-    assetClass: 'Private Equity',
-    geography: [{
-      region: 'Nordic Region',
-      percentage: 60
-    }, {
-      region: 'DACH',
-      percentage: 40
-    }],
-    sector: 'Healthcare',
-    subSector: 'Digital Health',
-    opportunityDescription: `<h2>Company Overview</h2>
+  const MOCK_OPPORTUNITIES: Opportunity[] = [
+    {
+      id: 'OP-2025-001',
+      opportunityName: 'Nordic Healthcare Platform',
+      fullLegalName: 'Nordic Healthcare Digital Solutions AB',
+      opportunityOwner: 'sarah.johnson@firm.com',
+      createdBy: 'john.doe@firm.com',
+      createdOn: new Date('2024-12-10'),
+      receiveDate: new Date('2024-12-15'),
+      expectedICDate: new Date('2025-02-15'),
+      dealStatus: 'Due Diligence',
+      assetClass: 'Private Equity',
+      geography: [
+        { region: 'Nordic Region', percentage: 60 },
+        { region: 'DACH', percentage: 40 }
+      ],
+      sector: 'Healthcare',
+      subSector: 'Digital Health',
+      opportunityDescription: `<h2>Company Overview</h2>
 <p>Nordic Healthcare Platform is a leading digital healthcare ecosystem serving over <strong>2M+ patients</strong> across Scandinavia with integrated telemedicine, electronic health records (EHR), and patient management solutions.</p>`,
-    assetManager: 'Nordic Ventures',
-    vintageYear: 2024,
-    investmentType: 'Growth Equity',
-    investmentSize: 45000000,
-    targetIRR: {
-      min: 18,
-      max: 25
+      assetManager: 'Nordic Ventures',
+      vintageYear: 2024,
+      investmentType: 'Growth Equity',
+      investmentSize: 45000000,
+      targetIRR: { min: 18, max: 25 },
+      targetHoldingPeriod: { min: 4, max: 7 },
+      fitScore: 94,
+      riskProfile: 'Medium',
+      investmentThesis: "Leading digital health platform with strong market position.",
+      swotAnalysis: '',
+      tags: ['1', '2', '7'],
+      investmentTargets: ['IT-2025-001', 'IT-2025-004', 'IT-2025-005'],
+      investmentTeam: ['sarah.johnson@firm.com', 'michael.chen@firm.com', 'david.kim@firm.com'],
+      priority: 'High',
+      source: 'Manual Entry'
     },
-    targetHoldingPeriod: {
-      min: 4,
-      max: 7
-    },
-    fitScore: 94,
-    riskProfile: 'Medium',
-    investmentThesis: "Leading digital health platform with strong market position.",
-    swotAnalysis: '',
-    tags: ['1', '2', '7'],
-    investmentTargets: ['IT-2025-001', 'IT-2025-004', 'IT-2025-005'],
-    investmentTeam: ['sarah.johnson@firm.com', 'michael.chen@firm.com', 'david.kim@firm.com'],
-    priority: 'High',
-    source: 'Manual Entry'
-  }, {
-    id: 'OP-2025-002',
-    opportunityName: 'MedTech Solutions',
-    fullLegalName: 'MedTech Solutions Europe Ltd.',
-    opportunityOwner: 'michael.chen@firm.com',
-    createdBy: 'michael.chen@firm.com',
-    createdOn: new Date('2024-11-15'),
-    receiveDate: new Date('2024-11-20'),
-    expectedICDate: new Date('2025-01-30'),
-    dealStatus: 'IC Review',
-    assetClass: 'Private Equity',
-    geography: [{
-      region: 'Europe',
-      percentage: 80
-    }, {
-      region: 'North America',
-      percentage: 20
-    }],
-    sector: 'Healthcare',
-    subSector: 'Healthcare Services',
-    opportunityDescription: `<h2>Company Overview</h2>
+    {
+      id: 'OP-2025-002',
+      opportunityName: 'MedTech Solutions',
+      fullLegalName: 'MedTech Solutions Europe Ltd.',
+      opportunityOwner: 'michael.chen@firm.com',
+      createdBy: 'michael.chen@firm.com',
+      createdOn: new Date('2024-11-15'),
+      receiveDate: new Date('2024-11-20'),
+      expectedICDate: new Date('2025-01-30'),
+      dealStatus: 'IC Review',
+      assetClass: 'Private Equity',
+      geography: [
+        { region: 'Europe', percentage: 80 },
+        { region: 'North America', percentage: 20 }
+      ],
+      sector: 'Healthcare',
+      subSector: 'Healthcare Services',
+      opportunityDescription: `<h2>Company Overview</h2>
 <p>MedTech Solutions is a leading medical technology company specializing in innovative healthcare devices and digital health solutions across Europe.</p>`,
-    assetManager: 'EQT Partners',
-    vintageYear: 2024,
-    investmentType: 'Private Equity',
-    investmentSize: 75000000,
-    targetIRR: {
-      min: 12,
-      max: 18
+      assetManager: 'EQT Partners',
+      vintageYear: 2024,
+      investmentType: 'Private Equity',
+      investmentSize: 75000000,
+      targetIRR: { min: 12, max: 18 },
+      targetHoldingPeriod: { min: 4, max: 6 },
+      fitScore: 92,
+      riskProfile: 'Medium',
+      investmentThesis: 'Strong healthcare services platform with expansion opportunities.',
+      swotAnalysis: '',
+      tags: ['4', '8'],
+      investmentTargets: ['IT-2025-002'],
+      priority: 'High',
+      source: 'Referral'
     },
-    targetHoldingPeriod: {
-      min: 4,
-      max: 6
-    },
-    fitScore: 92,
-    riskProfile: 'Medium',
-    investmentThesis: 'Strong healthcare services platform with expansion opportunities.',
-    swotAnalysis: '',
-    tags: ['4', '8'],
-    investmentTargets: ['IT-2025-002'],
-    priority: 'High',
-    source: 'Referral'
-  }, {
-    id: 'OP-2025-003',
-    opportunityName: 'InfraCorp Asia',
-    fullLegalName: 'InfraCorp Asia Pte Ltd.',
-    opportunityOwner: 'lisa.wang@firm.com',
-    createdBy: 'lisa.wang@firm.com',
-    createdOn: new Date('2024-11-25'),
-    receiveDate: new Date('2024-12-01'),
-    expectedICDate: new Date('2025-03-15'),
-    dealStatus: 'Sniff Test',
-    assetClass: 'Infrastructure',
-    geography: [{
-      region: 'Asia-Pacific',
-      percentage: 100
-    }],
-    sector: 'Infrastructure',
-    subSector: 'Transportation',
-    opportunityDescription: `<h2>Company Overview</h2>
+    {
+      id: 'OP-2025-003',
+      opportunityName: 'InfraCorp Asia',
+      fullLegalName: 'InfraCorp Asia Pte Ltd.',
+      opportunityOwner: 'lisa.wang@firm.com',
+      createdBy: 'lisa.wang@firm.com',
+      createdOn: new Date('2024-11-25'),
+      receiveDate: new Date('2024-12-01'),
+      expectedICDate: new Date('2025-03-15'),
+      dealStatus: 'Sniff Test',
+      assetClass: 'Infrastructure',
+      geography: [
+        { region: 'Asia-Pacific', percentage: 100 }
+      ],
+      sector: 'Infrastructure',
+      subSector: 'Transportation',
+      opportunityDescription: `<h2>Company Overview</h2>
 <p>InfraCorp Asia is a leading infrastructure development company focused on transportation and logistics projects across Asia-Pacific.</p>`,
-    assetManager: 'Macquarie Infrastructure',
-    vintageYear: 2024,
-    investmentType: 'Infrastructure Debt',
-    investmentSize: 25000000,
-    targetIRR: {
-      min: 8,
-      max: 12
+      assetManager: 'Macquarie Infrastructure',
+      vintageYear: 2024,
+      investmentType: 'Infrastructure Debt',
+      investmentSize: 25000000,
+      targetIRR: { min: 8, max: 12 },
+      targetHoldingPeriod: { min: 7, max: 10 },
+      fitScore: 78,
+      riskProfile: 'Low',
+      investmentThesis: 'Defensive infrastructure debt with stable returns.',
+      swotAnalysis: '',
+      tags: ['5', '9'],
+      investmentTargets: ['IT-2025-003'],
+      priority: 'Medium',
+      source: 'AI Sourced'
     },
-    targetHoldingPeriod: {
-      min: 7,
-      max: 10
-    },
-    fitScore: 78,
-    riskProfile: 'Low',
-    investmentThesis: 'Defensive infrastructure debt with stable returns.',
-    swotAnalysis: '',
-    tags: ['5', '9'],
-    investmentTargets: ['IT-2025-003'],
-    priority: 'Medium',
-    source: 'AI Sourced'
-  }, {
-    id: 'OP-2025-004',
-    opportunityName: 'Global Manufacturing Corp',
-    fullLegalName: 'Global Manufacturing Corp Ltd.',
-    opportunityOwner: 'david.kim@firm.com',
-    createdBy: 'david.kim@firm.com',
-    createdOn: new Date('2024-12-05'),
-    receiveDate: new Date('2024-12-08'),
-    expectedICDate: new Date('2025-02-20'),
-    dealStatus: 'IC Review',
-    assetClass: 'Private Equity',
-    geography: [{
-      region: 'Europe',
-      percentage: 60
-    }, {
-      region: 'North America',
-      percentage: 40
-    }],
-    sector: 'Technology',
-    subSector: 'Industrial Automation',
-    opportunityDescription: `<h2>Company Overview</h2>
+    {
+      id: 'OP-2025-004',
+      opportunityName: 'Global Manufacturing Corp',
+      fullLegalName: 'Global Manufacturing Corp Ltd.',
+      opportunityOwner: 'david.kim@firm.com',
+      createdBy: 'david.kim@firm.com',
+      createdOn: new Date('2024-12-05'),
+      receiveDate: new Date('2024-12-08'),
+      expectedICDate: new Date('2025-02-20'),
+      dealStatus: 'IC Review',
+      assetClass: 'Private Equity',
+      geography: [
+        { region: 'Europe', percentage: 60 },
+        { region: 'North America', percentage: 40 }
+      ],
+      sector: 'Technology',
+      subSector: 'Industrial Automation',
+      opportunityDescription: `<h2>Company Overview</h2>
 <p>Global Manufacturing Corp is a leading industrial automation and robotics company serving clients across EMEA markets.</p>`,
-    assetManager: 'Apax Partners',
-    vintageYear: 2024,
-    investmentType: 'Private Equity',
-    investmentSize: 275000000,
-    targetIRR: {
-      min: 20,
-      max: 25
+      assetManager: 'Apax Partners',
+      vintageYear: 2024,
+      investmentType: 'Private Equity',
+      investmentSize: 275000000,
+      targetIRR: { min: 20, max: 25 },
+      targetHoldingPeriod: { min: 4, max: 6 },
+      fitScore: 82,
+      riskProfile: 'Medium',
+      investmentThesis: 'Market-leading industrial automation platform with strong growth prospects.',
+      swotAnalysis: '',
+      tags: ['1', '3'],
+      investmentTargets: ['IT-2025-001'],
+      priority: 'High',
+      source: 'Web Scraping'
     },
-    targetHoldingPeriod: {
-      min: 4,
-      max: 6
-    },
-    fitScore: 82,
-    riskProfile: 'Medium',
-    investmentThesis: 'Market-leading industrial automation platform with strong growth prospects.',
-    swotAnalysis: '',
-    tags: ['1', '3'],
-    investmentTargets: ['IT-2025-001'],
-    priority: 'High',
-    source: 'Web Scraping'
-  }, {
-    id: 'OP-2025-005',
-    opportunityName: 'FinTech Innovations Ltd',
-    fullLegalName: 'FinTech Innovations Ltd.',
-    opportunityOwner: 'emma.rodriguez@firm.com',
-    createdBy: 'emma.rodriguez@firm.com',
-    createdOn: new Date('2024-12-01'),
-    receiveDate: new Date('2024-12-03'),
-    expectedICDate: new Date('2025-04-10'),
-    dealStatus: 'Due Diligence',
-    assetClass: 'Venture Capital',
-    geography: [{
-      region: 'North America',
-      percentage: 70
-    }, {
-      region: 'Europe',
-      percentage: 30
-    }],
-    sector: 'FinTech',
-    subSector: 'Payments',
-    opportunityDescription: `<h2>Company Overview</h2>
+    {
+      id: 'OP-2025-005',
+      opportunityName: 'FinTech Innovations Ltd',
+      fullLegalName: 'FinTech Innovations Ltd.',
+      opportunityOwner: 'emma.rodriguez@firm.com',
+      createdBy: 'emma.rodriguez@firm.com',
+      createdOn: new Date('2024-12-01'),
+      receiveDate: new Date('2024-12-03'),
+      expectedICDate: new Date('2025-04-10'),
+      dealStatus: 'Due Diligence',
+      assetClass: 'Venture Capital',
+      geography: [
+        { region: 'North America', percentage: 70 },
+        { region: 'Europe', percentage: 30 }
+      ],
+      sector: 'FinTech',
+      subSector: 'Payments',
+      opportunityDescription: `<h2>Company Overview</h2>
 <p>FinTech Innovations Ltd is a financial technology company specializing in embedded finance solutions for emerging markets.</p>`,
-    assetManager: 'Andreessen Horowitz',
-    vintageYear: 2024,
-    investmentType: 'Growth Equity',
-    investmentSize: 45000000,
-    targetIRR: {
-      min: 25,
-      max: 35
-    },
-    targetHoldingPeriod: {
-      min: 3,
-      max: 5
-    },
-    fitScore: 96,
-    riskProfile: 'Medium',
-    investmentThesis: 'High-growth fintech company with innovative embedded finance platform.',
-    swotAnalysis: '',
-    tags: ['6', '10'],
-    investmentTargets: ['IT-2025-004'],
-    priority: 'High',
-    source: 'AI Sourced'
-  }];
+      assetManager: 'Andreessen Horowitz',
+      vintageYear: 2024,
+      investmentType: 'Growth Equity',
+      investmentSize: 45000000,
+      targetIRR: { min: 25, max: 35 },
+      targetHoldingPeriod: { min: 3, max: 5 },
+      fitScore: 96,
+      riskProfile: 'Medium',
+      investmentThesis: 'High-growth fintech company with innovative embedded finance platform.',
+      swotAnalysis: '',
+      tags: ['6', '10'],
+      investmentTargets: ['IT-2025-004'],
+      priority: 'High',
+      source: 'AI Sourced'
+    }
+  ];
 
   // Find the opportunity by ID or show not found
   const opportunityData = MOCK_OPPORTUNITIES.find(opp => opp.id === id);
+  
   if (!opportunityData) {
-    return <div className="flex items-center justify-center min-h-[400px]">
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-slate-900 mb-2">Opportunity Not Found</h1>
           <p className="text-muted-foreground mb-4">The opportunity with ID "{id}" could not be found.</p>
@@ -889,46 +925,58 @@ export const OpportunityDetails = () => {
             Back to Opportunities
           </Button>
         </div>
-      </div>;
+      </div>
+    );
   }
+
   const form = useForm({
     resolver: zodResolver(opportunitySchema),
-    defaultValues: opportunityData
+    defaultValues: opportunityData,
   });
+
   const toggleSectionExpansion = (section: string) => {
     setExpandedSection(prev => prev === section ? null : section);
   };
+
   const getFitScoreColor = (score: number) => {
     if (score >= 90) return 'text-green-600';
     if (score >= 80) return 'text-yellow-600';
     if (score >= 70) return 'text-orange-600';
     return 'text-red-600';
   };
+
   const handleSave = async (data: any) => {
     console.log('Saving opportunity:', data);
     setMode('view');
     // Here you would typically call an API to update the opportunity
   };
+
   const handleEditOpportunity = async (data: OpportunityFormData) => {
     console.log('Updating opportunity:', data);
     setShowEditDialog(false);
     // Here you would typically call an API to update the opportunity
   };
+
+
   const handleAIPopulate = async () => {
     if (!aiPrompt.trim()) return;
+    
     try {
       console.log('Generating AI content for:', aiField, 'with prompt:', aiPrompt);
+      
       const aiContent = await AIService.populateField({
         fieldName: aiField,
         opportunityData: form.getValues(),
         existingContent: aiPrompt
       });
+
       if (aiField === 'comment') {
         setNewComment(aiContent);
       } else {
         // Update the form field with AI generated content
         form.setValue(aiField as any, aiContent);
       }
+      
       setShowAIDialog(false);
       setAIPrompt('');
     } catch (error) {
@@ -940,28 +988,25 @@ export const OpportunityDetails = () => {
   // Get fields based on visibility level
   const getVisibleFields = () => {
     return OPPORTUNITY_FIELDS.filter(field => {
-      const levelOrder = {
-        'L0': 0,
-        'L1': 1,
-        'L2': 2
-      };
+      const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
       return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel];
     });
   };
+
   const formatCurrency = (amount: number | undefined) => {
     if (!amount) return 'N/A';
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
-      maximumFractionDigits: 0
+      maximumFractionDigits: 0,
     }).format(amount);
   };
-  const formatGeography = (geography: Array<{
-    region: string;
-    percentage: number;
-  }>) => {
-    return geography.map(g => `${g.region} (${g.percentage}%)`).join(', ');
+
+  const formatGeography = (geography: Array<{ region: string; percentage: number }>) => {
+    return geography
+      .map(g => `${g.region} (${g.percentage}%)`)
+      .join(', ');
   };
 
   // Strategic fit assessment functions
@@ -974,43 +1019,34 @@ export const OpportunityDetails = () => {
     };
     return assessments[targetId] || assessments['default'];
   };
+
   const getQualitativeRating = (targetId: string): string => {
     const ratings: Record<string, string> = {
       'IT-2025-001': 'Excellent',
-      'IT-2025-004': 'Very Good',
+      'IT-2025-004': 'Very Good', 
       'IT-2025-005': 'Excellent',
       'default': 'TBD'
     };
     return ratings[targetId] || ratings['default'];
   };
+
   const getQualitativeRatingColor = (targetId: string): string => {
     const rating = getQualitativeRating(targetId);
     switch (rating) {
-      case 'Excellent':
-        return 'text-green-700 bg-green-50';
-      case 'Very Good':
-        return 'text-blue-700 bg-blue-50';
-      case 'Good':
-        return 'text-yellow-700 bg-yellow-50';
-      case 'Poor':
-        return 'text-red-700 bg-red-50';
-      default:
-        return 'text-gray-700 bg-gray-50';
+      case 'Excellent': return 'text-green-700 bg-green-50';
+      case 'Very Good': return 'text-blue-700 bg-blue-50';
+      case 'Good': return 'text-yellow-700 bg-yellow-50';
+      case 'Poor': return 'text-red-700 bg-red-50';
+      default: return 'text-gray-700 bg-gray-50';
     }
   };
+
   const updateStrategicFitAssessment = (targetId: string) => {
     setSelectedInvestmentTarget(targetId);
     // In a real implementation, this could trigger API calls to update the assessment
   };
-  const MetricCard = ({
-    title,
-    value,
-    subtitle,
-    trend,
-    icon: Icon,
-    tooltip,
-    visibilityLevel
-  }: {
+
+  const MetricCard = ({ title, value, subtitle, trend, icon: Icon, tooltip, visibilityLevel }: {
     title: string;
     value: string | number;
     subtitle?: string;
@@ -1020,50 +1056,57 @@ export const OpportunityDetails = () => {
     visibilityLevel: 'L0' | 'L1' | 'L2';
   }) => {
     // Check if card should be visible based on current visibility level
-    const levelOrder = {
-      'L0': 0,
-      'L1': 1,
-      'L2': 2
-    };
+    const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
     const shouldShow = levelOrder[visibilityLevel] <= levelOrder[visibilityLevel];
+    
     if (!shouldShow) return null;
-    return <Card className="p-4 hover:shadow-md transition-shadow">
+    
+    
+    return (
+      <Card className="p-4 hover:shadow-md transition-shadow">
         <div className="flex items-start justify-between">
           <div className="flex items-center space-x-3">
-            <div className={`p-2 rounded-lg ${trend === 'up' ? 'bg-green-100 text-green-600' : trend === 'down' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'}`}>
+            <div className={`p-2 rounded-lg ${
+              trend === 'up' ? 'bg-green-100 text-green-600' :
+              trend === 'down' ? 'bg-red-100 text-red-600' :
+              'bg-blue-100 text-blue-600'
+            }`}>
               <Icon className="h-4 w-4" />
             </div>
             <div>
               <div className="flex items-center space-x-1">
                 <span className="text-sm font-medium text-muted-foreground">{title}</span>
-                {tooltip && <Tooltip>
+                {tooltip && (
+                  <Tooltip>
                     <TooltipTrigger>
                       <Info className="h-3 w-3 text-muted-foreground" />
                     </TooltipTrigger>
                     <TooltipContent>
                       <p className="max-w-xs">{tooltip}</p>
                     </TooltipContent>
-                  </Tooltip>}
+                  </Tooltip>
+                )}
               </div>
               <div className="text-xl font-bold">{value}</div>
               {subtitle && <div className="text-xs text-muted-foreground">{subtitle}</div>}
             </div>
           </div>
-          <Badge variant="outline" className={`text-xs ${visibilityLevel === 'L0' ? 'bg-green-50 text-green-700 border-green-200' : visibilityLevel === 'L1' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-purple-50 text-purple-700 border-purple-200'}`}>
+          <Badge 
+            variant="outline" 
+            className={`text-xs ${
+              visibilityLevel === 'L0' ? 'bg-green-50 text-green-700 border-green-200' :
+              visibilityLevel === 'L1' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+              'bg-purple-50 text-purple-700 border-purple-200'
+            }`}
+          >
             {visibilityLevel}
           </Badge>
         </div>
-      </Card>;
+      </Card>
+    );
   };
-  const SectionHeader = ({
-    title,
-    subtitle,
-    isExpanded,
-    onToggle,
-    count,
-    hasVisibleFields,
-    icon: Icon
-  }: {
+
+  const SectionHeader = ({ title, subtitle, isExpanded, onToggle, count, hasVisibleFields, icon: Icon }: {
     title: string;
     subtitle?: string;
     isExpanded: boolean;
@@ -1073,10 +1116,15 @@ export const OpportunityDetails = () => {
     icon?: React.ComponentType<any>;
   }) => {
     if (!hasVisibleFields) return null;
-    return <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted/70 transition-colors relative z-0" onClick={e => {
-      e.stopPropagation();
-      onToggle();
-    }}>
+    
+    return (
+      <div 
+        className="flex items-center justify-between p-4 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted/70 transition-colors relative z-0"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggle();
+        }}
+      >
         <div>
           <div className="flex items-center space-x-3">
             {Icon && <Icon className="h-5 w-5 text-muted-foreground" />}
@@ -1086,7 +1134,8 @@ export const OpportunityDetails = () => {
           {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
         </div>
         {isExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
-      </div>;
+      </div>
+    );
   };
 
   // Helper function to get icons for sections
@@ -1129,12 +1178,18 @@ export const OpportunityDetails = () => {
         return Info;
     }
   };
-  return <TooltipProvider>
+
+  return (
+    <TooltipProvider>
       <div className="space-y-6">
         {/* Header */}
         <div className="flex items-start justify-between">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <Button variant="ghost" onClick={() => navigate('/opportunities')} className="p-2">
+            <Button
+              variant="ghost"
+              onClick={() => navigate('/opportunities')}
+              className="p-2"
+            >
               <ArrowLeft className="h-4 w-4" />
             </Button>
             <div>
@@ -1153,10 +1208,26 @@ export const OpportunityDetails = () => {
             {/* Information and Activity Tabs */}
             <div className="flex-1 max-w-md">
               <div className="flex bg-gray-100 p-1 rounded-lg border">
-                <button className={cn("flex-1 px-6 py-3 text-base font-semibold rounded-md transition-all", activeTab === "information" ? "bg-white text-black shadow-md border" : "text-black hover:bg-gray-50")} onClick={() => setActiveTab("information")}>
+                <button 
+                  className={cn(
+                    "flex-1 px-6 py-3 text-base font-semibold rounded-md transition-all",
+                    activeTab === "information" 
+                      ? "bg-white text-black shadow-md border" 
+                      : "text-black hover:bg-gray-50"
+                  )}
+                  onClick={() => setActiveTab("information")}
+                >
                   Information
                 </button>
-                <button className={cn("flex-1 px-6 py-3 text-base font-semibold rounded-md transition-all", activeTab === "activity" ? "bg-white text-black shadow-md border" : "text-black hover:bg-gray-50")} onClick={() => setActiveTab("activity")}>
+                <button 
+                  className={cn(
+                    "flex-1 px-6 py-3 text-base font-semibold rounded-md transition-all",
+                    activeTab === "activity" 
+                      ? "bg-white text-black shadow-md border" 
+                      : "text-black hover:bg-gray-50"
+                  )}
+                  onClick={() => setActiveTab("activity")}
+                >
                   Activity
                 </button>
               </div>
@@ -1176,13 +1247,15 @@ export const OpportunityDetails = () => {
                   <FileText className="h-4 w-4 mr-2" />
                   Generate Investment Memo
                 </DropdownMenuItem>
-                {generatedMemos.length > 0 && <DropdownMenuItem onClick={() => {
-                // View latest memo
-                toast.success("Opening latest memo...");
-              }}>
+                {generatedMemos.length > 0 && (
+                  <DropdownMenuItem onClick={() => {
+                    // View latest memo
+                    toast.success("Opening latest memo...");
+                  }}>
                     <Eye className="h-4 w-4 mr-2" />
                     View Latest Memo
-                  </DropdownMenuItem>}
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => setShowSniffTest(true)}>
                   <BarChart3 className="h-4 w-4 mr-2" />
@@ -1212,7 +1285,8 @@ export const OpportunityDetails = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {mode !== 'view' && <>
+            {mode !== 'view' && (
+              <>
                 <Button onClick={() => handleSave(form.getValues())}>
                   <Save className="h-4 w-4 mr-2" />
                   Save
@@ -1221,12 +1295,14 @@ export const OpportunityDetails = () => {
                   <X className="h-4 w-4 mr-2" />
                   Cancel
                 </Button>
-              </>}
+              </>
+            )}
           </div>
         </div>
 
         {/* Tab Content */}
-        {activeTab === "information" && <div className="space-y-6 mt-6">
+        {activeTab === "information" && (
+          <div className="space-y-6 mt-6">
             {/* Visibility Level Filter */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center space-x-2">
@@ -1251,20 +1327,56 @@ export const OpportunityDetails = () => {
             <div className="space-y-4">
           <h2 className="text-xl font-semibold">Key Investment Metrics</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <MetricCard title="Investment Size" value={formatCurrency(opportunityData.investmentSize)} subtitle="Available allocation" icon={Banknote} trend="neutral" tooltip="Total available allocation amount for this opportunity" visibilityLevel="L0" />
-            <MetricCard title="Target Return" value={opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : 'TBD'} subtitle="IRR projection" icon={TrendingUp} trend="up" tooltip="Expected internal rate of return based on fund projections" visibilityLevel="L0" />
-            <MetricCard title="Investment Type" value={opportunityData.investmentType || 'TBD'} subtitle="Deal structure" icon={Shield} trend="neutral" tooltip="Type of investment structure (Co-investment, Fund, Direct)" visibilityLevel="L0" />
-            <MetricCard title="Investment Period" value={opportunityData.investingPeriod ? `${opportunityData.investingPeriod} years` : 'TBD'} subtitle="Investment period" icon={Clock} trend="neutral" tooltip="Active investment period for deploying capital" visibilityLevel="L0" />
+            <MetricCard
+              title="Investment Size"
+              value={formatCurrency(opportunityData.investmentSize)}
+              subtitle="Available allocation"
+              icon={Banknote}
+              trend="neutral"
+              tooltip="Total available allocation amount for this opportunity"
+              visibilityLevel="L0"
+            />
+            <MetricCard
+              title="Target Return"
+              value={opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : 'TBD'}
+              subtitle="IRR projection"
+              icon={TrendingUp}
+              trend="up"
+              tooltip="Expected internal rate of return based on fund projections"
+              visibilityLevel="L0"
+            />
+            <MetricCard
+              title="Investment Type"
+              value={opportunityData.investmentType || 'TBD'}
+              subtitle="Deal structure"
+              icon={Shield}
+              trend="neutral"
+              tooltip="Type of investment structure (Co-investment, Fund, Direct)"
+              visibilityLevel="L0"
+            />
+            <MetricCard
+              title="Investment Period"
+              value={opportunityData.investingPeriod ? `${opportunityData.investingPeriod} years` : 'TBD'}
+              subtitle="Investment period"
+              icon={Clock}
+              trend="neutral"
+              tooltip="Active investment period for deploying capital"
+              visibilityLevel="L0"
+            />
           </div>
         </div>
 
         {/* Strategic Fit Section - L1 Level */}
-        {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && <div className="space-y-4">
+        {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+          <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <div className="flex items-center space-x-2">
                   <h2 className="text-xl font-semibold">Strategic Fit Assessment</h2>
-                  <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                  <Badge 
+                    variant="outline" 
+                    className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                  >
                     L1
                   </Badge>
                 </div>
@@ -1279,7 +1391,10 @@ export const OpportunityDetails = () => {
                   <CardTitle className="text-lg">Investment Target <span className="text-red-500">*</span></CardTitle>
                 </CardHeader>
               <CardContent>
-                <Select value={selectedInvestmentTarget || "IT-2025-004"} onValueChange={setSelectedInvestmentTarget}>
+                <Select 
+                  value={selectedInvestmentTarget || "IT-2025-004"} 
+                  onValueChange={setSelectedInvestmentTarget}
+                >
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select investment target" />
                   </SelectTrigger>
@@ -1308,21 +1423,38 @@ export const OpportunityDetails = () => {
                 {/* Qualitative Rating */}
                 <div className="flex items-center justify-between">
                   <Label className="font-medium">Qualitative Rating:</Label>
-                  <Badge variant="secondary" className={cn("text-sm font-medium", getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Excellent" && "bg-green-100 text-green-800", getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Very Good" && "bg-blue-100 text-blue-800", getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Good" && "bg-amber-100 text-amber-800")}>
+                  <Badge 
+                    variant="secondary" 
+                    className={cn(
+                      "text-sm font-medium",
+                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Excellent" && "bg-green-100 text-green-800",
+                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Very Good" && "bg-blue-100 text-blue-800",
+                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Good" && "bg-amber-100 text-amber-800"
+                    )}
+                  >
                     {getQualitativeRating(selectedInvestmentTarget || "IT-2025-004")}
                   </Badge>
                 </div>
               </CardContent>
             </Card>
           </div>
-        </div>}
+        </div>
+        )}
 
         {/* Content Sections */}
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSave)} className="space-y-6">
             {/* Overview Section */}
             <div className="space-y-4">
-              <SectionHeader title="Opportunity Overview" subtitle="Core investment details and thesis" isExpanded={expandedSection === 'overview'} onToggle={() => toggleSectionExpansion('overview')} count={6} hasVisibleFields={true} icon={Briefcase} />
+              <SectionHeader
+                title="Opportunity Overview"
+                subtitle="Core investment details and thesis"
+                isExpanded={expandedSection === 'overview'}
+                onToggle={() => toggleSectionExpansion('overview')}
+                count={6}
+                hasVisibleFields={true}
+                icon={Briefcase}
+              />
               
               <Collapsible open={expandedSection === 'overview'}>
                 <CollapsibleContent className="space-y-4">
@@ -1337,7 +1469,10 @@ export const OpportunityDetails = () => {
                             <span className="font-medium">{opportunityData.assetManager}</span>
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
                           L0
                         </Badge>
                       </div>
@@ -1349,7 +1484,10 @@ export const OpportunityDetails = () => {
                           <Label className="text-sm font-medium text-muted-foreground">Geography</Label>
                           <div className="font-medium mt-1">{formatGeography(opportunityData.geography)}</div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
                           L0
                         </Badge>
                       </div>
@@ -1361,7 +1499,10 @@ export const OpportunityDetails = () => {
                           <Label className="text-sm font-medium text-muted-foreground">Sector Focus</Label>
                           <div className="font-medium mt-1">{opportunityData.sector}</div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
                           L0
                         </Badge>
                       </div>
@@ -1373,14 +1514,18 @@ export const OpportunityDetails = () => {
                           <Label className="text-sm font-medium text-muted-foreground">Investment Type</Label>
                           <div className="font-medium mt-1">{opportunityData.investmentType}</div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
                           L0
                         </Badge>
                       </div>
                     </Card>
                     
                     {/* L1+ fields */}
-                    {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && <>
+                    {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                      <>
                         <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
                           <div className="flex items-start justify-between">
                             <div className="flex-1">
@@ -1389,7 +1534,10 @@ export const OpportunityDetails = () => {
                                 {opportunityData.closingDate ? format(opportunityData.closingDate, "dd/MM/yyyy") : 'TBD'}
                               </div>
                             </div>
-                            <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
                               L1
                             </Badge>
                           </div>
@@ -1400,24 +1548,34 @@ export const OpportunityDetails = () => {
                             <div className="flex-1">
                               <Label className="text-sm font-medium text-muted-foreground">Min/Max Commitment</Label>
                               <div className="font-medium mt-1">
-                                {opportunityData.minMaxCommitment ? `${formatCurrency(opportunityData.minMaxCommitment.min)} - ${formatCurrency(opportunityData.minMaxCommitment.max)}` : 'TBD'}
+                                {opportunityData.minMaxCommitment ? 
+                                  `${formatCurrency(opportunityData.minMaxCommitment.min)} - ${formatCurrency(opportunityData.minMaxCommitment.max)}` : 
+                                  'TBD'}
                               </div>
                             </div>
-                            <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
                               L1
                             </Badge>
                           </div>
                         </Card>
-                      </>}
+                      </>
+                    )}
                   </div>
                   
                   <Card className="p-4">
                     <div className="flex items-center justify-between mb-3">
                       <Label className="text-sm font-medium text-muted-foreground">Investment Thesis</Label>
-                      <Button onClick={() => {
-                        setAIField('investmentThesis');
-                        setShowAIDialog(true);
-                      }} variant="outline" size="sm">
+                      <Button
+                        onClick={() => {
+                          setAIField('investmentThesis');
+                          setShowAIDialog(true);
+                        }}
+                        variant="outline"
+                        size="sm"
+                      >
                         <Wand2 className="h-4 w-4 mr-2" />
                         AI Enhance
                       </Button>
@@ -1429,18 +1587,27 @@ export const OpportunityDetails = () => {
 
                   {/* Additional configurable fields for overview section based on visibility level */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {getFieldsBySection(OPPORTUNITY_SECTIONS.GENERAL).filter(field => {
-                      const levelOrder = {
-                        'L0': 0,
-                        'L1': 1,
-                        'L2': 2
-                      };
-                      // Exclude fields that are already displayed in the hardcoded layout above
-                      const excludedFields = ['opportunityName', 'dealStatus', 'assetClass', 'geography', 'sector', 'investmentType', 'closingDate', 'minMaxCommitment', 'assetManager', 'investmentThesis', 'source', 'investmentTargets'];
-                      return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && !excludedFields.includes(field.name);
-                    }).map(field => <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
-                          <FieldRenderer field={field} form={form as any} mode={mode} />
-                        </Card>)}
+                    {getFieldsBySection(OPPORTUNITY_SECTIONS.GENERAL)
+                      .filter(field => {
+                        const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                        // Exclude fields that are already displayed in the hardcoded layout above
+                        const excludedFields = [
+                          'opportunityName', 'dealStatus', 'assetClass', 'geography', 
+                          'sector', 'investmentType', 'closingDate', 'minMaxCommitment',
+                          'assetManager', 'investmentThesis', 'source', 'investmentTargets'
+                        ];
+                        return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && 
+                               !excludedFields.includes(field.name);
+                      })
+                      .map((field) => (
+                        <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
+                          <FieldRenderer 
+                            field={field} 
+                            form={form as any} 
+                            mode={mode}
+                          />
+                        </Card>
+                      ))}
                   </div>
                 </CollapsibleContent>
               </Collapsible>
@@ -1449,7 +1616,15 @@ export const OpportunityDetails = () => {
 
             {/* Financial Terms Section */}
             <div className="space-y-4">
-              <SectionHeader title="Financial Terms" subtitle="Fee structure and return projections" isExpanded={expandedSection === 'financials'} onToggle={() => toggleSectionExpansion('financials')} count={8} hasVisibleFields={true} icon={PieChart} />
+              <SectionHeader
+                title="Financial Terms"
+                subtitle="Fee structure and return projections"
+                isExpanded={expandedSection === 'financials'}
+                onToggle={() => toggleSectionExpansion('financials')}
+                count={8}
+                hasVisibleFields={true}
+                icon={PieChart}
+              />
               
               <Collapsible open={expandedSection === 'financials'}>
                 <CollapsibleContent className="space-y-4">
@@ -1462,7 +1637,10 @@ export const OpportunityDetails = () => {
                           <div className="text-lg font-bold text-green-600 mt-1">{opportunityData.managementFee ? `${opportunityData.managementFee}%` : 'TBD'}</div>
                           <div className="text-xs text-muted-foreground">Annual fee</div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
                           L0
                         </Badge>
                       </div>
@@ -1475,14 +1653,18 @@ export const OpportunityDetails = () => {
                           <div className="text-lg font-bold text-blue-600 mt-1">{opportunityData.carriedInterest ? `${opportunityData.carriedInterest}%` : 'TBD'}</div>
                           <div className="text-xs text-muted-foreground">Above {opportunityData.hurdleRate || 8}% hurdle</div>
                         </div>
-                        <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        <Badge 
+                          variant="outline" 
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
+                        >
                           L0
                         </Badge>
                       </div>
                     </Card>
                     
                     {/* L1+ fields */}
-                    {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && <>
+                    {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                      <>
                         <Card className="p-4">
                           <div className="flex items-start justify-between">
                             <div className="flex-1">
@@ -1490,7 +1672,10 @@ export const OpportunityDetails = () => {
                               <div className="text-lg font-bold mt-1">{opportunityData.hurdleRate ? `${opportunityData.hurdleRate}%` : 'TBD'}</div>
                               <div className="text-xs text-muted-foreground">Preferred return</div>
                             </div>
-                            <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
                               L1
                             </Badge>
                           </div>
@@ -1505,7 +1690,10 @@ export const OpportunityDetails = () => {
                               </div>
                               <div className="text-xs text-muted-foreground">Net to investors</div>
                             </div>
-                            <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
                               L1
                             </Badge>
                           </div>
@@ -1520,29 +1708,39 @@ export const OpportunityDetails = () => {
                               </div>
                               <div className="text-xs text-muted-foreground">MOIC projection</div>
                             </div>
-                            <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
                               L1
                             </Badge>
                           </div>
                         </Card>
-                      </>}
+                      </>
+                    )}
                     
                     {/* L2 fields */}
-                    {visibilityLevel === 'L2' && <Card className="p-4">
+                    {visibilityLevel === 'L2' && (
+                      <Card className="p-4">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
                             <Label className="text-sm font-medium text-muted-foreground">Fund Term</Label>
                             <div className="text-lg font-bold mt-1">{opportunityData.fundTerm ? `${opportunityData.fundTerm} years` : 'TBD'}</div>
                             <div className="text-xs text-muted-foreground">+2 extensions</div>
                           </div>
-                          <Badge variant="outline" className="text-xs bg-purple-50 text-purple-700 border-purple-200">
+                          <Badge 
+                            variant="outline" 
+                            className="text-xs bg-purple-50 text-purple-700 border-purple-200"
+                          >
                             L2
                           </Badge>
                         </div>
-                      </Card>}
+                      </Card>
+                     )}
                      
                      {/* L1+ additional fields */}
-                     {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && <>
+                     {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                       <>
                          <Card className="p-4">
                            <div className="flex items-start justify-between">
                              <div className="flex-1">
@@ -1550,7 +1748,10 @@ export const OpportunityDetails = () => {
                                <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.revenue)}</div>
                                <div className="text-xs text-muted-foreground">Annual revenue</div>
                              </div>
-                             <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                             <Badge 
+                               variant="outline" 
+                               className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                             >
                                L1
                              </Badge>
                            </div>
@@ -1563,28 +1764,40 @@ export const OpportunityDetails = () => {
                                <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.ebitda)}</div>
                                <div className="text-xs text-muted-foreground">Annual EBITDA</div>
                              </div>
-                             <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700 border-blue-200">
+                             <Badge 
+                               variant="outline" 
+                               className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                             >
                                L1
                              </Badge>
                            </div>
                          </Card>
-                       </>}
+                       </>
+                     )}
                   </div>
 
                   {/* Additional configurable fields for financial section based on visibility level */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {getFieldsBySection(OPPORTUNITY_SECTIONS.FINANCIALS).filter(field => {
-                      const levelOrder = {
-                        'L0': 0,
-                        'L1': 1,
-                        'L2': 2
-                      };
-                      // Exclude fields that are already displayed in the hardcoded layout above
-                      const excludedFields = ['managementFee', 'carriedInterest', 'hurdleRate', 'fundTerm', 'targetIRR', 'targetMOICRange', 'revenue', 'ebitda'];
-                      return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && !excludedFields.includes(field.name);
-                    }).map(field => <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
-                          <FieldRenderer field={field} form={form as any} mode={mode} />
-                        </Card>)}
+                    {getFieldsBySection(OPPORTUNITY_SECTIONS.FINANCIALS)
+                      .filter(field => {
+                        const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                        // Exclude fields that are already displayed in the hardcoded layout above
+                        const excludedFields = [
+                          'managementFee', 'carriedInterest', 'hurdleRate', 'fundTerm',
+                          'targetIRR', 'targetMOICRange', 'revenue', 'ebitda'
+                        ];
+                        return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && 
+                               !excludedFields.includes(field.name);
+                      })
+                      .map((field) => (
+                        <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
+                          <FieldRenderer 
+                            field={field} 
+                            form={form as any} 
+                            mode={mode}
+                          />
+                        </Card>
+                      ))}
                   </div>
                 </CollapsibleContent>
               </Collapsible>
@@ -1592,7 +1805,15 @@ export const OpportunityDetails = () => {
 
             {/* Risk Assessment Section */}
             <div className="space-y-4">
-              <SectionHeader title="Risk Assessment" subtitle="Key risks and mitigation strategies" isExpanded={expandedSection === 'risks'} onToggle={() => toggleSectionExpansion('risks')} count={4} hasVisibleFields={true} icon={AlertTriangle} />
+              <SectionHeader
+                title="Risk Assessment"
+                subtitle="Key risks and mitigation strategies"
+                isExpanded={expandedSection === 'risks'}
+                onToggle={() => toggleSectionExpansion('risks')}
+                count={4}
+                hasVisibleFields={true}
+                icon={AlertTriangle}
+              />
               
               <Collapsible open={expandedSection === 'risks'}>
                 <CollapsibleContent className="space-y-4">
@@ -1647,110 +1868,137 @@ export const OpportunityDetails = () => {
 
 
             {/* Additional Sections based on visibility level */}
-            {Object.values(OPPORTUNITY_SECTIONS).filter(section => !['General Information', 'Investment Terms', 'Financials'].includes(section)).map(sectionName => {
-              const sectionFields = getFieldsBySection(sectionName).filter(field => {
-                const levelOrder = {
-                  'L0': 0,
-                  'L1': 1,
-                  'L2': 2
-                };
+            {Object.values(OPPORTUNITY_SECTIONS)
+              .filter(section => !['General Information', 'Investment Terms', 'Financials'].includes(section))
+              .map((sectionName) => {
+                const sectionFields = getFieldsBySection(sectionName).filter(field => {
+                  const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                  
+                  // Define fields that are already displayed in hardcoded sections
+                  const alreadyDisplayedFields = [
+                    // Header fields
+                    'opportunityName', 'dealStatus', 'assetClass', 'source',
+                    // Key metrics fields  
+                    'investmentSize', 'targetIRR', 'riskProfile', 'fundTerm',
+                    // Overview section fields
+                    'assetManager', 'geography', 'sector', 'investmentType', 'closingDate', 
+                    'minMaxCommitment', 'investmentThesis',
+                    // Financial section fields
+                    'managementFee', 'carriedInterest', 'hurdleRate', 'targetMOICRange', 'revenue', 'ebitda'
+                  ];
+                  
+                  return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] &&
+                         !alreadyDisplayedFields.includes(field.name);
+                });
+                
+                if (sectionFields.length === 0) return null;
 
-                // Define fields that are already displayed in hardcoded sections
-                const alreadyDisplayedFields = [
-                // Header fields
-                'opportunityName', 'dealStatus', 'assetClass', 'source',
-                // Key metrics fields  
-                'investmentSize', 'targetIRR', 'riskProfile', 'fundTerm',
-                // Overview section fields
-                'assetManager', 'geography', 'sector', 'investmentType', 'closingDate', 'minMaxCommitment', 'investmentThesis',
-                // Financial section fields
-                'managementFee', 'carriedInterest', 'hurdleRate', 'targetMOICRange', 'revenue', 'ebitda'];
-                return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && !alreadyDisplayedFields.includes(field.name);
-              });
-              if (sectionFields.length === 0) return null;
-              return <div key={sectionName} className="space-y-4">
-                     <SectionHeader title={sectionName} subtitle={`Additional ${sectionName.toLowerCase()} information`} isExpanded={expandedSection === sectionName} onToggle={() => toggleSectionExpansion(sectionName)} count={sectionFields.length} hasVisibleFields={sectionFields.length > 0} icon={getSectionIcon(sectionName)} />
+                return (
+                  <div key={sectionName} className="space-y-4">
+                     <SectionHeader
+                       title={sectionName}
+                       subtitle={`Additional ${sectionName.toLowerCase()} information`}
+                       isExpanded={expandedSection === sectionName}
+                       onToggle={() => toggleSectionExpansion(sectionName)}
+                       count={sectionFields.length}
+                       hasVisibleFields={sectionFields.length > 0}
+                       icon={getSectionIcon(sectionName)}
+                     />
                     
                     <Collapsible open={expandedSection === sectionName}>
                        <CollapsibleContent className="space-y-4">
                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                           {sectionFields.map(field => <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
-                               <FieldRenderer field={field} form={form as any} mode={mode} />
-                             </Card>)}
+                           {sectionFields.map((field) => (
+                             <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
+                               <FieldRenderer 
+                                 field={field} 
+                                 form={form as any} 
+                                 mode={mode}
+                               />
+                             </Card>
+                           ))}
                          </div>
                        </CollapsibleContent>
                     </Collapsible>
-                  </div>;
-            })}
+                  </div>
+                );
+              })}
           </form>
         </Form>
 
             {/* Commenting System - Distinct Jira-like Feature */}
             <div className="mt-8">
-              <CommentingSystem opportunityId={opportunityData.id || 'new'} mode={mode} />
+              <CommentingSystem 
+                opportunityId={opportunityData.id || 'new'} 
+                mode={mode}
+              />
             </div>
-          </div>}
+          </div>
+        )}
 
         {/* Tab Content for Activity */}
-        {activeTab === "activity" && <div className="space-y-4 mt-6">
+        {activeTab === "activity" && (
+          <div className="space-y-4 mt-6">
 
             {/* Activity Content with Sidebar */}
             <div className="flex gap-4">
               {/* Left Sidebar */}
-              <div className={cn("transition-all duration-300 bg-white border rounded-lg", activitySidebarCollapsed ? "w-12" : "w-64")}>
+              <div className={cn(
+                "transition-all duration-300 bg-white border rounded-lg",
+                activitySidebarCollapsed ? "w-12" : "w-64"
+              )}>
                 <div className="p-4">
                   {/* Collapse Toggle */}
                   <div className="flex items-center justify-between mb-4">
-                    {!activitySidebarCollapsed && <h3 className="font-semibold text-sm">Activity Sections</h3>}
-                    <Button variant="ghost" size="sm" onClick={() => setActivitySidebarCollapsed(!activitySidebarCollapsed)} className="h-8 w-8 p-0">
+                    {!activitySidebarCollapsed && (
+                      <h3 className="font-semibold text-sm">Activity Sections</h3>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setActivitySidebarCollapsed(!activitySidebarCollapsed)}
+                      className="h-8 w-8 p-0"
+                    >
                       {activitySidebarCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
                     </Button>
                   </div>
 
                   {/* Navigation Items */}
                   <div className="space-y-1">
-                    {[{
-                  id: 'dashboard',
-                  label: 'Dashboard',
-                  icon: BarChart3
-                }, {
-                  id: 'deliverables',
-                  label: 'Deliverables',
-                  icon: FileText
-                }, {
-                  id: 'todo',
-                  label: 'To-Do',
-                  icon: CheckSquare
-                }, {
-                  id: 'communication',
-                  label: 'Communication',
-                  icon: MessageCircle
-                }, {
-                  id: 'meetings',
-                  label: 'Meetings',
-                  icon: Calendar
-                }, {
-                  id: 'notes',
-                  label: 'Notes',
-                  icon: StickyNote
-                }, {
-                  id: 'team',
-                  label: 'Team',
-                  icon: Users
-                }].map(item => {
-                  const Icon = item.icon;
-                  return <button key={item.id} onClick={() => setActiveActivityTab(item.id)} className={cn("w-full flex items-center gap-3 px-3 py-2 text-sm rounded-md transition-colors", activeActivityTab === item.id ? "bg-gray-100 text-black font-medium" : "text-gray-600 hover:bg-gray-50 hover:text-black")}>
+                    {[
+                      { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
+                      { id: 'deliverables', label: 'Deliverables', icon: FileText },
+                      { id: 'todo', label: 'To-Do', icon: CheckSquare },
+                      { id: 'communication', label: 'Communication', icon: MessageCircle },
+                      { id: 'meetings', label: 'Meetings', icon: Calendar },
+                      { id: 'notes', label: 'Notes', icon: StickyNote },
+                      { id: 'team', label: 'Team', icon: Users }
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => setActiveActivityTab(item.id)}
+                          className={cn(
+                            "w-full flex items-center gap-3 px-3 py-2 text-sm rounded-md transition-colors",
+                            activeActivityTab === item.id 
+                              ? "bg-gray-100 text-black font-medium" 
+                              : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                          )}
+                        >
                           <Icon className="h-4 w-4 flex-shrink-0" />
                           {!activitySidebarCollapsed && <span>{item.label}</span>}
-                        </button>;
-                })}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
 
               {/* Main Content Area */}
               <div className="flex-1">
-                {activeActivityTab === 'dashboard' && <div className="space-y-8">
+                {activeActivityTab === 'dashboard' && (
+                  <div className="space-y-8">
                     {/* Analysis Progress - Clean Hero Section */}
                     <Card className="border-border">
                       <CardContent className="p-6">
@@ -1771,17 +2019,19 @@ export const OpportunityDetails = () => {
                         {/* Minimal Progress Steps */}
                         <div className="flex items-center justify-between mb-4">
                           <div className="flex items-center space-x-1 group cursor-pointer">
-                            <CheckCircle className="h-4 w-4" />
+                            <CheckCircle className="h-4 w-4 text-emerald-500" />
                             <span className="text-sm">Pre-Screening</span>
                             <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">100%</span>
                           </div>
                           <div className="flex items-center space-x-1 group cursor-pointer">
-                            <CheckCircle className="h-4 w-4" />
+                            <CheckCircle className="h-4 w-4 text-emerald-500" />
                             <span className="text-sm">Sniff Test</span>
                             <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">100%</span>
                           </div>
                           <div className="flex items-center space-x-1 group cursor-pointer">
-                            <div className="w-4 h-4 bg-foreground rounded-full"></div>
+                            <div className="w-4 h-4 border-2 border-blue-500 rounded-full bg-blue-500 flex items-center justify-center">
+                              <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                            </div>
                             <span className="text-sm font-medium">Due Diligence</span>
                             <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">60%</span>
                           </div>
@@ -1794,9 +2044,7 @@ export const OpportunityDetails = () => {
                         
                         {/* Progress Bar */}
                         <div className="w-full bg-muted rounded-full h-1 mb-4">
-                          <div className="bg-foreground h-1 rounded-full transition-all duration-500" style={{
-                      width: '60%'
-                    }}></div>
+                          <div className="bg-foreground h-1 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
                         </div>
                         
                         {/* Recent Activity and Next Steps - Side by Side with Arrow */}
@@ -1807,9 +2055,9 @@ export const OpportunityDetails = () => {
                               <span className="text-sm font-medium">Recent Activity</span>
                             </div>
                              <p className="text-sm text-muted-foreground leading-relaxed">
-                               • Management call completed by Sarah Chen<br />
-                               • Financial review updated by Mike Johnson<br />
-                               • IC memo in progress by Alex Thompson
+                               • Nordic Digital Health DD call completed by Sarah Chen<br/>
+                               • Financial review of Q3 metrics updated by Mike Johnson<br/>
+                               • IC memo for Nordic Digital Health in progress by Alex Thompson
                              </p>
                           </div>
                           
@@ -1821,9 +2069,9 @@ export const OpportunityDetails = () => {
                               </div>
                             </div>
                              <div className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                               • Complete management reference<br />
-                               • Finalize IC memo<br />
-                               • Schedule committee review
+                               • Complete Nordic Digital Health management references<br/>
+                               • Finalize IC memo for Nordic Digital Health<br/>
+                               • Schedule Nordic Digital Health committee review
                              </div>
                           </div>
                         </div>
@@ -1843,24 +2091,15 @@ export const OpportunityDetails = () => {
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
                               <span>Management Reference</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('todo');
-                        }}>View</Button>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('todo'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
                               <span>Financial Review</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('todo');
-                        }}>View</Button>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('todo'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
                               <span>IC Prep</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('todo');
-                        }}>View</Button>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('todo'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
@@ -1879,111 +2118,78 @@ export const OpportunityDetails = () => {
                               <div className="flex items-center space-x-1">
                                  <span>Financial Model</span>
                                  <div className="w-8 bg-muted rounded-full h-1">
-                                   <div className="bg-foreground h-1 rounded-full" style={{
-                              width: '75%'
-                            }}></div>
+                                   <div className="bg-foreground h-1 rounded-full" style={{ width: '75%' }}></div>
                                  </div>
                                </div>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('deliverables');
-                        }}>View</Button>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>
                             </div>
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
                                  <span>IC Presentation</span>
                                  <div className="w-8 bg-muted rounded-full h-1">
-                                   <div className="bg-foreground h-1 rounded-full" style={{
-                              width: '45%'
-                            }}></div>
+                                   <div className="bg-foreground h-1 rounded-full" style={{ width: '45%' }}></div>
                                  </div>
                                </div>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('deliverables');
-                        }}>View</Button>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>
                             </div>
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
                                  <span>DD Report</span>
                                  <div className="w-8 bg-muted rounded-full h-1">
-                                   <div className="bg-foreground h-1 rounded-full" style={{
-                              width: '100%'
-                            }}></div>
+                                   <div className="bg-foreground h-1 rounded-full" style={{ width: '100%' }}></div>
                                  </div>
                                </div>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('deliverables');
-                        }}>View</Button>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
 
                       {/* Communications */}
-                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('communication')}>
+                      <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('communication')}>
                         <CardContent className="p-4">
                           <div className="flex flex-col items-center text-center mb-3">
-                            <MessageCircle className="h-6 w-6 mb-2" />
+                            <MessageCircle className="h-6 w-6 mb-2 text-blue-600" />
                             <span className="font-medium">Communications</span>
-                            <span className="text-xs text-muted-foreground">3 recent</span>
+                            <span className="text-xs text-muted-foreground">3 recent for Nordic Digital Health</span>
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                               <span>CEO Follow-up</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('communication');
-                        }}>View</Button>
+                               <span>CEO Follow-up - Anna Lindberg</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Legal Update</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('communication');
-                        }}>View</Button>
+                               <span>Legal Update - IP Portfolio</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Reference Setup</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('communication');
-                        }}>View</Button>
+                               <span>Reference Setup - CTO Erik Hansen</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
                       </Card>
 
                       {/* Meetings */}
-                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('meetings')}>
+                      <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('meetings')}>
                         <CardContent className="p-4">
                           <div className="flex flex-col items-center text-center mb-3">
-                            <Calendar className="h-6 w-6 mb-2" />
+                            <Calendar className="h-6 w-6 mb-2 text-green-600" />
                             <span className="font-medium">Meetings</span>
-                            <span className="text-xs text-muted-foreground">3 scheduled</span>
+                            <span className="text-xs text-muted-foreground">3 scheduled for Nordic Digital Health</span>
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                              <span>Management Presentation</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('meetings');
-                        }}>View</Button>
+                              <span>Management Presentation - Anna & Erik</span>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Legal Review</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('meetings');
-                        }}>View</Button>
+                               <span>Legal Review - IP & Contracts</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>IC Pre-Meeting</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('meetings');
-                        }}>View</Button>
+                               <span>IC Pre-Meeting - Nordic Digital Health</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
@@ -1991,59 +2197,49 @@ export const OpportunityDetails = () => {
                     </div>
 
                     {/* Notes Section */}
-                    <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('notes')}>
+                    <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('notes')}>
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex flex-col items-center text-center">
-                            <StickyNote className="h-6 w-6 mb-2" />
+                            <StickyNote className="h-6 w-6 mb-2 text-yellow-600" />
                             <span className="font-medium">Recent Notes</span>
-                            <span className="text-xs text-muted-foreground">3 entries</span>
+                            <span className="text-xs text-muted-foreground">3 entries for Nordic Digital Health</span>
                           </div>
-                          <Button size="sm" variant="ghost" className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                      e.stopPropagation();
-                      setActiveActivityTab('notes');
-                    }}>View All</Button>
+                          <Button size="sm" variant="ghost" className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View All</Button>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 opacity-60 group-hover:opacity-100 transition-opacity">
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                               <span className="font-medium">Market Analysis</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('notes');
-                        }}>View</Button>
+                               <span className="font-medium">Nordic Market Analysis</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">3h ago</div>
-                            <p className="text-xs text-muted-foreground">Strong competitive position in Nordic digital health...</p>
+                            <p className="text-xs text-muted-foreground">Strong competitive position in Nordic digital health with 65% market share...</p>
                           </div>
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                               <span className="font-medium">Financial Review</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('notes');
-                        }}>View</Button>
+                               <span className="font-medium">Financial Review Q3</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">Yesterday</div>
-                            <p className="text-xs text-muted-foreground">EBITDA margins improving due to operational efficiency...</p>
+                            <p className="text-xs text-muted-foreground">€45M ARR with 35% growth, EBITDA margins improving to 25%...</p>
                           </div>
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                               <span className="font-medium">Team Assessment</span>
-                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => {
-                          e.stopPropagation();
-                          setActiveActivityTab('notes');
-                        }}>View</Button>
+                               <span className="font-medium">Leadership Assessment</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">2 days ago</div>
-                            <p className="text-xs text-muted-foreground">Exceptional leadership team with proven track record...</p>
+                            <p className="text-xs text-muted-foreground">Anna Lindberg and Erik Hansen demonstrate exceptional leadership capabilities...</p>
                           </div>
                         </div>
                       </CardContent>
                     </Card>
-                  </div>}
+                  </div>
+                )}
 
-                {activeActivityTab === 'deliverables' && <Card>
+                {activeActivityTab === 'deliverables' && (
+                  <Card>
                     <CardHeader className="pb-4">
                       <div className="flex items-center justify-between">
                         <CardTitle className="text-lg">Deliverables</CardTitle>
@@ -2077,32 +2273,64 @@ export const OpportunityDetails = () => {
                               </div>
                             </CardHeader>
                             <CardContent className="space-y-4">
+                              <div className="flex items-center justify-between text-sm">
+                                <span className="text-muted-foreground">Status</span>
+                                <span className="font-medium">Approved</span>
+                              </div>
                               
-                              <Progress value={100} className="h-2" />
-                              
-                              <div className="space-y-2">
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Summary completed</span>
+                              {/* Generated, Reviewed, Approved Progress */}
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Generated</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Key merits identified</span>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Reviewed</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Recommendation: Proceed</span>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Approved</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
                               </div>
                               
+                              {/* Progress Bar */}
+                              <Progress value={100} className="h-2" />
+                              
                               <div className="flex space-x-2 pt-2">
-                                <Button size="sm" variant="outline" className="flex-1" onClick={() => setSniffTestWizardOpen(true)}>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1"
+                                  onClick={() => setSniffTestWizardOpen(true)}
+                                >
                                   <Edit className="h-4 w-4 mr-2" />
                                   Edit
                                 </Button>
-                                <Button size="sm" variant="outline" className="flex-1">
-                                  <Users className="h-4 w-4 mr-2" />
-                                  Review
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1"
+                                  onClick={() => {
+                                    setSelectedDeliverable({
+                                      id: 'sniff-test-001',
+                                      title: 'Sniff Test Report - Nordic Digital Health Solutions',
+                                      type: 'sniff-test'
+                                    });
+                                    setDeliverablesViewerOpen(true);
+                                  }}
+                                >
+                                  <Eye className="h-4 w-4 mr-2" />
+                                  View
                                 </Button>
                               </div>
                             </CardContent>
@@ -2121,37 +2349,79 @@ export const OpportunityDetails = () => {
                                     <p className="text-sm text-muted-foreground">Comprehensive investment committee document</p>
                                   </div>
                                 </div>
-                                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
-                                  Available to Generate
+                                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+                                  Ready for Review
                                 </Badge>
                               </div>
                             </CardHeader>
                             <CardContent className="space-y-4">
                               <div className="flex items-center justify-between text-sm">
-                                <span className="text-muted-foreground">Progress</span>
-                                <span className="font-medium">0%</span>
+                                <span className="text-muted-foreground">Status</span>
+                                <span className="font-medium">Ready for Review</span>
                               </div>
-                              <Progress value={0} className="h-2" />
                               
-                              <div className="space-y-2">
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <CheckCircle className="h-4 w-4 text-emerald-500" />
-                                  <span>Sniff test approved</span>
+                              {/* Generated, Reviewed, Approved, Submit to IC Progress */}
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <CheckCircle className="h-4 w-4 text-emerald-500" />
+                                    <span className="text-sm font-medium">Generated</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Completed</span>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                  <Clock className="h-4 w-4 text-amber-500" />
-                                  <span>Ready for generation</span>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-4 h-4 border-2 border-blue-500 rounded-full bg-blue-500 flex items-center justify-center">
+                                      <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                                    </div>
+                                    <span className="text-sm font-medium">Reviewed</span>
+                                  </div>
+                                  <span className="text-xs text-blue-600">In Progress</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-4 h-4 border-2 border-muted rounded-full"></div>
+                                    <span className="text-sm text-muted-foreground">Approved</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Pending</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-4 h-4 border-2 border-muted rounded-full"></div>
+                                    <span className="text-sm text-muted-foreground">Submit to IC</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Pending</span>
                                 </div>
                               </div>
+                              
+                              {/* Progress Bar */}
+                              <Progress value={25} className="h-2" />
                               
                               <div className="flex space-x-2 pt-2">
-                                <Button size="sm" className="flex-1" onClick={() => setMemoWizardOpen(true)}>
-                                  <Wand2 className="h-4 w-4 mr-2" />
-                                  Generate Memo
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1"
+                                  onClick={() => setInvestmentMemoWizardOpen(true)}
+                                >
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit
                                 </Button>
-                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1"
+                                  onClick={() => {
+                                    setSelectedDeliverable({
+                                      id: 'investment-memo-001',
+                                      title: 'IC Investment Memo - Nordic Digital Health Solutions',
+                                      type: 'investment-memo'
+                                    });
+                                    setDeliverablesViewerOpen(true);
+                                  }}
+                                >
                                   <Eye className="h-4 w-4 mr-2" />
-                                  Review
+                                  View
                                 </Button>
                               </div>
                             </CardContent>
@@ -2263,9 +2533,22 @@ export const OpportunityDetails = () => {
                                   <Wand2 className="h-4 w-4 mr-2" />
                                   Generate
                                 </Button>
-                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                <Button 
+                                  size="sm" 
+                                  variant="outline" 
+                                  className="flex-1" 
+                                  disabled
+                                  onClick={() => {
+                                    setSelectedDeliverable({
+                                      id: 'investor-memo-001',
+                                      title: 'Investor Memo - Nordic Digital Health Solutions',
+                                      type: 'investor-memo'
+                                    });
+                                    setDeliverablesViewerOpen(true);
+                                  }}
+                                >
                                   <Eye className="h-4 w-4 mr-2" />
-                                  Review
+                                  View
                                 </Button>
                               </div>
                             </CardContent>
@@ -2304,7 +2587,10 @@ export const OpportunityDetails = () => {
                               </div>
                               
                               <div className="flex space-x-2 pt-2">
-                                
+                                <Button size="sm" variant="outline" className="flex-1" disabled>
+                                  <Wand2 className="h-4 w-4 mr-2" />
+                                  Generate
+                                </Button>
                                 <Button size="sm" variant="outline" className="flex-1" disabled>
                                   <Eye className="h-4 w-4 mr-2" />
                                   Review
@@ -2315,17 +2601,23 @@ export const OpportunityDetails = () => {
                         </div>
                       </div>
                     </CardContent>
-                  </Card>}
+                  </Card>
+                )}
 
-                {activeActivityTab === 'todo' && <div className="h-[600px]">
+                {activeActivityTab === 'todo' && (
+                  <div className="h-[600px]">
                     <TasksAndRequests />
-                  </div>}
+                  </div>
+                )}
 
-                {activeActivityTab === 'communication' && <div className="h-[600px]">
+                {activeActivityTab === 'communication' && (
+                  <div className="h-[600px]">
                     <CommunicationCenter />
-                  </div>}
+                  </div>
+                )}
 
-                {activeActivityTab === 'meetings' && <Card>
+                {activeActivityTab === 'meetings' && (
+                  <Card>
                     <CardHeader>
                       <CardTitle className="text-lg">Meetings</CardTitle>
                     </CardHeader>
@@ -2353,10 +2645,10 @@ export const OpportunityDetails = () => {
                         <div className="border rounded-lg p-4 hover:shadow-md transition-shadow">
                           <div className="flex items-start justify-between mb-2">
                             <div className="flex items-center space-x-2">
-                              
+                              <Calendar className="h-4 w-4 text-green-600" />
                               <span className="font-medium text-sm">Legal Review Meeting</span>
                             </div>
-                            
+                            <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">Scheduled</Badge>
                           </div>
                           <div className="text-xs text-muted-foreground mb-2">Thursday 10:00 AM - 11:30 AM</div>
                           <div className="text-xs text-muted-foreground">Contract terms finalization and risk assessment</div>
@@ -2389,9 +2681,11 @@ export const OpportunityDetails = () => {
                         </div>
                       </div>
                     </CardContent>
-                  </Card>}
+                  </Card>
+                )}
 
-                {activeActivityTab === 'notes' && <Card>
+                {activeActivityTab === 'notes' && (
+                  <Card>
                     <CardHeader>
                       <CardTitle className="text-lg">Notes</CardTitle>
                     </CardHeader>
@@ -2401,9 +2695,11 @@ export const OpportunityDetails = () => {
                         <p>No notes added yet</p>
                       </div>
                     </CardContent>
-                  </Card>}
+                  </Card>
+                )}
 
-                {activeActivityTab === 'team' && <Card>
+                {activeActivityTab === 'team' && (
+                  <Card>
                     <CardHeader>
                       <CardTitle className="text-lg">Team</CardTitle>
                     </CardHeader>
@@ -2413,10 +2709,12 @@ export const OpportunityDetails = () => {
                         <p>No team members assigned</p>
                       </div>
                     </CardContent>
-                  </Card>}
+                  </Card>
+                )}
               </div>
             </div>
-          </div>}
+          </div>
+        )}
 
         {/* AI Populate Dialog */}
         <Dialog open={showAIDialog} onOpenChange={setShowAIDialog}>
@@ -2435,7 +2733,13 @@ export const OpportunityDetails = () => {
               <div className="space-y-3">
                 <Label className="text-sm font-medium">Suggested Prompts</Label>
                 <div className="grid grid-cols-1 gap-2">
-                  {getAISuggestedPrompts(aiField).map((prompt, index) => <Button key={index} variant="outline" className="text-left justify-start h-auto p-3" onClick={() => setAIPrompt(prompt)}>
+                  {getAISuggestedPrompts(aiField).map((prompt, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      className="text-left justify-start h-auto p-3"
+                      onClick={() => setAIPrompt(prompt)}
+                    >
                       <div>
                         <div className="font-medium">{prompt.split(':')[0]}:</div>
                         <div className="text-sm text-muted-foreground">
@@ -2444,7 +2748,15 @@ export const OpportunityDetails = () => {
 
         {/* IC Meeting Outcomes */}
         <div className="space-y-4">
-          <SectionHeader title="IC Meeting Outcomes" subtitle="Investment Committee decisions and discussions for this opportunity" isExpanded={expandedSection === 'ic_outcomes'} onToggle={() => toggleSectionExpansion('ic_outcomes')} count={2} hasVisibleFields={true} icon={Crown} />
+          <SectionHeader
+            title="IC Meeting Outcomes"
+            subtitle="Investment Committee decisions and discussions for this opportunity"
+            isExpanded={expandedSection === 'ic_outcomes'}
+            onToggle={() => toggleSectionExpansion('ic_outcomes')}
+            count={2}
+            hasVisibleFields={true}
+            icon={Crown}
+          />
           
           <Collapsible open={expandedSection === 'ic_outcomes'}>
             <CollapsibleContent className="space-y-4">
@@ -2571,13 +2883,19 @@ export const OpportunityDetails = () => {
           </Collapsible>
         </div>
       </div>
-                    </Button>)}
+                    </Button>
+                  ))}
                 </div>
               </div>
 
               <div>
                 <Label className="text-sm font-medium">Custom Prompt</Label>
-                <Textarea placeholder="Enter your custom prompt for AI generation..." value={aiPrompt} onChange={e => setAIPrompt(e.target.value)} className="mt-2" />
+                <Textarea
+                  placeholder="Enter your custom prompt for AI generation..."
+                  value={aiPrompt}
+                  onChange={(e) => setAIPrompt(e.target.value)}
+                  className="mt-2"
+                />
               </div>
 
               <div className="flex justify-end space-x-2">
@@ -2598,7 +2916,12 @@ export const OpportunityDetails = () => {
           <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
             </DialogHeader>
-            <OpportunityForm mode="edit" initialData={opportunityData as any} onSubmit={handleEditOpportunity} onCancel={() => setShowEditDialog(false)} />
+            <OpportunityForm
+              mode="edit"
+              initialData={opportunityData as any}
+              onSubmit={handleEditOpportunity}
+              onCancel={() => setShowEditDialog(false)}
+            />
           </DialogContent>
         </Dialog>
 
@@ -2609,7 +2932,12 @@ export const OpportunityDetails = () => {
               <DialogTitle>Investment Memo Wizard</DialogTitle>
             </DialogHeader>
             <div className="h-[80vh] overflow-y-auto">
-              <MemoWizard opportunityId={opportunityData.id} opportunityName={opportunityData.opportunityName} onClose={() => setShowMemoWizard(false)} onMemoGenerated={handleMemoGenerated} />
+              <MemoWizard
+                opportunityId={opportunityData.id}
+                opportunityName={opportunityData.opportunityName}
+                onClose={() => setShowMemoWizard(false)}
+                onMemoGenerated={handleMemoGenerated}
+              />
             </div>
           </DialogContent>
         </Dialog>
@@ -2622,7 +2950,14 @@ export const OpportunityDetails = () => {
         </Dialog>
 
         {/* Sniff Test Wizard Dialog */}
-        {activeDialog === 'sniffTestWizard' && <SniffTestWizard isOpen={true} onClose={() => setActiveDialog(null)} opportunityId={opportunityData.id} opportunityName={opportunityData.opportunityName} />}
+        {activeDialog === 'sniffTestWizard' && (
+          <SniffTestWizard
+            isOpen={true}
+            onClose={() => setActiveDialog(null)}
+            opportunityId={opportunityData.id}
+            opportunityName={opportunityData.opportunityName}
+          />
+        )}
 
         {/* Sniff Test Report Dialog */}
         <Dialog open={showSniffTest} onOpenChange={setShowSniffTest}>
@@ -2642,7 +2977,13 @@ export const OpportunityDetails = () => {
                 <Label htmlFor="deliverable-upload" className="text-sm font-medium">
                   Select File
                 </Label>
-                <Input id="deliverable-upload" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" onChange={handleFileUpload} className="mt-2" />
+                <Input
+                  id="deliverable-upload"
+                  type="file"
+                  accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                  onChange={handleFileUpload}
+                  className="mt-2"
+                />
                 <p className="text-xs text-muted-foreground mt-1">
                   Supported formats: PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX
                 </p>
@@ -2652,9 +2993,9 @@ export const OpportunityDetails = () => {
                   Cancel
                 </Button>
                 <Button onClick={() => {
-                const fileInput = document.getElementById('deliverable-upload') as HTMLInputElement;
-                fileInput?.click();
-              }}>
+                  const fileInput = document.getElementById('deliverable-upload') as HTMLInputElement;
+                  fileInput?.click();
+                }}>
                   Upload
                 </Button>
               </div>
@@ -2723,16 +3064,37 @@ export const OpportunityDetails = () => {
         </Dialog>
 
         {/* DDQ Dialog */}
-        <DDQManagement opportunityId={id || ''} opportunityName={opportunityData.opportunityName} open={showDDQ} onOpenChange={setShowDDQ} />
+        <DDQManagement 
+          opportunityId={id || ''}
+          opportunityName={opportunityData.opportunityName}
+          open={showDDQ} 
+          onOpenChange={setShowDDQ} 
+        />
         </div>
 
       {/* Wizards */}
-      <SniffTestWizard isOpen={sniffTestWizardOpen} onClose={() => setSniffTestWizardOpen(false)} opportunityId={opportunityData.id} opportunityName={opportunityData.opportunityName} />
+      <SniffTestWizard
+        isOpen={sniffTestWizardOpen}
+        onClose={() => setSniffTestWizardOpen(false)}
+        opportunityId={opportunityData.id}
+        opportunityName={opportunityData.opportunityName}
+      />
 
-      <Dialog open={memoWizardOpen} onOpenChange={setMemoWizardOpen}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-auto">
-          <MemoWizard opportunityId={opportunityData.id} opportunityName={opportunityData.opportunityName} onClose={() => setMemoWizardOpen(false)} />
-        </DialogContent>
-      </Dialog>
-    </TooltipProvider>;
+      <InvestmentMemoWizard
+        isOpen={investmentMemoWizardOpen}
+        onClose={() => setInvestmentMemoWizardOpen(false)}
+        opportunityId={opportunityData.id}
+        opportunityName={opportunityData.opportunityName}
+      />
+
+      <DeliverablesViewer
+        isOpen={deliverablesViewerOpen}
+        onClose={() => {
+          setDeliverablesViewerOpen(false);
+          setSelectedDeliverable(null);
+        }}
+        deliverable={selectedDeliverable}
+      />
+    </TooltipProvider>
+  );
 };

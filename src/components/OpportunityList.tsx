@@ -222,8 +222,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
   };
 
   const handleNextAction = (opportunity: any) => {
-    // Navigate to the Tasks & Client Requests page with the opportunity ID as a parameter
-    navigate(`/to-do?opportunity=${opportunity.id}`);
+    // Navigate to the opportunity page and show the To-Do activity subsection
+    navigate(`/opportunities/${opportunity.id}#activity-todo`);
   };
 
   // Filter and sort opportunities

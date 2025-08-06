@@ -63,7 +63,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       value: '$85M',
       analyst: 'Sarah Chen',
       dateAdded: '2025-01-20',
-      source: 'AI Sourced'
+      source: 'AI Sourced',
+      priority: 'High'
     },
     {
       id: 'OP-2025-002',
@@ -78,7 +79,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       value: '$125M',
       analyst: 'Mike Johnson',
       dateAdded: '2025-01-19',
-      source: 'Email'
+      source: 'Email',
+      priority: 'Medium'
     },
     {
       id: 'OP-2025-003',
@@ -93,7 +95,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       value: '$195M',
       analyst: 'Lisa Wang',
       dateAdded: '2025-01-18',
-      source: 'Manual Entry'
+      source: 'Manual Entry',
+      priority: 'Low'
     },
     {
       id: 'OP-2025-004',
@@ -108,7 +111,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       value: '$275M',
       analyst: 'David Kim',
       dateAdded: '2025-01-17',
-      source: 'Web Scraping'
+      source: 'Web Scraping',
+      priority: 'High'
     },
     {
       id: 'OP-2025-005',
@@ -123,7 +127,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       value: '$45M',
       analyst: 'Emma Rodriguez',
       dateAdded: '2025-01-16',
-      source: 'AI Sourced'
+      source: 'AI Sourced',
+      priority: 'High'
     },
     {
       id: 'OP-2025-006',
@@ -138,7 +143,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       value: '$320M',
       analyst: 'David Kim',
       dateAdded: '2025-01-15',
-      source: 'Manual Entry'
+      source: 'Manual Entry',
+      priority: 'Medium'
     }
   ];
 
@@ -170,6 +176,15 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       case 'good': return 'bg-yellow-500';
       case 'poor': return 'bg-red-500';
       default: return 'bg-gray-400';
+    }
+  };
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'High': return 'bg-red-100 text-red-800';
+      case 'Medium': return 'bg-yellow-100 text-yellow-800';
+      case 'Low': return 'bg-green-100 text-green-800';
+      default: return 'bg-gray-100 text-gray-800';
     }
   };
 
@@ -279,6 +294,9 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
                       {opportunity.source}
                     </Badge>
 
+                    <Badge className={getPriorityColor(opportunity.priority)}>
+                      {opportunity.priority}
+                    </Badge>
                   </div>
                   
                   {editingOpportunity === opportunity.id ? (

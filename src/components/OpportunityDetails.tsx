@@ -638,7 +638,10 @@ const MOCK_OPPORTUNITY: Opportunity = {
       timestamp: new Date('2025-01-23T09:45:00'),
       section: 'legal'
     }
-  ]
+  ],
+  
+  // Priority field (L0)
+  priority: 'High'
 };
 
 export const OpportunityDetails = () => {

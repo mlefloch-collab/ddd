@@ -37,6 +37,17 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     tooltip: 'Select one or more investment targets this opportunity aligns with'
   },
   {
+    name: 'priority',
+    label: 'Priority',
+    type: 'select',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: OPPORTUNITY_SECTIONS.GENERAL,
+    options: ['High', 'Medium', 'Low'],
+    tooltip: 'Priority level for this opportunity'
+  },
+  {
     name: 'fullLegalName',
     label: 'Full Legal Name',
     type: 'text',

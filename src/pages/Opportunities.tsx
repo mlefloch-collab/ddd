@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { OpportunityForm } from '@/components/OpportunityForm';
 import { OpportunityFormData } from '@/types/opportunity';
-import { LayoutGrid, Kanban, Search, Plus, Target, Clock, CheckCircle, FileText, TrendingUp } from 'lucide-react';
+import { LayoutGrid, Kanban, Search, Plus, Target, Clock, CheckCircle, FileText, TrendingUp, X } from 'lucide-react';
 
 // Mock data for opportunities
 const mockOpportunities = [
@@ -36,6 +36,15 @@ export const Opportunities: React.FC = () => {
   const [investmentTargetFilter, setInvestmentTargetFilter] = useState('all');
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [preselectedInvestmentTarget, setPreselectedInvestmentTarget] = useState<string | null>(null);
+
+  // Clear all filters
+  const clearAllFilters = () => {
+    setSearchTerm('');
+    setStatusFilter('all');
+    setAssetClassFilter('all');
+    setOwnerFilter('all');
+    setInvestmentTargetFilter('all');
+  };
 
   // Handle navigation from Investment Targets with pre-selected filter
   useEffect(() => {
@@ -233,24 +242,36 @@ export const Opportunities: React.FC = () => {
               </Select>
             </div>
             
-            {/* View Toggle */}
-            <div className="flex bg-slate-100 rounded-lg p-0.5 w-fit">
+            {/* Clear Filters and View Toggle */}
+            <div className="flex items-center gap-2">
               <Button
-                variant={view === 'list' ? 'default' : 'ghost'}
+                variant="outline"
                 size="sm"
-                onClick={() => setView('list')}
-                className="h-8 w-8 p-0"
+                onClick={clearAllFilters}
+                className="h-8"
               >
-                <LayoutGrid className="h-4 w-4" />
+                <X className="h-4 w-4 mr-1" />
+                Clear Filters
               </Button>
-              <Button
-                variant={view === 'kanban' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setView('kanban')}
-                className="h-8 w-8 p-0"
-              >
-                <Kanban className="h-4 w-4" />
-              </Button>
+              
+              <div className="flex bg-slate-100 rounded-lg p-0.5 w-fit">
+                <Button
+                  variant={view === 'list' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setView('list')}
+                  className="h-8 w-8 p-0"
+                >
+                  <LayoutGrid className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant={view === 'kanban' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setView('kanban')}
+                  className="h-8 w-8 p-0"
+                >
+                  <Kanban className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
           </div>
         </CardContent>

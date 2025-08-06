@@ -9,6 +9,7 @@ export interface Opportunity {
   
   // Core Deal Info (L0)
   dealStatus: 'New' | 'Pre-Screening' | 'Sniff Test' | 'Due Diligence' | 'IC Review' | 'Approved' | 'Rejected';
+  priority?: 'High' | 'Medium' | 'Low';
   dealProgress?: number; // Auto-calculated
   assetClass: string;
   subAssetClass?: string;

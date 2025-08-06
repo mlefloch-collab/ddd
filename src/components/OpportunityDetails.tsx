@@ -2058,9 +2058,9 @@ export const OpportunityDetails = () => {
                             <span className="text-sm font-medium">Recent Activity</span>
                           </div>
                            <p className="text-sm text-muted-foreground leading-relaxed">
-                             • Management call completed<br/>
-                             • Financial review updated<br/>
-                             • IC memo in progress
+                             • Management call completed by Sarah Chen<br/>
+                             • Financial review updated by Mike Johnson<br/>
+                             • IC memo in progress by Alex Thompson
                            </p>
                         </div>
                         
@@ -2093,16 +2093,16 @@ export const OpportunityDetails = () => {
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                              <span>Management Reference</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setActiveActivityTab('todo')}>View</Button>
+                              <span>Management Reference - Sarah Chen</span>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('todo'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                              <span>Financial Review</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setActiveActivityTab('todo')}>View</Button>
+                              <span>Financial Review - Mike Johnson</span>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('todo'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                              <span>IC Prep</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setActiveActivityTab('todo')}>View</Button>
+                              <span>IC Prep - Alex Thompson</span>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('todo'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
@@ -2119,30 +2119,30 @@ export const OpportunityDetails = () => {
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
-                                <span>Financial Model</span>
-                                <div className="w-8 bg-muted rounded-full h-1">
-                                  <div className="bg-foreground h-1 rounded-full" style={{ width: '75%' }}></div>
-                                </div>
-                              </div>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                                 <span>Financial Model - Mike Johnson</span>
+                                 <div className="w-8 bg-muted rounded-full h-1">
+                                   <div className="bg-foreground h-1 rounded-full" style={{ width: '75%' }}></div>
+                                 </div>
+                               </div>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>
                             </div>
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
-                                <span>IC Presentation</span>
-                                <div className="w-8 bg-muted rounded-full h-1">
-                                  <div className="bg-foreground h-1 rounded-full" style={{ width: '45%' }}></div>
-                                </div>
-                              </div>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                                 <span>IC Presentation - Alex Thompson</span>
+                                 <div className="w-8 bg-muted rounded-full h-1">
+                                   <div className="bg-foreground h-1 rounded-full" style={{ width: '45%' }}></div>
+                                 </div>
+                               </div>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>
                             </div>
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
-                                <span>DD Report</span>
-                                <div className="w-8 bg-muted rounded-full h-1">
-                                  <div className="bg-foreground h-1 rounded-full" style={{ width: '100%' }}></div>
-                                </div>
-                              </div>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                                 <span>DD Report - Sarah Chen</span>
+                                 <div className="w-8 bg-muted rounded-full h-1">
+                                   <div className="bg-foreground h-1 rounded-full" style={{ width: '100%' }}></div>
+                                 </div>
+                               </div>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('deliverables'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
@@ -2158,16 +2158,16 @@ export const OpportunityDetails = () => {
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                              <span>CEO Follow-up</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span>CEO Follow-up - Sarah Chen</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                              <span>Legal Update</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span>Legal Update - Mike Johnson</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                              <span>Reference Setup</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span>Reference Setup - Alex Thompson</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
@@ -2183,16 +2183,16 @@ export const OpportunityDetails = () => {
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                              <span>Management Presentation</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                              <span>Management Presentation - Alex Thompson</span>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                              <span>Legal Review</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span>Legal Review - Mike Johnson</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                              <span>IC Pre-Meeting</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span>IC Pre-Meeting - Sarah Chen</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                           </div>
                         </CardContent>
@@ -2208,29 +2208,29 @@ export const OpportunityDetails = () => {
                             <span className="font-medium">Recent Notes</span>
                             <span className="text-xs text-muted-foreground">3 entries</span>
                           </div>
-                          <Button size="sm" variant="ghost" className="text-xs opacity-0 group-hover:opacity-100 transition-opacity">View All</Button>
+                          <Button size="sm" variant="ghost" className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View All</Button>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 opacity-60 group-hover:opacity-100 transition-opacity">
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                              <span className="font-medium">Market Analysis</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span className="font-medium">Market Analysis - Sarah Chen</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">3h ago</div>
                             <p className="text-xs text-muted-foreground">Strong competitive position in Nordic digital health...</p>
                           </div>
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                              <span className="font-medium">Financial Review</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span className="font-medium">Financial Review - Mike Johnson</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">Yesterday</div>
                             <p className="text-xs text-muted-foreground">EBITDA margins improving due to operational efficiency...</p>
                           </div>
                           <div className="text-sm">
                             <div className="flex justify-between items-start mb-1">
-                              <span className="font-medium">Team Assessment</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                               <span className="font-medium">Team Assessment - Alex Thompson</span>
+                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View</Button>
                             </div>
                             <div className="text-xs text-muted-foreground mb-1">2 days ago</div>
                             <p className="text-xs text-muted-foreground">Exceptional leadership team with proven track record...</p>

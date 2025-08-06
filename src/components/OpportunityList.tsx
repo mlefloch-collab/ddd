@@ -227,7 +227,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
       state: { 
         activeTab: 'Activity',
         activeSubsection: 'to-do',
-        scrollToTodo: true
+        scrollToTodo: true,
+        autoSelectTodo: true
       } 
     });
   };

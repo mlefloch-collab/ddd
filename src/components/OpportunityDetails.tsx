@@ -21,6 +21,7 @@ import { OpportunityScoring } from '@/components/OpportunityScoring';
 import { MemoWizard } from '@/components/MemoWizard';
 import { TasksAndRequests } from '@/components/TasksAndRequests';
 import { SniffTestReview } from '@/components/SniffTestReview';
+import { SniffTestWizard } from '@/components/SniffTestWizard';
 import { DDQManagement } from '@/components/DDQManagement';
 import { CommunicationCenter } from '@/components/CommunicationCenter';
 import { FieldRenderer } from '@/components/ui/field-renderer';
@@ -692,6 +693,7 @@ export const OpportunityDetails = () => {
     }
   ]);
   const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
+  const [activeDialog, setActiveDialog] = useState<string | null>(null);
 
   // Handler functions for deliverables
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -2760,6 +2762,16 @@ export const OpportunityDetails = () => {
             <TasksAndRequests />
           </DialogContent>
         </Dialog>
+
+        {/* Sniff Test Wizard Dialog */}
+        {activeDialog === 'sniffTestWizard' && (
+          <SniffTestWizard
+            isOpen={true}
+            onClose={() => setActiveDialog(null)}
+            opportunityId={opportunityData.id}
+            opportunityName={opportunityData.opportunityName}
+          />
+        )}
 
         {/* Sniff Test Report Dialog */}
         <Dialog open={showSniffTest} onOpenChange={setShowSniffTest}>

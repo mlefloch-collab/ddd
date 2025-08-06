@@ -1,0 +1,1688 @@
+import React, { useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Form } from '@/components/ui/form';
+import { OpportunityForm } from '@/components/OpportunityForm';
+import { OpportunityScoring } from '@/components/OpportunityScoring';
+import { MemoWizard } from '@/components/MemoWizard';
+import { TasksAndRequests } from '@/components/TasksAndRequests';
+import { SniffTestReview } from '@/components/SniffTestReview';
+import { DDQManagement } from '@/components/DDQManagement';
+import { FieldRenderer } from '@/components/ui/field-renderer';
+import { CommentingSystem } from '@/components/CommentingSystem';
+import { AIService } from '@/services/aiService';
+import { getAISuggestedPrompts } from '@/utils/aiPrompts';
+import { Opportunity, OpportunityFormData, VisibilityLevel } from '@/types/opportunity';
+import { OPPORTUNITY_FIELDS, getFieldsBySection, OPPORTUNITY_SECTIONS } from '@/config/opportunityFields';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { toast } from 'sonner';
+import { 
+  ArrowLeft,
+  Edit,
+  Archive,
+  ChevronDown,
+  ChevronUp,
+  Info,
+  Banknote,
+  Building2,
+  Clock,
+  Shield,
+  TrendingUp,
+  TrendingDown,
+  Target,
+  Users,
+  FileText,
+  Calendar,
+  DollarSign,
+  AlertTriangle,
+  Eye,
+  Settings,
+  Save,
+  X,
+  MessageSquare,
+  Plus,
+  Wand2,
+  Send,
+  BarChart3,
+  CheckCircle,
+  CheckSquare,
+  Sparkles
+} from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+
+// Form schema for editing
+const opportunitySchema = z.object({
+  opportunityName: z.string().min(1, 'Opportunity name is required'),
+  dealStatus: z.enum(['New', 'Pre-Screening', 'Sniff Test', 'Due Diligence', 'IC Review', 'Approved', 'Rejected']),
+  assetClass: z.string().min(1, 'Asset class is required'),
+  investmentSize: z.number().min(0, 'Investment size must be positive'),
+}).passthrough();
+
+// Mock data - replace with actual data fetching
+const MOCK_OPPORTUNITY: Opportunity = {
+  id: 'OP-2025-001',
+  opportunityName: 'Nordic Healthcare Platform',
+  fullLegalName: 'Nordic Healthcare Digital Solutions AB',
+  opportunityOwner: 'sarah.johnson@firm.com',
+  createdBy: 'john.doe@firm.com',
+  createdOn: new Date('2025-01-15'),
+  dealStatus: 'Due Diligence',
+  assetClass: 'Private Equity',
+  subAssetClass: 'Healthcare Technology',
+  geography: [
+    { region: 'Nordic Region', percentage: 60 },
+    { region: 'DACH', percentage: 40 }
+  ],
+  sector: 'Healthcare',
+  subSector: 'Digital Health',
+  opportunityDescription: `<h2>Platform Overview</h2>
+<p>Nordic Healthcare Platform represents a leading digital healthcare ecosystem serving over <strong>2M+ patients</strong> across Scandinavia with integrated telemedicine, electronic health records (EHR), and patient management solutions.</p>
+
+<h3>Market Position</h3>
+<ul>
+<li><strong>Market Leadership</strong> in Sweden and Norway with 35% market share</li>
+<li><strong>Expanding Presence</strong> in Denmark and Finland targeting 15% market penetration by 2026</li>
+<li><strong>Strategic Partnerships</strong> with 150+ healthcare providers and 25 hospital networks</li>
+</ul>
+
+<h3>Technology Stack</h3>
+<p>The platform leverages cutting-edge AI/ML capabilities for predictive analytics, automated diagnosis support, and personalized treatment recommendations, positioning it as a next-generation healthcare solution.</p>`,
+  investmentType: 'Primary',
+  investmentSize: 85000000,
+  targetIRR: { min: 15, max: 20 },
+  targetMOICRange: { min: 2.0, max: 2.5 },
+  targetYieldRange: { min: 6, max: 8 },
+  minMaxCommitment: { min: 10000000, max: 50000000 },
+  gpInvestmentPercent: 2.5,
+  carriedInterest: 20,
+  hurdleRate: 8,
+  fundTerm: 10,
+  assetManager: 'Nordic Capital Partners',
+  fundSize: 500000000,
+  vintageYear: 2025,
+  revenue: 45000000,
+  ebitda: 12000000,
+  growth: 35,
+  fitScore: 94,
+  riskProfile: 'Medium',
+  investmentThesis: "Nordic Healthcare Platform represents a compelling investment opportunity at the intersection of healthcare digitization and demographic tailwinds across the Nordic region. The company has established itself as the leading digital health platform with 35% market share in Sweden and Norway, serving over 2 million patients and 500+ healthcare providers. The investment thesis centers on three key pillars: 1) Market Leadership in a fragmented but rapidly consolidating healthcare IT market, 2) Technology Differentiation through proprietary AI-powered diagnostic tools with 94% accuracy rates, and 3) Demographic and Regulatory Tailwinds including aging populations driving healthcare demand and supportive regulatory frameworks promoting digital health adoption. The platform's network effects create a defensible moat, with integration complexity and switching costs providing customer retention advantages. Management has a proven track record with previous successful exits totaling over €500M in aggregate value creation. The investment offers an attractive risk-adjusted return profile in a defensive healthcare sector with secular growth drivers.",
+  swotAnalysis: `
+    <div class="space-y-6">
+      <h2 class="text-xl font-bold text-primary mb-4">SWOT Analysis</h2>
+      
+      <div class="grid grid-cols-2 gap-6">
+        <!-- Strengths -->
+        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+          <h3 class="font-semibold text-green-800 mb-3 flex items-center">
+            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-2">
+              <span class="text-white text-sm font-bold">S</span>
+            </div>
+            Strengths
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
+              <span>Market-leading AI diagnostic platform (94% accuracy)</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
+              <span>Strong regulatory compliance across Nordic region</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
+              <span>Proven management team with healthcare exits</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
+              <span>Network effects with 500+ healthcare providers</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Weaknesses -->
+        <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+          <h3 class="font-semibold text-red-800 mb-3 flex items-center">
+            <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center mr-2">
+              <span class="text-white text-sm font-bold">W</span>
+            </div>
+            Weaknesses
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
+              <span>Limited geographic presence outside Nordics</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
+              <span>High customer concentration (top 5 = 45% revenue)</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
+              <span>Technology infrastructure requires modernization</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
+              <span>Dependency on key technical personnel</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Opportunities -->
+        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+          <h3 class="font-semibold text-blue-800 mb-3 flex items-center">
+            <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center mr-2">
+              <span class="text-white text-sm font-bold">O</span>
+            </div>
+            Opportunities
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
+              <span>Market consolidation through strategic acquisitions</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
+              <span>EU expansion driven by digital health regulations</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
+              <span>AI/ML advancements in predictive healthcare</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
+              <span>Value-based care model adoption</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Threats -->
+        <div class="bg-amber-50 p-4 rounded-lg border border-amber-200">
+          <h3 class="font-semibold text-amber-800 mb-3 flex items-center">
+            <div class="w-6 h-6 bg-amber-500 rounded-full flex items-center justify-center mr-2">
+              <span class="text-white text-sm font-bold">T</span>
+            </div>
+            Threats
+          </h3>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
+              <span>Big Tech entry (Google Health, Amazon Healthcare)</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
+              <span>Regulatory changes affecting data privacy</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
+              <span>Economic downturn reducing healthcare IT spending</span>
+            </li>
+            <li class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
+              <span>Cybersecurity threats in healthcare sector</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Strategic Implications -->
+      <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-purple-500">
+        <h3 class="font-semibold text-slate-800 mb-3">Strategic Implications</h3>
+        <div class="grid grid-cols-3 gap-4 text-sm">
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-medium text-green-700 mb-1">Leverage S+O</div>
+            <div class="text-xs">Use AI leadership to drive EU expansion</div>
+          </div>
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-medium text-blue-700 mb-1">Improve W+O</div>
+            <div class="text-xs">Acquisitions to expand geography and reduce concentration</div>
+          </div>
+          <div class="bg-white p-3 rounded border border-slate-200">
+            <div class="font-medium text-amber-700 mb-1">Defend S+T</div>
+            <div class="text-xs">Strengthen cybersecurity and build competitive moats</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  receiveDate: new Date('2025-01-10'),
+  expectedICDate: new Date('2025-03-15'),
+  closingDate: new Date('2025-04-30'),
+  keyPersonnel: `
+    <div style="space-y: 6px;">
+      <h3 style="color: #1f2937; font-weight: 700; font-size: 1.125rem; margin-bottom: 16px;">Executive Leadership Team</h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+        
+        <div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); padding: 16px; border-radius: 8px; color: white;">
+          <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+              <span style="font-weight: 700;">AL</span>
+            </div>
+            <div>
+              <div style="font-weight: 600;">Dr. Anna Lindqvist</div>
+              <div style="font-size: 0.875rem; opacity: 0.9;">Chief Executive Officer</div>
+            </div>
+          </div>
+          <div style="font-size: 0.875rem; line-height: 1.4;">Former McKinsey Partner and ex-VP Digital Health at Philips Healthcare. 15 years healthcare technology experience.</div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 16px; border-radius: 8px; color: white;">
+          <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+              <span style="font-weight: 700;">EJ</span>
+            </div>
+            <div>
+              <div style="font-weight: 600;">Erik Johansson</div>
+              <div style="font-size: 0.875rem; opacity: 0.9;">Chief Technology Officer</div>
+            </div>
+          </div>
+          <div style="font-size: 0.875rem; line-height: 1.4;">Former Chief Architect at Spotify, led digital transformation at Karolinska Institute. MIT Computer Science PhD.</div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); padding: 16px; border-radius: 8px; color: white;">
+          <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+              <span style="font-weight: 700;">MS</span>
+            </div>
+            <div>
+              <div style="font-weight: 600;">Maria Svensson</div>
+              <div style="font-size: 0.875rem; opacity: 0.9;">Chief Financial Officer</div>
+            </div>
+          </div>
+          <div style="font-size: 0.875rem; line-height: 1.4;">Former CFO at King Digital Entertainment, 20+ years finance experience in high-growth tech companies.</div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 16px; border-radius: 8px; color: white;">
+          <div style="display: flex; align-items: center; margin-bottom: 8px;">
+            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+              <span style="font-weight: 700;">LN</span>
+            </div>
+            <div>
+              <div style="font-weight: 600;">Dr. Lars Nielsen</div>
+              <div style="font-size: 0.875rem; opacity: 0.9;">Chief Medical Officer</div>
+            </div>
+          </div>
+          <div style="font-size: 0.875rem; line-height: 1.4;">Practicing physician and digital health pioneer, advisor to EU Digital Health Initiative.</div>
+        </div>
+      </div>
+      
+      <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">
+        <h4 style="font-weight: 600; margin-bottom: 12px; color: #374151;">Team Statistics</h4>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+          <div style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 700; color: #3b82f6;">145</div>
+            <div style="font-size: 0.875rem; color: #6b7280;">Total Team Size</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 700; color: #10b981;">25+</div>
+            <div style="font-size: 0.875rem; color: #6b7280;">Years Avg Experience</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 1.5rem; font-weight: 700; color: #8b5cf6;">4</div>
+            <div style="font-size: 0.875rem; color: #6b7280;">Previous Exits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  teamSize: 145,
+  trackRecord: `
+    <div style="space-y: 6px;">
+      <h3 style="color: #1f2937; font-weight: 700; font-size: 1.125rem; margin-bottom: 16px;">Management Track Record</h3>
+      
+      <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); padding: 20px; border-radius: 12px; color: white; margin-bottom: 20px;">
+        <h4 style="font-weight: 600; margin-bottom: 16px; font-size: 1.1rem;">Portfolio Performance Overview</h4>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700;">3.2x</div>
+            <div style="font-size: 0.875rem; opacity: 0.9;">Average MOIC</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700;">28%</div>
+            <div style="font-size: 0.875rem; opacity: 0.9;">Average IRR</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 2rem; font-weight: 700;">€1.2B+</div>
+            <div style="font-size: 0.875rem; opacity: 0.9;">Total Value Created</div>
+          </div>
+        </div>
+      </div>
+      
+      <h4 style="font-weight: 600; margin-bottom: 12px; color: #374151;">Previous Successful Exits</h4>
+      
+      <div style="display: grid; gap: 12px;">
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 16px;">
+          <div style="display: flex; justify-between; align-items: start; margin-bottom: 8px;">
+            <div>
+              <div style="font-weight: 600; color: #166534;">MedTech Solutions (2019-2022)</div>
+              <div style="font-size: 0.875rem; color: #16a34a; margin-top: 4px;">Digital diagnostics platform → Siemens Healthineers</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 700; color: #059669;">3.2x MOIC</div>
+              <div style="font-size: 0.875rem; color: #16a34a;">28% IRR</div>
+            </div>
+          </div>
+          <div style="background: #22c55e; height: 4px; border-radius: 2px; width: 85%;"></div>
+        </div>
+        
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 16px;">
+          <div style="display: flex; justify-between; align-items: start; margin-bottom: 8px;">
+            <div>
+              <div style="font-weight: 600; color: #1e40af;">HealthCare Innovations (2017-2021)</div>
+              <div style="font-size: 0.875rem; color: #2563eb; margin-top: 4px;">Telemedicine platform → Teladoc</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 700; color: #2563eb;">2.8x MOIC</div>
+              <div style="font-size: 0.875rem; color: #3b82f6;">24% IRR</div>
+            </div>
+          </div>
+          <div style="background: #3b82f6; height: 4px; border-radius: 2px; width: 75%;"></div>
+        </div>
+        
+        <div style="background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 16px;">
+          <div style="display: flex; justify-between; align-items: start; margin-bottom: 8px;">
+            <div>
+              <div style="font-weight: 600; color: #92400e;">Nordic Pharma Tech (2015-2020)</div>
+              <div style="font-size: 0.875rem; color: #d97706; margin-top: 4px;">Drug discovery platform → Roche</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 700; color: #d97706;">4.1x MOIC</div>
+              <div style="font-size: 0.875rem; color: #f59e0b;">32% IRR</div>
+            </div>
+          </div>
+          <div style="background: #f59e0b; height: 4px; border-radius: 2px; width: 95%;"></div>
+        </div>
+      </div>
+      
+      <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 16px;">
+        <h4 style="font-weight: 600; margin-bottom: 8px; color: #374151;">Key Achievements & Expertise</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div style="display: flex; align-items: start; gap: 8px;">
+            <div style="width: 6px; height: 6px; background: #10b981; border-radius: 50%; margin-top: 6px;"></div>
+            <span style="font-size: 0.875rem;">Led 5 successful healthcare technology exits</span>
+          </div>
+          <div style="display: flex; align-items: start; gap: 8px;">
+            <div style="width: 6px; height: 6px; background: #10b981; border-radius: 50%; margin-top: 6px;"></div>
+            <span style="font-size: 0.875rem;">Strong regulatory compliance expertise</span>
+          </div>
+          <div style="display: flex; align-items: start; gap: 8px;">
+            <div style="width: 6px; height: 6px; background: #10b981; border-radius: 50%; margin-top: 6px;"></div>
+            <span style="font-size: 0.875rem;">Scalable technology platform development</span>
+          </div>
+          <div style="display: flex; align-items: start; gap: 8px;">
+            <div style="width: 6px; height: 6px; background: #10b981; border-radius: 50%; margin-top: 6px;"></div>
+            <span style="font-size: 0.875rem;">Nordic market specialization</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  documentationStatus: 'Mostly Complete',
+  dueDiligenceReport: true,
+  legalReview: false,
+  complianceCheck: true,
+  icMeetingScheduled: true,
+  icMeetingDate: new Date('2025-03-15'),
+  
+  // Additional Financial Fields
+  netIncome: 8500000,
+  cashFlow: 15200000,
+  debtToEquity: 0.25,
+  returnOnEquity: 18.5,
+  grossMargin: 72,
+  netMargin: 19,
+  workingCapital: 12000000,
+  burnRate: 2800000,
+  runway: 18,
+  
+  // Additional Investment Terms
+  managementFee: 2.0,
+  performanceFee: 20,
+  distributionPolicy: `<h3>Distribution Policy</h3>
+<p>The fund follows a <strong>modified waterfall structure</strong> with European-style carry distribution:</p>
+<ul>
+<li><strong>Priority Return:</strong> 8% preferred return to LPs</li>
+<li><strong>Catch-up:</strong> Next 12.5% to GP until 20% carry achieved</li>
+<li><strong>Carried Interest:</strong> 80/20 split thereafter</li>
+<li><strong>Distribution Frequency:</strong> Quarterly distributions subject to available cash</li>
+<li><strong>Reinvestment:</strong> Up to 25% of distributions may be reinvested during investment period</li>
+</ul>`,
+  liquidityTerms: [
+    {
+      id: '1',
+      type: 'redemption',
+      frequency: 'quarterly',
+      noticePeriod: 90,
+      noticePeriodUnit: 'days',
+      fees: 1.0,
+      enabled: true
+    },
+    {
+      id: '2',
+      type: 'secondary_sale',
+      frequency: 'annually',
+      noticePeriod: 180,
+      noticePeriodUnit: 'days',
+      fees: 2.0,
+      enabled: true
+    }
+  ],
+  lockupPeriod: [
+    {
+      id: '1',
+      type: 'hard_lockup',
+      duration: 3,
+      durationUnit: 'years',
+      startDate: 'first_close',
+      enabled: true
+    },
+    {
+      id: '2',
+      type: 'soft_lockup',
+      duration: 2,
+      durationUnit: 'years',
+      startDate: 'custom',
+      enabled: true
+    }
+  ],
+  exitStrategy: `<h2>Exit Strategy</h2>
+<p>Multi-path exit strategy leveraging platform's strategic value and market consolidation trends:</p>
+
+<h3>Primary Exit Routes (Years 4-6)</h3>
+<ol>
+<li><strong>Strategic Acquisition (Probability: 60%)</strong>
+   <ul>
+   <li>Target acquirers: Philips Healthcare, Siemens Healthineers, Epic Systems</li>
+   <li>Rationale: Platform complements existing healthcare IT suites</li>
+   <li>Expected valuation: 12-15x revenue multiple</li>
+   </ul>
+</li>
+<li><strong>IPO (Probability: 25%)</strong>
+   <ul>
+   <li>Target: NASDAQ listing with €500M+ market cap</li>
+   <li>Benchmark: Veeva Systems, Teladoc Health trading multiples</li>
+   <li>Prerequisites: €75M+ ARR, 30%+ growth rate</li>
+   </ul>
+</li>
+<li><strong>Private Equity Sale (Probability: 15%)</strong>
+   <ul>
+   <li>Secondary buyout to larger PE firm or sovereign wealth fund</li>
+   <li>Continuation vehicle for further growth and expansion</li>
+   </ul>
+</li>
+</ol>
+
+<h3>Value Creation Drivers</h3>
+<ul>
+<li><strong>Market Expansion:</strong> Geographic expansion to DACH region</li>
+<li><strong>Product Innovation:</strong> AI/ML capabilities and predictive analytics</li>
+<li><strong>M&A Strategy:</strong> Roll-up of complementary healthtech companies</li>
+</ul>`,
+  investmentHorizon: 5,
+  
+  // Additional Analysis Fields
+  esgScore: 85,
+  marketPosition: 'Leader',
+  competitiveAdvantage: `<h2>Competitive Advantages</h2>
+
+<h3>1. Technology Moat</h3>
+<ul>
+<li><strong>Proprietary AI Engine:</strong> 7 years of R&D investment in machine learning algorithms</li>
+<li><strong>Data Network Effects:</strong> 2M+ patient interactions create training data competitive advantage</li>
+<li><strong>Integration Capabilities:</strong> 200+ healthcare system integrations vs. 50 for nearest competitor</li>
+</ul>
+
+<h3>2. Regulatory & Compliance Leadership</h3>
+<ul>
+<li><strong>CE-MDR Certification:</strong> First platform to achieve full compliance with new EU medical device regulations</li>
+<li><strong>GDPR Excellence:</strong> Privacy-by-design architecture with zero data breaches</li>
+<li><strong>Clinical Evidence:</strong> 15 peer-reviewed studies demonstrating clinical efficacy</li>
+</ul>
+
+<h3>3. Market Position & Brand</h3>
+<ul>
+<li><strong>Provider Relationships:</strong> Exclusive partnerships with 3 of top 5 Nordic hospital networks</li>
+<li><strong>Patient Trust:</strong> 94% patient satisfaction score, 85% physician recommendation rate</li>
+<li><strong>Switching Costs:</strong> Average implementation takes 18 months, creating high barriers to exit</li>
+</ul>`,
+  marketSize: 2800000000,
+  marketGrowthRate: 12.5,
+  
+  // Additional Manager Fields
+  firmAUM: 2500000000,
+  yearsInBusiness: 15,
+  numberOfFunds: 4,
+  investmentTeamSize: 12,
+  keyPersonRisk: 'Low',
+  
+  // Additional Timeline Fields
+  firstClose: new Date('2025-02-15'),
+  finalClose: new Date('2025-06-30'),
+  subscriptionDeadline: new Date('2025-04-15'),
+  capitalCallSchedule: '6-24 months',
+  
+  // Source & Metadata
+  source: 'AI Sourced',
+  referralSource: 'Goldman Sachs Healthcare Investment Banking',
+  confidentialityLevel: 'Confidential',
+  tags: ['healthcare', 'nordic', 'digital-health', 'platform', 'ai-powered', 'telemedicine'],
+  notes: `<h3>Internal Notes & Key Observations</h3>
+<ul>
+<li><strong>Strategic Priority:</strong> Highest priority opportunity in Q1 2025 pipeline</li>
+<li><strong>Management Quality:</strong> Exceptional leadership team with complementary skills and proven execution</li>
+<li><strong>Market Timing:</strong> Perfect timing with regulatory tailwinds and post-COVID digital adoption</li>
+<li><strong>Competitive Positioning:</strong> Clear market leader with defensible moats</li>
+<li><strong>Risk Mitigation:</strong> Diversified revenue streams and strong balance sheet</li>
+<li><strong>Next Steps:</strong> Schedule management presentation and site visit to Stockholm HQ</li>
+</ul>`,
+  
+  // Comments system (new addition)
+  comments: [
+    {
+      id: '1',
+      author: 'Sarah Johnson',
+      content: 'Exceptional opportunity - management team presentation was outstanding. Strong conviction on this investment.',
+      timestamp: new Date('2025-01-20T10:30:00'),
+      section: 'general'
+    },
+    {
+      id: '2', 
+      author: 'Michael Chen',
+      content: 'Technology stack review completed. AI capabilities are genuinely differentiated vs competitors.',
+      timestamp: new Date('2025-01-22T14:15:00'),
+      section: 'due_diligence'
+    },
+    {
+      id: '3',
+      author: 'Lisa Anderson',
+      content: 'Legal review in progress. Some concerns around data privacy regulations in new markets.',
+      timestamp: new Date('2025-01-23T09:45:00'),
+      section: 'legal'
+    }
+  ]
+};
+
+export const OpportunityDetails = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<'view' | 'edit'>('view');
+  const [visibilityLevel, setVisibilityLevel] = useState<VisibilityLevel>('L2');
+  const [showEditDialog, setShowEditDialog] = useState(false);
+  const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [showAIDialog, setShowAIDialog] = useState(false);
+  const [aiField, setAIField] = useState<string>('');
+  const [aiPrompt, setAIPrompt] = useState('');
+  const [newComment, setNewComment] = useState('');
+  const [showMemoWizard, setShowMemoWizard] = useState(false);
+  const [showTasksAndRequests, setShowTasksAndRequests] = useState(false);
+  const [showSniffTest, setShowSniffTest] = useState(false);
+  const [showDDQ, setShowDDQ] = useState(false);
+  const [memoStatus, setMemoStatus] = useState<'none' | 'draft' | 'review' | 'approved' | 'final'>('draft');
+  const [generatedMemos, setGeneratedMemos] = useState<Array<{
+    id: string;
+    title: string;
+    status: 'draft' | 'review' | 'approved' | 'final';
+    createdAt: Date;
+    version: number;
+  }>>([
+    {
+      id: 'memo-001',
+      title: 'Nordic Healthcare Platform - Investment Memo v1.0',
+      status: 'draft',
+      createdAt: new Date('2025-01-20T14:30:00'),
+      version: 1
+    }
+  ]);
+  const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
+
+  const handleMemoGenerated = (memo: any) => {
+    const newMemo = {
+      id: `memo-${Date.now()}`,
+      title: `${opportunityData.opportunityName} - Investment Memo v${generatedMemos.length + 1}.0`,
+      status: 'draft' as const,
+      createdAt: new Date(),
+      version: generatedMemos.length + 1
+    };
+    setGeneratedMemos(prev => [...prev, newMemo]);
+    setMemoStatus('draft');
+    setShowMemoWizard(false);
+    toast.success("Investment memo generated successfully!");
+  };
+
+  // Use the mock data - in real app, fetch based on id
+  const opportunityData = MOCK_OPPORTUNITY;
+
+  const form = useForm({
+    resolver: zodResolver(opportunitySchema),
+    defaultValues: opportunityData,
+  });
+
+  const toggleSectionExpansion = (section: string) => {
+    setExpandedSection(prev => prev === section ? null : section);
+  };
+
+  const getFitScoreColor = (score: number) => {
+    if (score >= 90) return 'text-green-600';
+    if (score >= 80) return 'text-yellow-600';
+    if (score >= 70) return 'text-orange-600';
+    return 'text-red-600';
+  };
+
+  const handleSave = async (data: any) => {
+    console.log('Saving opportunity:', data);
+    setMode('view');
+    // Here you would typically call an API to update the opportunity
+  };
+
+  const handleEditOpportunity = async (data: OpportunityFormData) => {
+    console.log('Updating opportunity:', data);
+    setShowEditDialog(false);
+    // Here you would typically call an API to update the opportunity
+  };
+
+
+  const handleAIPopulate = async () => {
+    if (!aiPrompt.trim()) return;
+    
+    try {
+      console.log('Generating AI content for:', aiField, 'with prompt:', aiPrompt);
+      
+      const aiContent = await AIService.populateField({
+        fieldName: aiField,
+        opportunityData: form.getValues(),
+        existingContent: aiPrompt
+      });
+
+      if (aiField === 'comment') {
+        setNewComment(aiContent);
+      } else {
+        // Update the form field with AI generated content
+        form.setValue(aiField as any, aiContent);
+      }
+      
+      setShowAIDialog(false);
+      setAIPrompt('');
+    } catch (error) {
+      console.error('AI generation failed:', error);
+      alert('AI generation failed: ' + (error as Error).message);
+    }
+  };
+
+  // Get fields based on visibility level
+  const getVisibleFields = () => {
+    return OPPORTUNITY_FIELDS.filter(field => {
+      const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+      return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel];
+    });
+  };
+
+  const formatCurrency = (amount: number | undefined) => {
+    if (!amount) return 'N/A';
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  const formatGeography = (geography: Array<{ region: string; percentage: number }>) => {
+    return geography
+      .map(g => `${g.region} (${g.percentage}%)`)
+      .join(', ');
+  };
+
+  // Strategic fit assessment functions
+  const getStrategicFitAssessment = (targetId: string): string => {
+    const assessments: Record<string, string> = {
+      'IT-2025-001': 'Strong alignment with European Growth Equity strategy. The Nordic Healthcare Platform represents an ideal fit with our thesis of investing in market-leading digital transformation companies in the European healthcare sector. High growth potential (35% revenue growth), strong market position (35% market share), and expansion opportunities align perfectly with our 15-20% IRR target and growth equity mandate.',
+      'IT-2025-004': 'Excellent strategic fit for Infrastructure Transformation theme. This digital healthcare infrastructure investment aligns with our focus on essential digital services with predictable revenue streams. The platform serves critical healthcare infrastructure with high switching costs and network effects, matching our infrastructure investment criteria and target returns.',
+      'IT-2025-005': 'Perfect match for Healthcare Innovation Fund focus. Nordic Healthcare Platform exemplifies our investment thesis in healthcare technology companies driving digital transformation. Strong AI/ML capabilities, proven management team, and clear value creation opportunities align with our healthcare innovation mandate and return expectations.',
+      'default': 'Please select an investment target to assess strategic fit with this opportunity.'
+    };
+    return assessments[targetId] || assessments['default'];
+  };
+
+  const getQualitativeRating = (targetId: string): string => {
+    const ratings: Record<string, string> = {
+      'IT-2025-001': 'Excellent',
+      'IT-2025-004': 'Very Good', 
+      'IT-2025-005': 'Excellent',
+      'default': 'TBD'
+    };
+    return ratings[targetId] || ratings['default'];
+  };
+
+  const getQualitativeRatingColor = (targetId: string): string => {
+    const rating = getQualitativeRating(targetId);
+    switch (rating) {
+      case 'Excellent': return 'text-green-700 bg-green-50';
+      case 'Very Good': return 'text-blue-700 bg-blue-50';
+      case 'Good': return 'text-yellow-700 bg-yellow-50';
+      case 'Poor': return 'text-red-700 bg-red-50';
+      default: return 'text-gray-700 bg-gray-50';
+    }
+  };
+
+  const updateStrategicFitAssessment = (targetId: string) => {
+    setSelectedInvestmentTarget(targetId);
+    // In a real implementation, this could trigger API calls to update the assessment
+  };
+
+  const MetricCard = ({ title, value, subtitle, trend, icon: Icon, tooltip }: {
+    title: string;
+    value: string | number;
+    subtitle?: string;
+    trend?: 'up' | 'down' | 'neutral';
+    icon: any;
+    tooltip?: string;
+  }) => (
+    <Card className="p-4 hover:shadow-md transition-shadow">
+      <div className="flex items-start justify-between">
+        <div className="flex items-center space-x-3">
+          <div className={`p-2 rounded-lg ${
+            trend === 'up' ? 'bg-green-100 text-green-600' :
+            trend === 'down' ? 'bg-red-100 text-red-600' :
+            'bg-blue-100 text-blue-600'
+          }`}>
+            <Icon className="h-4 w-4" />
+          </div>
+          <div>
+            <div className="flex items-center space-x-1">
+              <span className="text-sm font-medium text-muted-foreground">{title}</span>
+              {tooltip && (
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="h-3 w-3 text-muted-foreground" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p className="max-w-xs">{tooltip}</p>
+                  </TooltipContent>
+                </Tooltip>
+              )}
+            </div>
+            <div className="text-xl font-bold">{value}</div>
+            {subtitle && <div className="text-xs text-muted-foreground">{subtitle}</div>}
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+
+  const SectionHeader = ({ title, subtitle, isExpanded, onToggle, count, hasVisibleFields }: {
+    title: string;
+    subtitle?: string;
+    isExpanded: boolean;
+    onToggle: () => void;
+    count?: number;
+    hasVisibleFields: boolean;
+  }) => {
+    if (!hasVisibleFields) return null;
+    
+    return (
+      <div 
+        className="flex items-center justify-between p-4 bg-muted/50 rounded-lg cursor-pointer hover:bg-muted/70 transition-colors relative z-0"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggle();
+        }}
+      >
+        <div>
+          <div className="flex items-center space-x-2">
+            <h3 className="text-lg font-semibold">{title}</h3>
+            {count && <Badge variant="secondary">{count} fields</Badge>}
+          </div>
+          {subtitle && <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>}
+        </div>
+        {isExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+      </div>
+    );
+  };
+
+  return (
+    <TooltipProvider>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex items-start justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <Button
+              variant="ghost"
+              onClick={() => navigate('/opportunities')}
+              className="p-2"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">{opportunityData.opportunityName}</h1>
+              <div className="flex items-center space-x-4">
+                <Badge className="bg-blue-100 text-blue-800">{opportunityData.dealStatus}</Badge>
+                <Badge variant="outline">{opportunityData.assetClass}</Badge>
+                <Badge variant="outline">{opportunityData.source}</Badge>
+                <Badge variant="outline">Created: {format(opportunityData.createdOn, 'dd/MM/yyyy, HH:mm')}</Badge>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center space-x-2">
+            {/* Visibility Level Selector */}
+            <Select value={visibilityLevel} onValueChange={(value: VisibilityLevel) => setVisibilityLevel(value)}>
+              <SelectTrigger className="w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="L0">
+                  <div className="flex items-center space-x-2">
+                    <Eye className="h-3 w-3" />
+                    <span>L0 Basic</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="L1">
+                  <div className="flex items-center space-x-2">
+                    <Eye className="h-3 w-3" />
+                    <span>L1 Standard</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="L2">
+                  <div className="flex items-center space-x-2">
+                    <Eye className="h-3 w-3" />
+                    <span>L2 Detailed</span>
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
+
+            {/* Memo Status Indicator */}
+            {generatedMemos.length > 0 && (
+              <div 
+                className="flex items-center space-x-2 px-3 py-1 bg-green-50 rounded-lg border border-green-200 cursor-pointer hover:bg-green-100 transition-colors"
+                onClick={() => {
+                  toast.success("Opening latest memo draft...");
+                  // Here you would typically open the memo viewer
+                }}
+              >
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span className="text-sm font-medium text-green-700">
+                  {generatedMemos.length} Memo{generatedMemos.length > 1 ? 's' : ''} Generated
+                </span>
+                <Badge variant="outline" className="text-green-600 border-green-300 bg-green-50">
+                  {memoStatus.charAt(0).toUpperCase() + memoStatus.slice(1)}
+                </Badge>
+              </div>
+            )}
+
+            {/* Actions Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Actions
+                  <ChevronDown className="h-4 w-4 ml-2" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem onClick={() => setShowMemoWizard(true)}>
+                  <FileText className="h-4 w-4 mr-2" />
+                  Generate Investment Memo
+                </DropdownMenuItem>
+                {generatedMemos.length > 0 && (
+                  <DropdownMenuItem onClick={() => {
+                    // View latest memo
+                    toast.success("Opening latest memo...");
+                  }}>
+                    <Eye className="h-4 w-4 mr-2" />
+                    View Latest Memo
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => setShowSniffTest(true)}>
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  View Sniff Test Report
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setShowDDQ(true)}>
+                  <FileText className="h-4 w-4 mr-2" />
+                  Due Diligence Questionnaire
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setShowTasksAndRequests(true)}>
+                  <CheckSquare className="h-4 w-4 mr-2" />
+                  Tasks & Requests
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => setShowEditDialog(true)}>
+                  <Edit className="h-4 w-4 mr-2" />
+                  Edit Opportunity
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setMode('edit')}>
+                  <Settings className="h-4 w-4 mr-2" />
+                  Quick Edit
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Archive className="h-4 w-4 mr-2" />
+                  Archive Opportunity
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {mode !== 'view' && (
+              <>
+                <Button onClick={() => handleSave(form.getValues())}>
+                  <Save className="h-4 w-4 mr-2" />
+                  Save
+                </Button>
+                <Button variant="outline" onClick={() => setMode('view')}>
+                  <X className="h-4 w-4 mr-2" />
+                  Cancel
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Key Metrics Overview */}
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold">Key Investment Metrics</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <MetricCard
+              title="Investment Size"
+              value={formatCurrency(opportunityData.investmentSize)}
+              subtitle="Available allocation"
+              icon={Banknote}
+              trend="neutral"
+              tooltip="Total available allocation amount for this opportunity"
+            />
+            <MetricCard
+              title="Target Return"
+              value={opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : 'TBD'}
+              subtitle="IRR projection"
+              icon={TrendingUp}
+              trend="up"
+              tooltip="Expected internal rate of return based on fund projections"
+            />
+            <MetricCard
+              title="Risk Profile"
+              value={opportunityData.riskProfile || 'TBD'}
+              subtitle="Risk assessment"
+              icon={Shield}
+              trend="neutral"
+              tooltip="Overall risk assessment based on multiple factors"
+            />
+            <MetricCard
+              title="Fund Term"
+              value={opportunityData.fundTerm ? `${opportunityData.fundTerm} years` : 'TBD'}
+              subtitle="Investment period"
+              icon={Clock}
+              trend="neutral"
+              tooltip="Total fund lifecycle including investment and exit periods"
+            />
+          </div>
+        </div>
+
+        {/* Strategic Fit Section */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-xl font-semibold">Strategic Fit Assessment</h2>
+              <p className="text-muted-foreground">Alignment with investment target criteria and portfolio strategy</p>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Investment Target Selection */}
+            <Card className="lg:col-span-1">
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  Investment Target
+                  <span className="text-destructive ml-1">*</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Select 
+                  value={selectedInvestmentTarget || ''} 
+                  onValueChange={(value) => {
+                    updateStrategicFitAssessment(value);
+                  }}
+                  required
+                >
+                  <SelectTrigger className={!selectedInvestmentTarget ? "border-destructive" : ""}>
+                    <SelectValue placeholder="Select investment target... *" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="IT-2025-001">European Growth Equity (Active)</SelectItem>
+                    <SelectItem value="IT-2025-004">Infrastructure Transformation (Active)</SelectItem>
+                    <SelectItem value="IT-2025-005">Healthcare Innovation Fund (Active)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </CardContent>
+            </Card>
+
+            {/* Strategic Fit Assessment */}
+            <Card className="lg:col-span-2">
+              <CardHeader>
+                <CardTitle className="text-lg">Fit Assessment</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <p className="text-sm leading-relaxed">
+                      {getStrategicFitAssessment(selectedInvestmentTarget)}
+                    </p>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">Qualitative Rating:</span>
+                    <Badge 
+                      variant="outline" 
+                      className={`${getQualitativeRatingColor(selectedInvestmentTarget)} border-current`}
+                    >
+                      {getQualitativeRating(selectedInvestmentTarget)}
+                    </Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Content Sections */}
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handleSave)} className="space-y-6">
+            {/* Overview Section */}
+            <div className="space-y-4">
+              <SectionHeader
+                title="Opportunity Overview"
+                subtitle="Core investment details and thesis"
+                isExpanded={expandedSection === 'overview'}
+                onToggle={() => toggleSectionExpansion('overview')}
+                count={6}
+                hasVisibleFields={true}
+              />
+              
+              <Collapsible open={expandedSection === 'overview'}>
+                <CollapsibleContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <Label className="text-sm font-medium text-muted-foreground">Asset Manager</Label>
+                      <div className="flex items-center space-x-2 mt-1">
+                        <Building2 className="h-4 w-4 text-muted-foreground" />
+                        <span className="font-medium">{opportunityData.assetManager}</span>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <Label className="text-sm font-medium text-muted-foreground">Geography</Label>
+                      <div className="font-medium mt-1">{formatGeography(opportunityData.geography)}</div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <Label className="text-sm font-medium text-muted-foreground">Sector Focus</Label>
+                      <div className="font-medium mt-1">{opportunityData.sector}</div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <Label className="text-sm font-medium text-muted-foreground">Investment Type</Label>
+                      <div className="font-medium mt-1">{opportunityData.investmentType}</div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <Label className="text-sm font-medium text-muted-foreground">Closing Date</Label>
+                      <div className="font-medium mt-1">
+                        {opportunityData.closingDate ? format(opportunityData.closingDate, "dd/MM/yyyy") : 'TBD'}
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                      <Label className="text-sm font-medium text-muted-foreground">Min/Max Commitment</Label>
+                      <div className="font-medium mt-1">
+                        {opportunityData.minMaxCommitment ? 
+                          `${formatCurrency(opportunityData.minMaxCommitment.min)} - ${formatCurrency(opportunityData.minMaxCommitment.max)}` : 
+                          'TBD'}
+                      </div>
+                    </Card>
+                  </div>
+                  
+                  <Card className="p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <Label className="text-sm font-medium text-muted-foreground">Investment Thesis</Label>
+                      <Button
+                        onClick={() => {
+                          setAIField('investmentThesis');
+                          setShowAIDialog(true);
+                        }}
+                        variant="outline"
+                        size="sm"
+                      >
+                        <Wand2 className="h-4 w-4 mr-2" />
+                        AI Enhance
+                      </Button>
+                    </div>
+                    <div className="mt-2 text-sm leading-relaxed">
+                      {opportunityData.investmentThesis || 'Platform consolidation opportunity in fragmented healthcare IT market with strong regulatory tailwinds and demographic drivers. The Nordic region offers stable regulatory environment and high digital adoption rates.'}
+                    </div>
+                  </Card>
+
+                  {/* Additional configurable fields for overview section based on visibility level */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {getFieldsBySection(OPPORTUNITY_SECTIONS.GENERAL)
+                      .filter(field => {
+                        const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                        // Exclude fields that are already displayed in the hardcoded layout above
+                        const excludedFields = [
+                          'opportunityName', 'dealStatus', 'assetClass', 'geography', 
+                          'sector', 'investmentType', 'closingDate', 'minMaxCommitment',
+                          'assetManager', 'investmentThesis', 'source', 'investmentTargets'
+                        ];
+                        return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && 
+                               !excludedFields.includes(field.name);
+                      })
+                      .map((field) => (
+                        <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
+                          <FieldRenderer 
+                            field={field} 
+                            form={form as any} 
+                            mode={mode}
+                          />
+                        </Card>
+                      ))}
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+
+            {/* Financial Terms Section */}
+            <div className="space-y-4">
+              <SectionHeader
+                title="Financial Terms"
+                subtitle="Fee structure and return projections"
+                isExpanded={expandedSection === 'financials'}
+                onToggle={() => toggleSectionExpansion('financials')}
+                count={8}
+                hasVisibleFields={true}
+              />
+              
+              <Collapsible open={expandedSection === 'financials'}>
+                <CollapsibleContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <Card className="p-4">
+                      <Label className="text-sm font-medium text-muted-foreground">Management Fee</Label>
+                      <div className="text-lg font-bold text-green-600 mt-1">{opportunityData.managementFee ? `${opportunityData.managementFee}%` : 'TBD'}</div>
+                      <div className="text-xs text-muted-foreground">Annual fee</div>
+                    </Card>
+                    
+                    <Card className="p-4">
+                      <Label className="text-sm font-medium text-muted-foreground">Carried Interest</Label>
+                      <div className="text-lg font-bold text-blue-600 mt-1">{opportunityData.carriedInterest ? `${opportunityData.carriedInterest}%` : 'TBD'}</div>
+                      <div className="text-xs text-muted-foreground">Above {opportunityData.hurdleRate || 8}% hurdle</div>
+                    </Card>
+                    
+                    <Card className="p-4">
+                      <Label className="text-sm font-medium text-muted-foreground">Hurdle Rate</Label>
+                      <div className="text-lg font-bold mt-1">{opportunityData.hurdleRate ? `${opportunityData.hurdleRate}%` : 'TBD'}</div>
+                      <div className="text-xs text-muted-foreground">Preferred return</div>
+                    </Card>
+                    
+                    <Card className="p-4">
+                      <Label className="text-sm font-medium text-muted-foreground">Fund Term</Label>
+                      <div className="text-lg font-bold mt-1">{opportunityData.fundTerm ? `${opportunityData.fundTerm} years` : 'TBD'}</div>
+                      <div className="text-xs text-muted-foreground">+2 extensions</div>
+                    </Card>
+                    
+                    <Card className="p-4">
+                      <Label className="text-sm font-medium text-muted-foreground">Target IRR</Label>
+                      <div className="text-lg font-bold text-green-600 mt-1">
+                        {opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : 'TBD'}
+                      </div>
+                      <div className="text-xs text-muted-foreground">Net to investors</div>
+                    </Card>
+                    
+                    <Card className="p-4">
+                      <Label className="text-sm font-medium text-muted-foreground">Target Multiple</Label>
+                      <div className="text-lg font-bold text-green-600 mt-1">
+                        {opportunityData.targetMOICRange ? `${opportunityData.targetMOICRange.min}-${opportunityData.targetMOICRange.max}x` : 'TBD'}
+                      </div>
+                      <div className="text-xs text-muted-foreground">MOIC projection</div>
+                    </Card>
+
+                    {/* Additional fields based on visibility level */}
+                    {(() => {
+                      const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                      const currentLevel = levelOrder[visibilityLevel];
+                      const fields = [];
+                      
+                      // L1+ fields (visible at L1 and L2)
+                      if (currentLevel >= 1) {
+                        fields.push(
+                          <Card key="revenue" className="p-4">
+                            <Label className="text-sm font-medium text-muted-foreground">Revenue</Label>
+                            <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.revenue)}</div>
+                            <div className="text-xs text-muted-foreground">Annual revenue</div>
+                          </Card>,
+                          <Card key="ebitda" className="p-4">
+                            <Label className="text-sm font-medium text-muted-foreground">EBITDA</Label>
+                            <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.ebitda)}</div>
+                            <div className="text-xs text-muted-foreground">Annual EBITDA</div>
+                          </Card>
+                        );
+                      }
+                      
+                      return fields;
+                    })()}
+                  </div>
+
+                  {/* Additional configurable fields for financial section based on visibility level */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {getFieldsBySection(OPPORTUNITY_SECTIONS.FINANCIALS)
+                      .filter(field => {
+                        const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                        // Exclude fields that are already displayed in the hardcoded layout above
+                        const excludedFields = [
+                          'managementFee', 'carriedInterest', 'hurdleRate', 'fundTerm',
+                          'targetIRR', 'targetMOICRange', 'revenue', 'ebitda'
+                        ];
+                        return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && 
+                               !excludedFields.includes(field.name);
+                      })
+                      .map((field) => (
+                        <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
+                          <FieldRenderer 
+                            field={field} 
+                            form={form as any} 
+                            mode={mode}
+                          />
+                        </Card>
+                      ))}
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+
+            {/* Risk Assessment Section */}
+            <div className="space-y-4">
+              <SectionHeader
+                title="Risk Assessment"
+                subtitle="Key risks and mitigation strategies"
+                isExpanded={expandedSection === 'risks'}
+                onToggle={() => toggleSectionExpansion('risks')}
+                count={4}
+                hasVisibleFields={true}
+              />
+              
+              <Collapsible open={expandedSection === 'risks'}>
+                <CollapsibleContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Card className="p-4 border-amber-200 bg-amber-50">
+                      <div className="flex items-start space-x-3">
+                        <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-amber-900">Regulatory Risk</h4>
+                          <p className="text-sm text-amber-700 mt-1">
+                            Changes in healthcare regulations across Nordic markets could impact growth.
+                          </p>
+                        </div>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 border-orange-200 bg-orange-50">
+                      <div className="flex items-start space-x-3">
+                        <AlertTriangle className="h-5 w-5 text-orange-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-orange-900">Competition Risk</h4>
+                          <p className="text-sm text-orange-700 mt-1">
+                            Large tech companies entering healthcare space could increase competition.
+                          </p>
+                        </div>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 border-blue-200 bg-blue-50">
+                      <div className="flex items-start space-x-3">
+                        <Shield className="h-5 w-5 text-blue-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-blue-900">ESG Rating</h4>
+                          <p className="text-sm text-blue-700 mt-1">A+ rating with strong sustainability practices</p>
+                        </div>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 border-green-200 bg-green-50">
+                      <div className="flex items-start space-x-3">
+                        <Target className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-green-900">Diversification</h4>
+                          <p className="text-sm text-green-700 mt-1">High diversification benefit for portfolio</p>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+
+
+            {/* Additional Sections based on visibility level */}
+            {Object.values(OPPORTUNITY_SECTIONS)
+              .filter(section => !['General Information', 'Investment Terms', 'Financials'].includes(section))
+              .map((sectionName) => {
+                const sectionFields = getFieldsBySection(sectionName).filter(field => {
+                  const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                  
+                  // Define fields that are already displayed in hardcoded sections
+                  const alreadyDisplayedFields = [
+                    // Header fields
+                    'opportunityName', 'dealStatus', 'assetClass', 'source',
+                    // Key metrics fields  
+                    'investmentSize', 'targetIRR', 'riskProfile', 'fundTerm',
+                    // Overview section fields
+                    'assetManager', 'geography', 'sector', 'investmentType', 'closingDate', 
+                    'minMaxCommitment', 'investmentThesis',
+                    // Financial section fields
+                    'managementFee', 'carriedInterest', 'hurdleRate', 'targetMOICRange', 'revenue', 'ebitda'
+                  ];
+                  
+                  return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] &&
+                         !alreadyDisplayedFields.includes(field.name);
+                });
+                
+                if (sectionFields.length === 0) return null;
+
+                return (
+                  <div key={sectionName} className="space-y-4">
+                    <SectionHeader
+                      title={sectionName}
+                      subtitle={`Additional ${sectionName.toLowerCase()} information`}
+                      isExpanded={expandedSection === sectionName}
+                      onToggle={() => toggleSectionExpansion(sectionName)}
+                      count={sectionFields.length}
+                      hasVisibleFields={sectionFields.length > 0}
+                    />
+                    
+                    <Collapsible open={expandedSection === sectionName}>
+                       <CollapsibleContent className="space-y-4">
+                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                           {sectionFields.map((field) => (
+                             <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
+                               <FieldRenderer 
+                                 field={field} 
+                                 form={form as any} 
+                                 mode={mode}
+                               />
+                             </Card>
+                           ))}
+                         </div>
+                       </CollapsibleContent>
+                    </Collapsible>
+                  </div>
+                );
+              })}
+          </form>
+        </Form>
+
+        {/* Commenting System - Distinct Jira-like Feature */}
+        <div className="mt-8">
+          <CommentingSystem 
+            opportunityId={opportunityData.id || 'new'} 
+            mode={mode}
+          />
+        </div>
+
+        {/* AI Populate Dialog */}
+        <Dialog open={showAIDialog} onOpenChange={setShowAIDialog}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>AI Content Generation</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label className="text-sm font-medium">Field: {aiField}</Label>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Generate content for this field using AI assistance
+                </p>
+              </div>
+              
+              <div className="space-y-3">
+                <Label className="text-sm font-medium">Suggested Prompts</Label>
+                <div className="grid grid-cols-1 gap-2">
+                  {getAISuggestedPrompts(aiField).map((prompt, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      className="text-left justify-start h-auto p-3"
+                      onClick={() => setAIPrompt(prompt)}
+                    >
+                      <div>
+                        <div className="font-medium">{prompt.split(':')[0]}:</div>
+                        <div className="text-sm text-muted-foreground">
+                          {prompt.split(':').slice(1).join(':')}
+        </div>
+
+        {/* IC Meeting Outcomes */}
+        <div className="space-y-4">
+          <SectionHeader
+            title="IC Meeting Outcomes"
+            subtitle="Investment Committee decisions and discussions for this opportunity"
+            isExpanded={expandedSection === 'ic_outcomes'}
+            onToggle={() => toggleSectionExpansion('ic_outcomes')}
+            count={2}
+            hasVisibleFields={true}
+          />
+          
+          <Collapsible open={expandedSection === 'ic_outcomes'}>
+            <CollapsibleContent className="space-y-4">
+              <div className="space-y-4">
+                {/* IC Meeting #1 */}
+                <Card className="border-l-4 border-l-blue-500">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div>
+                        <h4 className="font-semibold text-lg">Weekly IC Meeting - Q1 Review</h4>
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
+                          <div className="flex items-center gap-1">
+                            <Calendar className="h-4 w-4" />
+                            <span>January 22, 2024 at 14:00</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Users className="h-4 w-4" />
+                            <span>5 attendees</span>
+                          </div>
+                        </div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-800">
+                        Approved for Due Diligence
+                      </Badge>
+                    </div>
+                    
+                    <div className="space-y-3">
+                      <div>
+                        <h5 className="font-medium mb-2">Key Discussion Points:</h5>
+                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                          <li>Strong market position in Nordic healthcare sector</li>
+                          <li>Impressive team with proven track record</li>
+                          <li>Questions raised about competitive moat sustainability</li>
+                          <li>Need for deeper legal due diligence on IP portfolio</li>
+                        </ul>
+                      </div>
+                      
+                      <div>
+                        <h5 className="font-medium mb-2">Decision & Next Steps:</h5>
+                        <p className="text-sm text-muted-foreground">
+                          Committee approved progression to full due diligence phase. Assigned legal team 
+                          to conduct comprehensive IP review. Management presentation scheduled for next IC meeting.
+                        </p>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 pt-2 border-t">
+                        <span className="text-sm font-medium">Meeting Minutes:</span>
+                        <Button size="sm" variant="outline">
+                          <FileText className="h-3 w-3 mr-1" />
+                          View Full Minutes
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* IC Meeting #2 */}
+                <Card className="border-l-4 border-l-amber-500">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <div>
+                        <h4 className="font-semibold text-lg">Special IC Session - Management Presentation</h4>
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
+                          <div className="flex items-center gap-1">
+                            <Calendar className="h-4 w-4" />
+                            <span>February 5, 2024 at 15:30</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Users className="h-4 w-4" />
+                            <span>6 attendees</span>
+                          </div>
+                        </div>
+                      </div>
+                      <Badge className="bg-amber-100 text-amber-800">
+                        Under Review
+                      </Badge>
+                    </div>
+                    
+                    <div className="space-y-3">
+                      <div>
+                        <h5 className="font-medium mb-2">Management Presentation Highlights:</h5>
+                        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                          <li>Demonstrated strong technology platform and data analytics capabilities</li>
+                          <li>Presented 5-year growth strategy with clear KPIs</li>
+                          <li>Addressed previous IP concerns with detailed patent portfolio review</li>
+                          <li>Financial projections show path to profitability within 18 months</li>
+                        </ul>
+                      </div>
+                      
+                      <div>
+                        <h5 className="font-medium mb-2">Outstanding Items:</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2 text-sm">
+                            <AlertTriangle className="h-4 w-4 text-amber-500" />
+                            <span>Regulatory approval timeline for new markets</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm">
+                            <AlertTriangle className="h-4 w-4 text-amber-500" />
+                            <span>Customer concentration risk assessment</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm">
+                            <CheckCircle className="h-4 w-4 text-green-500" />
+                            <span>Technical due diligence completed</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2 pt-2 border-t">
+                        <span className="text-sm font-medium">Meeting Materials:</span>
+                        <Button size="sm" variant="outline">
+                          <FileText className="h-3 w-3 mr-1" />
+                          View Presentation
+                        </Button>
+                        <Button size="sm" variant="outline">
+                          <FileText className="h-3 w-3 mr-1" />
+                          Meeting Minutes
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+        </div>
+      </div>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <Label className="text-sm font-medium">Custom Prompt</Label>
+                <Textarea
+                  placeholder="Enter your custom prompt for AI generation..."
+                  value={aiPrompt}
+                  onChange={(e) => setAIPrompt(e.target.value)}
+                  className="mt-2"
+                />
+              </div>
+
+              <div className="flex justify-end space-x-2">
+                <Button variant="outline" onClick={() => setShowAIDialog(false)}>
+                  Cancel
+                </Button>
+                <Button onClick={() => handleAIPopulate()}>
+                  <Wand2 className="h-4 w-4 mr-2" />
+                  Generate Content
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Edit Dialog */}
+        <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+            </DialogHeader>
+            <OpportunityForm
+              mode="edit"
+              initialData={opportunityData as any}
+              onSubmit={handleEditOpportunity}
+              onCancel={() => setShowEditDialog(false)}
+            />
+          </DialogContent>
+        </Dialog>
+
+        {/* Memo Wizard Dialog */}
+        <Dialog open={showMemoWizard} onOpenChange={setShowMemoWizard}>
+          <DialogContent className="max-w-7xl max-h-[95vh] overflow-hidden">
+            <DialogHeader>
+              <DialogTitle>Investment Memo Wizard</DialogTitle>
+            </DialogHeader>
+            <div className="h-[80vh] overflow-y-auto">
+              <MemoWizard
+                opportunityId={opportunityData.id}
+                opportunityName={opportunityData.opportunityName}
+                onClose={() => setShowMemoWizard(false)}
+                onMemoGenerated={handleMemoGenerated}
+              />
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Tasks and Requests Dialog */}
+        <Dialog open={showTasksAndRequests} onOpenChange={setShowTasksAndRequests}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+            <TasksAndRequests />
+          </DialogContent>
+        </Dialog>
+
+        {/* Sniff Test Report Dialog */}
+        <Dialog open={showSniffTest} onOpenChange={setShowSniffTest}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+            <SniffTestReview />
+          </DialogContent>
+        </Dialog>
+
+        {/* DDQ Dialog */}
+        <DDQManagement 
+          opportunityId={id || ''}
+          opportunityName={opportunityData.opportunityName}
+          open={showDDQ} 
+          onOpenChange={setShowDDQ} 
+        />
+      </div>
+    </TooltipProvider>
+  );
+};

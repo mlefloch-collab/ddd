@@ -11,7 +11,8 @@ import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form } from '@/components/ui/form';
@@ -37,6 +38,8 @@ import {
   Archive,
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Info,
   Banknote,
   Building2,
@@ -55,13 +58,18 @@ import {
   Save,
   X,
   MessageSquare,
+  MessageCircle,
   Plus,
   Wand2,
   Send,
   BarChart3,
   CheckCircle,
   CheckSquare,
-  Sparkles
+  Sparkles,
+  Upload,
+  MoreHorizontal,
+  Activity,
+  StickyNote
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
@@ -633,11 +641,14 @@ export const OpportunityDetails = () => {
   const [showSniffTest, setShowSniffTest] = useState(false);
   const [showDDQ, setShowDDQ] = useState(false);
   const [showUploadDialog, setShowUploadDialog] = useState(false);
+  const [showTemplateDialog, setShowTemplateDialog] = useState(false);
   const [showGenerateDialog, setShowGenerateDialog] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState('');
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [memoStatus, setMemoStatus] = useState<'none' | 'draft' | 'review' | 'approved' | 'final'>('draft');
   const [activeTab, setActiveTab] = useState<'information' | 'activity'>('information');
+  const [activitySidebarCollapsed, setActivitySidebarCollapsed] = useState(false);
+  const [activeActivityTab, setActiveActivityTab] = useState('activity-feed');
   const [generatedMemos, setGeneratedMemos] = useState<Array<{
     id: string;
     title: string;
@@ -1655,175 +1666,313 @@ export const OpportunityDetails = () => {
 
         {/* Tab Content for Activity */}
         {activeTab === "activity" && (
-          <div className="space-y-6 mt-6">
-            {/* Analysis Progress - Horizontal Timeline */}
-            <div className="mb-6">
+          <div className="space-y-4 mt-6">
+            {/* Analysis Progress - Thin Timeline */}
+            <div className="mb-4">
               <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2">
-                      <BarChart3 className="h-5 w-5 text-muted-foreground" />
-                      <h3 className="text-lg font-semibold">Analysis Progress</h3>
+                      <BarChart3 className="h-4 w-4 text-muted-foreground" />
+                      <h3 className="text-base font-semibold">Analysis Progress</h3>
                     </div>
-                    <div className="text-sm text-muted-foreground">Overall: 75%</div>
+                    <div className="text-xs text-muted-foreground">Overall: 75%</div>
                   </div>
                   
-                  {/* Horizontal Timeline */}
+                  {/* Horizontal Timeline - Thinner */}
                   <div className="flex items-center justify-between relative">
                     {/* Sniff Test */}
                     <div className="flex flex-col items-center flex-1">
-                      <div className="flex items-center mb-2">
-                        <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                          <CheckCircle className="h-4 w-4 text-white" />
+                      <div className="flex items-center mb-1">
+                        <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                          <CheckCircle className="h-3 w-3 text-white" />
                         </div>
                       </div>
-                      <span className="text-sm font-medium">Sniff Test</span>
-                      <div className="w-full mt-2">
-                        <Progress value={100} className="h-2" />
+                      <span className="text-xs font-medium">Sniff Test</span>
+                      <div className="w-full mt-1">
+                        <Progress value={100} className="h-1" />
                       </div>
-                      <span className="text-xs text-muted-foreground mt-1">Complete</span>
+                      <span className="text-[10px] text-muted-foreground mt-1">Complete</span>
                     </div>
                     
                     {/* Due Diligence */}
                     <div className="flex flex-col items-center flex-1">
-                      <div className="flex items-center mb-2">
-                        <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                          <Clock className="h-4 w-4 text-white" />
+                      <div className="flex items-center mb-1">
+                        <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                          <Clock className="h-3 w-3 text-white" />
                         </div>
                       </div>
-                      <span className="text-sm font-medium">Due Diligence</span>
-                      <div className="w-full mt-2">
-                        <Progress value={60} className="h-2" />
+                      <span className="text-xs font-medium">Due Diligence</span>
+                      <div className="w-full mt-1">
+                        <Progress value={60} className="h-1" />
                       </div>
-                      <span className="text-xs text-muted-foreground mt-1">In Progress</span>
+                      <span className="text-[10px] text-muted-foreground mt-1">In Progress</span>
                     </div>
                     
                     {/* IC Review */}
                     <div className="flex flex-col items-center flex-1">
-                      <div className="flex items-center mb-2">
-                        <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                          <Info className="h-4 w-4 text-gray-600" />
+                      <div className="flex items-center mb-1">
+                        <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center">
+                          <Info className="h-3 w-3 text-gray-600" />
                         </div>
                       </div>
-                      <span className="text-sm font-medium">IC Review</span>
-                      <div className="w-full mt-2">
-                        <Progress value={0} className="h-2" />
+                      <span className="text-xs font-medium">IC Review</span>
+                      <div className="w-full mt-1">
+                        <Progress value={0} className="h-1" />
                       </div>
-                      <span className="text-xs text-muted-foreground mt-1">Pending</span>
+                      <span className="text-[10px] text-muted-foreground mt-1">Pending</span>
                     </div>
                     
                     {/* Decision */}
                     <div className="flex flex-col items-center flex-1">
-                      <div className="flex items-center mb-2">
-                        <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                          <Target className="h-4 w-4 text-gray-600" />
+                      <div className="flex items-center mb-1">
+                        <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center">
+                          <Target className="h-3 w-3 text-gray-600" />
                         </div>
                       </div>
-                      <span className="text-sm font-medium">Decision</span>
-                      <div className="w-full mt-2">
-                        <Progress value={0} className="h-2" />
+                      <span className="text-xs font-medium">Decision</span>
+                      <div className="w-full mt-1">
+                        <Progress value={0} className="h-1" />
                       </div>
-                      <span className="text-xs text-muted-foreground mt-1">Pending</span>
+                      <span className="text-[10px] text-muted-foreground mt-1">Pending</span>
                     </div>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            <Tabs defaultValue="activity-feed" className="w-full">
-              <TabsList className="grid w-full grid-cols-7">
-                <TabsTrigger value="activity-feed">Activity Feed</TabsTrigger>
-                <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
-                <TabsTrigger value="tasks">Tasks</TabsTrigger>
-                <TabsTrigger value="communication">Communication</TabsTrigger>
-                <TabsTrigger value="meetings">Meetings</TabsTrigger>
-                <TabsTrigger value="notes">Notes</TabsTrigger>
-                <TabsTrigger value="team">Team</TabsTrigger>
-              </TabsList>
+            {/* Activity Content with Sidebar */}
+            <div className="flex gap-4">
+              {/* Left Sidebar */}
+              <div className={cn(
+                "transition-all duration-300 bg-white border rounded-lg",
+                activitySidebarCollapsed ? "w-12" : "w-64"
+              )}>
+                <div className="p-4">
+                  {/* Collapse Toggle */}
+                  <div className="flex items-center justify-between mb-4">
+                    {!activitySidebarCollapsed && (
+                      <h3 className="font-semibold text-sm">Activity Sections</h3>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setActivitySidebarCollapsed(!activitySidebarCollapsed)}
+                      className="h-8 w-8 p-0"
+                    >
+                      {activitySidebarCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+                    </Button>
+                  </div>
 
-              <TabsContent value="activity-feed" className="space-y-4 mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">Recent Activity</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex items-start space-x-3 p-3 border rounded-lg">
-                      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                        <FileText className="h-4 w-4 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium">Investment memo draft generated</p>
-                        <p className="text-xs text-muted-foreground">2 hours ago by Sarah Johnson</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start space-x-3 p-3 border rounded-lg">
-                      <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium">Due diligence checklist completed</p>
-                        <p className="text-xs text-muted-foreground">1 day ago by John Doe</p>
-                      </div>
-                    </div>
-                    <div className="flex items-start space-x-3 p-3 border rounded-lg">
-                      <div className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
-                        <MessageSquare className="h-4 w-4 text-yellow-600" />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium">Comment added to investment thesis</p>
-                        <p className="text-xs text-muted-foreground">2 days ago by Maria Garcia</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
+                  {/* Navigation Items */}
+                  <div className="space-y-1">
+                    {[
+                      { id: 'activity-feed', label: 'Activity Feed', icon: Activity },
+                      { id: 'deliverables', label: 'Deliverables', icon: FileText },
+                      { id: 'tasks', label: 'Tasks', icon: CheckSquare },
+                      { id: 'communication', label: 'Communication', icon: MessageCircle },
+                      { id: 'meetings', label: 'Meetings', icon: Calendar },
+                      { id: 'notes', label: 'Notes', icon: StickyNote },
+                      { id: 'team', label: 'Team', icon: Users }
+                    ].map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <button
+                          key={item.id}
+                          onClick={() => setActiveActivityTab(item.id)}
+                          className={cn(
+                            "w-full flex items-center gap-3 px-3 py-2 text-sm rounded-md transition-colors",
+                            activeActivityTab === item.id 
+                              ? "bg-gray-100 text-black font-medium" 
+                              : "text-gray-600 hover:bg-gray-50 hover:text-black"
+                          )}
+                        >
+                          <Icon className="h-4 w-4 flex-shrink-0" />
+                          {!activitySidebarCollapsed && <span>{item.label}</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
 
-              <TabsContent value="deliverables" className="space-y-4 mt-6">
-                <Card>
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="text-lg">Deliverables</CardTitle>
-                      <div className="flex items-center space-x-2">
-                        <Button size="sm" variant="outline" onClick={() => setShowUploadDialog(true)}>
-                          <Plus className="h-4 w-4 mr-2" />
-                          Upload Deliverable
-                        </Button>
-                        <Button size="sm" variant="outline" onClick={() => setShowGenerateDialog(true)}>
-                          <Wand2 className="h-4 w-4 mr-2" />
-                          Generate Deliverable
-                        </Button>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {/* Sniff Test - Always Present */}
-                      <div className="flex items-center justify-between p-3 border rounded-lg bg-green-50">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                            <CheckCircle className="h-4 w-4 text-green-600" />
+              {/* Main Content Area */}
+              <div className="flex-1">
+                {activeActivityTab === 'activity-feed' && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Recent Activity</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="flex items-start space-x-3 p-3 border rounded-lg">
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback>JS</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-2">
+                            <span className="font-medium text-sm">John Smith</span>
+                            <span className="text-xs text-muted-foreground">2 hours ago</span>
                           </div>
+                          <p className="text-sm text-muted-foreground mt-1">
+                            Completed financial analysis for TechCorp opportunity
+                          </p>
+                        </div>
+                        <Badge variant="outline" className="text-xs">Analysis</Badge>
+                      </div>
+                      
+                      <div className="flex items-start space-x-3 p-3 border rounded-lg">
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback>AM</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-2">
+                            <span className="font-medium text-sm">Alice Miller</span>
+                            <span className="text-xs text-muted-foreground">1 day ago</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground mt-1">
+                            Uploaded due diligence report
+                          </p>
+                        </div>
+                        <Badge variant="outline" className="text-xs">Document</Badge>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {activeActivityTab === 'deliverables' && (
+                  <Card>
+                    <CardHeader className="pb-4">
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-lg">Deliverables</CardTitle>
+                        <div className="flex gap-2">
+                          <Dialog open={showUploadDialog} onOpenChange={setShowUploadDialog}>
+                            <DialogTrigger asChild>
+                              <Button variant="outline" size="sm">
+                                <Upload className="h-4 w-4 mr-2" />
+                                Upload Deliverable
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>Upload Deliverable</DialogTitle>
+                              </DialogHeader>
+                              <div className="space-y-4 py-4">
+                                <div className="space-y-2">
+                                  <Label htmlFor="file-upload">Select File</Label>
+                                  <Input
+                                    id="file-upload"
+                                    type="file"
+                                    onChange={(e) => {
+                                      const file = e.target.files?.[0];
+                                      if (file) {
+                                        setUploadedFile(file);
+                                      }
+                                    }}
+                                  />
+                                </div>
+                                {uploadedFile && (
+                                  <div className="text-sm text-muted-foreground">
+                                    Selected: {uploadedFile.name}
+                                  </div>
+                                )}
+                              </div>
+                              <div className="flex gap-2">
+                                <Button
+                                  onClick={() => {
+                                    if (uploadedFile) {
+                                      toast.success(`Uploaded ${uploadedFile.name}`);
+                                      setShowUploadDialog(false);
+                                      setUploadedFile(null);
+                                    }
+                                  }}
+                                  disabled={!uploadedFile}
+                                >
+                                  Upload
+                                </Button>
+                                <Button variant="outline" onClick={() => setShowUploadDialog(false)}>
+                                  Cancel
+                                </Button>
+                              </div>
+                            </DialogContent>
+                          </Dialog>
+                          
+                          <Dialog open={showTemplateDialog} onOpenChange={setShowTemplateDialog}>
+                            <DialogTrigger asChild>
+                              <Button variant="outline" size="sm">
+                                <Plus className="h-4 w-4 mr-2" />
+                                Generate Deliverable
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>Generate Deliverable</DialogTitle>
+                              </DialogHeader>
+                              <div className="space-y-4 py-4">
+                                <div className="space-y-2">
+                                  <Label>Select Template</Label>
+                                  <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
+                                    <SelectTrigger>
+                                      <SelectValue placeholder="Choose a template" />
+                                    </SelectTrigger>
+                                    <SelectContent className="bg-white border shadow-lg z-50">
+                                      <SelectItem value="private-equity">Private Equity</SelectItem>
+                                      <SelectItem value="venture-capital">Venture Capital</SelectItem>
+                                      <SelectItem value="private-debt">Private Debt</SelectItem>
+                                      <SelectItem value="real-estate">Real Estate</SelectItem>
+                                      <SelectItem value="other">Other</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                              </div>
+                              <div className="flex gap-2">
+                                <Button
+                                  onClick={() => {
+                                    if (selectedTemplate) {
+                                      toast.success(`Generating ${selectedTemplate} template...`);
+                                      setShowTemplateDialog(false);
+                                    }
+                                  }}
+                                  disabled={!selectedTemplate}
+                                >
+                                  Generate
+                                </Button>
+                                <Button variant="outline" onClick={() => setShowTemplateDialog(false)}>
+                                  Cancel
+                                </Button>
+                              </div>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {/* Sniff Test Report */}
+                      <div className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <FileText className="h-8 w-8 text-blue-600" />
                           <div>
-                            <p className="text-sm font-medium">Sniff Test Report</p>
-                            <p className="text-xs text-muted-foreground">Auto-generated • Completed: Jan 10, 2025</p>
+                            <h4 className="font-medium">Sniff Test Report</h4>
+                            <p className="text-sm text-muted-foreground">Auto-generated analysis</p>
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <Badge className="bg-green-100 text-green-800">Complete</Badge>
+                          <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                            Complete
+                          </Badge>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button size="sm" variant="ghost">
-                                <Settings className="h-4 w-4" />
+                              <Button variant="ghost" size="sm">
+                                <MoreHorizontal className="h-4 w-4" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
+                            <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
                               <DropdownMenuItem>
                                 <Eye className="h-4 w-4 mr-2" />
-                                View Report
+                                View Document
                               </DropdownMenuItem>
                               <DropdownMenuItem>
                                 <Edit className="h-4 w-4 mr-2" />
-                                Edit Report
+                                Edit Document
                               </DropdownMenuItem>
                               <DropdownMenuItem>
                                 <Send className="h-4 w-4 mr-2" />
@@ -1833,285 +1982,81 @@ export const OpportunityDetails = () => {
                           </DropdownMenu>
                         </div>
                       </div>
+                    </CardContent>
+                  </Card>
+                )}
 
-                      {/* Investment Memo */}
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                            <FileText className="h-4 w-4 text-blue-600" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium">Investment Memo</p>
-                            <p className="text-xs text-muted-foreground">Due: Jan 30, 2025 • Last updated: Jan 20, 2025</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Badge variant="secondary">In Progress</Badge>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button size="sm" variant="ghost">
-                                <Settings className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem>
-                                <Eye className="h-4 w-4 mr-2" />
-                                View Draft
-                              </DropdownMenuItem>
-                              <DropdownMenuItem>
-                                <Edit className="h-4 w-4 mr-2" />
-                                Edit Memo
-                              </DropdownMenuItem>
-                              <DropdownMenuItem>
-                                <Wand2 className="h-4 w-4 mr-2" />
-                                AI Enhance
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem>
-                                <Send className="h-4 w-4 mr-2" />
-                                Send for Validation
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
+                {activeActivityTab === 'tasks' && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Tasks</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-center py-8 text-muted-foreground">
+                        <CheckSquare className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                        <p>No tasks assigned yet</p>
                       </div>
+                    </CardContent>
+                  </Card>
+                )}
 
-                      {/* Due Diligence Report */}
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                            <FileText className="h-4 w-4 text-green-600" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium">Due Diligence Report</p>
-                            <p className="text-xs text-muted-foreground">Completed: Jan 15, 2025 • Validated by Legal</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Badge className="bg-green-100 text-green-800">Complete</Badge>
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button size="sm" variant="ghost">
-                                <Settings className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuItem>
-                                <Eye className="h-4 w-4 mr-2" />
-                                View Report
-                              </DropdownMenuItem>
-                              <DropdownMenuItem>
-                                <Edit className="h-4 w-4 mr-2" />
-                                Edit Report
-                              </DropdownMenuItem>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem disabled>
-                                <CheckCircle className="h-4 w-4 mr-2" />
-                                Already Validated
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
+                {activeActivityTab === 'communication' && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Communication</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-center py-8 text-muted-foreground">
+                        <MessageCircle className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                        <p>No communications yet</p>
                       </div>
+                    </CardContent>
+                  </Card>
+                )}
 
-                      {/* Financial Model */}
-                      <div className="flex items-center justify-between p-3 border rounded-lg border-dashed">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
-                            <BarChart3 className="h-4 w-4 text-gray-600" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium text-muted-foreground">Financial Model</p>
-                            <p className="text-xs text-muted-foreground">Not started</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Button size="sm" variant="outline">
-                            <Plus className="h-4 w-4 mr-2" />
-                            Create Model
-                          </Button>
-                          <Button size="sm" variant="outline">
-                            <Wand2 className="h-4 w-4 mr-2" />
-                            Generate AI Model
-                          </Button>
-                        </div>
+                {activeActivityTab === 'meetings' && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Meetings</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-center py-8 text-muted-foreground">
+                        <Calendar className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                        <p>No meetings scheduled</p>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
+                    </CardContent>
+                  </Card>
+                )}
 
-              <TabsContent value="tasks" className="space-y-4 mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">Tasks</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <CheckSquare className="h-5 w-5 text-blue-600" />
-                          <div>
-                            <p className="text-sm font-medium">Legal review of contracts</p>
-                            <p className="text-xs text-muted-foreground">Assigned to: Legal Team</p>
-                          </div>
-                        </div>
-                        <Badge variant="secondary">Open</Badge>
+                {activeActivityTab === 'notes' && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Notes</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-center py-8 text-muted-foreground">
+                        <StickyNote className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                        <p>No notes added yet</p>
                       </div>
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <CheckCircle className="h-5 w-5 text-green-600" />
-                          <div>
-                            <p className="text-sm font-medium">Financial model validation</p>
-                            <p className="text-xs text-muted-foreground">Assigned to: Finance Team</p>
-                          </div>
-                        </div>
-                        <Badge className="bg-green-100 text-green-800">Complete</Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
+                    </CardContent>
+                  </Card>
+                )}
 
-              <TabsContent value="communication" className="space-y-4 mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">Communication Log</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="flex items-start space-x-3 p-3 border rounded-lg">
-                        <MessageSquare className="h-5 w-5 text-blue-600 mt-1" />
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Email to management team</p>
-                          <p className="text-xs text-muted-foreground">Jan 20, 2025 - Follow-up on Q4 numbers</p>
-                          <p className="text-xs text-muted-foreground mt-1">From: sarah.johnson@firm.com</p>
-                        </div>
+                {activeActivityTab === 'team' && (
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-lg">Team</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-center py-8 text-muted-foreground">
+                        <Users className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                        <p>No team members assigned</p>
                       </div>
-                      <div className="flex items-start space-x-3 p-3 border rounded-lg">
-                        <MessageSquare className="h-5 w-5 text-green-600 mt-1" />
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Call with CEO</p>
-                          <p className="text-xs text-muted-foreground">Jan 18, 2025 - Strategy discussion</p>
-                          <p className="text-xs text-muted-foreground mt-1">Duration: 45 minutes</p>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="meetings" className="space-y-4 mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">Meetings</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <Calendar className="h-5 w-5 text-blue-600" />
-                          <div>
-                            <p className="text-sm font-medium">IC Presentation</p>
-                            <p className="text-xs text-muted-foreground">Jan 25, 2025 at 2:00 PM</p>
-                          </div>
-                        </div>
-                        <Badge variant="secondary">Scheduled</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <Calendar className="h-5 w-5 text-green-600" />
-                          <div>
-                            <p className="text-sm font-medium">Management Presentation</p>
-                            <p className="text-xs text-muted-foreground">Jan 15, 2025 at 10:00 AM</p>
-                          </div>
-                        </div>
-                        <Badge className="bg-green-100 text-green-800">Complete</Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="notes" className="space-y-4 mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">Notes</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="p-3 border rounded-lg">
-                        <div className="flex items-start justify-between mb-2">
-                          <p className="text-sm font-medium">Meeting notes - Management call</p>
-                          <p className="text-xs text-muted-foreground">Jan 18, 2025</p>
-                        </div>
-                        <p className="text-sm text-muted-foreground">
-                          Discussed Q4 performance and 2025 roadmap. Strong growth in Nordic markets, 
-                          expansion to DACH region on track...
-                        </p>
-                      </div>
-                      <div className="p-3 border rounded-lg">
-                        <div className="flex items-start justify-between mb-2">
-                          <p className="text-sm font-medium">Due diligence findings</p>
-                          <p className="text-xs text-muted-foreground">Jan 15, 2025</p>
-                        </div>
-                        <p className="text-sm text-muted-foreground">
-                          Technical review completed. Platform architecture is robust and scalable...
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="team" className="space-y-4 mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">Deal Team</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                            <Users className="h-4 w-4 text-blue-600" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium">Sarah Johnson</p>
-                            <p className="text-xs text-muted-foreground">sarah.johnson@firm.com</p>
-                          </div>
-                        </div>
-                        <Badge className="bg-blue-100 text-blue-800">Deal Owner</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                            <Users className="h-4 w-4 text-green-600" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium">John Doe</p>
-                            <p className="text-xs text-muted-foreground">john.doe@firm.com</p>
-                          </div>
-                        </div>
-                        <Badge className="bg-green-100 text-green-800">Reviewer</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-3 border rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                            <Users className="h-4 w-4 text-purple-600" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium">Maria Garcia</p>
-                            <p className="text-xs text-muted-foreground">maria.garcia@firm.com</p>
-                          </div>
-                        </div>
-                        <Badge className="bg-purple-100 text-purple-800">Legal Counsel</Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+            </div>
           </div>
         )}
 

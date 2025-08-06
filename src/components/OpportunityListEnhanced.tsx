@@ -86,7 +86,7 @@ const MOCK_OPPORTUNITIES: Opportunity[] = [
   },
   {
     id: 'OP-2025-002',
-    opportunityName: 'European Healthcare Partners V',
+    opportunityName: 'MedTech Solutions',
     dealStatus: 'IC Review',
     assetClass: 'Private Equity',
     geography: [
@@ -108,7 +108,7 @@ const MOCK_OPPORTUNITIES: Opportunity[] = [
   },
   {
     id: 'OP-2025-003',
-    opportunityName: 'Asia Infrastructure Debt Fund',
+    opportunityName: 'InfraCorp Asia',
     dealStatus: 'Sniff Test',
     assetClass: 'Infrastructure',
     geography: [

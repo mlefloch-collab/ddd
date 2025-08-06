@@ -766,8 +766,8 @@ export const OpportunityDetails = () => {
     },
     {
       id: 'OP-2025-002',
-      opportunityName: 'European Healthcare Partners V',
-      fullLegalName: 'European Healthcare Partners V LP',
+      opportunityName: 'MedTech Solutions',
+      fullLegalName: 'MedTech Solutions Europe Ltd.',
       opportunityOwner: 'michael.chen@firm.com',
       createdBy: 'michael.chen@firm.com',
       createdOn: new Date('2024-11-15'),
@@ -782,7 +782,7 @@ export const OpportunityDetails = () => {
       sector: 'Healthcare',
       subSector: 'Healthcare Services',
       opportunityDescription: `<h2>Company Overview</h2>
-<p>European healthcare services platform targeting mid-market healthcare companies across Europe.</p>`,
+<p>MedTech Solutions is a leading medical technology company specializing in innovative healthcare devices and digital health solutions across Europe.</p>`,
       assetManager: 'EQT Partners',
       vintageYear: 2024,
       investmentType: 'Private Equity',
@@ -800,8 +800,8 @@ export const OpportunityDetails = () => {
     },
     {
       id: 'OP-2025-003',
-      opportunityName: 'Asia Infrastructure Debt Fund',
-      fullLegalName: 'Asia Infrastructure Debt Fund III',
+      opportunityName: 'InfraCorp Asia',
+      fullLegalName: 'InfraCorp Asia Pte Ltd.',
       opportunityOwner: 'lisa.wang@firm.com',
       createdBy: 'lisa.wang@firm.com',
       createdOn: new Date('2024-11-25'),
@@ -815,7 +815,7 @@ export const OpportunityDetails = () => {
       sector: 'Infrastructure',
       subSector: 'Transportation',
       opportunityDescription: `<h2>Company Overview</h2>
-<p>Infrastructure company focused on senior debt investments in core infrastructure assets across Asia-Pacific.</p>`,
+<p>InfraCorp Asia is a leading infrastructure development company focused on transportation and logistics projects across Asia-Pacific.</p>`,
       assetManager: 'Macquarie Infrastructure',
       vintageYear: 2024,
       investmentType: 'Infrastructure Debt',

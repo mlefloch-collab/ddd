@@ -2358,7 +2358,7 @@ export const OpportunityDetails = () => {
                                 <span className="font-medium">Ready for Review</span>
                               </div>
                               
-                              {/* Generated, Reviewed, Approved Progress */}
+                              {/* Generated, Reviewed, Approved, Submit to IC Progress */}
                               <div className="space-y-3">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center space-x-2">
@@ -2383,10 +2383,17 @@ export const OpportunityDetails = () => {
                                   </div>
                                   <span className="text-xs text-muted-foreground">Pending</span>
                                 </div>
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center space-x-2">
+                                    <div className="w-4 h-4 border-2 border-muted rounded-full"></div>
+                                    <span className="text-sm text-muted-foreground">Submit to IC</span>
+                                  </div>
+                                  <span className="text-xs text-muted-foreground">Pending</span>
+                                </div>
                               </div>
                               
                               {/* Progress Bar */}
-                              <Progress value={50} className="h-2" />
+                              <Progress value={25} className="h-2" />
                               
                               <div className="flex space-x-2 pt-2">
                                 <Button 

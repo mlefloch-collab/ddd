@@ -2019,28 +2019,40 @@ export const OpportunityDetails = () => {
                           </div>
                           <div className="text-right">
                             <div className="text-2xl font-bold text-primary">60%</div>
-                            <div className="text-xs text-muted-foreground">Complete</div>
+                            <div className="text-xs text-muted-foreground">Overall Complete</div>
                           </div>
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-4">
-                        {/* Progress Timeline */}
+                        {/* Progress Timeline with Percentages */}
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-2">
-                            <CheckCircle className="h-5 w-5 text-green-500" />
-                            <span className="text-sm font-medium">Pre-Screening</span>
+                          <div className="flex flex-col items-center space-y-1">
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="h-5 w-5 text-green-500" />
+                              <span className="text-sm font-medium">Pre-Screening</span>
+                            </div>
+                            <div className="text-xs text-green-600 font-semibold">100%</div>
                           </div>
-                          <div className="flex items-center space-x-2">
-                            <CheckCircle className="h-5 w-5 text-green-500" />
-                            <span className="text-sm font-medium">Sniff Test</span>
+                          <div className="flex flex-col items-center space-y-1">
+                            <div className="flex items-center space-x-2">
+                              <CheckCircle className="h-5 w-5 text-green-500" />
+                              <span className="text-sm font-medium">Sniff Test</span>
+                            </div>
+                            <div className="text-xs text-green-600 font-semibold">100%</div>
                           </div>
-                          <div className="flex items-center space-x-2">
-                            <div className="w-5 h-5 bg-blue-500 rounded-full border-2 border-blue-300 animate-pulse"></div>
-                            <span className="text-sm font-medium text-blue-700">Due Diligence</span>
+                          <div className="flex flex-col items-center space-y-1">
+                            <div className="flex items-center space-x-2">
+                              <div className="w-5 h-5 bg-blue-500 rounded-full border-2 border-blue-300 animate-pulse"></div>
+                              <span className="text-sm font-medium text-blue-700">Due Diligence</span>
+                            </div>
+                            <div className="text-xs text-blue-600 font-semibold">60%</div>
                           </div>
-                          <div className="flex items-center space-x-2">
-                            <Clock className="h-5 w-5 text-gray-400" />
-                            <span className="text-sm text-gray-500">IC Review</span>
+                          <div className="flex flex-col items-center space-y-1">
+                            <div className="flex items-center space-x-2">
+                              <Clock className="h-5 w-5 text-gray-400" />
+                              <span className="text-sm text-gray-500">IC Review</span>
+                            </div>
+                            <div className="text-xs text-gray-500 font-semibold">0%</div>
                           </div>
                         </div>
                         
@@ -2062,7 +2074,7 @@ export const OpportunityDetails = () => {
 
                     {/* Activity Summary Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                      {/* To Do Items */}
+                      {/* To Do Items - Ordered by urgency/priority */}
                       <Card className="border-destructive/20">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
@@ -2071,22 +2083,31 @@ export const OpportunityDetails = () => {
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="flex items-center justify-between p-2 bg-destructive/5 rounded-lg">
+                          <div 
+                            className="flex items-center justify-between p-2 bg-destructive/5 rounded-lg cursor-pointer hover:bg-destructive/10 transition-colors"
+                            onClick={() => setActiveActivityTab('tasks')}
+                          >
                             <span className="text-sm font-medium">Management Reference</span>
                             <Badge variant="destructive" className="text-xs">Today</Badge>
                           </div>
-                          <div className="flex items-center justify-between p-2 bg-orange-50 rounded-lg">
+                          <div 
+                            className="flex items-center justify-between p-2 bg-orange-50 rounded-lg cursor-pointer hover:bg-orange-100 transition-colors"
+                            onClick={() => setActiveActivityTab('tasks')}
+                          >
                             <span className="text-sm font-medium">Financial Review</span>
                             <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Tomorrow</Badge>
                           </div>
-                          <div className="flex items-center justify-between p-2 bg-amber-50 rounded-lg">
+                          <div 
+                            className="flex items-center justify-between p-2 bg-amber-50 rounded-lg cursor-pointer hover:bg-amber-100 transition-colors"
+                            onClick={() => setActiveActivityTab('tasks')}
+                          >
                             <span className="text-sm font-medium">IC Prep</span>
                             <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-700">This Week</Badge>
                           </div>
                         </CardContent>
                       </Card>
 
-                      {/* Deliverables */}
+                      {/* Deliverables - In progress first, completed last */}
                       <Card className="border-purple-200/50">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
@@ -2095,22 +2116,74 @@ export const OpportunityDetails = () => {
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
-                            <span className="text-sm font-medium">DD Report</span>
-                            <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">Complete</Badge>
-                          </div>
                           <div className="flex items-center justify-between p-2 bg-blue-50 rounded-lg">
                             <span className="text-sm font-medium">Financial Model</span>
-                            <Badge variant="secondary" className="text-xs bg-blue-100 text-blue-700">In Review</Badge>
+                            <div className="flex items-center space-x-2">
+                              <Badge variant="secondary" className="text-xs bg-blue-100 text-blue-700">In Review</Badge>
+                              <div className="flex space-x-1">
+                                <Button 
+                                  size="sm" 
+                                  variant="ghost" 
+                                  className="h-6 px-2 text-xs"
+                                  onClick={() => setActiveActivityTab('deliverables')}
+                                >
+                                  View
+                                </Button>
+                                <Button 
+                                  size="sm" 
+                                  variant="ghost" 
+                                  className="h-6 px-2 text-xs"
+                                  onClick={() => setActiveActivityTab('deliverables')}
+                                >
+                                  Edit
+                                </Button>
+                              </div>
+                            </div>
                           </div>
                           <div className="flex items-center justify-between p-2 bg-orange-50 rounded-lg">
                             <span className="text-sm font-medium">IC Presentation</span>
-                            <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Draft</Badge>
+                            <div className="flex items-center space-x-2">
+                              <Badge variant="secondary" className="text-xs bg-orange-100 text-orange-700">Draft</Badge>
+                              <div className="flex space-x-1">
+                                <Button 
+                                  size="sm" 
+                                  variant="ghost" 
+                                  className="h-6 px-2 text-xs"
+                                  onClick={() => setActiveActivityTab('deliverables')}
+                                >
+                                  View
+                                </Button>
+                                <Button 
+                                  size="sm" 
+                                  variant="ghost" 
+                                  className="h-6 px-2 text-xs"
+                                  onClick={() => setActiveActivityTab('deliverables')}
+                                >
+                                  Edit
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                            <span className="text-sm font-medium">DD Report</span>
+                            <div className="flex items-center space-x-2">
+                              <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">Complete</Badge>
+                              <div className="flex space-x-1">
+                                <Button 
+                                  size="sm" 
+                                  variant="ghost" 
+                                  className="h-6 px-2 text-xs"
+                                  onClick={() => setActiveActivityTab('deliverables')}
+                                >
+                                  View
+                                </Button>
+                              </div>
+                            </div>
                           </div>
                         </CardContent>
                       </Card>
 
-                      {/* Recent Communications */}
+                      {/* Recent Communications - Most recent first */}
                       <Card className="border-blue-200/50">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
@@ -2119,15 +2192,24 @@ export const OpportunityDetails = () => {
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="flex items-center justify-between p-2 bg-blue-50 rounded-lg">
+                          <div 
+                            className="flex items-center justify-between p-2 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                            onClick={() => setActiveActivityTab('communication')}
+                          >
                             <span className="text-sm font-medium">CEO Follow-up</span>
                             <span className="text-xs text-blue-600">2h ago</span>
                           </div>
-                          <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                          <div 
+                            className="flex items-center justify-between p-2 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                            onClick={() => setActiveActivityTab('communication')}
+                          >
                             <span className="text-sm font-medium">Legal Update</span>
                             <span className="text-xs text-green-600">Yesterday</span>
                           </div>
-                          <div className="flex items-center justify-between p-2 bg-purple-50 rounded-lg">
+                          <div 
+                            className="flex items-center justify-between p-2 bg-purple-50 rounded-lg cursor-pointer hover:bg-purple-100 transition-colors"
+                            onClick={() => setActiveActivityTab('communication')}
+                          >
                             <span className="text-sm font-medium">Reference Setup</span>
                             <span className="text-xs text-purple-600">2 days ago</span>
                           </div>
@@ -2137,7 +2219,7 @@ export const OpportunityDetails = () => {
 
                     {/* Second Row - Meetings and Notes */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      {/* Meetings */}
+                      {/* Meetings - Ordered by date/urgency */}
                       <Card className="border-indigo-200/50">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
@@ -2146,21 +2228,30 @@ export const OpportunityDetails = () => {
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="p-2 bg-indigo-50 rounded-lg">
+                          <div 
+                            className="p-2 bg-indigo-50 rounded-lg cursor-pointer hover:bg-indigo-100 transition-colors"
+                            onClick={() => setActiveActivityTab('meetings')}
+                          >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Management Presentation</span>
                               <span className="text-xs text-indigo-600">Tomorrow 2 PM</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Q4 results and strategy discussion</p>
                           </div>
-                          <div className="p-2 bg-blue-50 rounded-lg">
+                          <div 
+                            className="p-2 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                            onClick={() => setActiveActivityTab('meetings')}
+                          >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Legal Review Meeting</span>
                               <span className="text-xs text-blue-600">Thu 10 AM</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Contract terms finalization</p>
                           </div>
-                          <div className="p-2 bg-green-50 rounded-lg">
+                          <div 
+                            className="p-2 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                            onClick={() => setActiveActivityTab('meetings')}
+                          >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">IC Pre-Meeting</span>
                               <span className="text-xs text-green-600">Next Week</span>
@@ -2170,7 +2261,7 @@ export const OpportunityDetails = () => {
                         </CardContent>
                       </Card>
 
-                      {/* Recent Notes */}
+                      {/* Recent Notes - Most recent first */}
                       <Card className="border-green-200/50">
                         <CardHeader className="pb-3">
                           <div className="flex items-center space-x-2">
@@ -2179,21 +2270,30 @@ export const OpportunityDetails = () => {
                           </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
-                          <div className="p-2 bg-green-50 rounded-lg">
+                          <div 
+                            className="p-2 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                            onClick={() => setActiveActivityTab('notes')}
+                          >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Market Analysis</span>
                               <span className="text-xs text-green-600">3h ago</span>
                             </div>
                             <p className="text-xs text-muted-foreground">Strong competitive position...</p>
                           </div>
-                          <div className="p-2 bg-blue-50 rounded-lg">
+                          <div 
+                            className="p-2 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                            onClick={() => setActiveActivityTab('notes')}
+                          >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Financial Review</span>
                               <span className="text-xs text-blue-600">Yesterday</span>
                             </div>
                             <p className="text-xs text-muted-foreground">EBITDA margins improving...</p>
                           </div>
-                          <div className="p-2 bg-amber-50 rounded-lg">
+                          <div 
+                            className="p-2 bg-amber-50 rounded-lg cursor-pointer hover:bg-amber-100 transition-colors"
+                            onClick={() => setActiveActivityTab('notes')}
+                          >
                             <div className="flex justify-between items-start mb-1">
                               <span className="text-sm font-medium">Team Assessment</span>
                               <span className="text-xs text-amber-600">2 days ago</span>

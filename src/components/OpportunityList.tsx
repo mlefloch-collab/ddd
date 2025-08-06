@@ -404,25 +404,27 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
                        
                        {/* Intelligent Action Button */}
                        {(() => {
-                         const actionCount = Math.floor(Math.random() * 5) + 1;
-                         const hasPendingActions = actionCount > 0;
+                         // For prototyping: show first 2 opportunities as complete
+                         const oppIndex = opportunities.findIndex(opp => opp.id === opportunity.id);
+                         const isComplete = oppIndex < 2;
+                         const actionCount = isComplete ? 0 : Math.floor(Math.random() * 3) + 1;
                          
                          return (
                            <Button 
                              size="sm" 
-                             variant={hasPendingActions ? "destructive" : "default"}
+                             variant={isComplete ? "default" : "destructive"}
                              onClick={() => handleNextAction(opportunity)}
-                             className={`w-full ${!hasPendingActions ? 'bg-green-600 hover:bg-green-700' : ''}`}
+                             className={`w-full ${isComplete ? 'bg-green-600 hover:bg-green-700' : ''}`}
                            >
-                             {hasPendingActions ? (
-                               <>
-                                 <Clock className="h-3 w-3 mr-1" />
-                                 Complete Pending ({actionCount})
-                               </>
-                             ) : (
+                             {isComplete ? (
                                <>
                                  <CheckCircle className="h-3 w-3 mr-1" />
                                  No Pending Items
+                               </>
+                             ) : (
+                               <>
+                                 <Clock className="h-3 w-3 mr-1" />
+                                 Complete Pending ({actionCount})
                                </>
                              )}
                            </Button>

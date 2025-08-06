@@ -898,32 +898,6 @@ export const OpportunityDetails = () => {
             </div>
           </div>
           <div className="flex items-center space-x-2">
-            {/* Visibility Level Selector */}
-            <Select value={visibilityLevel} onValueChange={(value: VisibilityLevel) => setVisibilityLevel(value)}>
-              <SelectTrigger className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="L0">
-                  <div className="flex items-center space-x-2">
-                    <Eye className="h-3 w-3" />
-                    <span>L0 Basic</span>
-                  </div>
-                </SelectItem>
-                <SelectItem value="L1">
-                  <div className="flex items-center space-x-2">
-                    <Eye className="h-3 w-3" />
-                    <span>L1 Standard</span>
-                  </div>
-                </SelectItem>
-                <SelectItem value="L2">
-                  <div className="flex items-center space-x-2">
-                    <Eye className="h-3 w-3" />
-                    <span>L2 Detailed</span>
-                  </div>
-                </SelectItem>
-              </SelectContent>
-            </Select>
 
             {/* Memo Status Indicator */}
             {generatedMemos.length > 0 && (
@@ -1019,6 +993,26 @@ export const OpportunityDetails = () => {
           </TabsList>
           
           <TabsContent value="information" className="space-y-6 mt-6">
+            {/* Visibility Level Filter */}
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-2">
+                <Eye className="h-4 w-4 text-muted-foreground" />
+                <Label htmlFor="visibility-level" className="text-sm text-muted-foreground">
+                  Detail Level:
+                </Label>
+                <Select value={visibilityLevel} onValueChange={(value: VisibilityLevel) => setVisibilityLevel(value)}>
+                  <SelectTrigger id="visibility-level" className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="L0">L0 Basic</SelectItem>
+                    <SelectItem value="L1">L1 Standard</SelectItem>
+                    <SelectItem value="L2">L2 Detailed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
             {/* Key Metrics Overview */}
             <div className="space-y-4">
           <h2 className="text-xl font-semibold">Key Investment Metrics</h2>

@@ -131,8 +131,8 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
   const [showRedlines, setShowRedlines] = useState(false);
   const [selectedEdit, setSelectedEdit] = useState<string | null>(null);
 
-  // Use mock data if no deliverable provided
-  const currentDeliverable = deliverable || mockSniffTestDeliverable;
+  // Use mock data if no deliverable provided or if deliverable lacks content
+  const currentDeliverable = deliverable && deliverable.content ? deliverable : mockSniffTestDeliverable;
 
   const renderContentWithEdits = (content: string, section: string) => {
     // Ensure content is a string

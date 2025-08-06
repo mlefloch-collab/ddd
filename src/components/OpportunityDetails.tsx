@@ -35,6 +35,7 @@ import { toast } from 'sonner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   ArrowLeft,
+  ArrowRight,
   Edit,
   Archive,
   ChevronDown,
@@ -2035,32 +2036,40 @@ export const OpportunityDetails = () => {
                           <div className="bg-foreground h-1 rounded-full transition-all duration-500" style={{ width: '60%' }}></div>
                         </div>
                         
-                        {/* Recent Activity - Clear and Readable */}
-                        <div className="bg-muted/30 rounded-lg p-3 mb-3">
-                          <div className="flex items-center space-x-2 mb-2">
-                            <Activity className="h-4 w-4" />
-                            <span className="text-sm font-medium">Recent Activity</span>
+                        {/* Recent Activity and Next Steps - Side by Side with Arrow */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                          <div className="bg-muted/30 rounded-lg p-3">
+                            <div className="flex items-center space-x-2 mb-2">
+                              <Activity className="h-4 w-4" />
+                              <span className="text-sm font-medium">Recent Activity</span>
+                            </div>
+                             <p className="text-sm text-muted-foreground leading-relaxed">
+                               • Management call completed by Sarah Chen<br/>
+                               • Financial review updated by Mike Johnson<br/>
+                               • IC memo in progress by Alex Thompson
+                             </p>
                           </div>
-                           <p className="text-sm text-muted-foreground leading-relaxed">
-                             • Management call completed by Sarah Chen<br/>
-                             • Financial review updated by Mike Johnson<br/>
-                             • IC memo in progress by Alex Thompson
-                           </p>
+                          
+                          <div className="bg-muted/30 rounded-lg p-3">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center space-x-2">
+                                <Target className="h-4 w-4" />
+                                <span className="text-sm font-medium">Next Steps</span>
+                              </div>
+                            </div>
+                             <div className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                               • Complete management reference<br/>
+                               • Finalize IC memo<br/>
+                               • Schedule committee review
+                             </div>
+                          </div>
                         </div>
                         
-                        {/* Next Steps - Clear and Actionable */}
-                        <div className="bg-muted/30 rounded-lg p-3">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-2">
-                              <Target className="h-4 w-4" />
-                              <span className="text-sm font-medium">Next Steps</span>
-                            </div>
+                        {/* Arrow pointing from Recent Activity to Next Steps */}
+                        <div className="hidden md:flex justify-center items-center -mt-8 mb-4 relative z-10">
+                          <div className="bg-background border rounded-full p-2">
+                            <ArrowRight className="h-4 w-4 text-muted-foreground" />
                           </div>
-                           <div className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                             • Complete management reference<br/>
-                             • Finalize IC memo<br/>
-                             • Schedule committee review
-                           </div>
                         </div>
                       </CardContent>
                     </Card>
@@ -2103,7 +2112,7 @@ export const OpportunityDetails = () => {
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
-                                 <span>Financial Model - Mike Johnson</span>
+                                 <span>Financial Model</span>
                                  <div className="w-8 bg-muted rounded-full h-1">
                                    <div className="bg-foreground h-1 rounded-full" style={{ width: '75%' }}></div>
                                  </div>
@@ -2112,7 +2121,7 @@ export const OpportunityDetails = () => {
                             </div>
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
-                                 <span>IC Presentation - Alex Thompson</span>
+                                 <span>IC Presentation</span>
                                  <div className="w-8 bg-muted rounded-full h-1">
                                    <div className="bg-foreground h-1 rounded-full" style={{ width: '45%' }}></div>
                                  </div>
@@ -2121,7 +2130,7 @@ export const OpportunityDetails = () => {
                             </div>
                             <div className="flex justify-between items-center text-xs">
                               <div className="flex items-center space-x-1">
-                                 <span>DD Report - Sarah Chen</span>
+                                 <span>DD Report</span>
                                  <div className="w-8 bg-muted rounded-full h-1">
                                    <div className="bg-foreground h-1 rounded-full" style={{ width: '100%' }}></div>
                                  </div>

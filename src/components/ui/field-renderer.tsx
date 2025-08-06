@@ -284,8 +284,12 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
                 {...formField}
                 type="date"
                 disabled={isReadonly}
-                value={formField.value ? new Date(formField.value).toISOString().split('T')[0] : ''}
-                onChange={(e) => formField.onChange(new Date(e.target.value))}
+                value={(() => {
+                  if (!formField.value) return '';
+                  const date = new Date(formField.value);
+                  return isNaN(date.getTime()) ? '' : date.toISOString().split('T')[0];
+                })()}
+                onChange={(e) => formField.onChange(e.target.value ? new Date(e.target.value) : null)}
               />
             </FormControl>
           )}

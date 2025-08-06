@@ -398,146 +398,194 @@ export const OpportunityListEnhanced = ({
         </Button>
       </div>
 
-      {/* Filters and Search */}
-      <Card className="animate-scale-in">
-        <CardContent className="pt-6">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search opportunities..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-              <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Statuses" />
-                </SelectTrigger>
-                <SelectContent className="bg-background border shadow-md z-50">
-                  <SelectItem value="all">All Statuses</SelectItem>
-                  {statusOptions.map(status => (
-                    <SelectItem key={status} value={status}>{status}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              
-              <Select value={selectedAssetClass} onValueChange={setSelectedAssetClass}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Asset Classes" />
-                </SelectTrigger>
-                <SelectContent className="bg-background border shadow-md z-50">
-                  <SelectItem value="all">All Asset Classes</SelectItem>
-                  {assetClassOptions.map(assetClass => (
-                    <SelectItem key={assetClass} value={assetClass}>{assetClass}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              
-              <Button variant="outline" className="hover-scale">
-                <Filter className="h-4 w-4 mr-2" />
-                More Filters
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Main Layout with Left Sidebar Filters */}
+      <div className="flex gap-6">
+        {/* Left Sidebar - Filters */}
+        <div className="w-80 flex-shrink-0">
+          <Card className="animate-scale-in sticky top-4">
+            <CardContent className="p-6">
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold mb-4 flex items-center">
+                    <Filter className="h-5 w-5 mr-2" />
+                    Filters
+                  </h3>
+                </div>
+                
+                {/* Search */}
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Search</label>
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      placeholder="Search opportunities..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-10"
+                    />
+                  </div>
+                </div>
 
-      {/* Statistics */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="animate-fade-in">
-          <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">Total Opportunities</p>
-                <p className="text-2xl font-bold">{opportunities.length}</p>
-              </div>
-              <FileText className="h-8 w-8 text-muted-foreground" />
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
-          <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">In Due Diligence</p>
-                <p className="text-2xl font-bold text-purple-600">
-                  {opportunities.filter(o => o.dealStatus === 'Due Diligence').length}
-                </p>
-              </div>
-              <Clock className="h-8 w-8 text-purple-500" />
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-          <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">IC Review</p>
-                <p className="text-2xl font-bold text-indigo-600">
-                  {opportunities.filter(o => o.dealStatus === 'IC Review').length}
-                </p>
-              </div>
-              <Users className="h-8 w-8 text-indigo-500" />
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
-          <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">Total Value</p>
-                <p className="text-2xl font-bold text-green-600">
-                  {formatCurrency(opportunities.reduce((sum, o) => sum + o.investmentSize, 0))}
-                </p>
-              </div>
-              <DollarSign className="h-8 w-8 text-green-500" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+                {/* Status Filter */}
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Status</label>
+                  <Select value={selectedStatus} onValueChange={setSelectedStatus}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Statuses" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background border shadow-md z-50">
+                      <SelectItem value="all">All Statuses</SelectItem>
+                      {statusOptions.map(status => (
+                        <SelectItem key={status} value={status}>{status}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                {/* Asset Class Filter */}
+                <div>
+                  <label className="text-sm font-medium mb-2 block">Asset Class</label>
+                  <Select value={selectedAssetClass} onValueChange={setSelectedAssetClass}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Asset Classes" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background border shadow-md z-50">
+                      <SelectItem value="all">All Asset Classes</SelectItem>
+                      {assetClassOptions.map(assetClass => (
+                        <SelectItem key={assetClass} value={assetClass}>{assetClass}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
 
-      {/* Opportunities Grid */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
-            {filteredOpportunities.length} of {opportunities.length} opportunities
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {sortedOpportunities.map((opportunity, index) => (
-            <div 
-              key={opportunity.id} 
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <OpportunityCard opportunity={opportunity} />
-            </div>
-          ))}
-        </div>
-        
-        {filteredOpportunities.length === 0 && (
-          <Card className="animate-fade-in">
-            <CardContent className="pt-6 text-center py-12">
-              <FileText className="h-12 w-12 mx-auto mb-4 text-muted-foreground opacity-50" />
-              <h3 className="text-lg font-semibold mb-2">No opportunities found</h3>
-              <p className="text-muted-foreground mb-4">
-                Try adjusting your search criteria or create a new opportunity.
-              </p>
-              <Button onClick={onCreateOpportunity}>
-                <Plus className="h-4 w-4 mr-2" />
-                Create New Opportunity
-              </Button>
+                {/* Statistics Summary */}
+                <div className="pt-4 border-t">
+                  <h4 className="text-sm font-medium mb-3">Quick Stats</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Total</span>
+                      <span className="text-sm font-semibold">{opportunities.length}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Due Diligence</span>
+                      <span className="text-sm font-semibold text-purple-600">
+                        {opportunities.filter(o => o.dealStatus === 'Due Diligence').length}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">IC Review</span>
+                      <span className="text-sm font-semibold text-indigo-600">
+                        {opportunities.filter(o => o.dealStatus === 'IC Review').length}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">Total Value</span>
+                      <span className="text-sm font-semibold text-green-600">
+                        {formatCurrency(opportunities.reduce((sum, o) => sum + o.investmentSize, 0))}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
-        )}
+        </div>
+
+        {/* Right Content Area */}
+        <div className="flex-1 space-y-6">
+          {/* Statistics Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Card className="animate-fade-in">
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Total Opportunities</p>
+                    <p className="text-2xl font-bold">{opportunities.length}</p>
+                  </div>
+                  <FileText className="h-8 w-8 text-muted-foreground" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">In Due Diligence</p>
+                    <p className="text-2xl font-bold text-purple-600">
+                      {opportunities.filter(o => o.dealStatus === 'Due Diligence').length}
+                    </p>
+                  </div>
+                  <Clock className="h-8 w-8 text-purple-500" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">IC Review</p>
+                    <p className="text-2xl font-bold text-indigo-600">
+                      {opportunities.filter(o => o.dealStatus === 'IC Review').length}
+                    </p>
+                  </div>
+                  <Users className="h-8 w-8 text-indigo-500" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
+              <CardContent className="pt-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Total Value</p>
+                    <p className="text-2xl font-bold text-green-600">
+                      {formatCurrency(opportunities.reduce((sum, o) => sum + o.investmentSize, 0))}
+                    </p>
+                  </div>
+                  <DollarSign className="h-8 w-8 text-green-500" />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Opportunities Grid */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-muted-foreground">
+                {filteredOpportunities.length} of {opportunities.length} opportunities
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+              {sortedOpportunities.map((opportunity, index) => (
+                <div 
+                  key={opportunity.id} 
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <OpportunityCard opportunity={opportunity} />
+                </div>
+              ))}
+            </div>
+            
+            {filteredOpportunities.length === 0 && (
+              <Card className="animate-fade-in">
+                <CardContent className="pt-6 text-center py-12">
+                  <FileText className="h-12 w-12 mx-auto mb-4 text-muted-foreground opacity-50" />
+                  <h3 className="text-lg font-semibold mb-2">No opportunities found</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Try adjusting your search criteria or create a new opportunity.
+                  </p>
+                  <Button onClick={onCreateOpportunity}>
+                    <Plus className="h-4 w-4 mr-2" />
+                    Create New Opportunity
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

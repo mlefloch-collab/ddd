@@ -9,7 +9,8 @@ export const OPPORTUNITY_SECTIONS = {
   ANALYSIS: 'Analysis & Scoring',
   TIMELINE: 'Timeline & Process',
   TEAM: 'Team',
-  DOCUMENTATION: 'Documentation',
+  DEAL_DOCUMENTATION: 'Deal Documentation',
+  DOCUMENTATION: 'Documentation & Checklist',
   METADATA: 'Source & Metadata'
 };
 
@@ -489,7 +490,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L0',
     required: false,
     stage: 'New',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'Primary investment presentation document from asset manager',
     acceptedFileTypes: ['.pdf', '.ppt', '.pptx'],
     fullWidth: true
@@ -501,7 +502,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L0',
     required: false,
     stage: 'New',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'Financial projections and modeling spreadsheet',
     acceptedFileTypes: ['.xlsx', '.xls', '.pdf'],
     fullWidth: true
@@ -513,7 +514,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L0',
     required: false,
     stage: 'New',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'Detailed investment memorandum or preliminary teaser document',
     acceptedFileTypes: ['.pdf', '.doc', '.docx'],
     fullWidth: true
@@ -525,7 +526,7 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L0',
     required: false,
     stage: 'New',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'Capitalization table showing ownership structure',
     acceptedFileTypes: ['.xlsx', '.xls', '.pdf'],
     fullWidth: true
@@ -537,52 +538,10 @@ export const OPPORTUNITY_FIELDS: FieldConfig[] = [
     visibilityLevel: 'L0',
     required: false,
     stage: 'New',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
+    section: OPPORTUNITY_SECTIONS.DEAL_DOCUMENTATION,
     tooltip: 'Comprehensive company overview and profile document',
     acceptedFileTypes: ['.pdf', '.doc', '.docx'],
     fullWidth: true
-  },
-  {
-    name: 'documentationStatus',
-    label: 'Documentation Status',
-    type: 'select',
-    visibilityLevel: 'L1',
-    required: false,
-    stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
-    options: ['Complete', 'Mostly Complete', 'In Progress', 'Incomplete'],
-    tooltip: 'Calculated from predefined checklist',
-    autoCalculated: true
-  },
-  {
-    name: 'dueDiligenceReport',
-    label: 'Due Diligence Report',
-    type: 'boolean',
-    visibilityLevel: 'L2',
-    required: false,
-    stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
-    tooltip: 'DD report completed'
-  },
-  {
-    name: 'legalReview',
-    label: 'Legal Review',
-    type: 'boolean',
-    visibilityLevel: 'L2',
-    required: false,
-    stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
-    tooltip: 'Legal review completed'
-  },
-  {
-    name: 'complianceCheck',
-    label: 'Compliance Check',
-    type: 'boolean',
-    visibilityLevel: 'L2',
-    required: false,
-    stage: 'DD',
-    section: OPPORTUNITY_SECTIONS.DOCUMENTATION,
-    tooltip: 'Compliance review completed'
   },
 
   // Additional Financial Fields

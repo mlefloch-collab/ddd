@@ -1042,18 +1042,27 @@ export const OpportunityDetails = () => {
             {/* Investment Target - Pre-filled */}
             <Card className="lg:col-span-1">
               <CardHeader>
-                <CardTitle className="text-lg">
+                <CardTitle className="text-lg flex items-center justify-between">
                   Investment Target
+                  <Badge variant="secondary" className="bg-green-100 text-green-800">
+                    Pre-filled
+                  </Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="p-3 bg-muted rounded-lg border">
-                  <div className="font-medium text-sm">
-                    {selectedInvestmentTarget === "IT-2025-001" && "European Growth Equity (Active)"}
-                    {selectedInvestmentTarget === "IT-2025-004" && "Infrastructure Transformation (Active)"}
-                    {selectedInvestmentTarget === "IT-2025-005" && "Healthcare Innovation Fund (Active)"}
-                    {!selectedInvestmentTarget && "European Growth Equity (Active)"}
+                <div className="space-y-2">
+                  <div className="font-medium">
+                    {selectedInvestmentTarget === "IT-2025-001" && "European Growth Equity"}
+                    {selectedInvestmentTarget === "IT-2025-004" && "Infrastructure Transformation"}
+                    {selectedInvestmentTarget === "IT-2025-005" && "Healthcare Innovation Fund"}
+                    {!selectedInvestmentTarget && "European Growth Equity"}
                   </div>
+                  <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                    Active
+                  </Badge>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Assigned during opportunity creation
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -1064,7 +1073,27 @@ export const OpportunityDetails = () => {
                 <CardTitle className="text-lg">Fit Assessment</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
+                {/* Fit Rating */}
+                <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+                  <Label className="font-medium">Strategic Fit Rating</Label>
+                  <div className="flex items-center space-x-2">
+                    <Badge 
+                      variant="secondary" 
+                      className={cn(
+                        "text-sm font-medium",
+                        getQualitativeRating(selectedInvestmentTarget) === "Excellent" && "bg-green-100 text-green-800",
+                        getQualitativeRating(selectedInvestmentTarget) === "Very Good" && "bg-blue-100 text-blue-800",
+                        getQualitativeRating(selectedInvestmentTarget) === "Good" && "bg-amber-100 text-amber-800"
+                      )}
+                    >
+                      {getQualitativeRating(selectedInvestmentTarget)}
+                    </Badge>
+                  </div>
+                </div>
+
+                {/* Fit Description */}
                 <div className="space-y-3">
+                  <Label className="font-medium">Assessment Description</Label>
                   <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                     <p className="text-sm leading-relaxed">
                       {getStrategicFitAssessment(selectedInvestmentTarget)}

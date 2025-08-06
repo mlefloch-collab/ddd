@@ -1415,6 +1415,235 @@ export const OpportunityDetails = () => {
               </Collapsible>
             </div>
 
+            {/* Deal Documentation Section */}
+            <div className="space-y-4">
+              <SectionHeader
+                title="Deal Documentation"
+                subtitle="Documents provided by fund or company"
+                isExpanded={expandedSection === 'documentation'}
+                onToggle={() => toggleSectionExpansion('documentation')}
+                count={5}
+                hasVisibleFields={true}
+                icon={FileText}
+              />
+              
+              <Collapsible open={expandedSection === 'documentation'}>
+                <CollapsibleContent className="space-y-4">
+                  <div className="flex justify-between items-center mb-4">
+                    <p className="text-sm text-muted-foreground">
+                      Documents shared via email or uploaded directly
+                    </p>
+                    <Button variant="outline" size="sm" onClick={() => setShowUploadDialog(true)}>
+                      <Upload className="h-4 w-4 mr-2" />
+                      Upload Document
+                    </Button>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {/* Sample Documents */}
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-blue-600" />
+                        <div>
+                          <div className="font-medium">Investment Memorandum.pdf</div>
+                          <div className="text-sm text-muted-foreground">
+                            Received via email • 2.3 MB • Jan 15, 2025
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                          From Email
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <MessageSquare className="h-4 w-4 mr-2" />
+                              View Email Thread
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-red-600" />
+                        <div>
+                          <div className="font-medium">Financial Statements Q3.xlsx</div>
+                          <div className="text-sm text-muted-foreground">
+                            Uploaded manually • 1.8 MB • Jan 12, 2025
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                          Manual Upload
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="text-red-600">
+                              <X className="h-4 w-4 mr-2" />
+                              Remove
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-green-600" />
+                        <div>
+                          <div className="font-medium">Legal Opinion Letter.pdf</div>
+                          <div className="text-sm text-muted-foreground">
+                            Received via email • 945 KB • Jan 10, 2025
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                          From Email
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <MessageSquare className="h-4 w-4 mr-2" />
+                              View Email Thread
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-purple-600" />
+                        <div>
+                          <div className="font-medium">Management Presentation.pptx</div>
+                          <div className="text-sm text-muted-foreground">
+                            Received via email • 4.2 MB • Jan 8, 2025
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                          From Email
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <MessageSquare className="h-4 w-4 mr-2" />
+                              View Email Thread
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div className="flex items-center space-x-3">
+                        <FileText className="h-5 w-5 text-orange-600" />
+                        <div>
+                          <div className="font-medium">Due Diligence Checklist.docx</div>
+                          <div className="text-sm text-muted-foreground">
+                            Uploaded manually • 156 KB • Jan 5, 2025
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                          Manual Upload
+                        </Badge>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-white border shadow-lg z-50">
+                            <DropdownMenuItem>
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Document
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Download className="h-4 w-4 mr-2" />
+                              Download
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="text-red-600">
+                              <X className="h-4 w-4 mr-2" />
+                              Remove
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    </div>
+
+                    {/* Empty State */}
+                    {/* Uncomment if no documents exist
+                    <div className="text-center py-8 text-muted-foreground">
+                      <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                      <p>No documents uploaded yet</p>
+                      <p className="text-sm">Documents will appear here when shared via email or uploaded manually</p>
+                    </div>
+                    */}
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+
             {/* Financial Terms Section */}
             <div className="space-y-4">
               <SectionHeader
@@ -1452,108 +1681,217 @@ export const OpportunityDetails = () => {
                         <div className="flex-1">
                           <Label className="text-sm font-medium text-muted-foreground">Carried Interest</Label>
                           <div className="text-lg font-bold text-blue-600 mt-1">{opportunityData.carriedInterest ? `${opportunityData.carriedInterest}%` : 'TBD'}</div>
-                          <div className="text-xs text-muted-foreground">Performance fee</div>
+                          <div className="text-xs text-muted-foreground">Above {opportunityData.hurdleRate || 8}% hurdle</div>
                         </div>
                         <Badge 
                           variant="outline" 
-                          className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                          className="text-xs bg-green-50 text-green-700 border-green-200"
                         >
-                          L1
+                          L0
                         </Badge>
                       </div>
                     </Card>
                     
-                    <Card className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <Label className="text-sm font-medium text-muted-foreground">Hurdle Rate</Label>
-                          <div className="text-lg font-bold text-purple-600 mt-1">{opportunityData.hurdleRate ? `${opportunityData.hurdleRate}%` : 'TBD'}</div>
-                          <div className="text-xs text-muted-foreground">Minimum return</div>
-                        </div>
-                        <Badge 
-                          variant="outline" 
-                          className="text-xs bg-purple-50 text-purple-700 border-purple-200"
-                        >
-                          L1
-                        </Badge>
-                      </div>
-                    </Card>
-                    
-                    <Card className="p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex-1">
-                          <Label className="text-sm font-medium text-muted-foreground">Target MOIC</Label>
-                          <div className="text-lg font-bold text-orange-600 mt-1">
-                            {typeof opportunityData.targetMOICRange === 'object' && opportunityData.targetMOICRange ? 
-                              `${opportunityData.targetMOICRange.min}x - ${opportunityData.targetMOICRange.max}x` : 
-                              typeof opportunityData.targetMOICRange === 'string' ? opportunityData.targetMOICRange : 'TBD'}
-                          </div>
-                          <div className="text-xs text-muted-foreground">Multiple on invested capital</div>
-                        </div>
-                        <Badge 
-                          variant="outline" 
-                          className="text-xs bg-orange-50 text-orange-700 border-orange-200"
-                        >
-                          L1
-                        </Badge>
-                      </div>
-                    </Card>
-                  </div>
-                  
-                  {/* L1/L2 fields - conditional on visibility level */}
-                  {(['L1', 'L2'].includes(visibilityLevel)) && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-                      <Card className="p-4">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <Label className="text-sm font-medium text-muted-foreground">Revenue (TTM)</Label>
-                            <div className="text-lg font-bold text-emerald-600 mt-1">${opportunityData.revenue ? `${opportunityData.revenue}M` : 'TBD'}</div>
-                            <div className="text-xs text-muted-foreground">Trailing twelve months</div>
-                          </div>
-                          <Badge 
-                            variant="outline" 
-                            className="text-xs bg-emerald-50 text-emerald-700 border-emerald-200"
-                          >
-                            L1
-                          </Badge>
-                        </div>
-                      </Card>
-                      
-                      <Card className="p-4">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <Label className="text-sm font-medium text-muted-foreground">EBITDA</Label>
-                            <div className="text-lg font-bold text-teal-600 mt-1">${opportunityData.ebitda ? `${opportunityData.ebitda}M` : 'TBD'}</div>
-                            <div className="text-xs text-muted-foreground">Earnings before interest, taxes, depreciation, and amortization</div>
-                          </div>
-                          <Badge 
-                            variant="outline" 
-                            className="text-xs bg-teal-50 text-teal-700 border-teal-200"
-                          >
-                            L1
-                          </Badge>
-                        </div>
-                      </Card>
-                      
-                      {visibilityLevel === 'L2' && (
+                    {/* L1+ fields */}
+                    {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                      <>
                         <Card className="p-4">
                           <div className="flex items-start justify-between">
                             <div className="flex-1">
-                              <Label className="text-sm font-medium text-muted-foreground">GP Investment</Label>
-                              <div className="text-lg font-bold text-indigo-600 mt-1">{opportunityData.gpInvestmentPercent ? `${opportunityData.gpInvestmentPercent}%` : 'TBD'}</div>
-                              <div className="text-xs text-muted-foreground">General partner commitment</div>
+                              <Label className="text-sm font-medium text-muted-foreground">Hurdle Rate</Label>
+                              <div className="text-lg font-bold mt-1">{opportunityData.hurdleRate ? `${opportunityData.hurdleRate}%` : 'TBD'}</div>
+                              <div className="text-xs text-muted-foreground">Preferred return</div>
                             </div>
                             <Badge 
                               variant="outline" 
-                              className="text-xs bg-indigo-50 text-indigo-700 border-indigo-200"
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
                             >
-                              L2
+                              L1
                             </Badge>
                           </div>
                         </Card>
-                      )}
-                    </div>
-                  )}
+                        
+                        <Card className="p-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <Label className="text-sm font-medium text-muted-foreground">Target IRR</Label>
+                              <div className="text-lg font-bold text-green-600 mt-1">
+                                {opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : 'TBD'}
+                              </div>
+                              <div className="text-xs text-muted-foreground">Net to investors</div>
+                            </div>
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
+                              L1
+                            </Badge>
+                          </div>
+                        </Card>
+                        
+                        <Card className="p-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <Label className="text-sm font-medium text-muted-foreground">Target Multiple</Label>
+                              <div className="text-lg font-bold text-green-600 mt-1">
+                                {opportunityData.targetMOICRange ? `${opportunityData.targetMOICRange.min}-${opportunityData.targetMOICRange.max}x` : 'TBD'}
+                              </div>
+                              <div className="text-xs text-muted-foreground">MOIC projection</div>
+                            </div>
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                            >
+                              L1
+                            </Badge>
+                          </div>
+                        </Card>
+                      </>
+                    )}
+                    
+                    {/* L2 fields */}
+                    {visibilityLevel === 'L2' && (
+                      <Card className="p-4">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <Label className="text-sm font-medium text-muted-foreground">Fund Term</Label>
+                            <div className="text-lg font-bold mt-1">{opportunityData.fundTerm ? `${opportunityData.fundTerm} years` : 'TBD'}</div>
+                            <div className="text-xs text-muted-foreground">+2 extensions</div>
+                          </div>
+                          <Badge 
+                            variant="outline" 
+                            className="text-xs bg-purple-50 text-purple-700 border-purple-200"
+                          >
+                            L2
+                          </Badge>
+                        </div>
+                      </Card>
+                     )}
+                     
+                     {/* L1+ additional fields */}
+                     {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
+                       <>
+                         <Card className="p-4">
+                           <div className="flex items-start justify-between">
+                             <div className="flex-1">
+                               <Label className="text-sm font-medium text-muted-foreground">Revenue</Label>
+                               <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.revenue)}</div>
+                               <div className="text-xs text-muted-foreground">Annual revenue</div>
+                             </div>
+                             <Badge 
+                               variant="outline" 
+                               className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                             >
+                               L1
+                             </Badge>
+                           </div>
+                         </Card>
+                         
+                         <Card className="p-4">
+                           <div className="flex items-start justify-between">
+                             <div className="flex-1">
+                               <Label className="text-sm font-medium text-muted-foreground">EBITDA</Label>
+                               <div className="text-lg font-bold mt-1">{formatCurrency(opportunityData.ebitda)}</div>
+                               <div className="text-xs text-muted-foreground">Annual EBITDA</div>
+                             </div>
+                             <Badge 
+                               variant="outline" 
+                               className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                             >
+                               L1
+                             </Badge>
+                           </div>
+                         </Card>
+                       </>
+                     )}
+                  </div>
+
+                  {/* Additional configurable fields for financial section based on visibility level */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {getFieldsBySection(OPPORTUNITY_SECTIONS.FINANCIALS)
+                      .filter(field => {
+                        const levelOrder = { 'L0': 0, 'L1': 1, 'L2': 2 };
+                        // Exclude fields that are already displayed in the hardcoded layout above
+                        const excludedFields = [
+                          'managementFee', 'carriedInterest', 'hurdleRate', 'fundTerm',
+                          'targetIRR', 'targetMOICRange', 'revenue', 'ebitda'
+                        ];
+                        return levelOrder[field.visibilityLevel] <= levelOrder[visibilityLevel] && 
+                               !excludedFields.includes(field.name);
+                      })
+                      .map((field) => (
+                        <Card key={field.name} className={cn("p-4 hover:shadow-lg transition-shadow duration-200", field.fullWidth && "md:col-span-2 lg:col-span-3")}>
+                          <FieldRenderer 
+                            field={field} 
+                            form={form as any} 
+                            mode={mode}
+                          />
+                        </Card>
+                      ))}
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+
+            {/* Risk Assessment Section */}
+            <div className="space-y-4">
+              <SectionHeader
+                title="Risk Assessment"
+                subtitle="Key risks and mitigation strategies"
+                isExpanded={expandedSection === 'risks'}
+                onToggle={() => toggleSectionExpansion('risks')}
+                count={4}
+                hasVisibleFields={true}
+                icon={AlertTriangle}
+              />
+              
+              <Collapsible open={expandedSection === 'risks'}>
+                <CollapsibleContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Card className="p-4 border-amber-200 bg-amber-50">
+                      <div className="flex items-start space-x-3">
+                        <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-amber-900">Regulatory Risk</h4>
+                          <p className="text-sm text-amber-700 mt-1">
+                            Changes in healthcare regulations across Nordic markets could impact growth.
+                          </p>
+                        </div>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 border-orange-200 bg-orange-50">
+                      <div className="flex items-start space-x-3">
+                        <AlertTriangle className="h-5 w-5 text-orange-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-orange-900">Competition Risk</h4>
+                          <p className="text-sm text-orange-700 mt-1">
+                            Large tech companies entering healthcare space could increase competition.
+                          </p>
+                        </div>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 border-blue-200 bg-blue-50">
+                      <div className="flex items-start space-x-3">
+                        <Shield className="h-5 w-5 text-blue-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-blue-900">ESG Rating</h4>
+                          <p className="text-sm text-blue-700 mt-1">A+ rating with strong sustainability practices</p>
+                        </div>
+                      </div>
+                    </Card>
+                    
+                    <Card className="p-4 border-green-200 bg-green-50">
+                      <div className="flex items-start space-x-3">
+                        <Target className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-green-900">Diversification</h4>
+                          <p className="text-sm text-green-700 mt-1">High diversification benefit for portfolio</p>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
                 </CollapsibleContent>
               </Collapsible>
             </div>

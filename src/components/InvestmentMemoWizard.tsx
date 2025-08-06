@@ -157,22 +157,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
     }
   });
 
-  // Initialize Fabric.js canvas
-  useEffect(() => {
-    if (!canvasRef.current || currentStep !== 1) return;
-
-    const canvas = new FabricCanvas(canvasRef.current, {
-      width: 600,
-      height: 400,
-      backgroundColor: '#ffffff',
-    });
-
-    setFabricCanvas(canvas);
-
-    return () => {
-      canvas.dispose();
-    };
-  }, [currentStep]);
+  // Canvas initialization is now handled by VisualCreator component
 
   const handleFieldChange = (field: keyof Omit<MemoData, 'sources'>, value: string) => {
     setMemoData(prev => ({

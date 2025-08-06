@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Progress } from '@/components/ui/progress';
 import {
   Select,
   SelectContent,
@@ -44,8 +45,14 @@ import {
   LineChart,
   Eye,
   Database,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  Table,
+  BarChart,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { Canvas as FabricCanvas, Rect, Circle, Textbox } from 'fabric';
 
 interface InvestmentMemoWizardProps {
   isOpen: boolean;
@@ -71,9 +78,20 @@ interface MemoData {
 }
 
 export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportunityName }: InvestmentMemoWizardProps) {
-  const [activeTab, setActiveTab] = useState('content');
+  const [currentStep, setCurrentStep] = useState(0);
   const [selectedReviewers, setSelectedReviewers] = useState<string[]>([]);
   const [reviewComments, setReviewComments] = useState('');
+  const [selectedSection, setSelectedSection] = useState('');
+  const [isCollecting, setIsCollecting] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [fabricCanvas, setFabricCanvas] = useState<FabricCanvas | null>(null);
+  
+  const steps = [
+    { id: 'visual', title: 'Visual Creation', icon: <Eye className="h-4 w-4" /> },
+    { id: 'data', title: 'Data Collection', icon: <Database className="h-4 w-4" /> },
+    { id: 'content', title: 'Review & Edit', icon: <Edit className="h-4 w-4" /> },
+    { id: 'approval', title: 'Submit for Approval', icon: <Send className="h-4 w-4" /> }
+  ];
   
   // Auto-generated memo data with sources (following sniff test pattern)
   const [memoData, setMemoData] = useState<MemoData>({
@@ -116,6 +134,23 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
       investmentDecision: 'All source documents, Investment Committee Guidelines.pdf, Risk Assessment.pdf'
     }
   });
+
+  // Initialize Fabric.js canvas
+  useEffect(() => {
+    if (!canvasRef.current || currentStep !== 0) return;
+
+    const canvas = new FabricCanvas(canvasRef.current, {
+      width: 600,
+      height: 400,
+      backgroundColor: '#ffffff',
+    });
+
+    setFabricCanvas(canvas);
+
+    return () => {
+      canvas.dispose();
+    };
+  }, [currentStep]);
 
   const handleFieldChange = (field: keyof Omit<MemoData, 'sources'>, value: string) => {
     setMemoData(prev => ({
@@ -194,6 +229,100 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
     </Card>
   );
 
+  const handleDataCollection = async () => {
+    setIsCollecting(true);
+    toast.success('Starting data collection for investment memo...');
+    
+    // Simulate data collection process
+    setTimeout(() => {
+      setIsCollecting(false);
+      toast.success('Data collection completed! All sections refreshed with latest information.');
+    }, 3000);
+  };
+
+  const handleCreateTable = () => {
+    if (!fabricCanvas || !selectedSection) return;
+    
+    const table = new Textbox(`${selectedSection} Data Table\n\nMetric | Value | Growth\n---------|--------|--------\nARR | €45M | 35%\nCustomers | 180 | 25%`, {
+      left: 50,
+      top: 50,
+      width: 300,
+      fontSize: 12,
+      fontFamily: 'monospace',
+      fill: '#000000',
+      backgroundColor: '#f8f9fa'
+    });
+    
+    fabricCanvas.add(table);
+    toast.success(`Table added for ${selectedSection}`);
+  };
+
+  const handleCreateChart = () => {
+    if (!fabricCanvas || !selectedSection) return;
+    
+    // Create a simple bar chart representation
+    const chartBg = new Rect({
+      left: 50,
+      top: 50,
+      width: 300,
+      height: 200,
+      fill: '#f8f9fa',
+      stroke: '#e9ecef',
+      strokeWidth: 1
+    });
+    
+    const bar1 = new Rect({
+      left: 80,
+      top: 150,
+      width: 40,
+      height: 80,
+      fill: '#3b82f6'
+    });
+    
+    const bar2 = new Rect({
+      left: 140,
+      top: 120,
+      width: 40,
+      height: 110,
+      fill: '#10b981'
+    });
+    
+    const bar3 = new Rect({
+      left: 200,
+      top: 100,
+      width: 40,
+      height: 130,
+      fill: '#8b5cf6'
+    });
+    
+    const title = new Textbox(`${selectedSection} Chart`, {
+      left: 50,
+      top: 20,
+      width: 300,
+      fontSize: 14,
+      fontWeight: 'bold',
+      textAlign: 'center',
+      fill: '#374151'
+    });
+    
+    fabricCanvas.add(chartBg, bar1, bar2, bar3, title);
+    toast.success(`Chart added for ${selectedSection}`);
+  };
+
+  const nextStep = () => {
+    if (currentStep < steps.length - 1) {
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const prevStep = () => {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const progressPercentage = ((currentStep + 1) / steps.length) * 100;
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col">
@@ -208,119 +337,176 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
             </Button>
           </div>
           
-          <div className="flex items-center space-x-4 pt-2">
-            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-              Auto-Generated
-            </Badge>
-            <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-              Editable
-            </Badge>
-            <span className="text-sm text-muted-foreground">
-              All fields are pre-filled and ready for review
-            </span>
+          <div className="space-y-4 pt-4">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-muted-foreground">
+                Step {currentStep + 1} of {steps.length}: {steps[currentStep].title}
+              </span>
+              <span className="text-sm text-muted-foreground">{Math.round(progressPercentage)}% Complete</span>
+            </div>
+            
+            <Progress value={progressPercentage} className="w-full" />
+            
+            <div className="flex items-center justify-between">
+              <div className="flex space-x-4">
+                {steps.map((step, index) => (
+                  <div
+                    key={step.id}
+                    className={`flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
+                      index === currentStep
+                        ? 'bg-blue-100 text-blue-700'
+                        : index < currentStep
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-gray-100 text-gray-500'
+                    }`}
+                  >
+                    {step.icon}
+                    <span>{step.title}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="flex space-x-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={prevStep}
+                  disabled={currentStep === 0}
+                >
+                  <ChevronLeft className="h-4 w-4 mr-1" />
+                  Previous
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={nextStep}
+                  disabled={currentStep === steps.length - 1}
+                >
+                  Next
+                  <ChevronRight className="h-4 w-4 ml-1" />
+                </Button>
+              </div>
+            </div>
           </div>
         </DialogHeader>
 
         <div className="flex-1 min-h-0">
-          <div className="flex border-b">
-            <button
-              className={`px-4 py-2 text-sm font-medium ${
-                activeTab === 'visual' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-muted-foreground'
-              }`}
-              onClick={() => setActiveTab('visual')}
-            >
-              <Eye className="h-4 w-4 mr-2" />
-              Visual
-            </button>
-            <button
-              className={`px-4 py-2 text-sm font-medium ${
-                activeTab === 'data' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-muted-foreground'
-              }`}
-              onClick={() => setActiveTab('data')}
-            >
-              <Database className="h-4 w-4 mr-2" />
-              Data Collection
-            </button>
-            <button
-              className={`px-4 py-2 text-sm font-medium ${
-                activeTab === 'content' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-muted-foreground'
-              }`}
-              onClick={() => setActiveTab('content')}
-            >
-              <Edit className="h-4 w-4 mr-2" />
-              Edit Content
-            </button>
-            <button
-              className={`px-4 py-2 text-sm font-medium ${
-                activeTab === 'review' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-muted-foreground'
-              }`}
-              onClick={() => setActiveTab('review')}
-            >
-              <Send className="h-4 w-4 mr-2" />
-              Submit for Approval
-            </button>
-          </div>
-
-          {activeTab === 'visual' && (
-            <div className="p-6">
+          {currentStep === 0 && (
+            <div className="p-6 space-y-6">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Eye className="h-5 w-5 mr-2" />
-                    Investment Memo Preview
+                    Visual Creation for Investment Memo
                   </CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Create tables, charts, and visual elements to enhance your memo sections
+                  </p>
                 </CardHeader>
-                <CardContent>
-                  <div className="prose max-w-none">
-                    <div className="space-y-8">
-                      <div className="border-l-4 border-blue-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Key Investment Terms</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.keyInvestmentTerms}</p>
-                      </div>
-                      <div className="border-l-4 border-green-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Asset Manager</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.assetManager}</p>
-                      </div>
-                      <div className="border-l-4 border-purple-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Investment Overview</h3>
-                        <p className="text-sm text-muted-foreground">{memoData.investment}</p>
-                      </div>
-                      <div className="border-l-4 border-orange-500 pl-4">
-                        <h3 className="text-lg font-semibold mb-2">Investment Decision</h3>
-                        <p className="text-sm text-muted-foreground font-medium">{memoData.investmentDecision}</p>
-                      </div>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label>Select Section for Visual</Label>
+                      <Select value={selectedSection} onValueChange={setSelectedSection}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Choose a memo section..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="financials">Financials</SelectItem>
+                          <SelectItem value="metrics">Metrics</SelectItem>
+                          <SelectItem value="marketCompetition">Market & Competition</SelectItem>
+                          <SelectItem value="valuation">Valuation</SelectItem>
+                          <SelectItem value="businessPlan">Business Plan</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
+                    
+                    <div className="flex space-x-2">
+                      <Button
+                        variant="outline"
+                        onClick={handleCreateTable}
+                        disabled={!selectedSection}
+                        className="flex-1"
+                      >
+                        <Table className="h-4 w-4 mr-2" />
+                        Add Table
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={handleCreateChart}
+                        disabled={!selectedSection}
+                        className="flex-1"
+                      >
+                        <BarChart className="h-4 w-4 mr-2" />
+                        Add Chart
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="border border-gray-200 rounded-lg overflow-hidden">
+                    <canvas ref={canvasRef} className="max-w-full" />
                   </div>
                 </CardContent>
               </Card>
             </div>
           )}
 
-          {activeTab === 'data' && (
+          {currentStep === 1 && (
             <div className="p-6 space-y-6">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Database className="h-5 w-5 mr-2" />
-                    Data Collection & Sources
+                    Data Collection & Source Validation
                   </CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Automatically collect and validate data from various sources for the investment memo
+                  </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {Object.entries(memoData.sources).map(([field, sources]) => (
-                      <div key={field} className="p-4 border rounded-lg">
-                        <h4 className="font-medium text-sm mb-2 capitalize">
-                          {field.replace(/([A-Z])/g, ' $1').toLowerCase()}
-                        </h4>
-                        <p className="text-xs text-muted-foreground">{sources}</p>
-                      </div>
+                      <Card key={field} className="p-4">
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-medium text-sm capitalize">
+                            {field.replace(/([A-Z])/g, ' $1').toLowerCase()}
+                          </h4>
+                          <Badge variant="secondary" className="text-xs">
+                            {sources.split(',').length} sources
+                          </Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground mb-3">{sources}</p>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full text-blue-600 border-blue-200 hover:bg-blue-50"
+                        >
+                          <Bot className="h-3 w-3 mr-1" />
+                          Refresh
+                        </Button>
+                      </Card>
                     ))}
                   </div>
+                  
                   <Separator />
-                  <div className="flex justify-end">
-                    <Button variant="outline" className="text-blue-600 border-blue-200 hover:bg-blue-50">
-                      <Bot className="h-4 w-4 mr-2" />
-                      Refresh Data Sources
+                  
+                  <div className="flex justify-center">
+                    <Button
+                      onClick={handleDataCollection}
+                      disabled={isCollecting}
+                      className="bg-blue-600 hover:bg-blue-700"
+                    >
+                      {isCollecting ? (
+                        <>
+                          <Bot className="h-4 w-4 mr-2 animate-spin" />
+                          Collecting Data...
+                        </>
+                      ) : (
+                        <>
+                          <Database className="h-4 w-4 mr-2" />
+                          Start Full Data Collection
+                        </>
+                      )}
                     </Button>
                   </div>
                 </CardContent>
@@ -328,7 +514,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
             </div>
           )}
 
-          {activeTab === 'content' && (
+          {currentStep === 2 && (
             <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
               <div className="p-6 space-y-6">
                 {renderField(
@@ -418,7 +604,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
             </ScrollArea>
           )}
 
-          {activeTab === 'review' && (
+          {currentStep === 3 && (
             <div className="p-6 space-y-6">
               <Card>
                 <CardHeader>
@@ -426,6 +612,9 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                     <Send className="h-5 w-5 mr-2" />
                     Submit for Investment Committee Review
                   </CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Final review and submission to the investment committee for approval
+                  </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
@@ -466,11 +655,15 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                       </div>
                       <div className="flex items-center">
                         <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
-                        Financial data validated
+                        Visual elements created and attached
                       </div>
                       <div className="flex items-center">
                         <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
-                        Sources documented
+                        Data sources validated and refreshed
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Investment committee members selected
                       </div>
                     </div>
                   </div>

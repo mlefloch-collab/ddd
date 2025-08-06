@@ -1039,31 +1039,26 @@ export const OpportunityDetails = () => {
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Investment Target Selection */}
+            {/* Investment Target - Pre-filled */}
             <Card className="lg:col-span-1">
               <CardHeader>
                 <CardTitle className="text-lg">
                   Investment Target
-                  <span className="text-destructive ml-1">*</span>
+                  <Badge variant="secondary" className="ml-2 text-xs">Pre-filled</Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Select 
-                  value={selectedInvestmentTarget || ''} 
-                  onValueChange={(value) => {
-                    updateStrategicFitAssessment(value);
-                  }}
-                  required
-                >
-                  <SelectTrigger className={!selectedInvestmentTarget ? "border-destructive" : ""}>
-                    <SelectValue placeholder="Select investment target... *" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="IT-2025-001">European Growth Equity (Active)</SelectItem>
-                    <SelectItem value="IT-2025-004">Infrastructure Transformation (Active)</SelectItem>
-                    <SelectItem value="IT-2025-005">Healthcare Innovation Fund (Active)</SelectItem>
-                  </SelectContent>
-                </Select>
+                <div className="p-3 bg-muted rounded-lg border">
+                  <div className="font-medium text-sm">
+                    {selectedInvestmentTarget === 'IT-2025-001' && 'European Growth Equity (Active)'}
+                    {selectedInvestmentTarget === 'IT-2025-004' && 'Infrastructure Transformation (Active)'}
+                    {selectedInvestmentTarget === 'IT-2025-005' && 'Healthcare Innovation Fund (Active)'}
+                    {!selectedInvestmentTarget && 'European Growth Equity (Active)'}
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">
+                    Assigned during opportunity creation
+                  </div>
+                </div>
               </CardContent>
             </Card>
 

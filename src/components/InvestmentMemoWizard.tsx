@@ -37,6 +37,13 @@ import {
   CheckCircle2,
   Bot,
   Wand2,
+  Building2,
+  Lightbulb,
+  Award,
+  PieChart,
+  LineChart,
+  Eye,
+  Database,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -48,14 +55,18 @@ interface InvestmentMemoWizardProps {
 }
 
 interface MemoData {
-  executiveSummary: string;
-  investmentThesis: string;
-  marketAnalysis: string;
-  financialAnalysis: string;
-  managementTeam: string;
-  riskAssessment: string;
-  investmentTerms: string;
-  recommendation: string;
+  keyInvestmentTerms: string;
+  assetManager: string;
+  investment: string;
+  marketCompetition: string;
+  foundersManagement: string;
+  uspDifferentiator: string;
+  productMarketFit: string;
+  financials: string;
+  businessPlan: string;
+  valuation: string;
+  metrics: string;
+  investmentDecision: string;
   sources: Record<string, string>;
 }
 
@@ -66,31 +77,43 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
   
   // Auto-generated memo data with sources (following sniff test pattern)
   const [memoData, setMemoData] = useState<MemoData>({
-    executiveSummary: `Nordic Digital Health Solutions represents a compelling investment opportunity in the rapidly growing digital health sector. The company has established a market-leading position with 65% market share in the Nordic region, demonstrating strong competitive advantages through proprietary technology and deep customer relationships. With a proven business model generating 95% customer retention and expanding into Central European markets, this investment aligns with our digital health thesis and portfolio strategy.`,
+    keyInvestmentTerms: `Investment Amount: €25M for 35% equity stake (€71M pre-money valuation). Structure: Series B Preferred Shares with 1x non-participating liquidation preference. Board composition: 2 of 5 seats, standard protective provisions, anti-dilution protection. Investment horizon: 5-7 years targeting strategic exit or IPO. Expected IRR: 25-30% based on comparable transactions and growth projections.`,
     
-    investmentThesis: `Our investment thesis centers on Nordic Digital Health's ability to capitalize on the accelerating digitization of healthcare across Europe. The company's proprietary platform addresses critical pain points in healthcare delivery, offering measurable ROI to healthcare providers. Key value drivers include: (1) Market expansion into underserved Central European markets, (2) Product enhancement through AI and machine learning capabilities, (3) Strategic partnerships with major healthcare systems, and (4) Potential for consolidation play in fragmented market.`,
+    assetManager: `Nordic Capital Partners is the lead investor, a €2.5B healthcare-focused fund with 15+ years of sector expertise. Investment team led by Partner Sarah Lindqvist (former McKinsey healthcare practice) and Principal Erik Andersen (ex-Johnson & Johnson Digital). Strong track record with 8 healthcare technology exits averaging 3.2x returns. Co-investors include existing investor Northzone and strategic partner Telenor Health. Management team retains 45% ownership post-investment with expanded option pool.`,
     
-    marketAnalysis: `The European digital health market is experiencing robust growth, driven by regulatory support, increasing healthcare costs, and post-pandemic digitization acceleration. The addressable market is estimated at €15B+ with 12-15% annual growth projected through 2030. Nordic Digital Health operates in the healthcare workflow optimization segment, which represents 25% of the total market. Competitive landscape includes established players like Epic and emerging SaaS providers, but Nordic Digital Health's regional focus and specialized offerings provide sustainable competitive advantages.`,
+    investment: `Nordic Digital Health Solutions operates a B2B SaaS platform for healthcare workflow optimization across the Nordic region. The company has achieved 65% market share in its core markets with €45M ARR growing at 35% annually. Business model based on annual subscriptions with 95% customer retention rate. Expansion strategy focuses on Central European markets and AI-enhanced product capabilities. Strong unit economics with improving EBITDA margins from 15% to 25% over two years.`,
     
-    financialAnalysis: `Nordic Digital Health demonstrates strong financial fundamentals with €45M ARR growing at 35% annually. EBITDA margins have improved from 15% to 25% over the past two years, reflecting operational leverage and customer expansion. The company maintains negative net working capital due to annual subscription billing, generating strong cash flow. Financial projections show path to €100M ARR within 3 years, supported by existing customer expansion and new market penetration. Valuation at 8x ARR reflects reasonable entry multiple given growth profile and market position.`,
+    marketCompetition: `European digital health market valued at €15B+ with projected 12-15% CAGR through 2030. Nordic Digital Health competes in the workflow optimization segment (25% of total market). Key competitors include Epic Systems (enterprise focus), emerging SaaS providers, and regional players. Competitive advantages: regional market knowledge, regulatory compliance expertise, deep healthcare provider relationships, and specialized Nordic language support. Market drivers include regulatory digitization mandates and post-pandemic acceleration.`,
     
-    managementTeam: `The management team combines deep healthcare domain expertise with proven execution capabilities. CEO Anna Lindberg has 15+ years in digital health, previously scaling two successful exits. CTO Erik Hansen leads a 45-person engineering team with strong retention and innovation track record. The broader leadership team includes former executives from major healthcare systems and technology companies. Key personnel have significant equity stakes ensuring alignment, and the team has successfully navigated regulatory challenges across multiple jurisdictions.`,
+    foundersManagement: `CEO Anna Lindberg (15+ years digital health, 2 previous exits), CTO Erik Hansen (45-person engineering team, strong retention), CFO Lars Nielsen (former Big 4, healthcare IPO experience). Board includes industry veterans from Philips Healthcare and regional healthcare systems. Management team holds significant equity stakes ensuring alignment. Strong governance with independent board members and established advisory board including former health ministry officials.`,
     
-    riskAssessment: `Principal risks include: (1) Regulatory changes in healthcare data privacy could impact operations and require significant compliance investments, (2) Competitive pressure from larger technology companies entering the market with greater resources, (3) Customer concentration with top 3 clients representing 45% of revenue creating vulnerability, (4) Currency exposure to NOK and SEK fluctuations affecting financial performance, (5) Technology risks related to data security and system availability in mission-critical healthcare environments. Mitigation strategies are in place for each identified risk area.`,
+    uspDifferentiator: `Unique value proposition: Only platform offering full Nordic language support with local regulatory compliance built-in. Proprietary workflow engine reduces administrative burden by 40% based on customer studies. Deep integration with Nordic healthcare systems and government databases. White-label partnerships with major healthcare providers creating switching costs. AI-powered analytics providing population health insights unavailable from competitors.`,
     
-    investmentTerms: `Proposed investment of €25M for 35% equity stake, valuing the company at €71M pre-money. Investment structure includes: Series B Preferred Shares with 1x non-participating liquidation preference, board representation (2 of 5 seats), standard protective provisions, and anti-dilution protection. Management team retains 45% ownership post-investment with option pool expansion. Use of proceeds allocated to: market expansion (40%), product development (35%), team scaling (20%), and working capital (5%). Expected investment horizon of 5-7 years targeting strategic exit or IPO.`,
+    productMarketFit: `Strong product-market fit evidenced by 95% customer retention, 130% net revenue retention, and 65% market share in core Nordic markets. Customer base includes 85% of major healthcare providers in target regions. Average customer relationship duration of 4.2 years with expanding use cases. NPS score of 72 indicating strong customer satisfaction. Organic growth through word-of-mouth referrals represents 40% of new customer acquisition.`,
     
-    recommendation: `RECOMMEND INVESTMENT - Nordic Digital Health Solutions presents an attractive risk-adjusted return opportunity aligned with our investment thesis. The company demonstrates strong market position, proven execution, and clear path to scale. Management team quality and market dynamics support growth projections. While risks exist around customer concentration and competitive pressures, mitigation strategies are appropriate. Expected IRR of 25-30% with multiple exit pathways supports investment recommendation. Recommend proceeding with term sheet negotiations and comprehensive due diligence process.`,
+    financials: `€45M ARR with 35% YoY growth, improving to 25% EBITDA margins. Revenue composition: 70% recurring subscriptions, 20% professional services, 10% data analytics. Gross margins of 85% with strong unit economics. Customer acquisition cost of €15K with lifetime value of €180K (12:1 ratio). Negative net working capital due to annual billing. Cash flow positive with €8M cash generation annually. Financial projections show path to €100M ARR within 3 years.`,
+    
+    businessPlan: `Use of proceeds: Market expansion (40% - €10M), Product development including AI capabilities (35% - €8.75M), Team scaling primarily engineering and sales (20% - €5M), Working capital (5% - €1.25M). Expansion strategy targets Germany, Netherlands, and Austria with localized product variants. Product roadmap includes predictive analytics, mobile applications, and API ecosystem. Hiring plan adds 50 employees over 18 months focused on engineering and international sales.`,
+    
+    valuation: `€71M pre-money valuation based on 8x ARR multiple, aligned with comparable SaaS transactions in healthcare technology. Valuation benchmarks: Public comparables trading at 6-12x ARR, recent private transactions at 7-10x ARR for similar growth profiles. Premium justified by market position, growth rate, and expansion opportunity. Discount applied for market size and liquidity considerations. Multiple exit scenarios support valuation including strategic acquisition by larger healthcare technology companies or potential IPO path.`,
+    
+    metrics: `Key Performance Indicators: ARR €45M (35% growth), Customer count 180 (25% growth), ARPU €250K (8% growth), Churn rate 5% annually, Gross revenue retention 95%, Net revenue retention 130%, CAC €15K, LTV €180K, LTV/CAC ratio 12:1, Gross margin 85%, EBITDA margin 25%, Cash conversion 95%. Market metrics: 65% market share in Nordic region, 15% penetration in target expansion markets.`,
+    
+    investmentDecision: `RECOMMEND INVESTMENT - Strong risk-adjusted return opportunity with clear value creation path. Investment thesis supported by market position, financial performance, and expansion potential. Management team demonstrates execution capability with proven track record. Market dynamics favor continued growth with regulatory tailwinds. Risk factors manageable with appropriate mitigation strategies. Expected returns align with fund objectives. Recommend proceeding with term sheet and comprehensive due diligence process.`,
     
     sources: {
-      executiveSummary: 'Company Management Presentation.pptx, Market Research Report.pdf',
-      investmentThesis: 'Investment Thesis Document.docx, Sector Analysis Report.pdf',
-      marketAnalysis: 'Market Research Report.pdf, Industry Analysis.xlsx',
-      financialAnalysis: 'Financial Statements Q3 2024.pdf, Financial Model.xlsx',
-      managementTeam: 'Management Bios.pdf, Reference Call Notes.docx',
-      riskAssessment: 'Risk Assessment Matrix.xlsx, Legal Due Diligence Report.pdf',
-      investmentTerms: 'Term Sheet Template.docx, Valuation Analysis.xlsx',
-      recommendation: 'All source documents, Investment Committee Guidelines.pdf'
+      keyInvestmentTerms: 'Term Sheet Template.docx, Valuation Analysis.xlsx, Legal Documents.pdf',
+      assetManager: 'Fund Overview.pdf, Team Bios.pdf, Portfolio Performance.xlsx',
+      investment: 'Company Overview.pptx, Business Model Analysis.pdf, Financial Statements.pdf',
+      marketCompetition: 'Market Research Report.pdf, Competitive Analysis.xlsx, Industry Reports.pdf',
+      foundersManagement: 'Management Bios.pdf, Reference Call Notes.docx, Board Materials.pdf',
+      uspDifferentiator: 'Product Demo.mp4, Customer Case Studies.pdf, Feature Comparison.xlsx',
+      productMarketFit: 'Customer Survey Results.pdf, Retention Analysis.xlsx, NPS Reports.pdf',
+      financials: 'Financial Statements Q1-Q3 2024.pdf, Financial Model.xlsx, Audit Reports.pdf',
+      businessPlan: 'Business Plan 2025-2027.pdf, Use of Proceeds.docx, Hiring Plan.xlsx',
+      valuation: 'Valuation Analysis.xlsx, Comparable Transactions.pdf, Public Comps.xlsx',
+      metrics: 'KPI Dashboard.xlsx, Performance Reports.pdf, Cohort Analysis.xlsx',
+      investmentDecision: 'All source documents, Investment Committee Guidelines.pdf, Risk Assessment.pdf'
     }
   });
 
@@ -202,11 +225,30 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
           <div className="flex border-b">
             <button
               className={`px-4 py-2 text-sm font-medium ${
+                activeTab === 'visual' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-muted-foreground'
+              }`}
+              onClick={() => setActiveTab('visual')}
+            >
+              <Eye className="h-4 w-4 mr-2" />
+              Visual
+            </button>
+            <button
+              className={`px-4 py-2 text-sm font-medium ${
+                activeTab === 'data' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-muted-foreground'
+              }`}
+              onClick={() => setActiveTab('data')}
+            >
+              <Database className="h-4 w-4 mr-2" />
+              Data Collection
+            </button>
+            <button
+              className={`px-4 py-2 text-sm font-medium ${
                 activeTab === 'content' ? 'border-b-2 border-blue-500 text-blue-600' : 'text-muted-foreground'
               }`}
               onClick={() => setActiveTab('content')}
             >
-              Document Content
+              <Edit className="h-4 w-4 mr-2" />
+              Edit Content
             </button>
             <button
               className={`px-4 py-2 text-sm font-medium ${
@@ -214,67 +256,163 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
               }`}
               onClick={() => setActiveTab('review')}
             >
-              Submit for Review
+              <Send className="h-4 w-4 mr-2" />
+              Submit for Approval
             </button>
           </div>
+
+          {activeTab === 'visual' && (
+            <div className="p-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Eye className="h-5 w-5 mr-2" />
+                    Investment Memo Preview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="prose max-w-none">
+                    <div className="space-y-8">
+                      <div className="border-l-4 border-blue-500 pl-4">
+                        <h3 className="text-lg font-semibold mb-2">Key Investment Terms</h3>
+                        <p className="text-sm text-muted-foreground">{memoData.keyInvestmentTerms}</p>
+                      </div>
+                      <div className="border-l-4 border-green-500 pl-4">
+                        <h3 className="text-lg font-semibold mb-2">Asset Manager</h3>
+                        <p className="text-sm text-muted-foreground">{memoData.assetManager}</p>
+                      </div>
+                      <div className="border-l-4 border-purple-500 pl-4">
+                        <h3 className="text-lg font-semibold mb-2">Investment Overview</h3>
+                        <p className="text-sm text-muted-foreground">{memoData.investment}</p>
+                      </div>
+                      <div className="border-l-4 border-orange-500 pl-4">
+                        <h3 className="text-lg font-semibold mb-2">Investment Decision</h3>
+                        <p className="text-sm text-muted-foreground font-medium">{memoData.investmentDecision}</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeTab === 'data' && (
+            <div className="p-6 space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Database className="h-5 w-5 mr-2" />
+                    Data Collection & Sources
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {Object.entries(memoData.sources).map(([field, sources]) => (
+                      <div key={field} className="p-4 border rounded-lg">
+                        <h4 className="font-medium text-sm mb-2 capitalize">
+                          {field.replace(/([A-Z])/g, ' $1').toLowerCase()}
+                        </h4>
+                        <p className="text-xs text-muted-foreground">{sources}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <Separator />
+                  <div className="flex justify-end">
+                    <Button variant="outline" className="text-blue-600 border-blue-200 hover:bg-blue-50">
+                      <Bot className="h-4 w-4 mr-2" />
+                      Refresh Data Sources
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
 
           {activeTab === 'content' && (
             <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
               <div className="p-6 space-y-6">
                 {renderField(
-                  'Executive Summary',
-                  'executiveSummary',
-                  <Target className="h-5 w-5 text-blue-600" />,
-                  'Provide a high-level overview of the investment opportunity...'
+                  'Key Investment Terms',
+                  'keyInvestmentTerms',
+                  <Briefcase className="h-5 w-5 text-blue-600" />,
+                  'Define investment amount, structure, and key terms...'
                 )}
 
                 {renderField(
-                  'Investment Thesis',
-                  'investmentThesis',
-                  <TrendingUp className="h-5 w-5 text-green-600" />,
-                  'Outline the key value proposition and strategic rationale...'
+                  'Asset Manager',
+                  'assetManager',
+                  <Building2 className="h-5 w-5 text-green-600" />,
+                  'Describe the asset manager and investment team...'
                 )}
 
                 {renderField(
-                  'Market Analysis',
-                  'marketAnalysis',
-                  <BarChart3 className="h-5 w-5 text-purple-600" />,
-                  'Analyze market size, growth trends, and competitive landscape...'
+                  'Investment Overview',
+                  'investment',
+                  <Target className="h-5 w-5 text-purple-600" />,
+                  'Provide overview of the investment opportunity...'
                 )}
 
                 {renderField(
-                  'Financial Analysis',
-                  'financialAnalysis',
+                  'Market & Competition',
+                  'marketCompetition',
+                  <BarChart3 className="h-5 w-5 text-orange-600" />,
+                  'Analyze market dynamics and competitive landscape...'
+                )}
+
+                {renderField(
+                  'Founders & Management & Board',
+                  'foundersManagement',
+                  <Users className="h-5 w-5 text-indigo-600" />,
+                  'Assess leadership team and governance structure...'
+                )}
+
+                {renderField(
+                  'USP/Differentiator',
+                  'uspDifferentiator',
+                  <Lightbulb className="h-5 w-5 text-yellow-600" />,
+                  'Identify unique value proposition and competitive advantages...'
+                )}
+
+                {renderField(
+                  'Product Market Fit',
+                  'productMarketFit',
+                  <Award className="h-5 w-5 text-pink-600" />,
+                  'Evaluate product-market fit and customer validation...'
+                )}
+
+                {renderField(
+                  'Financials',
+                  'financials',
                   <DollarSign className="h-5 w-5 text-emerald-600" />,
-                  'Review financial performance, projections, and valuation...'
+                  'Review financial performance and projections...'
                 )}
 
                 {renderField(
-                  'Management Team',
-                  'managementTeam',
-                  <Users className="h-5 w-5 text-orange-600" />,
-                  'Assess leadership team experience and capabilities...'
+                  'Business Plan & Use of Proceeds',
+                  'businessPlan',
+                  <TrendingUp className="h-5 w-5 text-blue-500" />,
+                  'Outline business strategy and capital allocation...'
                 )}
 
                 {renderField(
-                  'Risk Assessment',
-                  'riskAssessment',
-                  <AlertTriangle className="h-5 w-5 text-red-600" />,
-                  'Identify key risks and mitigation strategies...'
+                  'Valuation',
+                  'valuation',
+                  <PieChart className="h-5 w-5 text-red-600" />,
+                  'Provide valuation analysis and benchmarking...'
                 )}
 
                 {renderField(
-                  'Investment Terms',
-                  'investmentTerms',
-                  <Briefcase className="h-5 w-5 text-indigo-600" />,
-                  'Outline proposed investment structure and terms...'
+                  'Metrics',
+                  'metrics',
+                  <LineChart className="h-5 w-5 text-teal-600" />,
+                  'Present key performance indicators and metrics...'
                 )}
 
                 {renderField(
-                  'Recommendation',
-                  'recommendation',
+                  'Investment Decision',
+                  'investmentDecision',
                   <CheckCircle2 className="h-5 w-5 text-green-600" />,
-                  'Provide investment committee recommendation and rationale...'
+                  'Provide final investment recommendation...'
                 )}
               </div>
             </ScrollArea>
@@ -285,16 +423,16 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
-                    <Users className="h-5 w-5 mr-2" />
-                    Submit for Review & Approval
+                    <Send className="h-5 w-5 mr-2" />
+                    Submit for Investment Committee Review
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <Label htmlFor="reviewers">Select Reviewers</Label>
+                    <Label htmlFor="reviewers">Select IC Members</Label>
                     <Select value={selectedReviewers[0] || ''} onValueChange={(value) => setSelectedReviewers(value ? [value] : [])}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Choose reviewers..." />
+                        <SelectValue placeholder="Choose investment committee members..." />
                       </SelectTrigger>
                       <SelectContent>
                         {mockReviewers.map((reviewer) => (
@@ -307,17 +445,35 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                   </div>
 
                   <div>
-                    <Label htmlFor="comments">Review Comments (Optional)</Label>
+                    <Label htmlFor="comments">Submission Notes (Optional)</Label>
                     <Textarea
                       id="comments"
                       value={reviewComments}
                       onChange={(e) => setReviewComments(e.target.value)}
-                      placeholder="Add any specific comments or requests for the reviewers..."
+                      placeholder="Add any specific notes for the investment committee..."
                       className="min-h-[100px]"
                     />
                   </div>
 
                   <Separator />
+
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h4 className="font-medium text-sm mb-2">Submission Checklist</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        All sections completed and reviewed
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Financial data validated
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Sources documented
+                      </div>
+                    </div>
+                  </div>
 
                   <div className="flex justify-end space-x-3">
                     <Button variant="outline" onClick={onClose}>
@@ -326,7 +482,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                     </Button>
                     <Button onClick={handleSubmitForReview}>
                       <Send className="h-4 w-4 mr-2" />
-                      Submit for Review
+                      Submit to IC
                     </Button>
                   </div>
                 </CardContent>

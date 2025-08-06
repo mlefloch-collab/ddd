@@ -2064,21 +2064,6 @@ export const OpportunityDetails = () => {
                              </div>
                           </div>
                         </div>
-                        
-                        {/* Enhanced Arrow pointing from Recent Activity to Next Steps */}
-                        <div className="hidden md:flex justify-center items-center -mt-6 mb-2 relative z-10">
-                          <div className="relative">
-                            {/* Animated background pulse */}
-                            <div className="absolute inset-0 bg-primary/20 rounded-full animate-pulse"></div>
-                            {/* Main arrow container */}
-                            <div className="relative bg-gradient-to-r from-primary/80 to-primary border border-primary/30 rounded-full p-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110">
-                              <ArrowRight className="h-5 w-5 text-primary-foreground animate-pulse" />
-                            </div>
-                            {/* Flowing line effect */}
-                            <div className="absolute top-1/2 left-full w-4 h-0.5 bg-gradient-to-r from-primary to-transparent transform -translate-y-1/2 animate-pulse"></div>
-                            <div className="absolute top-1/2 right-full w-4 h-0.5 bg-gradient-to-l from-primary to-transparent transform -translate-y-1/2 animate-pulse"></div>
-                          </div>
-                        </div>
                       </CardContent>
                     </Card>
 

@@ -136,13 +136,6 @@ export const Opportunities: React.FC = () => {
               change: '+18%',
               icon: CheckCircle,
               color: 'text-green-600'
-            },
-            {
-              title: 'Investment Type',
-              value: topInvestmentType,
-              change: '+5%',
-              icon: TrendingUp,
-              color: 'text-indigo-600'
             }
           ];
 

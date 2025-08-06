@@ -36,6 +36,7 @@ import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { exportToPDF, exportToWord } from '@/utils/documentExport';
 import { 
   ArrowLeft,
   ArrowRight,
@@ -2332,6 +2333,96 @@ export const OpportunityDetails = () => {
                                   <Eye className="h-4 w-4 mr-2" />
                                   View
                                 </Button>
+                                <DropdownMenu>
+                                  <DropdownMenuTrigger asChild>
+                                    <Button size="sm" variant="outline" className="px-2">
+                                      <Download className="h-4 w-4" />
+                                    </Button>
+                                  </DropdownMenuTrigger>
+                                  <DropdownMenuContent align="end">
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToPDF({
+                                        title: 'Sniff Test Report - Nordic Digital Health Solutions',
+                                        type: 'sniff-test',
+                                        status: 'draft',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
+                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
+                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
+                                          recommendation: 'Recommend proceeding to due diligence phase...'
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Draft PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToWord({
+                                        title: 'Sniff Test Report - Nordic Digital Health Solutions',
+                                        type: 'sniff-test',
+                                        status: 'draft',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
+                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
+                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
+                                          recommendation: 'Recommend proceeding to due diligence phase...'
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Draft Word
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToPDF({
+                                        title: 'Sniff Test Report - Nordic Digital Health Solutions',
+                                        type: 'sniff-test',
+                                        status: 'final',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
+                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
+                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
+                                          recommendation: 'Recommend proceeding to due diligence phase...'
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Final PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToWord({
+                                        title: 'Sniff Test Report - Nordic Digital Health Solutions',
+                                        type: 'sniff-test',
+                                        status: 'final',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          executiveSummary: 'Nordic Healthcare Platform represents a compelling investment opportunity...',
+                                          keyMerits: 'Strong market position, proven technology platform, experienced management team...',
+                                          keyRisks: 'Competitive market, regulatory changes, technology risks...',
+                                          recommendation: 'Recommend proceeding to due diligence phase...'
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Final Word
+                                    </DropdownMenuItem>
+                                  </DropdownMenuContent>
+                                </DropdownMenu>
                               </div>
                             </CardContent>
                           </Card>
@@ -2423,6 +2514,108 @@ export const OpportunityDetails = () => {
                                   <Eye className="h-4 w-4 mr-2" />
                                   View
                                 </Button>
+                                <DropdownMenu>
+                                  <DropdownMenuTrigger asChild>
+                                    <Button size="sm" variant="outline" className="px-2">
+                                      <Download className="h-4 w-4" />
+                                    </Button>
+                                  </DropdownMenuTrigger>
+                                  <DropdownMenuContent align="end">
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToPDF({
+                                        title: 'IC Investment Memo - Nordic Digital Health Solutions',
+                                        type: 'investment-memo',
+                                        status: 'draft',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
+                                          keyInvestmentTerms: {
+                                            'Investment Size': '€85M',
+                                            'Ownership': '25%',
+                                            'Target IRR': '18-22%',
+                                            'Target Multiple': '2.2x-2.8x'
+                                          }
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Draft PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToWord({
+                                        title: 'IC Investment Memo - Nordic Digital Health Solutions',
+                                        type: 'investment-memo',
+                                        status: 'draft',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
+                                          keyInvestmentTerms: {
+                                            'Investment Size': '€85M',
+                                            'Ownership': '25%',
+                                            'Target IRR': '18-22%',
+                                            'Target Multiple': '2.2x-2.8x'
+                                          }
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Draft Word
+                                    </DropdownMenuItem>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToPDF({
+                                        title: 'IC Investment Memo - Nordic Digital Health Solutions',
+                                        type: 'investment-memo',
+                                        status: 'final',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
+                                          keyInvestmentTerms: {
+                                            'Investment Size': '€85M',
+                                            'Ownership': '25%',
+                                            'Target IRR': '18-22%',
+                                            'Target Multiple': '2.2x-2.8x'
+                                          }
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Final PDF
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem 
+                                      onClick={() => exportToWord({
+                                        title: 'IC Investment Memo - Nordic Digital Health Solutions',
+                                        type: 'investment-memo',
+                                        status: 'final',
+                                        opportunityName: 'Nordic Digital Health Solutions',
+                                        createdBy: 'Sarah Johnson',
+                                        createdDate: new Date(),
+                                        version: 'v1.0',
+                                        content: {
+                                          investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem...',
+                                          keyInvestmentTerms: {
+                                            'Investment Size': '€85M',
+                                            'Ownership': '25%',
+                                            'Target IRR': '18-22%',
+                                            'Target Multiple': '2.2x-2.8x'
+                                          }
+                                        }
+                                      })}
+                                    >
+                                      <Download className="h-4 w-4 mr-2" />
+                                      Final Word
+                                    </DropdownMenuItem>
+                                  </DropdownMenuContent>
+                                </DropdownMenu>
                               </div>
                             </CardContent>
                           </Card>

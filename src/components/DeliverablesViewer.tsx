@@ -268,7 +268,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
       <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
         <DialogHeader className="flex-shrink-0">
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-xl">{currentDeliverable.title}</DialogTitle>
+            <DialogTitle className="text-xl">{currentDeliverable?.title || 'Deliverable'}</DialogTitle>
             <Button variant="ghost" size="sm" onClick={onClose}>
               <X className="h-4 w-4" />
             </Button>
@@ -279,12 +279,12 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
               <Badge 
                 variant="outline" 
                 className={`${
-                  currentDeliverable.status === 'approved' ? 'bg-green-100 text-green-700' :
-                  currentDeliverable.status === 'under-review' ? 'bg-amber-100 text-amber-700' :
+                  (currentDeliverable?.status || 'draft') === 'approved' ? 'bg-green-100 text-green-700' :
+                  (currentDeliverable?.status || 'draft') === 'under-review' ? 'bg-amber-100 text-amber-700' :
                   'bg-gray-100 text-gray-700'
                 }`}
               >
-                {currentDeliverable.status.replace('-', ' ')}
+                {(currentDeliverable?.status || 'draft').replace('-', ' ')}
               </Badge>
               
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
@@ -337,7 +337,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             <TabsContent value="content" className="flex-1 min-h-0">
               <ScrollArea className="h-full pr-4">
                 <div className="py-4">
-                  {currentDeliverable.type === 'sniff-test' && renderSniffTestContent()}
+                  {(currentDeliverable?.type || 'sniff-test') === 'sniff-test' && renderSniffTestContent()}
                 </div>
               </ScrollArea>
             </TabsContent>

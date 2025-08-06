@@ -135,19 +135,29 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
   const currentDeliverable = deliverable || mockSniffTestDeliverable;
 
   const renderContentWithEdits = (content: string, section: string) => {
+    // Ensure content is a string
+    const safeContent = content || '';
+    
     if (!showRedlines) {
-      return <p className="text-sm leading-relaxed">{content}</p>;
+      return <p className="text-sm leading-relaxed">{safeContent}</p>;
     }
 
-    const sectionEdits = currentDeliverable.edits.filter(edit => edit.section === section);
-    let renderedContent = content;
+    // Ensure edits array exists
+    const edits = currentDeliverable?.edits || [];
+    const sectionEdits = edits.filter(edit => edit.section === section);
+    let renderedContent = safeContent;
 
     // Apply edits to content for visualization
     sectionEdits.forEach(edit => {
+      if (!edit || !edit.newText) return; // Skip invalid edits
+      
       if (edit.type === 'addition' && edit.status === 'accepted') {
         renderedContent = renderedContent + ' ' + edit.newText;
       } else if (edit.type === 'modification' && edit.originalText && edit.status === 'accepted') {
-        renderedContent = renderedContent.replace(edit.originalText, edit.newText);
+        // Ensure both strings exist before replace
+        if (renderedContent && edit.originalText) {
+          renderedContent = renderedContent.replace(edit.originalText, edit.newText);
+        }
       }
     });
 
@@ -200,7 +210,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
   };
 
   const renderSniffTestContent = () => {
-    const content = currentDeliverable.content;
+    const content = currentDeliverable?.content || {};
     
     return (
       <div className="space-y-6">
@@ -217,10 +227,10 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
         <div>
           <h3 className="text-lg font-semibold mb-3 text-green-700">Key Merits</h3>
           <div className="space-y-2">
-            {content.keyMerits?.map((merit, index) => (
+            {(content.keyMerits || []).map((merit, index) => (
               <div key={index} className="flex items-start space-x-2">
                 <div className="h-2 w-2 bg-green-500 rounded-full mt-2 flex-shrink-0" />
-                {renderContentWithEdits(merit, 'Key Merits')}
+                {renderContentWithEdits(merit || '', 'Key Merits')}
               </div>
             ))}
           </div>
@@ -231,10 +241,10 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
         <div>
           <h3 className="text-lg font-semibold mb-3 text-red-700">Key Risks</h3>
           <div className="space-y-2">
-            {content.keyRisks?.map((risk, index) => (
+            {(content.keyRisks || []).map((risk, index) => (
               <div key={index} className="flex items-start space-x-2">
                 <div className="h-2 w-2 bg-red-500 rounded-full mt-2 flex-shrink-0" />
-                {renderContentWithEdits(risk, 'Key Risks')}
+                {renderContentWithEdits(risk || '', 'Key Risks')}
               </div>
             ))}
           </div>
@@ -279,12 +289,12 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
               
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <Users className="h-4 w-4" />
-                <span>{currentDeliverable.contributors.join(', ')}</span>
+                <span>{(currentDeliverable?.contributors || []).join(', ')}</span>
               </div>
               
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <Clock className="h-4 w-4" />
-                <span>Last modified {new Date(currentDeliverable.lastModified).toLocaleDateString()}</span>
+                <span>Last modified {currentDeliverable?.lastModified ? new Date(currentDeliverable.lastModified).toLocaleDateString() : 'Unknown'}</span>
               </div>
             </div>
 
@@ -317,10 +327,10 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             <TabsList className="flex-shrink-0">
               <TabsTrigger value="content">Document Content</TabsTrigger>
               <TabsTrigger value="edits">
-                Edit History ({currentDeliverable.edits.length})
+                Edit History ({(currentDeliverable?.edits || []).length})
               </TabsTrigger>
               <TabsTrigger value="comments">
-                Comments ({currentDeliverable.edits.filter(e => e.comment).length})
+                Comments ({(currentDeliverable?.edits || []).filter(e => e.comment).length})
               </TabsTrigger>
             </TabsList>
 
@@ -335,7 +345,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             <TabsContent value="edits" className="flex-1 min-h-0">
               <ScrollArea className="h-full pr-4">
                 <div className="py-4 space-y-4">
-                  {currentDeliverable.edits.map(edit => (
+                  {(currentDeliverable?.edits || []).map(edit => (
                     <div key={edit.id} className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center space-x-3">
@@ -405,7 +415,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             <TabsContent value="comments" className="flex-1 min-h-0">
               <ScrollArea className="h-full pr-4">
                 <div className="py-4 space-y-4">
-                  {currentDeliverable.edits.filter(edit => edit.comment).map(edit => (
+                  {(currentDeliverable?.edits || []).filter(edit => edit.comment).map(edit => (
                     <div key={edit.id} className="p-4 border rounded-lg">
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center space-x-3">

@@ -263,8 +263,8 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
     <div className="space-y-6">
       {/* Opportunities Grid */}
       <div className="grid gap-6">
-        {filteredOpportunities.map((opportunity) => (
-          <Card key={opportunity.id} className="hover:shadow-lg transition-shadow cursor-pointer">
+        {filteredOpportunities.map((opportunity, index) => (
+          <Card key={`${opportunity.id}-${index}`} className="hover:shadow-lg transition-shadow cursor-pointer">
             <CardContent className="p-6">
               <div className="flex items-start justify-between">
                 <div className="flex-1">

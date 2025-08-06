@@ -227,23 +227,37 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
     navigate(`/opportunities/${opportunity.id}#to-do`);
   };
 
-  // Filter opportunities based on search and filters
-  const filteredOpportunities = opportunities.filter(opp => {
-    const matchesSearch = !searchTerm || 
-      opp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      opp.description.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesStatus = statusFilter === 'all' || 
-      opp.status.toLowerCase().replace(' ', '-') === statusFilter;
-    
-    const matchesAssetClass = assetClassFilter === 'all' || 
-      opp.assetClass.toLowerCase().replace(' ', '-') === assetClassFilter;
-    
-    const matchesOwner = ownerFilter === 'all' || 
-      opp.analyst.toLowerCase().replace(' ', '-') === ownerFilter;
-    
-    return matchesSearch && matchesStatus && matchesAssetClass && matchesOwner;
-  });
+  // Filter and sort opportunities
+  const filteredOpportunities = opportunities
+    .filter(opp => {
+      const matchesSearch = !searchTerm || 
+        opp.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        opp.description.toLowerCase().includes(searchTerm.toLowerCase());
+      
+      const matchesStatus = statusFilter === 'all' || 
+        opp.status.toLowerCase().replace(' ', '-') === statusFilter;
+      
+      const matchesAssetClass = assetClassFilter === 'all' || 
+        opp.assetClass.toLowerCase().replace(' ', '-') === assetClassFilter;
+      
+      const matchesOwner = ownerFilter === 'all' || 
+        opp.analyst.toLowerCase().replace(' ', '-') === ownerFilter;
+      
+      return matchesSearch && matchesStatus && matchesAssetClass && matchesOwner;
+    })
+    .sort((a, b) => {
+      // Sort: Active opportunities by priority (High > Medium > Low), then Approved/Rejected at end
+      const isAFinal = a.status === 'Approved' || a.status === 'Rejected';
+      const isBFinal = b.status === 'Approved' || b.status === 'Rejected';
+      
+      if (isAFinal && !isBFinal) return 1; // A is final, B is active -> B comes first
+      if (!isAFinal && isBFinal) return -1; // A is active, B is final -> A comes first
+      if (isAFinal && isBFinal) return 0; // Both final -> keep original order
+      
+      // Both are active, sort by priority
+      const priorityOrder = { 'High': 0, 'Medium': 1, 'Low': 2 };
+      return priorityOrder[a.priority] - priorityOrder[b.priority];
+    });
 
   return (
     <div className="space-y-6">
@@ -294,9 +308,12 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
                       {opportunity.source}
                     </Badge>
 
-                    <Badge className={getPriorityColor(opportunity.priority)}>
-                      {opportunity.priority}
-                    </Badge>
+                    {/* Only show priority if not approved or rejected */}
+                    {opportunity.status !== 'Approved' && opportunity.status !== 'Rejected' && (
+                      <Badge className={getPriorityColor(opportunity.priority)}>
+                        {opportunity.priority}
+                      </Badge>
+                    )}
                   </div>
                   
                   {editingOpportunity === opportunity.id ? (

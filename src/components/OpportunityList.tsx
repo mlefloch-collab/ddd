@@ -222,13 +222,26 @@ export const OpportunityList = ({ searchTerm, statusFilter, assetClassFilter, ow
   };
 
   const handleNextAction = (opportunity: any) => {
+    console.log('Navigating to opportunity with To-Do focus:', {
+      opportunityId: opportunity.id,
+      navigationState: {
+        activeTab: 'Activity',
+        activeSubsection: 'to-do',
+        scrollToTodo: true,
+        autoSelectTodo: true,
+        openTodoTab: true
+      }
+    });
+    
     // Navigate to the opportunity page Activity tab and show the To-Do subsection
     navigate(`/opportunities/${opportunity.id}`, { 
       state: { 
         activeTab: 'Activity',
         activeSubsection: 'to-do',
         scrollToTodo: true,
-        autoSelectTodo: true
+        autoSelectTodo: true,
+        openTodoTab: true,
+        forceTabSelection: true
       } 
     });
   };

@@ -1974,7 +1974,7 @@ export const OpportunityDetails = () => {
                     {[
                       { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
                       { id: 'deliverables', label: 'Deliverables', icon: FileText },
-                      { id: 'tasks', label: 'Tasks', icon: CheckSquare },
+                      { id: 'todo', label: 'To-Do', icon: CheckSquare },
                       { id: 'communication', label: 'Communication', icon: MessageCircle },
                       { id: 'meetings', label: 'Meetings', icon: Calendar },
                       { id: 'notes', label: 'Notes', icon: StickyNote },
@@ -2084,7 +2084,7 @@ export const OpportunityDetails = () => {
                     {/* Activity Grid - Centered Icons */}
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                       {/* To Do */}
-                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('tasks')}>
+                      <Card className="border-border group hover:shadow-md transition-all cursor-pointer" onClick={() => setActiveActivityTab('todo')}>
                         <CardContent className="p-4">
                           <div className="flex flex-col items-center text-center mb-3">
                             <AlertTriangle className="h-6 w-6 mb-2" />
@@ -2094,15 +2094,15 @@ export const OpportunityDetails = () => {
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
                               <span>Management Reference</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setActiveActivityTab('todo')}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
                               <span>Financial Review</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setActiveActivityTab('todo')}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
                               <span>IC Prep</span>
-                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity">View</Button>
+                              <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => setActiveActivityTab('todo')}>View</Button>
                             </div>
                           </div>
                         </CardContent>
@@ -2388,18 +2388,10 @@ export const OpportunityDetails = () => {
                   </Card>
                 )}
 
-                {activeActivityTab === 'tasks' && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">Tasks</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-center py-8 text-muted-foreground">
-                        <CheckSquare className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                        <p>No tasks assigned yet</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                {activeActivityTab === 'todo' && (
+                  <div className="h-[600px]">
+                    <TasksAndRequests />
+                  </div>
                 )}
 
                 {activeActivityTab === 'communication' && (

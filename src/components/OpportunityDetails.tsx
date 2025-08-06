@@ -86,7 +86,10 @@ import {
   ShieldCheck,
   Globe,
   Crown,
-  Zap
+  Zap,
+  PiggyBank,
+  Mail,
+  Layers
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
@@ -939,21 +942,23 @@ export const OpportunityDetails = () => {
   const getSectionIcon = (sectionName: string) => {
     switch (sectionName.toLowerCase()) {
       case 'team & contacts':
-        return Users;
-      case 'legal and compliance':
-        return ShieldCheck;
-      case 'investment details':
-        return TrendingUp;
-      case 'contact information':
-        return Phone;
-      case 'additional information':
-        return Info;
-      case 'geography':
-        return Globe;
-      case 'team':
         return UserCheck;
+      case 'legal and compliance':
+        return Scale;
+      case 'investment details':
+        return PiggyBank;
+      case 'contact information':
+        return Mail;
+      case 'additional information':
+        return Layers;
+      case 'geography':
+        return MapPin;
+      case 'team':
+        return Users;
+      case 'fund structure':
+        return Building2;
       default:
-        return Zap;
+        return Sparkles;
     }
   };
 

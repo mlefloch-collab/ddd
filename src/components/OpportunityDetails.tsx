@@ -915,6 +915,73 @@ export const OpportunityDetails = () => {
       investmentTargets: ['IT-2025-003'],
       priority: 'Medium',
       source: 'AI Sourced'
+    },
+    {
+      id: 'OP-2025-004',
+      opportunityName: 'US Tech Growth Fund IV',
+      fullLegalName: 'US Technology Growth Fund IV LP',
+      opportunityOwner: 'david.kim@firm.com',
+      createdBy: 'david.kim@firm.com',
+      createdOn: new Date('2024-12-05'),
+      receiveDate: new Date('2024-12-08'),
+      expectedICDate: new Date('2025-02-20'),
+      dealStatus: 'Due Diligence',
+      assetClass: 'Venture Capital',
+      geography: [
+        { region: 'North America', percentage: 70 },
+        { region: 'Europe', percentage: 30 }
+      ],
+      sector: 'Technology',
+      subSector: 'Software',
+      opportunityDescription: `<h2>Fund Overview</h2>
+<p>US Tech Growth Fund IV targets late-stage technology companies with proven business models and strong growth trajectories.</p>`,
+      assetManager: 'Sequoia Capital',
+      vintageYear: 2024,
+      investmentType: 'Venture Capital',
+      investmentSize: 60000000,
+      targetIRR: { min: 20, max: 30 },
+      targetHoldingPeriod: { min: 3, max: 5 },
+      fitScore: 88,
+      riskProfile: 'Medium',
+      investmentThesis: 'High-growth technology companies with market-leading positions.',
+      swotAnalysis: '',
+      tags: ['1', '3'],
+      investmentTargets: ['IT-2025-001'],
+      priority: 'High',
+      source: 'Referral'
+    },
+    {
+      id: 'OP-2025-005',
+      opportunityName: 'Global Real Estate Partners',
+      fullLegalName: 'Global Real Estate Partners Fund VI',
+      opportunityOwner: 'emma.rodriguez@firm.com',
+      createdBy: 'emma.rodriguez@firm.com',
+      createdOn: new Date('2024-12-01'),
+      receiveDate: new Date('2024-12-03'),
+      expectedICDate: new Date('2025-04-10'),
+      dealStatus: 'Pre-Screening',
+      assetClass: 'Real Estate',
+      geography: [
+        { region: 'Global', percentage: 100 }
+      ],
+      sector: 'Real Estate',
+      subSector: 'Commercial',
+      opportunityDescription: `<h2>Fund Overview</h2>
+<p>Global diversified real estate fund focusing on commercial properties in major metropolitan areas.</p>`,
+      assetManager: 'Blackstone',
+      vintageYear: 2024,
+      investmentType: 'Real Estate Fund',
+      investmentSize: 100000000,
+      targetIRR: { min: 10, max: 15 },
+      targetHoldingPeriod: { min: 5, max: 8 },
+      fitScore: 85,
+      riskProfile: 'Low',
+      investmentThesis: 'Defensive real estate exposure with steady income generation.',
+      swotAnalysis: '',
+      tags: ['6', '10'],
+      investmentTargets: ['IT-2025-004'],
+      priority: 'Medium',
+      source: 'Manual Entry'
     }
   ];
 

@@ -479,15 +479,7 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
               Previous
             </Button>
 
-            <div className="flex space-x-2">
-              {currentStepIndex === steps.length - 1 ? <Button onClick={handleFinish} disabled={!currentStep.completed}>
-                  <FileText className="h-4 w-4 mr-2" />
-                  Complete Sniff Test
-                </Button> : <Button onClick={handleNext} disabled={!currentStep.completed}>
-                  Next
-                  <ChevronRight className="h-4 w-4 ml-2" />
-                </Button>}
-            </div>
+            
           </div>
         </div>
       </DialogContent>

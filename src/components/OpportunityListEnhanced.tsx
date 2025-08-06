@@ -129,7 +129,7 @@ const MOCK_OPPORTUNITIES: Opportunity[] = [
   },
   {
     id: 'OP-2025-004',
-    opportunityName: 'US Tech Growth Fund IV',
+    opportunityName: 'TechFlow Solutions',
     dealStatus: 'Due Diligence',
     assetClass: 'Venture Capital',
     geography: [
@@ -151,14 +151,15 @@ const MOCK_OPPORTUNITIES: Opportunity[] = [
   },
   {
     id: 'OP-2025-005',
-    opportunityName: 'Global Real Estate Partners',
+    opportunityName: 'Global Manufacturing Corp',
     dealStatus: 'Pre-Screening',
-    assetClass: 'Real Estate',
+    assetClass: 'Private Equity',
     geography: [
-      { region: 'Global', percentage: 100 }
+      { region: 'Europe', percentage: 60 },
+      { region: 'North America', percentage: 40 }
     ],
     investmentSize: 100000000,
-    targetIRR: { min: 10, max: 15 },
+    targetIRR: { min: 15, max: 20 },
     assetManager: 'Blackstone',
     receiveDate: new Date('2024-12-03'),
     expectedICDate: new Date('2025-04-10'),

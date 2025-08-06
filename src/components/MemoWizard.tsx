@@ -66,19 +66,72 @@ interface MemoWizardProps {
   opportunityName: string;
   onClose: () => void;
   onMemoGenerated?: (memo: any) => void;
+  isInvestmentMemo?: boolean; // New prop to identify if this is an IC Investment Memo
 }
 
 export const MemoWizard: React.FC<MemoWizardProps> = ({ 
   opportunityId, 
   opportunityName, 
   onClose,
-  onMemoGenerated
+  onMemoGenerated,
+  isInvestmentMemo = false
 }) => {
-  const [currentStep, setCurrentStep] = useState(0);
+  // Initialize current step based on memo type - skip template for Investment Memos
+  const [currentStep, setCurrentStep] = useState(isInvestmentMemo ? 1 : 0);
+  
   const [memoData, setMemoData] = useState<MemoData>({
-    title: `Investment Memo - ${opportunityName}`,
-    template: '',
-    sections: {},
+    title: isInvestmentMemo ? `Investment Committee Memo - ${opportunityName}` : `Investment Memo - ${opportunityName}`,
+    template: isInvestmentMemo ? 'IC Investment Memo' : '', // Auto-selected for Investment Memos
+    sections: isInvestmentMemo ? {
+      'Executive Summary': {
+        content: 'Auto-generated executive summary based on sniff test findings and opportunity data. This section provides a comprehensive overview of the investment opportunity, highlighting key value drivers, market position, and strategic rationale for the proposed investment.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      },
+      'Investment Thesis': {
+        content: 'Auto-generated investment thesis outlining the key value proposition and competitive advantages. The thesis is built upon thorough analysis of the target company\'s market position, growth potential, and alignment with our investment strategy.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      },
+      'Market Analysis': {
+        content: 'Auto-generated market analysis including market size, growth trends, competitive landscape, and regulatory environment. This analysis provides context for the investment opportunity and validates the market dynamics.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      },
+      'Financial Analysis': {
+        content: 'Auto-generated financial analysis including historical performance, financial projections, and valuation methodology. The analysis covers key financial metrics, assumptions, and sensitivity scenarios.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      },
+      'Management Team': {
+        content: 'Auto-generated management team assessment covering leadership experience, track record, and organizational capabilities. This section evaluates the team\'s ability to execute the business plan and drive value creation.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      },
+      'Risk Assessment': {
+        content: 'Auto-generated comprehensive risk analysis including market risks, operational risks, financial risks, and regulatory risks. Each risk is assessed for probability and impact, with corresponding mitigation strategies.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      },
+      'Investment Terms': {
+        content: 'Auto-generated proposed investment terms and structure including investment amount, ownership percentage, board representation, and exit strategy considerations.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      },
+      'Recommendation': {
+        content: 'Auto-generated investment committee recommendation with clear rationale for the proposed investment decision, expected returns, and strategic value to the portfolio.',
+        aiGenerated: true,
+        visualElements: [],
+        questions: []
+      }
+    } : {},
     approvalStatus: 'draft',
     reviewers: [],
     missingData: [],
@@ -278,6 +331,10 @@ The analysis includes interactive visualizations and data-driven insights to sup
 
     switch (step.id) {
       case 'template':
+        // Skip template selection for Investment Memos since they're auto-generated
+        if (isInvestmentMemo) {
+          return null;
+        }
         return (
           <div className="space-y-6">
             <div className="text-center">

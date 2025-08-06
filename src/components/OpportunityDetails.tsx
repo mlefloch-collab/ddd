@@ -3050,6 +3050,7 @@ export const OpportunityDetails = () => {
             opportunityId={opportunityData.id}
             opportunityName={opportunityData.opportunityName}
             onClose={() => setMemoWizardOpen(false)}
+            isInvestmentMemo={true}
           />
         </DialogContent>
       </Dialog>

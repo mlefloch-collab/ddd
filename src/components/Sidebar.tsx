@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Target, FileText, CheckCircle, Shield, Folder, CheckSquare, Newspaper, Settings as SettingsIcon, ChevronLeft, ChevronRight, TrendingUp, Building2, Users, Calendar, Mail } from 'lucide-react';
+import { LayoutDashboard, Target, FileText, CheckCircle, Shield, Folder, CheckSquare, Settings as SettingsIcon, ChevronLeft, ChevronRight, TrendingUp, Building2, Users, Calendar, Mail } from 'lucide-react';
 interface SidebarProps {
   isOpen: boolean;
   onToggle: () => void;
@@ -37,10 +37,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     path: '/communications',
     icon: Mail,
     label: 'Communications'
-  }, {
-    path: '/news',
-    icon: Newspaper,
-    label: 'News Feed'
   }, {
     path: '/asset-managers',
     icon: Building2,

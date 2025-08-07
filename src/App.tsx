@@ -19,7 +19,7 @@ import { DocumentManagementEnhanced } from "@/components/DocumentManagementEnhan
 import { MoMManagement } from "@/components/MoMManagement";
 import { ClientRequests } from "@/components/ClientRequests";
 import { TasksAndRequests } from "@/components/TasksAndRequests";
-import { NewsFeed } from "@/components/NewsFeed";
+
 import { Settings } from "@/components/Settings";
 import { AssetManagerManagement } from "@/components/AssetManagerManagement";
 import { CommunicationCenter } from "@/components/CommunicationCenter";
@@ -62,7 +62,7 @@ const App = () => (
             <Route path="to-do" element={<TasksAndRequests />} />
             <Route path="client-requests" element={<TasksAndRequests />} />
             <Route path="tasks" element={<TasksAndRequests />} />
-            <Route path="news" element={<NewsFeed />} />
+            
             <Route path="communications" element={<CommunicationCenter />} />
             <Route path="asset-managers" element={<AssetManagerManagement />} />
             <Route path="settings" element={<Settings />} />

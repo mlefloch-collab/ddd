@@ -3004,3 +3004,257 @@ export const OpportunityDetails = () => {
     </TooltipProvider>
   );
 };
+
+// OpportunityMeetings Component
+const OpportunityMeetings = ({ opportunityId, opportunityName }: { opportunityId: string; opportunityName: string }) => {
+  const [meetings, setMeetings] = useState([
+    {
+      id: 'MTG-001',
+      title: 'Management Presentation',
+      date: '2025-01-09',
+      time: '14:00',
+      attendees: ['Sarah Chen', 'Michael Johnson', 'Erik Hansen (CEO)'],
+      status: 'Scheduled' as const,
+      type: 'Management Presentation',
+      location: 'Conference Room A',
+      agenda: ['Company overview', 'Financial performance', 'Growth strategy', 'Q&A session']
+    },
+    {
+      id: 'MTG-002',
+      title: 'Due Diligence Call',
+      date: '2025-01-07',
+      time: '10:00',
+      attendees: ['Nordic Digital Health management team'],
+      status: 'Completed' as const,
+      type: 'Due Diligence',
+      location: 'Virtual',
+      notes: 'Strong management team, scalable platform, clear growth strategy. Concerns about customer concentration.',
+      agenda: ['Technical architecture review', 'Customer concentration analysis', 'Competitive landscape']
+    }
+  ]);
+  
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filterStatus, setFilterStatus] = useState('all');
+  
+  const filteredMeetings = meetings.filter(meeting => {
+    const matchesSearch = meeting.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         meeting.type.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus = filterStatus === 'all' || meeting.status.toLowerCase() === filterStatus;
+    return matchesSearch && matchesStatus;
+  });
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Scheduled': return 'bg-blue-100 text-blue-700';
+      case 'Completed': return 'bg-green-100 text-green-700';
+      case 'Cancelled': return 'bg-red-100 text-red-700';
+      default: return 'bg-gray-100 text-gray-700';
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="text-lg">Opportunity Meetings</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              Meetings related to {opportunityName}
+            </p>
+          </div>
+          <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+            <DialogTrigger asChild>
+              <Button>
+                <Plus className="h-4 w-4 mr-2" />
+                Schedule Meeting
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Schedule Opportunity Meeting</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label>Meeting Title</Label>
+                  <Input placeholder="e.g., Management Presentation, Due Diligence Call" />
+                </div>
+                <div>
+                  <Label>Meeting Type</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select meeting type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Management Presentation">Management Presentation</SelectItem>
+                      <SelectItem value="Due Diligence">Due Diligence Call</SelectItem>
+                      <SelectItem value="Site Visit">Site Visit</SelectItem>
+                      <SelectItem value="Reference Call">Reference Call</SelectItem>
+                      <SelectItem value="IC Review">IC Review Session</SelectItem>
+                      <SelectItem value="Negotiation">Negotiation Meeting</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Date</Label>
+                    <Input type="date" />
+                  </div>
+                  <div>
+                    <Label>Time</Label>
+                    <Input type="time" />
+                  </div>
+                </div>
+                <div>
+                  <Label>Location</Label>
+                  <Select>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select location" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Conference Room A">Conference Room A</SelectItem>
+                      <SelectItem value="Conference Room B">Conference Room B</SelectItem>
+                      <SelectItem value="Virtual">Virtual Meeting</SelectItem>
+                      <SelectItem value="Client Office">Client Office</SelectItem>
+                      <SelectItem value="External">External Location</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label>Attendees</Label>
+                  <Input placeholder="Enter attendee names (comma separated)" />
+                </div>
+                <div>
+                  <Label>Agenda Items</Label>
+                  <Textarea placeholder="Enter agenda items (one per line)" rows={4} />
+                </div>
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" onClick={() => setShowCreateDialog(false)}>
+                    Cancel
+                  </Button>
+                  <Button onClick={() => {
+                    toast.success('Meeting scheduled successfully!');
+                    setShowCreateDialog(false);
+                  }}>
+                    Schedule Meeting
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-4 mb-6">
+          <div className="flex-1">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={16} />
+              <Input
+                placeholder="Search meetings..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+          </div>
+          <Select value={filterStatus} onValueChange={setFilterStatus}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Filter by status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Status</SelectItem>
+              <SelectItem value="scheduled">Scheduled</SelectItem>
+              <SelectItem value="completed">Completed</SelectItem>
+              <SelectItem value="cancelled">Cancelled</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Meetings List */}
+        <div className="space-y-4">
+          {filteredMeetings.map((meeting) => (
+            <div key={meeting.id} className="border rounded-lg p-4 hover:shadow-md transition-shadow">
+              <div className="flex items-start justify-between mb-2">
+                <div className="flex items-center space-x-2">
+                  <Calendar className="h-4 w-4 text-blue-600" />
+                  <span className="font-medium">{meeting.title}</span>
+                </div>
+                <Badge variant="secondary" className={`text-xs ${getStatusColor(meeting.status)}`}>
+                  {meeting.status}
+                </Badge>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-muted-foreground mb-3">
+                <div className="flex items-center space-x-1">
+                  <Clock className="h-3 w-3" />
+                  <span>{meeting.date} at {meeting.time}</span>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <Building2 className="h-3 w-3" />
+                  <span>{meeting.location}</span>
+                </div>
+              </div>
+              
+              <div className="text-sm text-muted-foreground mb-3">
+                <div className="flex items-center space-x-1 mb-1">
+                  <Users className="h-3 w-3" />
+                  <span>Attendees: {meeting.attendees.join(', ')}</span>
+                </div>
+                <div className="text-xs bg-gray-50 rounded p-2">
+                  <strong>Type:</strong> {meeting.type}
+                </div>
+              </div>
+              
+              {meeting.notes && (
+                <div className="text-sm text-slate-700 bg-blue-50 rounded p-2 mb-3">
+                  <strong>Notes:</strong> {meeting.notes}
+                </div>
+              )}
+              
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" variant="outline">
+                  <Edit className="h-3 w-3 mr-1" />
+                  Edit
+                </Button>
+                {meeting.status === 'Scheduled' && (
+                  <Button size="sm" variant="outline">
+                    <Calendar className="h-3 w-3 mr-1" />
+                    Reschedule
+                  </Button>
+                )}
+                <Button size="sm" variant="outline">
+                  <MessageSquare className="h-3 w-3 mr-1" />
+                  Add Notes
+                </Button>
+                {meeting.status === 'Completed' && (
+                  <Button size="sm" variant="outline">
+                    <FileText className="h-3 w-3 mr-1" />
+                    View Minutes
+                  </Button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        {filteredMeetings.length === 0 && (
+          <div className="text-center py-8">
+            <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-muted-foreground mb-2">No meetings found</h3>
+            <p className="text-muted-foreground mb-4">
+              {searchQuery || filterStatus !== 'all' 
+                ? 'Try adjusting your search or filters' 
+                : 'Schedule your first meeting for this opportunity'
+              }
+            </p>
+            <Button onClick={() => setShowCreateDialog(true)}>
+              <Plus className="h-4 w-4 mr-2" />
+              Schedule Meeting
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};

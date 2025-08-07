@@ -427,6 +427,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
         mode="create"
         onSubmit={handleFormSubmit}
         onCancel={handleBack}
+        onBack={handleBack}
         initialData={extractedData || undefined}
       />
     </div>

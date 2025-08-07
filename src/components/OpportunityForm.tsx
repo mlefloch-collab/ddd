@@ -36,13 +36,15 @@ import {
   Plus,
   Eye,
   EyeOff,
-  Calculator
+  Calculator,
+  ArrowLeft
 } from 'lucide-react';
 
 interface OpportunityFormProps {
   initialData?: OpportunityFormData;
   onSubmit: (data: OpportunityFormData) => Promise<void>;
   onCancel?: () => void;
+  onBack?: () => void;
   mode: 'create' | 'edit' | 'view';
 }
 
@@ -141,6 +143,7 @@ export const OpportunityForm: React.FC<OpportunityFormProps> = ({
   initialData,
   onSubmit,
   onCancel,
+  onBack,
   mode
 }) => {
   const { getVisibleFields, getFieldLabel, getAllFields } = useFieldPreferences();
@@ -350,17 +353,27 @@ export const OpportunityForm: React.FC<OpportunityFormProps> = ({
 
           {/* Form Actions */}
           {mode !== 'view' && (
-            <div className="flex items-center justify-end space-x-4 pt-6">
-              {onCancel && (
-                <Button type="button" variant="outline" onClick={onCancel}>
-                  <X className="h-4 w-4 mr-2" />
-                  Cancel
+            <div className="flex items-center justify-between pt-6">
+              <div>
+                {onBack && (
+                  <Button type="button" variant="outline" onClick={onBack}>
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back
+                  </Button>
+                )}
+              </div>
+              <div className="flex items-center space-x-4">
+                {onCancel && (
+                  <Button type="button" variant="outline" onClick={onCancel}>
+                    <X className="h-4 w-4 mr-2" />
+                    Cancel
+                  </Button>
+                )}
+                <Button type="submit" disabled={isSubmitting}>
+                  <Save className="h-4 w-4 mr-2" />
+                  {isSubmitting ? 'Saving...' : mode === 'create' ? 'Create Opportunity' : 'Save Changes'}
                 </Button>
-              )}
-              <Button type="submit" disabled={isSubmitting}>
-                <Save className="h-4 w-4 mr-2" />
-                {isSubmitting ? 'Saving...' : mode === 'create' ? 'Create Opportunity' : 'Save Changes'}
-              </Button>
+              </div>
             </div>
           )}
         </form>

@@ -273,45 +273,109 @@ export const Dashboard = () => {
         </Card>
       </div>
 
-      {/* Recent Activity */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <MessageCircle className="h-5 w-5" />
-            Recent Activity
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            {recentActivities.map((activity) => (
-              <div key={activity.id} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
-                <div className={`p-2 rounded-lg ${
-                  activity.type === 'opportunity' ? 'bg-blue-100' :
-                  activity.type === 'approval' ? 'bg-green-100' :
-                  activity.type === 'communication' ? 'bg-purple-100' :
-                  'bg-orange-100'
-                }`}>
-                  <activity.icon className={`h-4 w-4 ${
-                    activity.type === 'opportunity' ? 'text-blue-600' :
-                    activity.type === 'approval' ? 'text-green-600' :
-                    activity.type === 'communication' ? 'text-purple-600' :
-                    'text-orange-600'
-                  }`} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-slate-900">{activity.title}</p>
-                  <p className="text-sm text-slate-600">{activity.action}</p>
-                  <div className="flex items-center space-x-2 mt-1">
-                    <span className="text-xs text-slate-500">by {activity.user}</span>
-                    <span className="text-xs text-slate-400">•</span>
-                    <span className="text-xs text-slate-500">{activity.time}</span>
+      {/* Recent Opportunities and Activity */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Recent Opportunities */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Opportunities</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition-colors">
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-1">
+                    <h4 className="font-medium">TechCorp Acquisition</h4>
+                    <span className="text-lg font-semibold">$50M</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
+                    <span>OP-2024-001</span>
+                    <span>Sarah Chen</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Fit Score: 92%</span>
+                    <span className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">Sniff Test</span>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+              
+              <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition-colors">
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-1">
+                    <h4 className="font-medium">Green Energy Fund</h4>
+                    <span className="text-lg font-semibold">$75M</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
+                    <span>OP-2024-002</span>
+                    <span>Mike Johnson</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Fit Score: 88%</span>
+                    <span className="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded-full">Pre-Screening</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-slate-50 transition-colors">
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-1">
+                    <h4 className="font-medium">Healthcare REIT</h4>
+                    <span className="text-lg font-semibold">$120M</span>
+                  </div>
+                  <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
+                    <span>OP-2024-003</span>
+                    <span>Lisa Wang</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Fit Score: 85%</span>
+                    <span className="px-2 py-1 text-xs bg-slate-900 text-white rounded-full">IC Review</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Recent Activity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MessageCircle className="h-5 w-5" />
+              Recent Activity
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {recentActivities.map((activity) => (
+                <div key={activity.id} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                  <div className={`p-2 rounded-lg ${
+                    activity.type === 'opportunity' ? 'bg-blue-100' :
+                    activity.type === 'approval' ? 'bg-green-100' :
+                    activity.type === 'communication' ? 'bg-purple-100' :
+                    'bg-orange-100'
+                  }`}>
+                    <activity.icon className={`h-4 w-4 ${
+                      activity.type === 'opportunity' ? 'text-blue-600' :
+                      activity.type === 'approval' ? 'text-green-600' :
+                      activity.type === 'communication' ? 'text-purple-600' :
+                      'text-orange-600'
+                    }`} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-slate-900">{activity.title}</p>
+                    <p className="text-sm text-slate-600">{activity.action}</p>
+                    <div className="flex items-center space-x-2 mt-1">
+                      <span className="text-xs text-slate-500">by {activity.user}</span>
+                      <span className="text-xs text-slate-400">•</span>
+                      <span className="text-xs text-slate-500">{activity.time}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

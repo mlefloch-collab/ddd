@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Target, FileText, CheckCircle, Shield, Folder, CheckSquare, Newspaper, Settings as SettingsIcon, TrendingUp, Building2, Users, Calendar, Mail } from 'lucide-react';
 import {
   Sidebar,
@@ -72,10 +72,35 @@ const navItems = [
 export function AppSidebar() {
   const { state } = useSidebar();
   const location = useLocation();
+  const navigate = useNavigate();
   const currentPath = location.pathname;
 
+  // Check if we're on an opportunity details page
+  const isOnOpportunityPage = currentPath.match(/^\/opportunities\/[^/]+$/);
+
+  const handleToDoClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    
+    if (isOnOpportunityPage) {
+      // If on opportunity page, navigate to Activity tab's To-Do section
+      navigate(currentPath, { 
+        state: { 
+          activeTab: 'activity', 
+          activeActivityTab: 'todo' 
+        },
+        replace: true 
+      });
+      // Force a small delay to ensure state is processed
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('navigateToTodo'));
+      }, 100);
+    } else {
+      // Otherwise, navigate to the global To-Do page
+      navigate('/to-do');
+    }
+  };
+
   const isActive = (path: string) => currentPath === path;
-  const isExpanded = navItems.some((item) => isActive(item.path));
 
   return (
     <Sidebar className="border-r border-slate-200" collapsible="icon">
@@ -94,10 +119,20 @@ export function AppSidebar() {
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.path}>
                   <SidebarMenuButton asChild className="text-slate-300 hover:bg-slate-800 hover:text-blue-400 data-[active=true]:bg-slate-800 data-[active=true]:text-blue-400 data-[active=true]:border-r-2 data-[active=true]:border-blue-400">
-                    <NavLink to={item.path}>
-                      <item.icon className="h-5 w-5" />
-                      {state === "expanded" && <span className="ml-3">{item.label}</span>}
-                    </NavLink>
+                    {item.path === '/to-do' ? (
+                      <button 
+                        onClick={handleToDoClick}
+                        className="flex items-center w-full"
+                      >
+                        <item.icon className="h-5 w-5" />
+                        {state === "expanded" && <span className="ml-3">{item.label}</span>}
+                      </button>
+                    ) : (
+                      <NavLink to={item.path}>
+                        <item.icon className="h-5 w-5" />
+                        {state === "expanded" && <span className="ml-3">{item.label}</span>}
+                      </NavLink>
+                    )}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

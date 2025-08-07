@@ -686,14 +686,25 @@ export const OpportunityDetails = () => {
   // Handle navigation from To-Do button
   useEffect(() => {
     const state = location.state as any;
-    if (state?.activeTab === 'Activity' && state?.activeSubsection === 'to-do') {
+    if (state?.activeTab === 'activity' && state?.activeActivityTab === 'todo') {
       setActiveTab('activity');
-      setActiveActivityTab('to-do');
+      setActiveActivityTab('todo');
       
       // Clear the navigation state to prevent issues on refresh
       navigate(location.pathname, { replace: true });
     }
   }, [location.state, navigate, location.pathname]);
+
+  // Listen for custom navigation events from sidebar
+  useEffect(() => {
+    const handleNavigateToTodo = () => {
+      setActiveTab('activity');
+      setActiveActivityTab('todo');
+    };
+
+    window.addEventListener('navigateToTodo', handleNavigateToTodo);
+    return () => window.removeEventListener('navigateToTodo', handleNavigateToTodo);
+  }, []);
   const [generatedMemos, setGeneratedMemos] = useState<Array<{
     id: string;
     title: string;

@@ -48,6 +48,10 @@ interface FormData {
   targetAllocation: string;
   investmentType: string[];
   
+  // Client-oriented specific fields
+  clientName: string;
+  existingClient: string;
+  
   // Step 2: Interactive AI Generation
   customPrompt: string;
   aiGeneratedStrategy: string;
@@ -73,6 +77,8 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
     description: '',
     targetAllocation: '',
     investmentType: ['All'],
+    clientName: '',
+    existingClient: '',
     customPrompt: '',
     aiGeneratedStrategy: '',
     assetClasses: [],
@@ -759,7 +765,7 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
           <InvestmentTargetTypeSelector
             selectedTypes={formData.selectedTypes}
             onSelectionChange={(types) => updateFormData('selectedTypes', types)}
-            onContinue={() => setCurrentStep(1)}
+            onContinue={handleNext}
           />
         );
       case 1:
@@ -825,6 +831,51 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
                   ))}
                 </div>
               </div>
+
+              {/* Client-Oriented Specific Fields */}
+              {formData.selectedTypes.includes('client-oriented') && (
+                <div className="space-y-4 p-4 border rounded-lg bg-blue-50">
+                  <h3 className="font-medium text-blue-900">Client Information</h3>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="existingClient">Select Existing Client</Label>
+                    <Select
+                      value={formData.existingClient}
+                      onValueChange={(value) => {
+                        updateFormData('existingClient', value);
+                        if (value !== 'new') {
+                          updateFormData('clientName', value);
+                        } else {
+                          updateFormData('clientName', '');
+                        }
+                      }}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Choose a client or add new..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="johnson-family">Johnson Family Trust</SelectItem>
+                        <SelectItem value="acme-corp">ACME Corporation Pension Fund</SelectItem>
+                        <SelectItem value="smith-foundation">Smith Foundation</SelectItem>
+                        <SelectItem value="tech-startup">TechStart Retirement Plan</SelectItem>
+                        <SelectItem value="new">+ Add New Client</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {formData.existingClient === 'new' && (
+                    <div className="space-y-2">
+                      <Label htmlFor="clientName">New Client Name *</Label>
+                      <Input
+                        id="clientName"
+                        placeholder="Enter client name..."
+                        value={formData.clientName}
+                        onChange={(e) => updateFormData('clientName', e.target.value)}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
             </CardContent>
           </Card>
         );
@@ -836,15 +887,23 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Brain className="h-5 w-5" />
-                  AI Strategy Generation
+                  {formData.selectedTypes.includes('client-oriented') 
+                    ? 'Client-Specific Strategy Generation' 
+                    : 'AI Strategy Generation'}
                 </CardTitle>
                 <p className="text-sm text-muted-foreground">
-                  Describe your investment requirements and generate a tailored strategy using AI.
+                  {formData.selectedTypes.includes('client-oriented')
+                    ? `Generate investment strategy tailored for ${formData.clientName || 'your client'}'s specific objectives.`
+                    : 'Describe your investment requirements and generate a tailored strategy using AI.'}
                 </p>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-3">
-                  <Label htmlFor="customPrompt">Investment Requirements *</Label>
+                  <Label htmlFor="customPrompt">
+                    {formData.selectedTypes.includes('client-oriented') 
+                      ? 'Client Investment Requirements *'
+                      : 'Investment Requirements *'}
+                  </Label>
                   <Textarea
                     id="customPrompt"
                     value={formData.customPrompt}
@@ -1570,7 +1629,11 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
       case 0:
         return formData.selectedTypes.length > 0;
       case 1:
-        return formData.name && formData.description && formData.targetAllocation;
+        const basicRequirements = formData.name && formData.description && formData.targetAllocation;
+        if (formData.selectedTypes.includes('client-oriented')) {
+          return basicRequirements && (formData.existingClient === 'new' ? formData.clientName : formData.existingClient);
+        }
+        return basicRequirements;
       case 2:
         return formData.aiGeneratedStrategy;
       case 3:

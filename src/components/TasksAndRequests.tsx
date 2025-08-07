@@ -542,7 +542,7 @@ export const TasksAndRequests = () => {
           {filteredTasks.map((task) => (
             <Card key={task.id} className={`${
               task.completed ? 'bg-gray-50' : ''
-            } ${isOverdue(task.dueDate) && !task.completed ? 'border-red-200 bg-red-50' : ''}`}>
+            } ${isOverdue(task.dueDate) && !task.completed ? 'border-red-200' : ''}`}>
               <CardContent className="p-4">
                 <div className="flex items-start space-x-3">
                   <Checkbox

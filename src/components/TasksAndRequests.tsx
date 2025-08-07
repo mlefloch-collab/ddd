@@ -580,10 +580,10 @@ export const TasksAndRequests = () => {
 
         <TabsContent value="tasks" className="space-y-4">
           {filteredTasks.map((task) => (
-            <Card key={task.id} className={`${
+            <Card key={task.id} className={`hover:shadow-lg transition-shadow cursor-pointer ${
               task.completed ? 'bg-gray-50' : ''
             } ${isOverdue(task.dueDate) && !task.completed ? 'border-red-200' : ''}`}>
-              <CardContent className="p-4">
+              <CardContent className="p-6">
                 <div className="flex items-start space-x-3">
                   <Checkbox
                     checked={task.completed}
@@ -591,12 +591,12 @@ export const TasksAndRequests = () => {
                   />
                   
                   <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <h3 className={`font-medium ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex-1">
+                        <h3 className={`text-lg font-semibold mb-2 ${task.completed ? 'line-through text-slate-500' : 'text-slate-900'}`}>
                           {task.title}
                         </h3>
-                        <p className="text-sm text-slate-600 mt-1">{task.description}</p>
+                        <p className="text-sm text-slate-600">{task.description}</p>
                       </div>
                       
                       <div className="flex items-center space-x-2">
@@ -612,7 +612,7 @@ export const TasksAndRequests = () => {
                       </div>
                     </div>
                     
-                    <div className="flex items-center space-x-4 text-sm text-slate-500">
+                    <div className="flex items-center space-x-4 text-sm text-slate-500 mt-3">
                       <div className="flex items-center space-x-1">
                         <User size={14} />
                         <span>{task.assignee}</span>
@@ -641,12 +641,12 @@ export const TasksAndRequests = () => {
 
         <TabsContent value="requests" className="space-y-4">
           {filteredRequests.map((request) => (
-            <Card key={request.id}>
-              <CardContent className="p-4">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3 gap-3">
+            <Card key={request.id} className="hover:shadow-lg transition-shadow cursor-pointer">
+              <CardContent className="p-6">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 gap-3">
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-medium text-slate-900 break-words">{request.subject}</h3>
-                    <p className="text-sm text-slate-600 mt-1 break-words">{request.description}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 break-words mb-2">{request.subject}</h3>
+                    <p className="text-sm text-slate-600 break-words">{request.description}</p>
                   </div>
                   
                   <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:space-x-2">

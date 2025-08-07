@@ -7,7 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { Login } from "@/components/Login";
 import { Home } from "@/components/Home";
-import { Dashboard } from "@/components/Dashboard";
+
 import { Opportunities } from "@/pages/Opportunities";
 import { OpportunityDetails } from "@/components/OpportunityDetails";
 import { InvestmentTargets } from "@/components/InvestmentTargets";
@@ -48,8 +48,7 @@ const App = () => (
               <Index />
             </ProtectedRoute>
           }>
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="dashboard" element={<Dashboard />} />
+            <Route index element={<Navigate to="/opportunities" replace />} />
             <Route path="opportunities" element={<Opportunities />} />
             <Route path="opportunities/:id" element={<OpportunityDetails />} />
             <Route path="investment-targets" element={<InvestmentTargets />} />

@@ -18,11 +18,6 @@ import {
 
 const navItems = [
   {
-    path: '/dashboard',
-    icon: LayoutDashboard,
-    label: 'Dashboard'
-  },
-  {
     path: '/investment-targets',
     icon: Target,
     label: 'Investment Targets'

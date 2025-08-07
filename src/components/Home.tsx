@@ -48,7 +48,7 @@ const modules = [{
   title: "Manage your Investment Deals",
   subtitle: "Invictus Deals",
   icon: TrendingUp,
-  route: "/opportunities",
+  route: "/dashboard",
   notifications: 5,
   color: "bg-purple-50 hover:bg-purple-100 border-purple-200",
   iconColor: "text-muted-foreground"

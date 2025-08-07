@@ -233,6 +233,126 @@ export const TasksAndRequests = () => {
     }
   };
 
+  // Request Form Component
+  const RequestForm = ({ onClose }: { onClose: () => void }) => {
+    const [requestType, setRequestType] = useState('');
+    const [selectedInvestment, setSelectedInvestment] = useState('');
+    
+    const isClientRequest = ['Information Request', 'Meeting Request', 'Investment Inquiry'].includes(requestType);
+    
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <Label>Request Type</Label>
+            <Select value={requestType} onValueChange={setRequestType}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Information Request">Information Request</SelectItem>
+                <SelectItem value="Meeting Request">Meeting Request</SelectItem>
+                <SelectItem value="Investment Inquiry">Investment Inquiry</SelectItem>
+                <SelectItem value="Document Request">Document Request</SelectItem>
+                <SelectItem value="Internal Task">Internal Task</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label>Associated Investment</Label>
+            <Select value={selectedInvestment} onValueChange={setSelectedInvestment}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select investment" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="OP-2025-001">Nordic Digital Health Solutions</SelectItem>
+                <SelectItem value="OP-2025-002">European Growth Initiative</SelectItem>
+                <SelectItem value="OP-2025-003">Asia-Pacific Technology Growth</SelectItem>
+                <SelectItem value="none">No specific investment</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        
+        {isClientRequest && (
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label>Client Name</Label>
+              <Input placeholder="Enter client name" />
+            </div>
+            <div>
+              <Label>Company</Label>
+              <Input placeholder="Enter company name" />
+            </div>
+          </div>
+        )}
+        
+        {isClientRequest && (
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label>Email</Label>
+              <Input type="email" placeholder="client@company.com" />
+            </div>
+            <div>
+              <Label>Client Tier</Label>
+              <Select>
+                <SelectTrigger>
+                  <SelectValue placeholder="Tier" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Tier 1">Tier 1</SelectItem>
+                  <SelectItem value="Tier 2">Tier 2</SelectItem>
+                  <SelectItem value="Tier 3">Tier 3</SelectItem>
+                  <SelectItem value="Prospect">Prospect</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        )}
+        
+        <div>
+          <Label>Subject</Label>
+          <Input placeholder="Enter request subject" />
+        </div>
+        <div>
+          <Label>Description</Label>
+          <Textarea placeholder="Describe the request..." rows={3} />
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <Label>Priority</Label>
+            <Select>
+              <SelectTrigger>
+                <SelectValue placeholder="Priority" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Low">Low</SelectItem>
+                <SelectItem value="Medium">Medium</SelectItem>
+                <SelectItem value="High">High</SelectItem>
+                <SelectItem value="Urgent">Urgent</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label>Due Date</Label>
+            <Input type="date" />
+          </div>
+        </div>
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button onClick={() => {
+            toast.success('Request created successfully!');
+            onClose();
+          }}>
+            Create Request
+          </Button>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -335,89 +455,9 @@ export const TasksAndRequests = () => {
             </DialogTrigger>
             <DialogContent className="max-w-2xl">
               <DialogHeader>
-                <DialogTitle>Create New Client Request</DialogTitle>
+                <DialogTitle>Create New Request</DialogTitle>
               </DialogHeader>
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label>Client Name</Label>
-                    <Input placeholder="Enter client name" />
-                  </div>
-                  <div>
-                    <Label>Company</Label>
-                    <Input placeholder="Enter company name" />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label>Email</Label>
-                    <Input type="email" placeholder="client@company.com" />
-                  </div>
-                  <div>
-                    <Label>Request Type</Label>
-                    <Select>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Information Request">Information Request</SelectItem>
-                        <SelectItem value="Meeting Request">Meeting Request</SelectItem>
-                        <SelectItem value="Document Request">Document Request</SelectItem>
-                        <SelectItem value="Investment Inquiry">Investment Inquiry</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-                <div>
-                  <Label>Subject</Label>
-                  <Input placeholder="Enter request subject" />
-                </div>
-                <div>
-                  <Label>Description</Label>
-                  <Textarea placeholder="Describe the request..." rows={3} />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label>Priority</Label>
-                    <Select>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Priority" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Low">Low</SelectItem>
-                        <SelectItem value="Medium">Medium</SelectItem>
-                        <SelectItem value="High">High</SelectItem>
-                        <SelectItem value="Urgent">Urgent</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div>
-                    <Label>Client Tier</Label>
-                    <Select>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Tier" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Tier 1">Tier 1</SelectItem>
-                        <SelectItem value="Tier 2">Tier 2</SelectItem>
-                        <SelectItem value="Tier 3">Tier 3</SelectItem>
-                        <SelectItem value="Prospect">Prospect</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-                <div className="flex justify-end gap-2">
-                  <Button variant="outline" onClick={() => setShowCreateRequestDialog(false)}>
-                    Cancel
-                  </Button>
-                  <Button onClick={() => {
-                    toast.success('Client request created successfully!');
-                    setShowCreateRequestDialog(false);
-                  }}>
-                    Create Request
-                  </Button>
-                </div>
-              </div>
+              <RequestForm onClose={() => setShowCreateRequestDialog(false)} />
             </DialogContent>
           </Dialog>
         </div>

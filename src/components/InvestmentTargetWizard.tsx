@@ -887,8 +887,29 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
                         />
                       </div>
                       
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          if (formData.clientName && formData.clientName.trim() !== '') {
+                            // Generate a simple ID from the client name
+                            const clientId = formData.clientName.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+                            // Set the existing client to the new client name for selection
+                            updateFormData('existingClient', clientId);
+                            // Keep the client name for reference
+                            updateFormData('clientName', formData.clientName.trim());
+                          }
+                        }}
+                        disabled={!formData.clientName || formData.clientName.trim() === ''}
+                        className="w-full"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Client to List
+                      </Button>
+                      
                       <div className="text-xs text-blue-600 bg-blue-50 p-2 rounded">
-                        💡 This client will be added to your client database for future use
+                        💡 Click "Add Client to List" to save this client for future selection
                       </div>
                     </div>
                   )}

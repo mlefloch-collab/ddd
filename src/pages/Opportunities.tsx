@@ -12,16 +12,42 @@ import { OpportunityFormData } from '@/types/opportunity';
 import { LayoutGrid, Kanban, Search, Plus, Target, Clock, CheckCircle, FileText, TrendingUp, X } from 'lucide-react';
 
 // Mock data for opportunities
-const mockOpportunities = [
-  { id: 'OP-2025-001', status: 'Due Diligence', owner: 'Sarah Chen', investmentType: 'Growth Equity' },
-  { id: 'OP-2025-002', status: 'IC Review', owner: 'Michael Chen', investmentType: 'Private Equity Fund' },
-  { id: 'OP-2025-003', status: 'Sniff Test', owner: 'Lisa Wang', investmentType: 'Infrastructure Debt' },
-  { id: 'OP-2025-004', status: 'Due Diligence', owner: 'David Kim', investmentType: 'Venture Capital' },
-  { id: 'OP-2025-005', status: 'Pre-Screening', owner: 'Emma Rodriguez', investmentType: 'Real Estate Fund' },
-  { id: 'OP-2025-006', status: 'Approved', owner: 'James Wilson', investmentType: 'Private Credit' },
-  { id: 'OP-2025-007', status: 'Rejected', owner: 'Maria Garcia', investmentType: 'Infrastructure Equity' }
-];
-
+const mockOpportunities = [{
+  id: 'OP-2025-001',
+  status: 'Due Diligence',
+  owner: 'Sarah Chen',
+  investmentType: 'Growth Equity'
+}, {
+  id: 'OP-2025-002',
+  status: 'IC Review',
+  owner: 'Michael Chen',
+  investmentType: 'Private Equity Fund'
+}, {
+  id: 'OP-2025-003',
+  status: 'Sniff Test',
+  owner: 'Lisa Wang',
+  investmentType: 'Infrastructure Debt'
+}, {
+  id: 'OP-2025-004',
+  status: 'Due Diligence',
+  owner: 'David Kim',
+  investmentType: 'Venture Capital'
+}, {
+  id: 'OP-2025-005',
+  status: 'Pre-Screening',
+  owner: 'Emma Rodriguez',
+  investmentType: 'Real Estate Fund'
+}, {
+  id: 'OP-2025-006',
+  status: 'Approved',
+  owner: 'James Wilson',
+  investmentType: 'Private Credit'
+}, {
+  id: 'OP-2025-007',
+  status: 'Rejected',
+  owner: 'Maria Garcia',
+  investmentType: 'Infrastructure Equity'
+}];
 export const Opportunities: React.FC = () => {
   const location = useLocation();
   const [view, setView] = useState<'list' | 'kanban'>('list');
@@ -53,13 +79,7 @@ export const Opportunities: React.FC = () => {
   }, [location]);
 
   // Mock investment targets for filter
-  const investmentTargets = [
-    'European Growth Initiative',
-    'Asia-Pacific Technology Growth',
-    'Emerging Market Opportunities',
-    'Global Healthcare Technology Growth'
-  ];
-
+  const investmentTargets = ['European Growth Initiative', 'Asia-Pacific Technology Growth', 'Emerging Market Opportunities', 'Global Healthcare Technology Growth'];
   const handleCreateOpportunity = async (data: OpportunityFormData) => {
     console.log('Creating opportunity:', data);
     setShowCreateDialog(false);
@@ -68,9 +88,7 @@ export const Opportunities: React.FC = () => {
 
   // Get unique owners for filter
   const uniqueOwners = [...new Set(mockOpportunities.map(opp => opp.owner))];
-
-  return (
-    <div className="space-y-6">
+  return <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-slate-900">Opportunities</h1>
@@ -82,12 +100,9 @@ export const Opportunities: React.FC = () => {
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
-            <OpportunityForm
-              mode="create"
-              onSubmit={handleCreateOpportunity}
-              onCancel={() => setShowCreateDialog(false)}
-              initialData={preselectedInvestmentTarget ? { investmentTargets: [preselectedInvestmentTarget] } : undefined}
-            />
+            <OpportunityForm mode="create" onSubmit={handleCreateOpportunity} onCancel={() => setShowCreateDialog(false)} initialData={preselectedInvestmentTarget ? {
+            investmentTargets: [preselectedInvestmentTarget]
+          } : undefined} />
           </DialogContent>
         </Dialog>
       </div>
@@ -97,57 +112,47 @@ export const Opportunities: React.FC = () => {
           {/* Key Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {(() => {
-              const statusCounts = mockOpportunities.reduce((acc, opp) => {
-                acc[opp.status] = (acc[opp.status] || 0) + 1;
-                return acc;
-              }, {} as Record<string, number>);
+          const statusCounts = mockOpportunities.reduce((acc, opp) => {
+            acc[opp.status] = (acc[opp.status] || 0) + 1;
+            return acc;
+          }, {} as Record<string, number>);
+          const totalDeals = mockOpportunities.length;
+          const inDueDiligence = statusCounts['Due Diligence'] || 0;
+          const pendingApproval = statusCounts['IC Review'] || 0;
+          const approved = statusCounts['Approved'] || 0;
 
-              const totalDeals = mockOpportunities.length;
-              const inDueDiligence = statusCounts['Due Diligence'] || 0;
-              const pendingApproval = statusCounts['IC Review'] || 0;
-              const approved = statusCounts['Approved'] || 0;
-
-              // Count investment types
-              const investmentTypeCounts = mockOpportunities.reduce((acc, opp) => {
-                acc[opp.investmentType] = (acc[opp.investmentType] || 0) + 1;
-                return acc;
-              }, {} as Record<string, number>);
-              const topInvestmentType = Object.entries(investmentTypeCounts)
-                .sort(([,a], [,b]) => b - a)[0]?.[0] || 'Private Equity';
-
-              const metrics = [
-                {
-                  title: 'Deals Total',
-                  value: totalDeals.toString(),
-                  change: '+12%',
-                  icon: Target,
-                  color: 'text-blue-600'
-                },
-                {
-                  title: 'In Due Diligence',
-                  value: inDueDiligence.toString(),
-                  change: '+8%',
-                  icon: FileText,
-                  color: 'text-purple-600'
-                },
-                {
-                  title: 'Pending Approval',
-                  value: pendingApproval.toString(),
-                  change: '-2%',
-                  icon: Clock,
-                  color: 'text-orange-600'
-                },
-                {
-                  title: 'Approved',
-                  value: approved.toString(),
-                  change: '+18%',
-                  icon: CheckCircle,
-                  color: 'text-green-600'
-                }
-              ];
-
-              return metrics.map((metric, index) => (
-                <Card key={index}>
+          // Count investment types
+          const investmentTypeCounts = mockOpportunities.reduce((acc, opp) => {
+            acc[opp.investmentType] = (acc[opp.investmentType] || 0) + 1;
+            return acc;
+          }, {} as Record<string, number>);
+          const topInvestmentType = Object.entries(investmentTypeCounts).sort(([, a], [, b]) => b - a)[0]?.[0] || 'Private Equity';
+          const metrics = [{
+            title: 'Deals Total',
+            value: totalDeals.toString(),
+            change: '+12%',
+            icon: Target,
+            color: 'text-blue-600'
+          }, {
+            title: 'In Due Diligence',
+            value: inDueDiligence.toString(),
+            change: '+8%',
+            icon: FileText,
+            color: 'text-purple-600'
+          }, {
+            title: 'Pending Approval',
+            value: pendingApproval.toString(),
+            change: '-2%',
+            icon: Clock,
+            color: 'text-orange-600'
+          }, {
+            title: 'Approved',
+            value: approved.toString(),
+            change: '+18%',
+            icon: CheckCircle,
+            color: 'text-green-600'
+          }];
+          return metrics.map((metric, index) => <Card key={index}>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium text-slate-600">
                       {metric.title}
@@ -163,9 +168,8 @@ export const Opportunities: React.FC = () => {
                       {' '}from last month
                     </p>
                   </CardContent>
-                </Card>
-              ));
-            })()}
+                </Card>);
+        })()}
           </div>
 
           {/* Horizontal Filters */}
@@ -176,12 +180,7 @@ export const Opportunities: React.FC = () => {
                 <div className="flex-1 min-w-[250px]">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" size={16} />
-                    <Input
-                      placeholder="Search opportunities..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10"
-                    />
+                    <Input placeholder="Search opportunities..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-10" />
                   </div>
                 </div>
 
@@ -226,11 +225,9 @@ export const Opportunities: React.FC = () => {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">All Owners</SelectItem>
-                      {uniqueOwners.map(owner => (
-                        <SelectItem key={owner} value={owner.toLowerCase().replace(' ', '-')}>
+                      {uniqueOwners.map(owner => <SelectItem key={owner} value={owner.toLowerCase().replace(' ', '-')}>
                           {owner}
-                        </SelectItem>
-                      ))}
+                        </SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
@@ -243,66 +240,31 @@ export const Opportunities: React.FC = () => {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">All Investment Targets</SelectItem>
-                      {investmentTargets.map(target => (
-                        <SelectItem key={target} value={target}>
+                      {investmentTargets.map(target => <SelectItem key={target} value={target}>
                           {target}
-                        </SelectItem>
-                      ))}
+                        </SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
 
                 {/* View Toggle */}
                 <div className="flex bg-slate-100 rounded-lg p-0.5">
-                  <Button
-                    variant={view === 'list' ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setView('list')}
-                    className="px-2"
-                  >
+                  <Button variant={view === 'list' ? 'default' : 'ghost'} size="sm" onClick={() => setView('list')} className="px-2">
                     <LayoutGrid className="h-4 w-4" />
                   </Button>
-                  <Button
-                    variant={view === 'kanban' ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setView('kanban')}
-                    className="px-2"
-                  >
+                  <Button variant={view === 'kanban' ? 'default' : 'ghost'} size="sm" onClick={() => setView('kanban')} className="px-2">
                     <Kanban className="h-4 w-4" />
                   </Button>
                 </div>
 
                 {/* Clear Filters */}
-                <Button
-                  variant="outline"
-                  onClick={clearAllFilters}
-                >
-                  <X className="h-4 w-4 mr-2" />
-                  Clear All
-                </Button>
+                
               </div>
             </CardContent>
           </Card>
 
           {/* Render appropriate view */}
-          {view === 'list' ? (
-            <OpportunityList 
-              searchTerm={searchTerm} 
-              statusFilter={statusFilter} 
-              assetClassFilter={assetClassFilter}
-              ownerFilter={ownerFilter}
-              investmentTargetFilter={investmentTargetFilter}
-            />
-          ) : (
-            <OpportunityKanban 
-              searchTerm={searchTerm} 
-              statusFilter={statusFilter} 
-              assetClassFilter={assetClassFilter}
-              ownerFilter={ownerFilter}
-              investmentTargetFilter={investmentTargetFilter}
-            />
-          )}
+          {view === 'list' ? <OpportunityList searchTerm={searchTerm} statusFilter={statusFilter} assetClassFilter={assetClassFilter} ownerFilter={ownerFilter} investmentTargetFilter={investmentTargetFilter} /> : <OpportunityKanban searchTerm={searchTerm} statusFilter={statusFilter} assetClassFilter={assetClassFilter} ownerFilter={ownerFilter} investmentTargetFilter={investmentTargetFilter} />}
         </div>
-    </div>
-  );
+    </div>;
 };

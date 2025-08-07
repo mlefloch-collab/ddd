@@ -1,8 +1,8 @@
 import { FieldConfig } from '@/types/opportunity';
 
 export const OPPORTUNITY_SECTIONS = {
-  GENERAL: 'General Information',
   STRATEGIC_FIT: 'Strategic Fit Assessment',
+  GENERAL: 'General Information',
   INVESTMENT: 'Investment Terms',
   STRUCTURE: 'Fund Structure',
   MANAGER: 'Asset Manager',

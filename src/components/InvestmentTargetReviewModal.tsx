@@ -359,6 +359,37 @@ export const InvestmentTargetReviewModal: React.FC<InvestmentTargetReviewModalPr
               </div>
             </CardHeader>
             <CardContent>
+              {/* Investment Type and Client Information */}
+              <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <h4 className="font-medium text-blue-900 mb-3">Investment Target Details</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Investment Target Type(s)</p>
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {(displayTarget.selectedTypes || displayTarget.details?.selectedTypes || []).map((type, index) => (
+                        <Badge key={index} variant="outline" className="text-blue-700 border-blue-300 bg-blue-100">
+                          {type.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                        </Badge>
+                      ))}
+                      {(!displayTarget.selectedTypes && !displayTarget.details?.selectedTypes) && (
+                        <span className="text-sm text-muted-foreground">No types specified</span>
+                      )}
+                    </div>
+                  </div>
+                  
+                  {/* Show client information if it's a client-oriented target */}
+                  {((displayTarget.selectedTypes || displayTarget.details?.selectedTypes || []).includes('client-oriented') ||
+                    displayTarget.clientName || displayTarget.details?.clientName) && (
+                    <div>
+                      <p className="text-sm text-muted-foreground">Client</p>
+                      <p className="text-lg font-medium text-green-700">
+                        {displayTarget.clientName || displayTarget.details?.clientName || 'Client information not available'}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="flex items-center gap-3">
                   <DollarSign className="h-8 w-8 text-green-600" />

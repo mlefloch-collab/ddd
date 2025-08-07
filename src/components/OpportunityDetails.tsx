@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -660,6 +660,7 @@ const MOCK_OPPORTUNITY: Opportunity = {
 export const OpportunityDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mode, setMode] = useState<'view' | 'edit'>('view');
   const [visibilityLevel, setVisibilityLevel] = useState<VisibilityLevel>('L2');
   const [showEditDialog, setShowEditDialog] = useState(false);
@@ -681,6 +682,18 @@ export const OpportunityDetails = () => {
   const [activeTab, setActiveTab] = useState<'information' | 'activity'>('information');
   const [activitySidebarCollapsed, setActivitySidebarCollapsed] = useState(false);
   const [activeActivityTab, setActiveActivityTab] = useState('dashboard');
+
+  // Handle navigation from To-Do button
+  useEffect(() => {
+    const state = location.state as any;
+    if (state?.activeTab === 'Activity' && state?.activeSubsection === 'to-do') {
+      setActiveTab('activity');
+      setActiveActivityTab('to-do');
+      
+      // Clear the navigation state to prevent issues on refresh
+      navigate(location.pathname, { replace: true });
+    }
+  }, [location.state, navigate, location.pathname]);
   const [generatedMemos, setGeneratedMemos] = useState<Array<{
     id: string;
     title: string;

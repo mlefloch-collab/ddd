@@ -92,7 +92,9 @@ interface MemoData {
 export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportunityName }: InvestmentMemoWizardProps) {
   const [currentStep, setCurrentStep] = useState(0);
   const [selectedReviewers, setSelectedReviewers] = useState<string[]>([]);
+  const [selectedICMembers, setSelectedICMembers] = useState<string[]>([]);
   const [reviewComments, setReviewComments] = useState('');
+  const [icComments, setICComments] = useState('');
   const [isCollecting, setIsCollecting] = useState(false);
   const [createdVisuals, setCreatedVisuals] = useState<any[]>([]);
   const [newMissingData, setNewMissingData] = useState('');
@@ -104,7 +106,8 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
     { id: 'visual', title: 'Visual Creation', icon: <Eye className="h-4 w-4" /> },
     { id: 'data', title: 'Data Collection', icon: <Database className="h-4 w-4" /> },
     { id: 'view', title: 'View & Final Edits', icon: <FileText className="h-4 w-4" /> },
-    { id: 'approval', title: 'Submit for Approval', icon: <Send className="h-4 w-4" /> }
+    { id: 'approval', title: 'Submit for Approval', icon: <Send className="h-4 w-4" /> },
+    { id: 'ic', title: 'Submit to IC', icon: <Users className="h-4 w-4" /> }
   ];
   
   // Auto-generated memo data with sources (following sniff test pattern)
@@ -178,20 +181,43 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
       return;
     }
     
-    toast.success(`Investment memo submitted for review to ${selectedReviewers.join(', ')}`);
+    toast.success(`Investment memo submitted for deal team review to ${selectedReviewers.join(', ')}`);
     console.log('Submitted for review:', {
       memo: memoData,
       reviewers: selectedReviewers,
       comments: reviewComments
     });
+    // Move to next step instead of closing
+    setCurrentStep(5); // Move to IC step
+  };
+
+  const handleSubmitToIC = () => {
+    if (selectedICMembers.length === 0) {
+      toast.error('Please select at least one IC member');
+      return;
+    }
+    
+    toast.success(`Investment memo submitted to IC members: ${selectedICMembers.join(', ')}`);
+    console.log('Submitted to IC:', {
+      memo: memoData,
+      icMembers: selectedICMembers,
+      comments: icComments
+    });
     onClose();
   };
 
-  const mockReviewers = [
-    'Sarah Johnson - Investment Partner',
+  const mockDealTeam = [
+    'Sarah Johnson - Deal Team Lead',
     'Michael Chen - Senior Associate', 
-    'Emma Wilson - Investment Director',
-    'David Kumar - Managing Partner'
+    'Emma Wilson - Principal',
+    'James Rodriguez - Analyst'
+  ];
+
+  const mockICMembers = [
+    'David Kumar - Managing Partner',
+    'Lisa Zhang - Investment Committee Chair',
+    'Robert Thompson - Senior Partner',
+    'Maria Santos - Investment Director'
   ];
 
   const renderField = (
@@ -687,21 +713,21 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Send className="h-5 w-5 mr-2" />
-                    Submit for Investment Committee Review
+                    Submit for Deal Team Review
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">
-                    Final review and submission to the investment committee for approval
+                    Submit the investment memo to deal team members for review and feedback
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <Label htmlFor="reviewers">Select IC Members</Label>
+                    <Label htmlFor="reviewers">Select Deal Team Members</Label>
                     <Select value={selectedReviewers[0] || ''} onValueChange={(value) => setSelectedReviewers(value ? [value] : [])}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Choose investment committee members..." />
+                        <SelectValue placeholder="Choose deal team members..." />
                       </SelectTrigger>
                       <SelectContent>
-                        {mockReviewers.map((reviewer) => (
+                        {mockDealTeam.map((reviewer) => (
                           <SelectItem key={reviewer} value={reviewer}>
                             {reviewer}
                           </SelectItem>
@@ -711,12 +737,12 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                   </div>
 
                   <div>
-                    <Label htmlFor="comments">Submission Notes (Optional)</Label>
+                    <Label htmlFor="comments">Review Notes (Optional)</Label>
                     <Textarea
                       id="comments"
                       value={reviewComments}
                       onChange={(e) => setReviewComments(e.target.value)}
-                      placeholder="Add any specific notes for the investment committee..."
+                      placeholder="Add any specific notes for the deal team..."
                       className="min-h-[100px]"
                     />
                   </div>
@@ -724,7 +750,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                   <Separator />
 
                   <div className="bg-blue-50 p-4 rounded-lg">
-                    <h4 className="font-medium text-sm mb-2">Submission Checklist</h4>
+                    <h4 className="font-medium text-sm mb-2">Deal Team Review Checklist</h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center">
                         <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
@@ -740,7 +766,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                       </div>
                       <div className="flex items-center">
                         <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
-                        Investment committee members selected
+                        Deal team members selected for review
                       </div>
                     </div>
                   </div>
@@ -752,6 +778,87 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                     </Button>
                     <Button onClick={handleSubmitForReview}>
                       <Send className="h-4 w-4 mr-2" />
+                      Submit for Review
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+              </div>
+            </ScrollArea>
+          )}
+
+          {currentStep === 5 && (
+            <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+              <div className="p-6 space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Users className="h-5 w-5 mr-2" />
+                    Submit to Investment Committee
+                  </CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Final submission to the investment committee for investment decision
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label htmlFor="ic-members">Select IC Members</Label>
+                    <Select value={selectedICMembers[0] || ''} onValueChange={(value) => setSelectedICMembers(value ? [value] : [])}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Choose investment committee members..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {mockICMembers.map((member) => (
+                          <SelectItem key={member} value={member}>
+                            {member}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="ic-comments">IC Submission Notes (Optional)</Label>
+                    <Textarea
+                      id="ic-comments"
+                      value={icComments}
+                      onChange={(e) => setICComments(e.target.value)}
+                      placeholder="Add any specific notes for the investment committee..."
+                      className="min-h-[100px]"
+                    />
+                  </div>
+
+                  <Separator />
+
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <h4 className="font-medium text-sm mb-2">IC Submission Checklist</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Deal team review completed
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        All feedback incorporated
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Financial model updated
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        IC presentation prepared
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end space-x-3">
+                    <Button variant="outline" onClick={() => setCurrentStep(4)}>
+                      <ChevronLeft className="h-4 w-4 mr-2" />
+                      Back to Review
+                    </Button>
+                    <Button onClick={handleSubmitToIC}>
+                      <Users className="h-4 w-4 mr-2" />
                       Submit to IC
                     </Button>
                   </div>

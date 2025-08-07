@@ -350,7 +350,6 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                   Previous
                 </Button>
                 <Button
-                  variant="outline"
                   size="sm"
                   onClick={nextStep}
                   disabled={currentStep === steps.length - 1}

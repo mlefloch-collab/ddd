@@ -430,25 +430,34 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
 
         <div className="flex-1 overflow-hidden flex flex-col">
           {/* Progress */}
-          <div className="flex-shrink-0 mb-6">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium">Progress</span>
-              <span className="text-sm text-muted-foreground">{currentStepIndex + 1} of {steps.length}</span>
+          <div className="flex-shrink-0 mb-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-muted-foreground">
+                Step {currentStepIndex + 1} of {steps.length}: {currentStep.title}
+              </span>
+              <span className="text-sm text-muted-foreground">{Math.round(progress)}% Complete</span>
             </div>
-            <Progress value={progress} className="h-2" />
-          </div>
-
-          {/* Step Navigation */}
-          <div className="flex-shrink-0 mb-6">
-            <div className="flex space-x-1 bg-muted rounded-lg p-1">
-              {steps.map((step, index) => {
-              const Icon = step.icon;
-              return <button key={step.id} onClick={() => setCurrentStepIndex(index)} className={`flex-1 flex items-center justify-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${index === currentStepIndex ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
-                    <Icon className="h-4 w-4" />
-                    <span className="hidden sm:inline">{step.title}</span>
-                    {step.completed && <CheckCircle className="h-3 w-3 text-emerald-500" />}
-                  </button>;
-            })}
+            
+            <Progress value={progress} className="w-full" />
+            
+            <div className="flex items-center justify-between">
+              <div className="flex space-x-4">
+                {steps.map((step, index) => (
+                  <div
+                    key={step.id}
+                    className={`flex items-center space-x-2 px-3 py-1 rounded-full text-xs ${
+                      index === currentStepIndex
+                        ? 'bg-blue-100 text-blue-700'
+                        : index < currentStepIndex
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-gray-100 text-gray-500'
+                    }`}
+                  >
+                    <step.icon className="h-4 w-4" />
+                    <span>{step.title}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -479,7 +488,16 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
               Previous
             </Button>
 
-            
+            <Button 
+              onClick={currentStepIndex === steps.length - 1 ? handleFinish : handleNext}
+              disabled={currentStepIndex === steps.length - 1 && sniffTestData.approvalStatus !== 'approved'}
+            >
+              {currentStepIndex === steps.length - 1 ? (
+                <>Finish <CheckCircle className="h-4 w-4 ml-2" /></>
+              ) : (
+                <>Next <ChevronRight className="h-4 w-4 ml-2" /></>
+              )}
+            </Button>
           </div>
         </div>
       </DialogContent>

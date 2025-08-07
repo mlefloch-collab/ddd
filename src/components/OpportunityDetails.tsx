@@ -36,6 +36,7 @@ import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Checkbox } from '@/components/ui/checkbox';
 import { exportToPDF, exportToWord } from '@/utils/documentExport';
 import { 
   ArrowLeft,
@@ -97,7 +98,9 @@ import {
   Layers,
   FileCheck,
   Database,
-  Megaphone
+  Megaphone,
+  Reply,
+  Share2
 } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
@@ -2591,17 +2594,7 @@ export const OpportunityDetails = () => {
                 )}
 
                 {activeActivityTab === 'notes' && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">Notes</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-center py-8 text-muted-foreground">
-                        <StickyNote className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                        <p>No notes added yet</p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <OpportunityNotes opportunityId={opportunityData?.id || 'OP-2025-001'} opportunityName="Nordic Digital Health Solutions" />
                 )}
 
                 {activeActivityTab === 'team' && (
@@ -3251,6 +3244,296 @@ const OpportunityMeetings = ({ opportunityId, opportunityName }: { opportunityId
             <Button onClick={() => setShowCreateDialog(true)}>
               <Plus className="h-4 w-4 mr-2" />
               Schedule Meeting
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
+// OpportunityNotes Component
+const OpportunityNotes = ({ opportunityId, opportunityName }: { opportunityId: string; opportunityName: string }) => {
+  const [notes, setNotes] = useState([
+    {
+      id: 'NOTE-001',
+      title: 'Management Team Assessment',
+      content: 'Strong technical leadership with CEO Erik Hansen having 15+ years in digital health. CFO has solid financial background from previous healthcare exits. Key concern: limited enterprise sales experience in the team.',
+      author: 'Sarah Chen',
+      createdAt: '2025-01-07T14:30:00Z',
+      updatedAt: '2025-01-07T14:30:00Z',
+      category: 'Team Assessment',
+      tags: ['management', 'leadership', 'concerns'],
+      isPrivate: false
+    },
+    {
+      id: 'NOTE-002',
+      title: 'Market Analysis Follow-up',
+      content: 'Need to investigate competitive landscape more thoroughly. Two new competitors emerged in Q4 2024. Market size validation required - current estimates might be optimistic.',
+      author: 'Michael Johnson',
+      createdAt: '2025-01-06T11:15:00Z',
+      updatedAt: '2025-01-06T11:15:00Z',
+      category: 'Market Research',
+      tags: ['market', 'competition', 'validation'],
+      isPrivate: true
+    },
+    {
+      id: 'NOTE-003',
+      title: 'Financial Model Observations',
+      content: 'Revenue projections seem reasonable based on current growth trajectory. Concerned about customer acquisition costs trending upward. Should explore unit economics more deeply.',
+      author: 'Lisa Wang',
+      createdAt: '2025-01-05T16:45:00Z',
+      updatedAt: '2025-01-05T16:45:00Z',
+      category: 'Financial Analysis',
+      tags: ['financials', 'revenue', 'unit-economics'],
+      isPrivate: false
+    }
+  ]);
+
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filterCategory, setFilterCategory] = useState('all');
+  const [selectedNote, setSelectedNote] = useState<any>(null);
+  const [newNote, setNewNote] = useState({
+    title: '',
+    content: '',
+    category: '',
+    tags: '',
+    isPrivate: false
+  });
+
+  const categories = ['Team Assessment', 'Market Research', 'Financial Analysis', 'Legal Review', 'Technical Due Diligence', 'General'];
+
+  const filteredNotes = notes.filter(note => {
+    const matchesSearch = note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         note.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         note.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+    const matchesCategory = filterCategory === 'all' || note.category === filterCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  const handleCreateNote = () => {
+    const note = {
+      id: `NOTE-${String(notes.length + 1).padStart(3, '0')}`,
+      ...newNote,
+      tags: newNote.tags.split(',').map(tag => tag.trim()).filter(tag => tag),
+      author: 'Current User',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    setNotes([note, ...notes]);
+    setNewNote({ title: '', content: '', category: '', tags: '', isPrivate: false });
+    setShowCreateDialog(false);
+    toast.success('Note created successfully!');
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  const getCategoryColor = (category: string) => {
+    const colors: Record<string, string> = {
+      'Team Assessment': 'bg-blue-100 text-blue-800',
+      'Market Research': 'bg-green-100 text-green-800',
+      'Financial Analysis': 'bg-purple-100 text-purple-800',
+      'Legal Review': 'bg-red-100 text-red-800',
+      'Technical Due Diligence': 'bg-orange-100 text-orange-800',
+      'General': 'bg-gray-100 text-gray-800'
+    };
+    return colors[category] || 'bg-gray-100 text-gray-800';
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle className="text-lg">Comments & Notes</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">
+              Notes and observations for {opportunityName}
+            </p>
+          </div>
+          <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+            <DialogTrigger asChild>
+              <Button>
+                <Plus className="h-4 w-4 mr-2" />
+                Add Note
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Add New Note</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label>Title</Label>
+                  <Input
+                    placeholder="Enter note title..."
+                    value={newNote.title}
+                    onChange={(e) => setNewNote({ ...newNote, title: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Category</Label>
+                  <Select value={newNote.category} onValueChange={(value) => setNewNote({ ...newNote, category: value })}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories.map(category => (
+                        <SelectItem key={category} value={category}>{category}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label>Content</Label>
+                  <Textarea
+                    placeholder="Enter your note content..."
+                    rows={6}
+                    value={newNote.content}
+                    onChange={(e) => setNewNote({ ...newNote, content: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <Label>Tags</Label>
+                  <Input
+                    placeholder="Enter tags separated by commas"
+                    value={newNote.tags}
+                    onChange={(e) => setNewNote({ ...newNote, tags: e.target.value })}
+                  />
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="private"
+                    checked={newNote.isPrivate}
+                    onCheckedChange={(checked) => setNewNote({ ...newNote, isPrivate: !!checked })}
+                  />
+                  <Label htmlFor="private" className="text-sm">Make this note private</Label>
+                </div>
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" onClick={() => setShowCreateDialog(false)}>
+                    Cancel
+                  </Button>
+                  <Button onClick={handleCreateNote}>
+                    Create Note
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-4 mb-6">
+          <div className="flex-1">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={16} />
+              <Input
+                placeholder="Search notes..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+          </div>
+          <Select value={filterCategory} onValueChange={setFilterCategory}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Filter by category" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Categories</SelectItem>
+              {categories.map(category => (
+                <SelectItem key={category} value={category}>{category}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Notes List */}
+        <div className="space-y-4">
+          {filteredNotes.map((note) => (
+            <div key={note.id} className="border rounded-lg p-4 hover:shadow-md transition-shadow">
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex-1">
+                  <div className="flex items-center space-x-2 mb-2">
+                    <h3 className="font-medium text-lg">{note.title}</h3>
+                    {note.isPrivate && (
+                      <Badge variant="outline" className="text-xs">
+                        <Shield className="h-3 w-3 mr-1" />
+                        Private
+                      </Badge>
+                    )}
+                  </div>
+                  <div className="flex items-center space-x-2 mb-2">
+                    <Badge className={`text-xs ${getCategoryColor(note.category)}`}>
+                      {note.category}
+                    </Badge>
+                    <span className="text-xs text-muted-foreground">by {note.author}</span>
+                    <span className="text-xs text-muted-foreground">•</span>
+                    <span className="text-xs text-muted-foreground">{formatDate(note.createdAt)}</span>
+                  </div>
+                </div>
+                <Button size="sm" variant="ghost">
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </div>
+              
+              <div className="text-sm text-slate-700 mb-3 line-clamp-3">
+                {note.content}
+              </div>
+              
+              {note.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1 mb-3">
+                  {note.tags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-slate-100 text-slate-700"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+              
+              <div className="flex items-center space-x-2">
+                <Button size="sm" variant="outline">
+                  <Edit className="h-3 w-3 mr-1" />
+                  Edit
+                </Button>
+                <Button size="sm" variant="outline">
+                  <Reply className="h-3 w-3 mr-1" />
+                  Reply
+                </Button>
+                <Button size="sm" variant="outline">
+                  <Share2 className="h-3 w-3 mr-1" />
+                  Share
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+        
+        {filteredNotes.length === 0 && (
+          <div className="text-center py-8">
+            <StickyNote className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-muted-foreground mb-2">No notes found</h3>
+            <p className="text-muted-foreground mb-4">
+              {searchQuery || filterCategory !== 'all' 
+                ? 'Try adjusting your search or filters' 
+                : 'Start documenting your observations and insights'
+              }
+            </p>
+            <Button onClick={() => setShowCreateDialog(true)}>
+              <Plus className="h-4 w-4 mr-2" />
+              Add Your First Note
             </Button>
           </div>
         )}

@@ -347,31 +347,31 @@ END:VCALENDAR`;
 
                  {renderField('Key Investment Terms', 'keyInvestmentTerms', <Briefcase className="h-5 w-5 text-blue-600" />, 'Define investment amount, structure, and key terms...')}
 
-                 {renderField('Asset Manager', 'assetManager', <Building2 className="h-5 w-5 text-green-600" />, 'Describe the asset manager and investment team...')}
+                  {renderField('Asset Manager', 'assetManager', <Building2 className="h-5 w-5 text-green-600" />, 'Describe the asset manager and investment team...')}
 
-                 {renderField('Market & Competition', 'marketCompetition', <BarChart3 className="h-5 w-5 text-orange-600" />, 'Analyze market dynamics and competitive landscape...')}
+                  {renderField('Founder & Team', 'foundersManagement', <Users className="h-5 w-5 text-indigo-600" />, 'Assess leadership team and governance structure...')}
 
-                 {renderField('USP/Differentiator', 'uspDifferentiator', <Lightbulb className="h-5 w-5 text-yellow-600" />, 'Identify unique value proposition and competitive advantages...')}
+                  {renderField('Market & Competition', 'marketCompetition', <BarChart3 className="h-5 w-5 text-orange-600" />, 'Analyze market dynamics and competitive landscape...')}
 
-                 {renderField('Product Market Fit', 'productMarketFit', <Award className="h-5 w-5 text-pink-600" />, 'Evaluate product-market fit and customer validation...')}
+                  {renderField('USP/Differentiator', 'uspDifferentiator', <Lightbulb className="h-5 w-5 text-yellow-600" />, 'Identify unique value proposition and competitive advantages...')}
 
-                 {renderField('Metrics', 'metrics', <LineChart className="h-5 w-5 text-teal-600" />, 'Present key performance indicators and metrics...')}
+                  {renderField('Product Market Fit', 'productMarketFit', <Award className="h-5 w-5 text-pink-600" />, 'Evaluate product-market fit and customer validation...')}
 
-                 {renderField('Financials', 'financials', <DollarSign className="h-5 w-5 text-emerald-600" />, 'Review financial performance and projections...')}
+                  {renderField('Metrics', 'metrics', <LineChart className="h-5 w-5 text-teal-600" />, 'Present key performance indicators and metrics...')}
 
-                 {renderField('Valuation', 'valuation', <PieChart className="h-5 w-5 text-red-600" />, 'Provide valuation analysis and benchmarking...')}
+                  {renderField('Financials', 'financials', <DollarSign className="h-5 w-5 text-emerald-600" />, 'Review financial performance and projections...')}
 
-                 {renderField('Business Plan & Use of Proceeds', 'businessPlan', <TrendingUp className="h-5 w-5 text-blue-500" />, 'Outline business strategy and capital allocation...')}
+                  {renderField('Valuation', 'valuation', <PieChart className="h-5 w-5 text-red-600" />, 'Provide valuation analysis and benchmarking...')}
 
-                 {renderField('SWOT Analysis', 'swotAnalysis', <Zap className="h-5 w-5 text-blue-600" />, 'Analyze strengths, weaknesses, opportunities, and threats...')}
+                  {renderField('Business Plan & Use of Proceeds', 'businessPlan', <TrendingUp className="h-5 w-5 text-blue-500" />, 'Outline business strategy and capital allocation...')}
 
-                 {renderField('Key Merits', 'keyMerits', <CheckCircle2 className="h-5 w-5 text-green-600" />, 'Highlight key investment merits and competitive advantages...')}
+                  {renderField('SWOT Analysis', 'swotAnalysis', <Zap className="h-5 w-5 text-blue-600" />, 'Analyze strengths, weaknesses, opportunities, and threats...')}
 
-                 {renderField('Key Risks', 'keyRisks', <AlertTriangle className="h-5 w-5 text-red-600" />, 'Identify and assess key investment risks...')}
+                  {renderField('Key Merits', 'keyMerits', <CheckCircle2 className="h-5 w-5 text-green-600" />, 'Highlight key investment merits and competitive advantages...')}
 
-                 {renderField('Investment Decision', 'investmentDecision', <CheckCircle2 className="h-5 w-5 text-green-600" />, 'Provide final investment recommendation...')}
+                  {renderField('Key Risks', 'keyRisks', <AlertTriangle className="h-5 w-5 text-red-600" />, 'Identify and assess key investment risks...')}
 
-                 {renderField('Founder & Team', 'foundersManagement', <Users className="h-5 w-5 text-indigo-600" />, 'Assess leadership team and governance structure...')}
+                  {renderField('Investment Decision', 'investmentDecision', <CheckCircle2 className="h-5 w-5 text-green-600" />, 'Provide final investment recommendation...')}
               </div>
             </ScrollArea>}
 

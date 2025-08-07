@@ -11,6 +11,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
 import { X, FileText, Edit, Users, Send, Save, Target, TrendingUp, DollarSign, Shield, Briefcase, BarChart3, AlertTriangle, CheckCircle2, Bot, Wand2, Building2, Lightbulb, Award, PieChart, LineChart, Eye, Database, ChevronLeft, ChevronRight, Plus, Table, BarChart, Zap, FileCheck, Clock, HelpCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { Canvas as FabricCanvas, Rect, Circle, Textbox } from 'fabric';
@@ -134,7 +135,7 @@ export function InvestmentMemoWizard({
   };
   const handleSubmitForReview = () => {
     if (selectedReviewers.length === 0) {
-      toast.error('Please select at least one reviewer');
+      toast.error('Please select at least one deal team member');
       return;
     }
     toast.success(`Investment memo submitted for deal team review to ${selectedReviewers.join(', ')}`);
@@ -494,17 +495,27 @@ export function InvestmentMemoWizard({
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <Label htmlFor="reviewers">Select Deal Team Members</Label>
-                    <Select value={selectedReviewers[0] || ''} onValueChange={value => setSelectedReviewers(value ? [value] : [])}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Choose deal team members..." />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {mockDealTeam.map(reviewer => <SelectItem key={reviewer} value={reviewer}>
+                    <Label>Select Deal Team Members</Label>
+                    <div className="space-y-2 mt-2">
+                      {mockDealTeam.map((reviewer, index) => (
+                        <div key={index} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={`reviewer-${index}`}
+                            checked={selectedReviewers.includes(reviewer)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setSelectedReviewers(prev => [...prev, reviewer]);
+                              } else {
+                                setSelectedReviewers(prev => prev.filter(r => r !== reviewer));
+                              }
+                            }}
+                          />
+                          <Label htmlFor={`reviewer-${index}`} className="text-sm cursor-pointer">
                             {reviewer}
-                          </SelectItem>)}
-                      </SelectContent>
-                    </Select>
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   <div>
@@ -565,17 +576,27 @@ export function InvestmentMemoWizard({
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <Label htmlFor="ic-members">Select IC Members</Label>
-                    <Select value={selectedICMembers[0] || ''} onValueChange={value => setSelectedICMembers(value ? [value] : [])}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Choose investment committee members..." />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {mockICMembers.map(member => <SelectItem key={member} value={member}>
+                    <Label>Select IC Members</Label>
+                    <div className="space-y-2 mt-2">
+                      {mockICMembers.map((member, index) => (
+                        <div key={index} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={`ic-member-${index}`}
+                            checked={selectedICMembers.includes(member)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setSelectedICMembers(prev => [...prev, member]);
+                              } else {
+                                setSelectedICMembers(prev => prev.filter(m => m !== member));
+                              }
+                            }}
+                          />
+                          <Label htmlFor={`ic-member-${index}`} className="text-sm cursor-pointer">
                             {member}
-                          </SelectItem>)}
-                      </SelectContent>
-                    </Select>
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   <div>

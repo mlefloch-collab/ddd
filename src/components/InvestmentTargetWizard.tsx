@@ -11,6 +11,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/components/ui/use-toast';
+import { InvestmentTargetTypeSelector, INVESTMENT_TARGET_TYPES } from '@/components/ui/investment-target-type-selector';
 import { 
   ArrowRight, 
   ArrowLeft, 
@@ -38,6 +39,9 @@ interface InvestmentTargetWizardProps {
 }
 
 interface FormData {
+  // Step 0: Investment Target Types
+  selectedTypes: string[];
+  
   // Step 1: Basic Information
   name: string;
   description: string;
@@ -61,9 +65,10 @@ interface FormData {
 }
 
 export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ onComplete }) => {
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<FormData>({
+    selectedTypes: [],
     name: '',
     description: '',
     targetAllocation: '',
@@ -82,7 +87,7 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
   });
   
   const { toast } = useToast();
-  const totalSteps = 3;
+  const totalSteps = 4;
   const [editingStrategy, setEditingStrategy] = useState(false);
   const [additionalPrompt, setAdditionalPrompt] = useState('');
   
@@ -165,174 +170,171 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
     // Simulate AI generation - in real implementation, this would call an AI service
     await new Promise(resolve => setTimeout(resolve, 2000));
     
-    // Enhanced AI-generated content based on user prompt
+    // Enhanced AI-generated content based on user prompt and selected types
     const promptLower = prompt.toLowerCase();
+    const selectedTypeObjects = INVESTMENT_TARGET_TYPES.filter(type => 
+      formData.selectedTypes.includes(type.id)
+    );
     
-    let mockStrategy = '';
-    let mockAssetClasses = [];
-    let mockSectors = [];
-    let strategyDetails = '';
-    
-    // Analyze prompt for specific characteristics
-    const isHighRisk = promptLower.includes('high risk') || promptLower.includes('aggressive') || promptLower.includes('growth');
-    const isLowRisk = promptLower.includes('low risk') || promptLower.includes('conservative') || promptLower.includes('defensive');
-    const isYielding = promptLower.includes('yield') || promptLower.includes('income') || promptLower.includes('dividend');
-    const isESG = promptLower.includes('esg') || promptLower.includes('sustainability') || promptLower.includes('impact');
-    const isEmergingMarkets = promptLower.includes('emerging') || promptLower.includes('developing');
-    const isSingleAssetClass = promptLower.includes('single') || promptLower.includes('focused') || 
-                              (promptLower.includes('private equity') && !promptLower.includes('debt') && !promptLower.includes('real estate'));
-    
-    if (promptLower.includes('tech') || promptLower.includes('technology')) {
-      const targetReturn = isHighRisk ? '22-30%' : '18-25%';
-      const currentIRR = isHighRisk ? '15.2%' : '12.8%';
-      
-      mockStrategy = `Technology Growth Strategy: Focusing on disruptive technologies and scalable SaaS business models with strong IP moats and recurring revenue streams.`;
-      
-      if (isSingleAssetClass) {
-        mockAssetClasses = [
-          { name: 'Growth Technology Equity', allocation: '', targetReturn: targetReturn }
-        ];
-      } else {
-        mockAssetClasses = [
-          { name: 'Growth Equity', allocation: '60', targetReturn: targetReturn },
-          { name: 'Venture Capital', allocation: '30', targetReturn: '25-35' },
-          { name: 'Private Credit', allocation: '10', targetReturn: '12-15' }
+    // Generate strategy based on selected investment target types
+    let generatedStrategy = '';
+    let generatedAssetClasses: Array<{name: string; allocation: string; targetReturn: string}> = [];
+    let generatedSectors: string[] = [];
+    let generatedCriteria: string[] = [];
+    let generatedRiskFactors: string[] = [];
+    const generatedGeography = ['North America', 'Europe', 'Asia-Pacific'];
+
+    // Type-specific generation logic
+    if (selectedTypeObjects.some(type => type.id === 'strategic-allocation')) {
+      generatedStrategy += 'Strategic Asset Allocation: Long-term structural positioning focused on optimal diversification across asset classes, geographies, and investment styles. ';
+      generatedAssetClasses = [
+        { name: 'Public Equity', allocation: '60', targetReturn: '10-12' },
+        { name: 'Private Equity', allocation: '20', targetReturn: '15-18' },
+        { name: 'Fixed Income', allocation: '15', targetReturn: '6-8' },
+        { name: 'Alternatives', allocation: '5', targetReturn: '8-12' }
+      ];
+      generatedCriteria.push('Maintain target allocation ranges within ±5%');
+      generatedCriteria.push('Rebalance quarterly to strategic targets');
+      generatedCriteria.push('Ensure liquidity requirements are met');
+    }
+
+    if (selectedTypeObjects.some(type => type.id === 'return-oriented')) {
+      generatedStrategy += 'Return-Focused Strategy: Performance-driven approach targeting specific return thresholds with clear benchmarking and outperformance goals. ';
+      if (generatedAssetClasses.length === 0) {
+        generatedAssetClasses = [
+          { name: 'Growth Equity', allocation: '50', targetReturn: '15-20' },
+          { name: 'Private Credit', allocation: '30', targetReturn: '12-15' },
+          { name: 'Venture Capital', allocation: '20', targetReturn: '20-30' }
         ];
       }
-      
-      mockSectors = ['Technology', 'Fintech', 'AI/ML', 'SaaS', 'Cybersecurity'];
-      
-      strategyDetails = `
-Target Return: ${targetReturn}
-Current IRR: ${currentIRR}
-Target IRR: ${isHighRisk ? '20-30%' : '18-25%'}
-Target MOIC: ${isHighRisk ? '3-5x' : '2.5-4x'}
-Desired Risk Level: ${isHighRisk ? 'High' : 'Medium-High'}
-Max Leverage: ${isHighRisk ? '3x' : '2x'}
-Volatility Target: ${isHighRisk ? '18-25%' : '15-20%'}`;
-      
-    } else if (promptLower.includes('infrastructure')) {
-      const targetReturn = isYielding ? '10-14%' : '12-16%';
-      const currentYield = isYielding ? '7.5%' : '5.2%';
-      
-      mockStrategy = `Infrastructure Investment Strategy: Targeting essential assets with contracted cash flows, focusing on digital infrastructure and renewable energy with inflation protection.`;
-      
-      if (isSingleAssetClass) {
-        mockAssetClasses = [
-          { name: 'Infrastructure Equity', allocation: '', targetReturn: targetReturn }
-        ];
-      } else {
-        mockAssetClasses = [
-          { name: 'Infrastructure Equity', allocation: '70', targetReturn: targetReturn },
-          { name: 'Infrastructure Debt', allocation: '20', targetReturn: '8-12' },
-          { name: 'Real Assets', allocation: '10', targetReturn: '10-14' }
+      generatedCriteria.push('Target net IRR of 15%+ across portfolio');
+      generatedCriteria.push('Outperform benchmark by 200+ bps annually');
+      generatedCriteria.push('Minimum 3-year track record of performance');
+    }
+
+    if (selectedTypeObjects.some(type => type.id === 'risk-management')) {
+      generatedStrategy += 'Risk-Controlled Investment Approach: Capital preservation focus with defined risk parameters and downside protection mechanisms. ';
+      generatedCriteria.push('Maximum portfolio volatility of 12%');
+      generatedCriteria.push('Maximum single position size of 5%');
+      generatedCriteria.push('Maintain minimum 20% liquidity buffer');
+      generatedRiskFactors.push('Concentration risk in single positions');
+      generatedRiskFactors.push('Liquidity risk during market stress');
+      generatedRiskFactors.push('Maximum drawdown exceeding 15%');
+    }
+
+    if (selectedTypeObjects.some(type => type.id === 'thematic-impact')) {
+      generatedStrategy += 'Thematic Impact Investment Strategy: Purpose-driven investing aligned with sustainability themes and positive impact outcomes. ';
+      generatedSectors = ['Clean Energy', 'Sustainable Agriculture', 'Healthcare Technology', 'Financial Inclusion', 'Education Technology'];
+      generatedCriteria.push('Minimum ESG score of 80th percentile');
+      generatedCriteria.push('Measurable positive impact metrics required');
+      generatedCriteria.push('Alignment with UN SDGs preferred');
+      if (generatedAssetClasses.length === 0) {
+        generatedAssetClasses = [
+          { name: 'Impact Equity', allocation: '60', targetReturn: '12-16' },
+          { name: 'Green Bonds', allocation: '25', targetReturn: '6-9' },
+          { name: 'Impact Private Equity', allocation: '15', targetReturn: '14-18' }
         ];
       }
-      
-      mockSectors = ['Infrastructure', 'Utilities', 'Transportation', 'Energy', 'Telecommunications'];
-      
-      strategyDetails = `
-Target Return: ${targetReturn}
-Current IRR: 9.8%
-${isYielding ? `Current Yield: ${currentYield}` : ''}
-Target IRR: ${targetReturn}
-Target MOIC: 2-3x
-${isYielding ? `Target Yield: 6-9%` : ''}
-Desired Risk Level: ${isLowRisk ? 'Low-Medium' : 'Medium'}
-Max Leverage: 1.5x
-Concentration Limit: 8%
-Max Drawdown: ${isLowRisk ? '12%' : '15%'}
-Volatility Target: 8-12%`;
-      
-    } else if (isESG) {
-      mockStrategy = `ESG-Focused Investment Strategy: Targeting companies with strong environmental, social, and governance practices while delivering competitive returns through sustainable business models.`;
-      
-      mockAssetClasses = [
-        { name: 'ESG Private Equity', allocation: isSingleAssetClass ? '' : '50', targetReturn: '15-22' },
-        { name: 'Impact Investments', allocation: isSingleAssetClass ? '' : '30', targetReturn: '12-18' },
-        { name: 'Green Bonds', allocation: isSingleAssetClass ? '' : '20', targetReturn: '8-12' }
-      ].slice(0, isSingleAssetClass ? 1 : 3);
-      
-      mockSectors = ['Clean Energy', 'Sustainable Agriculture', 'Water Technology', 'Social Infrastructure'];
-      
-      strategyDetails = `
-Target Return: 16.5%
-Current IRR: 11.2%
-Target IRR: 15-22%
-Target MOIC: 2.5-3.5x
-ESG Score Target: 80+
-Desired Risk Level: Medium
-Max Leverage: 2x
-Impact Metrics: Required
-Volatility Target: 12-16%`;
-      
-    } else {
-      const targetReturn = isHighRisk ? '18-25%' : isLowRisk ? '12-16%' : '15-20%';
-      const riskLevel = isHighRisk ? 'Medium-High' : isLowRisk ? 'Low-Medium' : 'Medium';
-      
-      mockStrategy = `Diversified Investment Strategy: Balanced approach across multiple asset classes targeting risk-adjusted returns with appropriate diversification and downside protection.`;
-      
-      if (isSingleAssetClass) {
-        mockAssetClasses = [
-          { name: 'Private Equity', allocation: '', targetReturn: targetReturn }
+    }
+
+    if (selectedTypeObjects.some(type => type.id === 'tactical-opportunistic')) {
+      generatedStrategy += 'Tactical Opportunistic Strategy: Flexible positioning to capitalize on market dislocations and time-sensitive opportunities. ';
+      generatedCriteria.push('Deployment timeline of 90-180 days');
+      generatedCriteria.push('Focus on special situations and market inefficiencies');
+      generatedCriteria.push('Maintain flexibility for rapid position changes');
+      if (generatedAssetClasses.length === 0) {
+        generatedAssetClasses = [
+          { name: 'Distressed Assets', allocation: '40', targetReturn: '18-25' },
+          { name: 'Event-Driven', allocation: '35', targetReturn: '15-20' },
+          { name: 'Cash/Short-term', allocation: '25', targetReturn: '4-6' }
         ];
-      } else {
-        mockAssetClasses = [
-          { name: 'Private Equity', allocation: '50', targetReturn: targetReturn },
-          { name: 'Private Credit', allocation: '30', targetReturn: isYielding ? '12-16' : '10-14' },
+      }
+    }
+
+    if (selectedTypeObjects.some(type => type.id === 'constraints-guardrails')) {
+      generatedStrategy += 'Constrained Investment Framework: Investment universe defined by specific exclusions and limiting criteria to ensure compliance and risk management. ';
+      generatedCriteria.push('Exclude tobacco, weapons, and gambling sectors');
+      generatedCriteria.push('Maximum leverage ratio of 2:1');
+      generatedCriteria.push('No investments in sanctioned jurisdictions');
+      generatedRiskFactors.push('Limited investment universe reducing opportunities');
+      generatedRiskFactors.push('Compliance risk with evolving regulations');
+    }
+
+    if (selectedTypeObjects.some(type => type.id === 'qualitative-fit')) {
+      generatedStrategy += 'Qualitative-Driven Selection: Beyond financial metrics, emphasizing management quality, strategic positioning, and governance standards. ';
+      generatedCriteria.push('Proven management team with successful track record');
+      generatedCriteria.push('Clear competitive moat and market positioning');
+      generatedCriteria.push('Strong corporate governance and board independence');
+      generatedCriteria.push('Transparent exit strategy within investment horizon');
+    }
+
+    if (selectedTypeObjects.some(type => type.id === 'client-oriented')) {
+      generatedStrategy += 'Client-Centric Investment Approach: Tailored to specific client objectives, life circumstances, and personal preferences. ';
+      generatedCriteria.push('Alignment with client risk tolerance and time horizon');
+      generatedCriteria.push('Consideration of client liquidity needs and cash flows');
+      generatedCriteria.push('Respect for client ethical and religious preferences');
+      generatedCriteria.push('Regular communication and reporting to client');
+    }
+
+    // Additional prompt-based customization
+    if (prompt && prompt.trim()) {
+      if (promptLower.includes('tech') || promptLower.includes('technology')) {
+        if (generatedSectors.length === 0) {
+          generatedSectors = ['Technology', 'Fintech', 'AI/ML', 'SaaS', 'Cybersecurity'];
+        }
+        if (generatedAssetClasses.length === 0) {
+          generatedAssetClasses = [
+            { name: 'Growth Equity', allocation: '60', targetReturn: '18-25' },
+            { name: 'Venture Capital', allocation: '30', targetReturn: '25-35' },
+            { name: 'Private Credit', allocation: '10', targetReturn: '12-15' }
+          ];
+        }
+      }
+    }
+
+    // Fallback to traditional strategy if no specific types selected
+    if (generatedStrategy === '') {
+      generatedStrategy = 'Diversified Investment Strategy: Balanced approach across multiple asset classes targeting risk-adjusted returns with appropriate diversification.';
+      if (generatedAssetClasses.length === 0) {
+        generatedAssetClasses = [
+          { name: 'Private Equity', allocation: '50', targetReturn: '15-20' },
+          { name: 'Private Credit', allocation: '30', targetReturn: '10-14' },
           { name: 'Real Estate', allocation: '20', targetReturn: '12-16' }
         ];
       }
-      
-      mockSectors = ['Technology', 'Healthcare', 'Financial Services', 'Industrial', 'Consumer'];
-      
-      strategyDetails = `
-Target Return: ${targetReturn.split('-')[0]}%
-Current IRR: ${isHighRisk ? '14.8%' : isLowRisk ? '8.9%' : '11.5%'}
-${isYielding ? 'Current Yield: 6.8%' : ''}
-Target IRR: ${targetReturn}
-Target MOIC: ${isHighRisk ? '3-4x' : isLowRisk ? '2-2.5x' : '2.5-3.5x'}
-${isYielding ? 'Target Yield: 8.5-11.2%' : ''}
-Desired Risk Level: ${riskLevel}
-Max Leverage: ${isHighRisk ? '3x' : isLowRisk ? '1.5x' : '2x'}
-Concentration Limit: 5%
-Max Drawdown: ${isHighRisk ? '25%' : isLowRisk ? '15%' : '20%'}
-Volatility Target: ${isHighRisk ? '18-22%' : isLowRisk ? '8-12%' : '12-15%'}`;
+    }
+
+    // Set default values if not set by type-specific logic
+    if (generatedSectors.length === 0) {
+      generatedSectors = ['Technology', 'Healthcare', 'Financial Services', 'Industrial', 'Consumer'];
     }
     
-    // Update strategy with detailed information
-    const enhancedStrategy = `${mockStrategy}
-
-Key Investment Parameters:
-${strategyDetails}`;
+    if (generatedCriteria.length === 0) {
+      generatedCriteria = [
+        'Strong management team with proven track record',
+        'Sustainable competitive advantages',
+        'Clear path to profitability and growth',
+        'Appropriate valuation relative to growth potential'
+      ];
+    }
     
-    updateFormData('aiGeneratedStrategy', enhancedStrategy);
-    updateFormData('assetClasses', mockAssetClasses);
+    if (generatedRiskFactors.length === 0) {
+      generatedRiskFactors = [
+        'Market volatility and economic cycles',
+        'Regulatory changes in target sectors',
+        'Currency fluctuation risks',
+        'Technology disruption risks',
+        'Liquidity constraints in market downturns'
+      ];
+    }
     
-    const mockGeography = ['North America', 'Europe', 'Asia-Pacific'];
-    
-    const mockCriteria = [
-      'Strong management team with proven track record',
-      'Sustainable competitive advantages',
-      'Clear path to profitability and growth',
-      'ESG compliance and positive impact metrics',
-      'Appropriate valuation relative to growth potential'
-    ];
-    
-    const mockRiskFactors = [
-      'Market volatility and economic cycles',
-      'Regulatory changes in target sectors',
-      'Currency fluctuation risks',
-      'Technology disruption risks',
-      'Liquidity constraints in market downturns'
-    ];
-    
-    updateFormData('aiGeneratedStrategy', mockStrategy);
-    updateFormData('assetClasses', mockAssetClasses);
-    updateFormData('sectors', mockSectors);
-    updateFormData('geography', mockGeography);
-    updateFormData('investmentCriteria', mockCriteria);
-    updateFormData('riskFactors', mockRiskFactors);
+    // Update form data with generated values
+    updateFormData('aiGeneratedStrategy', generatedStrategy);
+    updateFormData('assetClasses', generatedAssetClasses);
+    updateFormData('sectors', generatedSectors);
+    updateFormData('geography', generatedGeography);
+    updateFormData('investmentCriteria', generatedCriteria);
+    updateFormData('riskFactors', generatedRiskFactors);
     
     setIsLoading(false);
     setAdditionalPrompt('');
@@ -711,7 +713,7 @@ ${strategyDetails}`;
   };
 
   const handlePrev = () => {
-    setCurrentStep(prev => Math.max(prev - 1, 1));
+    setCurrentStep(prev => Math.max(prev - 1, 0));
   };
 
   const handleSubmit = () => {
@@ -752,6 +754,14 @@ ${strategyDetails}`;
 
   const renderStep = () => {
     switch (currentStep) {
+      case 0:
+        return (
+          <InvestmentTargetTypeSelector
+            selectedTypes={formData.selectedTypes}
+            onSelectionChange={(types) => updateFormData('selectedTypes', types)}
+            onContinue={() => setCurrentStep(1)}
+          />
+        );
       case 1:
         return (
           <Card>
@@ -1557,6 +1567,8 @@ ${strategyDetails}`;
 
   const isStepValid = () => {
     switch (currentStep) {
+      case 0:
+        return formData.selectedTypes.length > 0;
       case 1:
         return formData.name && formData.description && formData.targetAllocation;
       case 2:
@@ -1587,7 +1599,7 @@ ${strategyDetails}`;
         <Button 
           variant="outline" 
           onClick={handlePrev} 
-          disabled={currentStep === 1}
+          disabled={currentStep === 0}
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Previous

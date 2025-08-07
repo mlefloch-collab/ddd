@@ -12,7 +12,7 @@ import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { X, FileText, Edit, Users, Send, Save, Target, TrendingUp, DollarSign, Shield, Briefcase, BarChart3, AlertTriangle, CheckCircle2, Bot, Wand2, Building2, Lightbulb, Award, PieChart, LineChart, Eye, Database, ChevronLeft, ChevronRight, Plus, Table, BarChart, Zap, FileCheck, Clock, HelpCircle } from 'lucide-react';
+import { X, FileText, Edit, Users, Send, Save, Target, TrendingUp, DollarSign, Shield, Briefcase, BarChart3, AlertTriangle, CheckCircle2, Bot, Wand2, Building2, Lightbulb, Award, PieChart, LineChart, Eye, Database, ChevronLeft, ChevronRight, Plus, Table, BarChart, Zap, FileCheck, Clock, HelpCircle, Calendar, Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { Canvas as FabricCanvas, Rect, Circle, Textbox } from 'fabric';
 import { MemoSectionRefiner } from '@/components/ui/memo-section-refiner';
@@ -57,6 +57,15 @@ export function InvestmentMemoWizard({
   const [isCollecting, setIsCollecting] = useState(false);
   const [createdVisuals, setCreatedVisuals] = useState<any[]>([]);
   const [newMissingData, setNewMissingData] = useState('');
+  
+  // Calendar scheduling state
+  const [meetingDate, setMeetingDate] = useState('');
+  const [meetingTime, setMeetingTime] = useState('');
+  const [meetingDuration, setMeetingDuration] = useState('60');
+  const [meetingLocation, setMeetingLocation] = useState('');
+  const [meetingAgenda, setMeetingAgenda] = useState('Investment Committee Review - Nordic Digital Health Solutions');
+  const [selectedAttendees, setSelectedAttendees] = useState<string[]>([]);
+  
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [fabricCanvas, setFabricCanvas] = useState<FabricCanvas | null>(null);
   const steps = [{
@@ -83,6 +92,10 @@ export function InvestmentMemoWizard({
     id: 'ic',
     title: 'Submit to IC',
     icon: <Users className="h-4 w-4" />
+  }, {
+    id: 'schedule',
+    title: 'Schedule IC',
+    icon: <Calendar className="h-4 w-4" />
   }];
 
   // Auto-generated memo data with sources (following sniff test pattern)
@@ -158,8 +171,64 @@ export function InvestmentMemoWizard({
       icMembers: selectedICMembers,
       comments: icComments
     });
-    onClose();
+    // Move to next step instead of closing
+    setCurrentStep(6); // Move to Schedule IC step
   };
+
+  const generateCalendarInvite = () => {
+    if (!meetingDate || !meetingTime || selectedAttendees.length === 0) {
+      toast.error('Please fill in meeting date, time, and select attendees');
+      return;
+    }
+
+    // Create ICS calendar content
+    const startDateTime = new Date(`${meetingDate}T${meetingTime}`);
+    const endDateTime = new Date(startDateTime.getTime() + parseInt(meetingDuration) * 60000);
+    
+    const formatDateForICS = (date: Date) => {
+      return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    };
+
+    const icsContent = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Investment Management//IC Meeting//EN
+BEGIN:VEVENT
+UID:${Date.now()}@investmentmemo.com
+DTSTAMP:${formatDateForICS(new Date())}
+DTSTART:${formatDateForICS(startDateTime)}
+DTEND:${formatDateForICS(endDateTime)}
+SUMMARY:${meetingAgenda}
+DESCRIPTION:Investment Committee Meeting for ${opportunityName}\\n\\nAttendees: ${selectedAttendees.join(', ')}\\n\\nDocuments attached:\\n- Investment Memo\\n- Financial Model\\n- Due Diligence Report\\n\\nLocation: ${meetingLocation || 'TBD'}
+LOCATION:${meetingLocation || ''}
+STATUS:CONFIRMED
+SEQUENCE:0
+BEGIN:VALARM
+TRIGGER:-PT15M
+DESCRIPTION:Reminder
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+
+    // Create and download ICS file
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `IC-Meeting-${opportunityName.replace(/\s+/g, '-')}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    toast.success('Calendar invite generated and downloaded! Import to your calendar application.');
+  };
+
+  // Initialize attendees with selected IC members
+  useEffect(() => {
+    if (selectedICMembers.length > 0 && selectedAttendees.length === 0) {
+      setSelectedAttendees([...selectedICMembers]);
+    }
+  }, [selectedICMembers, selectedAttendees.length]);
+  
   const mockDealTeam = ['Sarah Johnson - Deal Team Lead', 'Michael Chen - Senior Associate', 'Emma Wilson - Principal', 'James Rodriguez - Analyst'];
   const mockICMembers = ['David Kumar - Managing Partner', 'Lisa Zhang - Investment Committee Chair', 'Robert Thompson - Senior Partner', 'Maria Santos - Investment Director'];
   const renderField = (title: string, field: keyof Omit<MemoData, 'sources' | 'missingData'>, icon: React.ReactNode, placeholder: string) => <Card className="mb-6">
@@ -636,6 +705,152 @@ export function InvestmentMemoWizard({
                     <Button onClick={handleSubmitToIC}>
                       <Users className="h-4 w-4 mr-2" />
                       Submit to IC
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+              </div>
+            </ScrollArea>}
+
+          {currentStep === 6 && <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+              <div className="p-6 space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Calendar className="h-5 w-5 mr-2" />
+                    Schedule Investment Committee Meeting
+                  </CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Schedule the IC meeting and generate calendar invites with all supporting documents
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="meeting-date">Meeting Date</Label>
+                      <Input
+                        id="meeting-date"
+                        type="date"
+                        value={meetingDate}
+                        onChange={(e) => setMeetingDate(e.target.value)}
+                        min={new Date().toISOString().split('T')[0]}
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="meeting-time">Meeting Time</Label>
+                      <Input
+                        id="meeting-time"
+                        type="time"
+                        value={meetingTime}
+                        onChange={(e) => setMeetingTime(e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="duration">Duration (minutes)</Label>
+                      <Select value={meetingDuration} onValueChange={setMeetingDuration}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select duration..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="30">30 minutes</SelectItem>
+                          <SelectItem value="60">1 hour</SelectItem>
+                          <SelectItem value="90">1.5 hours</SelectItem>
+                          <SelectItem value="120">2 hours</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <Label htmlFor="location">Location (Optional)</Label>
+                      <Input
+                        id="location"
+                        value={meetingLocation}
+                        onChange={(e) => setMeetingLocation(e.target.value)}
+                        placeholder="Conference room, Zoom link, etc."
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="agenda">Meeting Agenda</Label>
+                    <Textarea
+                      id="agenda"
+                      value={meetingAgenda}
+                      onChange={(e) => setMeetingAgenda(e.target.value)}
+                      placeholder="Describe the meeting agenda..."
+                      className="min-h-[80px]"
+                    />
+                  </div>
+
+                  <Separator />
+
+                  <div>
+                    <Label>Select Meeting Attendees</Label>
+                    <div className="space-y-2 mt-2">
+                      {[...mockICMembers, ...mockDealTeam].map((person, index) => (
+                        <div key={index} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={`attendee-${index}`}
+                            checked={selectedAttendees.includes(person)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setSelectedAttendees(prev => [...prev, person]);
+                              } else {
+                                setSelectedAttendees(prev => prev.filter(a => a !== person));
+                              }
+                            }}
+                          />
+                          <Label htmlFor={`attendee-${index}`} className="text-sm cursor-pointer">
+                            {person}
+                            {mockICMembers.includes(person) && (
+                              <Badge variant="secondary" className="ml-2 text-xs">IC Member</Badge>
+                            )}
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <h4 className="font-medium text-sm mb-2">Documents to be Attached</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Investment Memo (PDF)
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Financial Model (Excel)
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Due Diligence Report
+                      </div>
+                      <div className="flex items-center">
+                        <CheckCircle2 className="h-4 w-4 text-green-600 mr-2" />
+                        Term Sheet
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end space-x-3">
+                    <Button variant="outline" onClick={() => setCurrentStep(5)}>
+                      <ChevronLeft className="h-4 w-4 mr-2" />
+                      Back to IC Submission
+                    </Button>
+                    <Button onClick={generateCalendarInvite}>
+                      <Download className="h-4 w-4 mr-2" />
+                      Generate Calendar Invite
+                    </Button>
+                    <Button onClick={onClose} className="bg-green-600 hover:bg-green-700">
+                      <CheckCircle2 className="h-4 w-4 mr-2" />
+                      Complete Process
                     </Button>
                   </div>
                 </CardContent>

@@ -853,20 +853,29 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
                       <SelectTrigger>
                         <SelectValue placeholder="Choose existing client or add new..." />
                       </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="johnson-family">Johnson Family Trust</SelectItem>
-                        <SelectItem value="acme-corp">ACME Corporation Pension Fund</SelectItem>
-                        <SelectItem value="smith-foundation">Smith Foundation</SelectItem>
-                        <SelectItem value="tech-startup">TechStart Retirement Plan</SelectItem>
-                        <SelectItem value="wealthy-individual">High Net Worth Individual - Anderson</SelectItem>
-                        <SelectItem value="family-office">Miller Family Office</SelectItem>
-                        <SelectItem value="new">
-                          <div className="flex items-center gap-2">
-                            <Plus className="h-4 w-4" />
-                            Add New Client
-                          </div>
-                        </SelectItem>
-                      </SelectContent>
+                       <SelectContent className="bg-white z-50">
+                         <SelectItem value="johnson-family">Johnson Family Trust</SelectItem>
+                         <SelectItem value="acme-corp">ACME Corporation Pension Fund</SelectItem>
+                         <SelectItem value="smith-foundation">Smith Foundation</SelectItem>
+                         <SelectItem value="tech-startup">TechStart Retirement Plan</SelectItem>
+                         <SelectItem value="wealthy-individual">High Net Worth Individual - Anderson</SelectItem>
+                         <SelectItem value="family-office">Miller Family Office</SelectItem>
+                         {/* Show the newly created client if it exists */}
+                         {formData.clientName && formData.existingClient !== 'new' && formData.existingClient && (
+                           <SelectItem value={formData.existingClient}>
+                             <div className="flex items-center gap-2">
+                               <span className="text-green-600">✓</span>
+                               {formData.clientName}
+                             </div>
+                           </SelectItem>
+                         )}
+                         <SelectItem value="new">
+                           <div className="flex items-center gap-2">
+                             <Plus className="h-4 w-4" />
+                             Add New Client
+                           </div>
+                         </SelectItem>
+                       </SelectContent>
                     </Select>
                   </div>
 

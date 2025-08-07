@@ -2526,71 +2526,7 @@ export const OpportunityDetails = () => {
                 )}
 
                 {activeActivityTab === 'meetings' && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-lg">Meetings</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-4">
-                        <div className="border rounded-lg p-4 hover:shadow-md transition-shadow">
-                          <div className="flex items-start justify-between mb-2">
-                            <div className="flex items-center space-x-2">
-                              <Calendar className="h-4 w-4 text-blue-600" />
-                              <span className="font-medium text-sm">Management Presentation</span>
-                            </div>
-                            <Badge variant="secondary" className="text-xs bg-blue-100 text-blue-700">Upcoming</Badge>
-                          </div>
-                          <div className="text-xs text-muted-foreground mb-2">Tomorrow 2:00 PM - 3:00 PM</div>
-                          <div className="text-xs text-muted-foreground">Q4 results and strategy discussion with CEO and CFO</div>
-                          <div className="flex justify-between items-center mt-2">
-                            <span className="text-xs text-muted-foreground">Conference Room A</span>
-                            <div className="flex space-x-1">
-                              <Button size="sm" variant="ghost" className="h-6 px-2 text-xs">Join</Button>
-                              <Button size="sm" variant="ghost" className="h-6 px-2 text-xs">Details</Button>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="border rounded-lg p-4 hover:shadow-md transition-shadow">
-                          <div className="flex items-start justify-between mb-2">
-                            <div className="flex items-center space-x-2">
-                              <Calendar className="h-4 w-4 text-green-600" />
-                              <span className="font-medium text-sm">Legal Review Meeting</span>
-                            </div>
-                            <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">Scheduled</Badge>
-                          </div>
-                          <div className="text-xs text-muted-foreground mb-2">Thursday 10:00 AM - 11:30 AM</div>
-                          <div className="text-xs text-muted-foreground">Contract terms finalization and risk assessment</div>
-                          <div className="flex justify-between items-center mt-2">
-                            <span className="text-xs text-muted-foreground">Virtual Meeting</span>
-                            <div className="flex space-x-1">
-                              <Button size="sm" variant="ghost" className="h-6 px-2 text-xs">Join</Button>
-                              <Button size="sm" variant="ghost" className="h-6 px-2 text-xs">Details</Button>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="border rounded-lg p-4 hover:shadow-md transition-shadow">
-                          <div className="flex items-start justify-between mb-2">
-                            <div className="flex items-center space-x-2">
-                              <Calendar className="h-4 w-4 text-purple-600" />
-                              <span className="font-medium text-sm">IC Pre-Meeting</span>
-                            </div>
-                            <Badge variant="secondary" className="text-xs bg-purple-100 text-purple-700">Planning</Badge>
-                          </div>
-                          <div className="text-xs text-muted-foreground mb-2">Next Week TBD</div>
-                          <div className="text-xs text-muted-foreground">Final preparation before Investment Committee presentation</div>
-                          <div className="flex justify-between items-center mt-2">
-                            <span className="text-xs text-muted-foreground">To be scheduled</span>
-                            <div className="flex space-x-1">
-                              <Button size="sm" variant="ghost" className="h-6 px-2 text-xs">Schedule</Button>
-                              <Button size="sm" variant="ghost" className="h-6 px-2 text-xs">Details</Button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <OpportunityMeetings opportunityId={opportunityData?.id || 'OP-2025-001'} opportunityName="Nordic Digital Health Solutions" />
                 )}
 
                 {activeActivityTab === 'notes' && (

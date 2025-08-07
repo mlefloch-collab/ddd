@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 
 export const Dashboard = () => {
+  const navigate = useNavigate();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
   const handleCreateOpportunity = async (data: OpportunityFormData) => {
@@ -244,28 +246,64 @@ export const Dashboard = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              <Button variant="outline" className="w-full justify-start h-auto p-4">
-                <FileText className="h-5 w-5 mr-3" />
-                <div className="text-left">
-                  <div className="font-medium">Review Pending Sniff Tests</div>
+              <Button 
+                variant="outline" 
+                className="w-full justify-between h-auto p-4 hover:bg-slate-50"
+                onClick={() => navigate('/opportunities')}
+              >
+                <div className="flex items-center">
+                  <FileText className="h-5 w-5 mr-3" />
+                  <div className="text-left">
+                    <div className="font-medium">Review Pending Sniff Tests</div>
+                  </div>
+                </div>
+                <div className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-medium">
+                  4
                 </div>
               </Button>
-              <Button variant="outline" className="w-full justify-start h-auto p-4">
-                <Users className="h-5 w-5 mr-3" />
-                <div className="text-left">
-                  <div className="font-medium">IC Meeting Preparation</div>
+              <Button 
+                variant="outline" 
+                className="w-full justify-between h-auto p-4 hover:bg-slate-50"
+                onClick={() => navigate('/opportunities')}
+              >
+                <div className="flex items-center">
+                  <Users className="h-5 w-5 mr-3" />
+                  <div className="text-left">
+                    <div className="font-medium">IC Meeting Preparation</div>
+                  </div>
+                </div>
+                <div className="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-sm font-medium">
+                  2
                 </div>
               </Button>
-              <Button variant="outline" className="w-full justify-start h-auto p-4">
-                <TrendingUp className="h-5 w-5 mr-3" />
-                <div className="text-left">
-                  <div className="font-medium">Review Investment Memos</div>
+              <Button 
+                variant="outline" 
+                className="w-full justify-between h-auto p-4 hover:bg-slate-50"
+                onClick={() => navigate('/opportunities')}
+              >
+                <div className="flex items-center">
+                  <TrendingUp className="h-5 w-5 mr-3" />
+                  <div className="text-left">
+                    <div className="font-medium">Review Investment Memos</div>
+                  </div>
+                </div>
+                <div className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm font-medium">
+                  7
                 </div>
               </Button>
-              <Button variant="outline" className="w-full justify-start h-auto p-4">
-                <AlertTriangle className="h-5 w-5 mr-3" />
-                <div className="text-left">
-                  <div className="font-medium">Overdue Tasks</div>
+              <Button 
+                variant="outline" 
+                className="w-full justify-between h-auto p-4 hover:bg-slate-50"
+                onClick={() => navigate('/opportunities')}
+              >
+                <div className="flex items-center">
+                  <AlertTriangle className="h-5 w-5 mr-3" />
+                  <div className="text-left">
+                    <div className="font-medium">Overdue Tasks</div>
+                  </div>
+                </div>
+                <div className="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm font-medium">
+                  3
                 </div>
               </Button>
             </div>

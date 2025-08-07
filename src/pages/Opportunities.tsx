@@ -175,7 +175,7 @@ export const Opportunities: React.FC = () => {
           {/* Horizontal Filters */}
           <Card>
             <CardContent className="p-6">
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-nowrap items-center gap-4 overflow-x-auto pb-2">
                 {/* Search */}
                 <div className="flex-1 min-w-[250px]">
                   <div className="relative">

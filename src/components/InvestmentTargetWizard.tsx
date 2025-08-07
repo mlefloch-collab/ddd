@@ -1742,11 +1742,20 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
           </div>
         ) : (
           <Button 
-            onClick={handleNext} 
+            onClick={currentStep === totalSteps - 1 ? handleSubmit : handleNext} 
             disabled={!isStepValid() || isLoading}
           >
-            Next
-            <ArrowRight className="h-4 w-4 ml-2" />
+            {currentStep === totalSteps - 1 ? (
+              <>
+                <CheckCircle className="h-4 w-4 mr-2" />
+                Submit
+              </>
+            ) : (
+              <>
+                Next
+                <ArrowRight className="h-4 w-4 ml-2" />
+              </>
+            )}
           </Button>
         )}
       </div>

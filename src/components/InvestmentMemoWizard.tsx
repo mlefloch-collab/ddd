@@ -177,7 +177,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
 
   const handleSubmitForReview = () => {
     if (selectedReviewers.length === 0) {
-      toast.error('Please select at least one reviewer');
+      toast.error('Please select at least one deal team member');
       return;
     }
     
@@ -722,18 +722,26 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                 <CardContent className="space-y-4">
                   <div>
                     <Label htmlFor="reviewers">Select Deal Team Members</Label>
-                    <Select value={selectedReviewers[0] || ''} onValueChange={(value) => setSelectedReviewers(value ? [value] : [])}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Choose deal team members..." />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {mockDealTeam.map((reviewer) => (
-                          <SelectItem key={reviewer} value={reviewer}>
-                            {reviewer}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <div className="space-y-2 mt-2">
+                      {mockDealTeam.map((reviewer, index) => (
+                        <div key={index} className="flex items-center space-x-2">
+                          <input 
+                            type="checkbox" 
+                            id={`reviewer-${index}`}
+                            checked={selectedReviewers.includes(reviewer)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setSelectedReviewers(prev => [...prev, reviewer]);
+                              } else {
+                                setSelectedReviewers(prev => prev.filter(r => r !== reviewer));
+                              }
+                            }}
+                            className="rounded border-gray-300"
+                          />
+                          <label htmlFor={`reviewer-${index}`} className="text-sm">{reviewer}</label>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   <div>
@@ -803,18 +811,26 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                 <CardContent className="space-y-4">
                   <div>
                     <Label htmlFor="ic-members">Select IC Members</Label>
-                    <Select value={selectedICMembers[0] || ''} onValueChange={(value) => setSelectedICMembers(value ? [value] : [])}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Choose investment committee members..." />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {mockICMembers.map((member) => (
-                          <SelectItem key={member} value={member}>
-                            {member}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <div className="space-y-2 mt-2">
+                      {mockICMembers.map((member, index) => (
+                        <div key={index} className="flex items-center space-x-2">
+                          <input 
+                            type="checkbox" 
+                            id={`ic-member-${index}`}
+                            checked={selectedICMembers.includes(member)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setSelectedICMembers(prev => [...prev, member]);
+                              } else {
+                                setSelectedICMembers(prev => prev.filter(m => m !== member));
+                              }
+                            }}
+                            className="rounded border-gray-300"
+                          />
+                          <label htmlFor={`ic-member-${index}`} className="text-sm">{member}</label>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   <div>

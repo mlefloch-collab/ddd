@@ -29,6 +29,7 @@ import { CommunicationCenter } from '@/components/CommunicationCenter';
 import { FieldRenderer } from '@/components/ui/field-renderer';
 import { CommentingSystem } from '@/components/CommentingSystem';
 import { AIService } from '@/services/aiService';
+import { InvestmentTargetSelector } from '@/components/ui/investment-target-selector';
 import { getAISuggestedPrompts } from '@/utils/aiPrompts';
 import { Opportunity, OpportunityFormData, VisibilityLevel } from '@/types/opportunity';
 import { OPPORTUNITY_FIELDS, getFieldsBySection, OPPORTUNITY_SECTIONS } from '@/config/opportunityFields';
@@ -1419,41 +1420,11 @@ export const OpportunityDetails = () => {
                   <CardTitle className="text-lg">Investment Target <span className="text-red-500">*</span></CardTitle>
                 </CardHeader>
               <CardContent>
-                <div className="space-y-3">
-                  <div className="space-y-2">
-                    {[
-                      { value: "IT-2025-001", label: "European Growth Equity (Active)" },
-                      { value: "IT-2025-004", label: "Infrastructure Transformation (Active)" },
-                      { value: "IT-2025-005", label: "Healthcare Innovation Fund (Active)" }
-                    ].map((target) => (
-                      <div key={target.value} className="flex items-center space-x-2">
-                        <Checkbox
-                          id={target.value}
-                          checked={selectedInvestmentTargets.includes(target.value)}
-                          onCheckedChange={(checked) => {
-                            if (checked) {
-                              setSelectedInvestmentTargets([...selectedInvestmentTargets, target.value]);
-                            } else {
-                              setSelectedInvestmentTargets(selectedInvestmentTargets.filter(id => id !== target.value));
-                            }
-                          }}
-                        />
-                        <Label htmlFor={target.value} className="text-sm cursor-pointer">
-                          {target.label}
-                        </Label>
-                      </div>
-                    ))}
-                  </div>
-                  {selectedInvestmentTargets.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mt-3">
-                      {selectedInvestmentTargets.map((targetId) => (
-                        <Badge key={targetId} variant="secondary" className="text-xs">
-                          {targetId}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                <InvestmentTargetSelector
+                  value={selectedInvestmentTargets}
+                  onChange={setSelectedInvestmentTargets}
+                  placeholder="Select investment targets..."
+                />
               </CardContent>
             </Card>
 

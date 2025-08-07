@@ -618,8 +618,8 @@ const MOCK_OPPORTUNITY: Opportunity = {
   capitalCallSchedule: '6-24 months',
   
   // Source & Metadata
-  source: 'AI Sourced',
-  referralSource: 'Goldman Sachs Healthcare Investment Banking',
+  source: 'Client',
+  referralSource: 'Blackstone Healthcare Partners - Marcus Thompson, Managing Director',
   confidentialityLevel: 'Confidential',
   tags: ['healthcare', 'nordic', 'digital-health', 'platform', 'ai-powered', 'telemedicine'],
   notes: `<h3>Internal Notes & Key Observations</h3>

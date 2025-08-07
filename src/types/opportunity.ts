@@ -162,7 +162,7 @@ export interface Opportunity {
   capitalCallSchedule?: string;
   
   // Navigation & Source (L0/L1)
-  source: 'AI Sourced' | 'Email' | 'Manual Entry' | 'Web Scraping' | 'Referral';
+  source: 'AI Sourced' | 'Email' | 'Manual Entry' | 'Web Scraping' | 'Referral' | 'Client';
   referralSource?: string;
   confidentialityLevel?: string;
   notes?: string;

@@ -723,7 +723,7 @@ export const OpportunityDetails = () => {
       version: 1
     }
   ]);
-  const [selectedInvestmentTarget, setSelectedInvestmentTarget] = useState<string>('');
+  const [selectedInvestmentTargets, setSelectedInvestmentTargets] = useState<string[]>(['IT-2025-004']);
   const [activeDialog, setActiveDialog] = useState<string | null>(null);
   const [sniffTestWizardOpen, setSniffTestWizardOpen] = useState(false);
   const [investmentMemoWizardOpen, setInvestmentMemoWizardOpen] = useState(false);
@@ -1069,8 +1069,8 @@ export const OpportunityDetails = () => {
     }
   };
 
-  const updateStrategicFitAssessment = (targetId: string) => {
-    setSelectedInvestmentTarget(targetId);
+  const updateStrategicFitAssessment = (targetIds: string[]) => {
+    setSelectedInvestmentTargets(targetIds);
     // In a real implementation, this could trigger API calls to update the assessment
   };
 
@@ -1419,19 +1419,41 @@ export const OpportunityDetails = () => {
                   <CardTitle className="text-lg">Investment Target <span className="text-red-500">*</span></CardTitle>
                 </CardHeader>
               <CardContent>
-                <Select 
-                  value={selectedInvestmentTarget || "IT-2025-004"} 
-                  onValueChange={setSelectedInvestmentTarget}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select investment target" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="IT-2025-001">European Growth Equity (Active)</SelectItem>
-                    <SelectItem value="IT-2025-004">Infrastructure Transformation (Active)</SelectItem>
-                    <SelectItem value="IT-2025-005">Healthcare Innovation Fund (Active)</SelectItem>
-                  </SelectContent>
-                </Select>
+                <div className="space-y-3">
+                  <div className="space-y-2">
+                    {[
+                      { value: "IT-2025-001", label: "European Growth Equity (Active)" },
+                      { value: "IT-2025-004", label: "Infrastructure Transformation (Active)" },
+                      { value: "IT-2025-005", label: "Healthcare Innovation Fund (Active)" }
+                    ].map((target) => (
+                      <div key={target.value} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={target.value}
+                          checked={selectedInvestmentTargets.includes(target.value)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              setSelectedInvestmentTargets([...selectedInvestmentTargets, target.value]);
+                            } else {
+                              setSelectedInvestmentTargets(selectedInvestmentTargets.filter(id => id !== target.value));
+                            }
+                          }}
+                        />
+                        <Label htmlFor={target.value} className="text-sm cursor-pointer">
+                          {target.label}
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                  {selectedInvestmentTargets.length > 0 && (
+                    <div className="flex flex-wrap gap-1 mt-3">
+                      {selectedInvestmentTargets.map((targetId) => (
+                        <Badge key={targetId} variant="secondary" className="text-xs">
+                          {targetId}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </CardContent>
             </Card>
 
@@ -1444,7 +1466,10 @@ export const OpportunityDetails = () => {
                 {/* Fit Description */}
                 <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-sm leading-relaxed">
-                    {getStrategicFitAssessment(selectedInvestmentTarget || "IT-2025-004")}
+                    {selectedInvestmentTargets.length > 0 
+                      ? getStrategicFitAssessment(selectedInvestmentTargets[0])
+                      : "Please select at least one investment target to see the strategic fit assessment."
+                    }
                   </p>
                 </div>
 
@@ -1455,12 +1480,15 @@ export const OpportunityDetails = () => {
                     variant="secondary" 
                     className={cn(
                       "text-sm font-medium",
-                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Excellent" && "bg-green-100 text-green-800",
-                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Very Good" && "bg-blue-100 text-blue-800",
-                      getQualitativeRating(selectedInvestmentTarget || "IT-2025-004") === "Good" && "bg-amber-100 text-amber-800"
+                      selectedInvestmentTargets.length > 0 && getQualitativeRating(selectedInvestmentTargets[0]) === "Excellent" && "bg-green-100 text-green-800",
+                      selectedInvestmentTargets.length > 0 && getQualitativeRating(selectedInvestmentTargets[0]) === "Very Good" && "bg-blue-100 text-blue-800",
+                      selectedInvestmentTargets.length > 0 && getQualitativeRating(selectedInvestmentTargets[0]) === "Good" && "bg-amber-100 text-amber-800"
                     )}
                   >
-                    {getQualitativeRating(selectedInvestmentTarget || "IT-2025-004")}
+                    {selectedInvestmentTargets.length > 0 
+                      ? getQualitativeRating(selectedInvestmentTargets[0])
+                      : "Not Available"
+                    }
                   </Badge>
                 </div>
               </CardContent>

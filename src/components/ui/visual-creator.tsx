@@ -5,7 +5,10 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Table, BarChart, PieChart, Plus, Trash2, Download } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Table, BarChart, PieChart, Plus, Trash2, Download, Edit, Eye, Palette, Settings } from 'lucide-react';
 import { toast } from 'sonner';
 import { Canvas as FabricCanvas, Rect, Circle, Textbox, Group } from 'fabric';
 
@@ -15,6 +18,9 @@ interface Visual {
   section: string;
   title: string;
   data?: any;
+  colors?: string[];
+  position?: { x: number; y: number };
+  canvasData?: string;
 }
 
 interface VisualCreatorProps {
@@ -22,19 +28,40 @@ interface VisualCreatorProps {
   fabricCanvas: FabricCanvas | null;
   setFabricCanvas: (canvas: FabricCanvas | null) => void;
   onVisualCreated: (visual: Visual) => void;
+  savedVisuals?: Visual[];
+  onVisualsChange?: (visuals: Visual[]) => void;
 }
 
-export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisualCreated }: VisualCreatorProps) {
+export function VisualCreator({ 
+  canvasRef, 
+  fabricCanvas, 
+  setFabricCanvas, 
+  onVisualCreated, 
+  savedVisuals = [],
+  onVisualsChange 
+}: VisualCreatorProps) {
   const [selectedSection, setSelectedSection] = useState('');
-  const [visuals, setVisuals] = useState<Visual[]>([]);
+  const [visuals, setVisuals] = useState<Visual[]>(savedVisuals);
   const [visualTitle, setVisualTitle] = useState('');
+  const [selectedColors, setSelectedColors] = useState(['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b']);
+  const [editingVisual, setEditingVisual] = useState<Visual | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [editData, setEditData] = useState<Record<string, string>>({});
+  const [memoVisuals, setMemoVisuals] = useState<Visual[]>([]);
+
+  const colorPresets = [
+    ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b'], // Blue, Green, Purple, Orange
+    ['#ef4444', '#f97316', '#eab308', '#84cc16'], // Red, Orange, Yellow, Lime
+    ['#06b6d4', '#8b5cf6', '#ec4899', '#f59e0b'], // Cyan, Purple, Pink, Orange
+    ['#1f2937', '#374151', '#6b7280', '#9ca3af'], // Grays
+  ];
 
   useEffect(() => {
     if (!canvasRef.current) return;
 
     const canvas = new FabricCanvas(canvasRef.current, {
-      width: 800,
-      height: 600,
+      width: 1000,
+      height: 700,
       backgroundColor: '#ffffff',
     });
 
@@ -44,6 +71,11 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
       canvas.dispose();
     };
   }, [canvasRef, setFabricCanvas]);
+
+  // Update parent when visuals change
+  useEffect(() => {
+    onVisualsChange?.(visuals);
+  }, [visuals, onVisualsChange]);
 
   const createPolishedTable = () => {
     if (!fabricCanvas || !selectedSection || !visualTitle) {
@@ -56,7 +88,9 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
       type: 'table',
       section: selectedSection,
       title: visualTitle,
-      data: getSampleData(selectedSection)
+      data: getSampleData(selectedSection),
+      colors: selectedColors,
+      position: { x: 50, y: 50 }
     };
 
     // Create a polished table with better styling
@@ -82,7 +116,7 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
       top: 50,
       width: 400,
       height: 40,
-      fill: '#f3f4f6',
+      fill: selectedColors[0] + '20', // Add transparency
       stroke: '#e5e7eb',
       strokeWidth: 1,
       rx: 8,
@@ -170,7 +204,9 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
       type: 'chart',
       section: selectedSection,
       title: visualTitle,
-      data: getSampleData(selectedSection)
+      data: getSampleData(selectedSection),
+      colors: selectedColors,
+      position: { x: 500, y: 50 }
     };
 
     const chartGroup: any[] = [];
@@ -202,8 +238,8 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
     });
     chartGroup.push(title);
 
-    // Enhanced bars with gradients and labels
-    const colors = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b'];
+    // Enhanced bars with custom colors and labels
+    const colors = selectedColors;
     const sampleData = Object.values(getSampleData(selectedSection)).slice(0, 4);
     const maxValue = Math.max(...sampleData.map(v => parseFloat(String(v).replace(/[^0-9.]/g, '')) || 100));
 
@@ -265,7 +301,9 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
       type: 'pie',
       section: selectedSection,
       title: visualTitle,
-      data: getSampleData(selectedSection)
+      data: getSampleData(selectedSection),
+      colors: selectedColors,
+      position: { x: 50, y: 320 }
     };
 
     const pieGroup: any[] = [];
@@ -297,8 +335,8 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
     });
     pieGroup.push(title);
 
-    // Simplified pie segments
-    const colors = ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b'];
+    // Simplified pie segments with custom colors
+    const colors = selectedColors;
     const angles = [90, 120, 90, 60]; // degrees for each segment
     
     angles.forEach((angle, index) => {
@@ -330,17 +368,53 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
     setVisualTitle('');
   };
 
-  const saveVisualToMemo = () => {
+  const editVisual = (visual: Visual) => {
+    setEditingVisual(visual);
+    setEditData(visual.data || {});
+    setIsEditDialogOpen(true);
+  };
+
+  const saveEditedVisual = () => {
+    if (!editingVisual) return;
+    
+    const updatedVisual = {
+      ...editingVisual,
+      data: editData
+    };
+    
+    setVisuals(prev => prev.map(v => v.id === editingVisual.id ? updatedVisual : v));
+    setIsEditDialogOpen(false);
+    setEditingVisual(null);
+    toast.success('Visual updated successfully');
+  };
+
+  const deleteVisual = (visualId: string) => {
+    setVisuals(prev => prev.filter(v => v.id !== visualId));
+    toast.success('Visual deleted');
+  };
+
+  const addToMemo = (visual: Visual) => {
     if (!fabricCanvas) return;
     
+    // Capture current canvas state as image
     const dataURL = fabricCanvas.toDataURL({
       format: 'png',
       quality: 1,
       multiplier: 2
     });
     
-    // This would integrate the visual into the memo
-    toast.success('Visual saved to memo successfully');
+    const memoVisual = {
+      ...visual,
+      canvasData: dataURL
+    };
+    
+    setMemoVisuals(prev => [...prev, memoVisual]);
+    toast.success(`${visual.title} added to memo`);
+  };
+
+  const removeFromMemo = (visualId: string) => {
+    setMemoVisuals(prev => prev.filter(v => v.id !== visualId));
+    toast.success('Visual removed from memo');
   };
 
   const getSampleData = (section: string) => {
@@ -386,107 +460,259 @@ export function VisualCreator({ canvasRef, fabricCanvas, setFabricCanvas, onVisu
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>Enhanced Visual Creator</span>
-            <Badge variant="secondary">{visuals.length} visuals created</Badge>
+            <div className="flex items-center space-x-2">
+              <Badge variant="secondary">{visuals.length} created</Badge>
+              <Badge variant="outline">{memoVisuals.length} in memo</Badge>
+            </div>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <Label>Select Section</Label>
-              <Select value={selectedSection} onValueChange={setSelectedSection}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Choose section..." />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="financials">Financials</SelectItem>
-                  <SelectItem value="metrics">Metrics</SelectItem>
-                  <SelectItem value="marketCompetition">Market & Competition</SelectItem>
-                  <SelectItem value="valuation">Valuation</SelectItem>
-                  <SelectItem value="businessPlan">Business Plan</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+          <Tabs defaultValue="create" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="create">Create Visual</TabsTrigger>
+              <TabsTrigger value="manage">Manage Visuals</TabsTrigger>
+              <TabsTrigger value="memo">Memo Preview</TabsTrigger>
+            </TabsList>
             
-            <div>
-              <Label>Visual Title</Label>
-              <Input
-                value={visualTitle}
-                onChange={(e) => setVisualTitle(e.target.value)}
-                placeholder="Enter visual title..."
-              />
-            </div>
-            
-            <div className="flex items-end space-x-2">
-              <Button onClick={saveVisualToMemo} variant="outline" size="sm">
-                <Plus className="h-4 w-4 mr-1" />
-                Save to Memo
-              </Button>
-            </div>
-          </div>
-          
-          <div className="flex space-x-2">
-            <Button
-              variant="outline"
-              onClick={createPolishedTable}
-              disabled={!selectedSection || !visualTitle}
-              className="flex-1"
-            >
-              <Table className="h-4 w-4 mr-2" />
-              Add Polished Table
-            </Button>
-            <Button
-              variant="outline"
-              onClick={createPolishedChart}
-              disabled={!selectedSection || !visualTitle}
-              className="flex-1"
-            >
-              <BarChart className="h-4 w-4 mr-2" />
-              Add Enhanced Chart
-            </Button>
-            <Button
-              variant="outline"
-              onClick={createPieChart}
-              disabled={!selectedSection || !visualTitle}
-              className="flex-1"
-            >
-              <PieChart className="h-4 w-4 mr-2" />
-              Add Pie Chart
-            </Button>
-          </div>
-          
-          {visuals.length > 0 && (
-            <div className="border-t pt-4">
-              <h4 className="font-medium mb-2">Created Visuals:</h4>
-              <div className="space-y-2">
-                {visuals.map((visual) => (
-                  <div key={visual.id} className="flex items-center justify-between p-2 bg-gray-50 rounded">
-                    <div className="flex items-center space-x-2">
-                      {visual.type === 'table' && <Table className="h-4 w-4" />}
-                      {visual.type === 'chart' && <BarChart className="h-4 w-4" />}
-                      {visual.type === 'pie' && <PieChart className="h-4 w-4" />}
-                      <span className="text-sm font-medium">{visual.title}</span>
-                      <Badge variant="outline" className="text-xs">{visual.section}</Badge>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={saveVisualToMemo}
-                      className="text-blue-600"
-                    >
-                      <Plus className="h-3 w-3 mr-1" />
-                      Add to Memo
-                    </Button>
-                  </div>
-                ))}
+            <TabsContent value="create" className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label>Select Section</Label>
+                  <Select value={selectedSection} onValueChange={setSelectedSection}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choose section..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="financials">Financials</SelectItem>
+                      <SelectItem value="metrics">Metrics</SelectItem>
+                      <SelectItem value="marketCompetition">Market & Competition</SelectItem>
+                      <SelectItem value="valuation">Valuation</SelectItem>
+                      <SelectItem value="businessPlan">Business Plan</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label>Visual Title</Label>
+                  <Input
+                    value={visualTitle}
+                    onChange={(e) => setVisualTitle(e.target.value)}
+                    placeholder="Enter visual title..."
+                  />
+                </div>
               </div>
-            </div>
-          )}
+              
+              <div>
+                <Label>Color Scheme</Label>
+                <div className="flex space-x-2 mt-2">
+                  {colorPresets.map((preset, index) => (
+                    <div
+                      key={index}
+                      className={`flex space-x-1 p-2 rounded cursor-pointer border-2 ${
+                        JSON.stringify(selectedColors) === JSON.stringify(preset)
+                          ? 'border-blue-500' 
+                          : 'border-gray-200'
+                      }`}
+                      onClick={() => setSelectedColors(preset)}
+                    >
+                      {preset.map((color, colorIndex) => (
+                        <div
+                          key={colorIndex}
+                          className="w-4 h-4 rounded"
+                          style={{ backgroundColor: color }}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="flex space-x-2">
+                <Button
+                  variant="outline"
+                  onClick={createPolishedTable}
+                  disabled={!selectedSection || !visualTitle}
+                  className="flex-1"
+                >
+                  <Table className="h-4 w-4 mr-2" />
+                  Add Table
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={createPolishedChart}
+                  disabled={!selectedSection || !visualTitle}
+                  className="flex-1"
+                >
+                  <BarChart className="h-4 w-4 mr-2" />
+                  Add Chart
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={createPieChart}
+                  disabled={!selectedSection || !visualTitle}
+                  className="flex-1"
+                >
+                  <PieChart className="h-4 w-4 mr-2" />
+                  Add Pie Chart
+                </Button>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="manage" className="space-y-4">
+              {visuals.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {visuals.map((visual) => (
+                    <Card key={visual.id} className="relative">
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-2">
+                            {visual.type === 'table' && <Table className="h-4 w-4" />}
+                            {visual.type === 'chart' && <BarChart className="h-4 w-4" />}
+                            {visual.type === 'pie' && <PieChart className="h-4 w-4" />}
+                            <span className="font-medium">{visual.title}</span>
+                          </div>
+                          <Badge variant="outline" className="text-xs">{visual.section}</Badge>
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="flex space-x-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => editVisual(visual)}
+                          >
+                            <Edit className="h-3 w-3 mr-1" />
+                            Edit
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => addToMemo(visual)}
+                            className="text-blue-600"
+                          >
+                            <Plus className="h-3 w-3 mr-1" />
+                            Add to Memo
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => deleteVisual(visual.id)}
+                            className="text-red-600"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 text-gray-500">
+                  No visuals created yet. Use the Create Visual tab to get started.
+                </div>
+              )}
+            </TabsContent>
+            
+            <TabsContent value="memo" className="space-y-4">
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h3 className="font-medium mb-4">Memo Visuals ({memoVisuals.length})</h3>
+                {memoVisuals.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {memoVisuals.map((visual) => (
+                      <Card key={visual.id} className="relative">
+                        <CardHeader className="pb-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium">{visual.title}</span>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => removeFromMemo(visual.id)}
+                              className="text-red-600 h-6 w-6 p-0"
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </CardHeader>
+                        <CardContent className="p-2">
+                          {visual.canvasData && (
+                            <img 
+                              src={visual.canvasData} 
+                              alt={visual.title}
+                              className="w-full h-24 object-cover rounded"
+                            />
+                          )}
+                          <div className="flex items-center justify-between mt-2 text-xs text-gray-500">
+                            <span>{visual.section}</span>
+                            <span>{visual.type}</span>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-4 text-gray-500">
+                    No visuals added to memo yet.
+                  </div>
+                )}
+              </div>
+            </TabsContent>
+          </Tabs>
         </CardContent>
       </Card>
       
       <div className="border border-gray-200 rounded-lg overflow-hidden">
         <canvas ref={canvasRef} className="max-w-full" />
       </div>
+
+      {/* Edit Visual Dialog */}
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Edit Visual: {editingVisual?.title}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label>Visual Title</Label>
+              <Input
+                value={editingVisual?.title || ''}
+                onChange={(e) => setEditingVisual(prev => prev ? {...prev, title: e.target.value} : null)}
+              />
+            </div>
+            <div>
+              <Label>Data Values</Label>
+              <div className="space-y-2">
+                {Object.entries(editData).map(([key, value]) => (
+                  <div key={key} className="grid grid-cols-2 gap-2">
+                    <Input
+                      value={key}
+                      onChange={(e) => {
+                        const newData = {...editData};
+                        delete newData[key];
+                        newData[e.target.value] = value;
+                        setEditData(newData);
+                      }}
+                      placeholder="Key"
+                    />
+                    <Input
+                      value={String(value)}
+                      onChange={(e) => setEditData(prev => ({...prev, [key]: e.target.value}))}
+                      placeholder="Value"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex justify-end space-x-2">
+              <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={saveEditedVisual}>
+                Save Changes
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

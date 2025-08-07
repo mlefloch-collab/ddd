@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { OpportunityForm } from '@/components/OpportunityForm';
+import { OpportunityCreationWizard } from '@/components/OpportunityCreationWizard';
 import { OpportunityFormData } from '@/types/opportunity';
 import { LayoutGrid, Kanban, Search, Plus, Target, Clock, CheckCircle, FileText, TrendingUp, X } from 'lucide-react';
 
@@ -92,19 +92,17 @@ export const Opportunities: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-slate-900">Opportunities</h1>
-        <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
-          <DialogTrigger asChild>
-            <Button>
-              <Plus className="h-4 w-4 mr-2" />
-              New Opportunity
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
-            <OpportunityForm mode="create" onSubmit={handleCreateOpportunity} onCancel={() => setShowCreateDialog(false)} initialData={preselectedInvestmentTarget ? {
-            investmentTargets: [preselectedInvestmentTarget]
-          } : undefined} />
-          </DialogContent>
-        </Dialog>
+        <Button onClick={() => setShowCreateDialog(true)}>
+          <Plus className="h-4 w-4 mr-2" />
+          New Opportunity
+        </Button>
+        
+        <OpportunityCreationWizard
+          isOpen={showCreateDialog}
+          onOpenChange={setShowCreateDialog}
+          onSubmit={handleCreateOpportunity}
+          onCancel={() => setShowCreateDialog(false)}
+        />
       </div>
 
       {/* Main Content Area */}

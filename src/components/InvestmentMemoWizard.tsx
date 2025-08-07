@@ -165,11 +165,17 @@ export function InvestmentMemoWizard({
       toast.error('Please select at least one IC member');
       return;
     }
+    
+    // Add sample IC submission note if none provided
+    const finalICComments = icComments || 'Investment memo approved by deal team. Ready for Investment Committee review and decision. Management team available for Q&A session if needed.';
+    
     toast.success(`Investment memo submitted to IC members: ${selectedICMembers.join(', ')}`);
     console.log('Submitted to IC:', {
       memo: memoData,
       icMembers: selectedICMembers,
-      comments: icComments
+      comments: finalICComments,
+      submissionTime: new Date().toISOString(),
+      dealTeamApproval: mockReviewNotes.dealTeam
     });
     // Move to next step instead of closing
     setCurrentStep(6); // Move to Schedule IC step
@@ -229,9 +235,63 @@ END:VCALENDAR`;
     }
   }, [selectedICMembers, selectedAttendees.length]);
   
-  const mockDealTeam = ['Sarah Johnson - Deal Team Lead', 'Michael Chen - Senior Associate', 'Emma Wilson - Principal', 'James Rodriguez - Analyst'];
-  const mockICMembers = ['David Kumar - Managing Partner', 'Lisa Zhang - Investment Committee Chair', 'Robert Thompson - Senior Partner', 'Maria Santos - Investment Director'];
-  const renderField = (title: string, field: keyof Omit<MemoData, 'sources' | 'missingData'>, icon: React.ReactNode, placeholder: string) => <Card className="mb-6">
+  // Enhanced mock team data with roles and expertise
+  const mockDealTeam = [
+    'Sarah Johnson - Deal Team Lead (Healthcare)',
+    'Michael Chen - Senior Associate (Technology)',
+    'Emma Wilson - Principal (Growth Equity)', 
+    'James Rodriguez - Analyst (Financial Modeling)',
+    'Lisa Chang - Associate (Due Diligence)',
+    'David Kim - VP (Sector Specialist)'
+  ];
+  
+  const mockICMembers = [
+    'Robert Anderson - Managing Partner',
+    'Jennifer Liu - Investment Committee Chair',
+    'Thomas Mueller - Senior Partner (Healthcare)',
+    'Maria Gonzalez - Partner (Technology)',
+    'Alexander Petrov - Partner (Growth)',
+    'Catherine Wright - External Advisor (Former CEO)'
+  ];
+
+  // Mock review notes and feedback
+  const mockReviewNotes = {
+    dealTeam: [
+      {
+        reviewer: 'Sarah Johnson - Deal Team Lead',
+        timestamp: '2024-01-15 14:30',
+        notes: 'Strong investment thesis. Market analysis is comprehensive. Recommend strengthening the competitive landscape section with more detail on emerging competitors.',
+        approval: 'approved'
+      },
+      {
+        reviewer: 'Michael Chen - Senior Associate', 
+        timestamp: '2024-01-15 16:45',
+        notes: 'Technology due diligence complete. Platform architecture is robust. Minor concern about scalability for European expansion - suggest follow-up with CTO.',
+        approval: 'approved_with_conditions'
+      },
+      {
+        reviewer: 'Emma Wilson - Principal',
+        timestamp: '2024-01-16 09:15', 
+        notes: 'Financial projections appear conservative and achievable. Customer concentration risk well documented. Support proceeding to IC with current terms.',
+        approval: 'approved'
+      }
+    ],
+    ic: [
+      {
+        member: 'Robert Anderson - Managing Partner',
+        preliminaryNotes: 'Healthcare sector expertise strong. Nordic market knowledge valuable for portfolio. Request detailed competitive analysis before final decision.',
+        concerns: ['Market size limitations', 'Currency exposure']
+      },
+      {
+        member: 'Jennifer Liu - Investment Committee Chair',
+        preliminaryNotes: 'Management team impressive. Business model proven. ESG considerations well addressed in memo.',
+        concerns: ['Regulatory compliance costs', 'Exit strategy timeline']
+      }
+    ]
+  };
+
+  const renderField = (title: string, field: keyof Omit<MemoData, 'sources' | 'missingData'>, icon: React.ReactNode, placeholder: string) => (
+    <Card className="mb-6">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center text-lg">
           {icon}
@@ -247,7 +307,8 @@ END:VCALENDAR`;
       <CardContent>
         <MemoSectionRefiner content={memoData[field]} onContentChange={newContent => handleFieldChange(field, newContent)} sectionName={title} />
       </CardContent>
-    </Card>;
+    </Card>
+  );
   const handleDataCollection = async () => {
     setIsCollecting(true);
     toast.success('Starting AI-powered data collection...');

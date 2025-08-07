@@ -46,18 +46,18 @@ interface MemoPreviewProps {
 export function MemoPreview({ memoData }: MemoPreviewProps) {
   const sections = [
     {
-      id: 'keyInvestmentTerms',
-      title: 'Key Investment Terms',
-      icon: <DollarSign className="h-5 w-5 text-emerald-600" />,
-      color: 'border-emerald-500',
-      component: <InvestmentTermsTable terms={memoData.keyInvestmentTerms} />
-    },
-    {
       id: 'investmentOverview',
       title: 'Investment Overview',
       icon: <Target className="h-5 w-5 text-purple-600" />,
       color: 'border-purple-500',
       content: memoData.investmentOverview
+    },
+    {
+      id: 'keyInvestmentTerms',
+      title: 'Key Investment Terms',
+      icon: <DollarSign className="h-5 w-5 text-emerald-600" />,
+      color: 'border-emerald-500',
+      component: <InvestmentTermsTable terms={memoData.keyInvestmentTerms} />
     },
     {
       id: 'assetManager',
@@ -74,13 +74,6 @@ export function MemoPreview({ memoData }: MemoPreviewProps) {
       content: memoData.marketCompetition
     },
     {
-      id: 'foundersManagement',
-      title: 'Founders & Management & Board',
-      icon: <Users className="h-5 w-5 text-indigo-600" />,
-      color: 'border-indigo-500',
-      content: memoData.foundersManagement
-    },
-    {
       id: 'uspDifferentiator',
       title: 'USP/Differentiator',
       icon: <Lightbulb className="h-5 w-5 text-yellow-600" />,
@@ -93,6 +86,34 @@ export function MemoPreview({ memoData }: MemoPreviewProps) {
       icon: <Award className="h-5 w-5 text-pink-600" />,
       color: 'border-pink-500',
       content: memoData.productMarketFit
+    },
+    {
+      id: 'metrics',
+      title: 'Metrics',
+      icon: <LineChart className="h-5 w-5 text-teal-600" />,
+      color: 'border-teal-500',
+      content: memoData.metrics
+    },
+    {
+      id: 'financials',
+      title: 'Financials',
+      icon: <DollarSign className="h-5 w-5 text-emerald-600" />,
+      color: 'border-emerald-500',
+      content: memoData.financials
+    },
+    {
+      id: 'valuation',
+      title: 'Valuation',
+      icon: <PieChart className="h-5 w-5 text-red-600" />,
+      color: 'border-red-500',
+      content: memoData.valuation
+    },
+    {
+      id: 'businessPlan',
+      title: 'Business Plan & Use of Proceeds',
+      icon: <TrendingUp className="h-5 w-5 text-blue-500" />,
+      color: 'border-blue-500',
+      content: memoData.businessPlan
     },
     {
       id: 'swotAnalysis',
@@ -116,32 +137,18 @@ export function MemoPreview({ memoData }: MemoPreviewProps) {
       content: memoData.keyRisks
     },
     {
-      id: 'financials',
-      title: 'Financials',
-      icon: <DollarSign className="h-5 w-5 text-emerald-600" />,
-      color: 'border-emerald-500',
-      content: memoData.financials
+      id: 'investmentDecision',
+      title: 'Investment Decision',
+      icon: <CheckCircle2 className="h-5 w-5 text-green-600" />,
+      color: 'border-green-500',
+      content: memoData.investmentDecision
     },
     {
-      id: 'businessPlan',
-      title: 'Business Plan & Use of Proceeds',
-      icon: <TrendingUp className="h-5 w-5 text-blue-500" />,
-      color: 'border-blue-500',
-      content: memoData.businessPlan
-    },
-    {
-      id: 'valuation',
-      title: 'Valuation',
-      icon: <PieChart className="h-5 w-5 text-red-600" />,
-      color: 'border-red-500',
-      content: memoData.valuation
-    },
-    {
-      id: 'metrics',
-      title: 'Metrics',
-      icon: <LineChart className="h-5 w-5 text-teal-600" />,
-      color: 'border-teal-500',
-      content: memoData.metrics
+      id: 'foundersManagement',
+      title: 'Founder & Team',
+      icon: <Users className="h-5 w-5 text-indigo-600" />,
+      color: 'border-indigo-500',
+      content: memoData.foundersManagement
     }
   ];
 

@@ -70,21 +70,21 @@ interface InvestmentMemoWizardProps {
 }
 
 interface MemoData {
-  keyInvestmentTerms: string;
   investmentOverview: string;
+  keyInvestmentTerms: string;
   assetManager: string;
   marketCompetition: string;
-  foundersManagement: string;
   uspDifferentiator: string;
   productMarketFit: string;
+  metrics: string;
+  financials: string;
+  valuation: string;
+  businessPlan: string;
   swotAnalysis: string;
   keyMerits: string;
   keyRisks: string;
-  financials: string;
-  businessPlan: string;
-  valuation: string;
-  metrics: string;
   investmentDecision: string;
+  foundersManagement: string;
   sources: Record<string, string>;
   missingData?: string[];
 }
@@ -298,7 +298,7 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col">
+      <DialogContent className="max-w-6xl max-h-[95vh] flex flex-col">
         <DialogHeader className="flex-shrink-0">
           <div className="flex items-center justify-between">
             <DialogTitle className="text-xl flex items-center">
@@ -367,125 +367,130 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
           {currentStep === 0 && (
             <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
               <div className="p-6 space-y-6">
-                {renderField(
-                  'Key Investment Terms',
-                  'keyInvestmentTerms',
-                  <Briefcase className="h-5 w-5 text-blue-600" />,
-                  'Define investment amount, structure, and key terms...'
-                )}
+                 {renderField(
+                   'Investment Overview',
+                   'investmentOverview',
+                   <Target className="h-5 w-5 text-purple-600" />,
+                   'Provide overview of the investment opportunity...'
+                 )}
 
-                {renderField(
-                  'Asset Manager',
-                  'assetManager',
-                  <Building2 className="h-5 w-5 text-green-600" />,
-                  'Describe the asset manager and investment team...'
-                )}
+                 {renderField(
+                   'Key Investment Terms',
+                   'keyInvestmentTerms',
+                   <Briefcase className="h-5 w-5 text-blue-600" />,
+                   'Define investment amount, structure, and key terms...'
+                 )}
 
-                {renderField(
-                  'Investment Overview',
-                  'investmentOverview',
-                  <Target className="h-5 w-5 text-purple-600" />,
-                  'Provide overview of the investment opportunity...'
-                )}
+                 {renderField(
+                   'Asset Manager',
+                   'assetManager',
+                   <Building2 className="h-5 w-5 text-green-600" />,
+                   'Describe the asset manager and investment team...'
+                 )}
 
-                {renderField(
-                  'Market & Competition',
-                  'marketCompetition',
-                  <BarChart3 className="h-5 w-5 text-orange-600" />,
-                  'Analyze market dynamics and competitive landscape...'
-                )}
+                 {renderField(
+                   'Market & Competition',
+                   'marketCompetition',
+                   <BarChart3 className="h-5 w-5 text-orange-600" />,
+                   'Analyze market dynamics and competitive landscape...'
+                 )}
 
-                {renderField(
-                  'Founders & Management & Board',
-                  'foundersManagement',
-                  <Users className="h-5 w-5 text-indigo-600" />,
-                  'Assess leadership team and governance structure...'
-                )}
+                 {renderField(
+                   'USP/Differentiator',
+                   'uspDifferentiator',
+                   <Lightbulb className="h-5 w-5 text-yellow-600" />,
+                   'Identify unique value proposition and competitive advantages...'
+                 )}
 
-                {renderField(
-                  'USP/Differentiator',
-                  'uspDifferentiator',
-                  <Lightbulb className="h-5 w-5 text-yellow-600" />,
-                  'Identify unique value proposition and competitive advantages...'
-                )}
+                 {renderField(
+                   'Product Market Fit',
+                   'productMarketFit',
+                   <Award className="h-5 w-5 text-pink-600" />,
+                   'Evaluate product-market fit and customer validation...'
+                 )}
 
-                {renderField(
-                  'Product Market Fit',
-                  'productMarketFit',
-                  <Award className="h-5 w-5 text-pink-600" />,
-                  'Evaluate product-market fit and customer validation...'
-                )}
+                 {renderField(
+                   'Metrics',
+                   'metrics',
+                   <LineChart className="h-5 w-5 text-teal-600" />,
+                   'Present key performance indicators and metrics...'
+                 )}
 
-                {renderField(
-                  'SWOT Analysis',
-                  'swotAnalysis',
-                  <Zap className="h-5 w-5 text-blue-600" />,
-                  'Analyze strengths, weaknesses, opportunities, and threats...'
-                )}
+                 {renderField(
+                   'Financials',
+                   'financials',
+                   <DollarSign className="h-5 w-5 text-emerald-600" />,
+                   'Review financial performance and projections...'
+                 )}
 
-                {renderField(
-                  'Key Merits',
-                  'keyMerits',
-                  <CheckCircle2 className="h-5 w-5 text-green-600" />,
-                  'Highlight key investment merits and competitive advantages...'
-                )}
+                 {renderField(
+                   'Valuation',
+                   'valuation',
+                   <PieChart className="h-5 w-5 text-red-600" />,
+                   'Provide valuation analysis and benchmarking...'
+                 )}
 
-                {renderField(
-                  'Key Risks',
-                  'keyRisks',
-                  <AlertTriangle className="h-5 w-5 text-red-600" />,
-                  'Identify and assess key investment risks...'
-                )}
+                 {renderField(
+                   'Business Plan & Use of Proceeds',
+                   'businessPlan',
+                   <TrendingUp className="h-5 w-5 text-blue-500" />,
+                   'Outline business strategy and capital allocation...'
+                 )}
 
-                {renderField(
-                  'Financials',
-                  'financials',
-                  <DollarSign className="h-5 w-5 text-emerald-600" />,
-                  'Review financial performance and projections...'
-                )}
+                 {renderField(
+                   'SWOT Analysis',
+                   'swotAnalysis',
+                   <Zap className="h-5 w-5 text-blue-600" />,
+                   'Analyze strengths, weaknesses, opportunities, and threats...'
+                 )}
 
-                {renderField(
-                  'Business Plan & Use of Proceeds',
-                  'businessPlan',
-                  <TrendingUp className="h-5 w-5 text-blue-500" />,
-                  'Outline business strategy and capital allocation...'
-                )}
+                 {renderField(
+                   'Key Merits',
+                   'keyMerits',
+                   <CheckCircle2 className="h-5 w-5 text-green-600" />,
+                   'Highlight key investment merits and competitive advantages...'
+                 )}
 
-                {renderField(
-                  'Valuation',
-                  'valuation',
-                  <PieChart className="h-5 w-5 text-red-600" />,
-                  'Provide valuation analysis and benchmarking...'
-                )}
+                 {renderField(
+                   'Key Risks',
+                   'keyRisks',
+                   <AlertTriangle className="h-5 w-5 text-red-600" />,
+                   'Identify and assess key investment risks...'
+                 )}
 
-                {renderField(
-                  'Metrics',
-                  'metrics',
-                  <LineChart className="h-5 w-5 text-teal-600" />,
-                  'Present key performance indicators and metrics...'
-                )}
+                 {renderField(
+                   'Investment Decision',
+                   'investmentDecision',
+                   <CheckCircle2 className="h-5 w-5 text-green-600" />,
+                   'Provide final investment recommendation...'
+                 )}
 
-                {renderField(
-                  'Investment Decision',
-                  'investmentDecision',
-                  <CheckCircle2 className="h-5 w-5 text-green-600" />,
-                  'Provide final investment recommendation...'
-                )}
+                 {renderField(
+                   'Founder & Team',
+                   'foundersManagement',
+                   <Users className="h-5 w-5 text-indigo-600" />,
+                   'Assess leadership team and governance structure...'
+                 )}
               </div>
             </ScrollArea>
           )}
 
           {currentStep === 1 && (
-            <VisualCreator 
-              canvasRef={canvasRef}
-              fabricCanvas={fabricCanvas}
-              setFabricCanvas={setFabricCanvas}
-              onVisualCreated={onVisualCreated}
-            />
+            <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+              <div className="p-6">
+                <VisualCreator 
+                  canvasRef={canvasRef}
+                  fabricCanvas={fabricCanvas}
+                  setFabricCanvas={setFabricCanvas}
+                  onVisualCreated={onVisualCreated}
+                />
+              </div>
+            </ScrollArea>
           )}
 
           {currentStep === 2 && (
-            <div className="p-6 space-y-6">
+            <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+              <div className="p-6 space-y-6">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
@@ -663,7 +668,8 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                   </Tabs>
                 </CardContent>
               </Card>
-            </div>
+              </div>
+            </ScrollArea>
           )}
 
 
@@ -676,7 +682,8 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
           )}
 
           {currentStep === 4 && (
-            <div className="p-6 space-y-6">
+            <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
+              <div className="p-6 space-y-6">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center">
@@ -751,7 +758,8 @@ export function InvestmentMemoWizard({ isOpen, onClose, opportunityId, opportuni
                   </div>
                 </CardContent>
               </Card>
-            </div>
+              </div>
+            </ScrollArea>
           )}
         </div>
       </DialogContent>

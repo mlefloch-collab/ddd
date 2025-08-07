@@ -259,7 +259,7 @@ export const Dashboard = () => {
               <Button variant="outline" className="w-full justify-start h-auto p-4">
                 <TrendingUp className="h-5 w-5 mr-3" />
                 <div className="text-left">
-                  <div className="font-medium">Capital Call Requests</div>
+                  <div className="font-medium">Review Investment Memos</div>
                 </div>
               </Button>
               <Button variant="outline" className="w-full justify-start h-auto p-4">

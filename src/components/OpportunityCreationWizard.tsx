@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -113,8 +114,12 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
       
       // Mock extracted data based on available data sources
       let mockData: Partial<OpportunityFormData> = {};
+      let suggestedTargets: string[] = [];
       
       if (documents.length > 0 || links.length > 0) {
+        // AI suggests targets based on data analysis
+        suggestedTargets = ['IT-2025-001', 'IT-2025-005']; // Mock AI suggestions
+        
         mockData = {
           opportunityName: 'AI-Extracted Investment Opportunity',
           assetClass: 'Growth Equity',
@@ -122,7 +127,8 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
           fundSize: 500000000,
           opportunityDescription: `Investment opportunity extracted from ${documents.length} documents and ${links.length} web sources.`,
           sector: 'Technology',
-          dealStatus: 'Pre-Screening'
+          dealStatus: 'Pre-Screening',
+          investmentTargets: suggestedTargets
         };
       }
       
@@ -130,7 +136,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
       
       toast({
         title: "Data Processing Complete",
-        description: `Successfully extracted information from ${documents.length} documents and ${links.length} links.`,
+        description: `Successfully extracted information from ${documents.length} documents and ${links.length} links. ${suggestedTargets.length > 0 ? `Suggested ${suggestedTargets.length} matching investment targets.` : ''}`,
       });
       
       setStep('form');
@@ -416,10 +422,23 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
             <Check className="h-5 w-5 text-green-600" />
             <h4 className="font-medium text-green-800">Data Extraction Complete</h4>
           </div>
-          <p className="text-sm text-green-700">
+          <p className="text-sm text-green-700 mb-3">
             We've pre-filled the form with information extracted from your data sources. 
             Review and modify the details as needed.
           </p>
+          {extractedData.investmentTargets && extractedData.investmentTargets.length > 0 && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-3">
+              <p className="text-sm font-medium text-blue-800 mb-2">🎯 Suggested Investment Targets:</p>
+              <div className="flex gap-2">
+                {extractedData.investmentTargets.map((target) => (
+                  <Badge key={target} variant="secondary" className="bg-blue-100 text-blue-800">
+                    {target}
+                  </Badge>
+                ))}
+              </div>
+              <p className="text-xs text-blue-600 mt-2">These targets show strong alignment with your opportunity data.</p>
+            </div>
+          )}
         </div>
       )}
       

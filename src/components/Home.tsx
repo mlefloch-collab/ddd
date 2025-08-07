@@ -5,12 +5,12 @@ import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { MessageSquare, Handshake, FileText, TrendingUp, Lightbulb, Settings, ArrowUpRight, Bell, Search, User, HelpCircle } from 'lucide-react';
 const metrics = [{
-  title: "Watar AUM",
+  title: "Watar AUA",
   value: "$4.25B",
   change: "+13.8%",
   changeType: "positive"
 }, {
-  title: "My Team's AUM",
+  title: "My Team's AUA",
   value: "$1.35B",
   change: "+22.3%",
   changeType: "positive"

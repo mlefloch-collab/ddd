@@ -878,10 +878,10 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor="clientName">Client Name *</Label>
+                        <Label htmlFor="clientName">Client Full Name *</Label>
                         <Input
                           id="clientName"
-                          placeholder="Enter client name (e.g., Smith Family Trust, ABC Corporation)"
+                          placeholder="Enter client full name (e.g., Smith Family Trust, ABC Corporation)"
                           value={formData.clientName}
                           onChange={(e) => updateFormData('clientName', e.target.value)}
                         />
@@ -1655,7 +1655,7 @@ export const InvestmentTargetWizard: React.FC<InvestmentTargetWizardProps> = ({ 
       case 1:
         const basicRequirements = formData.name && formData.description && formData.targetAllocation;
         if (formData.selectedTypes.includes('client-oriented')) {
-          return basicRequirements && (formData.existingClient === 'new' ? formData.clientName : formData.existingClient);
+          return basicRequirements && (formData.existingClient === 'new' ? (formData.clientName && formData.clientName.trim() !== '') : formData.existingClient);
         }
         return basicRequirements;
       case 2:

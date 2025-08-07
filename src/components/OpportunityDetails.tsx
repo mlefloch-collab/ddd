@@ -2173,21 +2173,21 @@ export const OpportunityDetails = () => {
                       <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('communication')}>
                         <CardContent className="p-4">
                           <div className="flex flex-col items-center text-center mb-3">
-                            <MessageCircle className="h-6 w-6 mb-2 text-blue-600" />
+                            <MessageCircle className="h-6 w-6 mb-2" />
                             <span className="font-medium">Communications</span>
-                            <span className="text-xs text-muted-foreground">3 recent for Nordic Digital Health</span>
+                            <span className="text-xs text-muted-foreground">3 items</span>
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                               <span>CEO Follow-up - Anna Lindberg</span>
+                               <span>CEO Follow-up</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Legal Update - IP Portfolio</span>
+                               <span>Legal Update</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Reference Setup - CTO Erik Hansen</span>
+                               <span>Reference Setup</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('communication'); }}>View</Button>
                             </div>
                           </div>
@@ -2198,21 +2198,21 @@ export const OpportunityDetails = () => {
                       <Card className="border-2 border-gray-100 hover:border-gray-200 transition-colors group hover:shadow-md cursor-pointer" onClick={() => setActiveActivityTab('meetings')}>
                         <CardContent className="p-4">
                           <div className="flex flex-col items-center text-center mb-3">
-                            <Calendar className="h-6 w-6 mb-2 text-green-600" />
+                            <Calendar className="h-6 w-6 mb-2" />
                             <span className="font-medium">Meetings</span>
-                            <span className="text-xs text-muted-foreground">3 scheduled for Nordic Digital Health</span>
+                            <span className="text-xs text-muted-foreground">3 items</span>
                           </div>
                           <div className="space-y-2 opacity-60 group-hover:opacity-100 transition-opacity">
                             <div className="flex justify-between text-xs">
-                              <span>Management Presentation - Anna & Erik</span>
+                              <span>Management Presentation</span>
                               <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>Legal Review - IP & Contracts</span>
+                               <span>Legal Review</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                             <div className="flex justify-between text-xs">
-                               <span>IC Pre-Meeting - Nordic Digital Health</span>
+                               <span>IC Pre-Meeting</span>
                                <Button size="sm" variant="ghost" className="h-4 px-1 text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('meetings'); }}>View</Button>
                             </div>
                           </div>

@@ -3,9 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { OpportunityForm } from '@/components/OpportunityForm';
@@ -22,7 +20,8 @@ import {
   Globe,
   FolderOpen,
   Sparkles,
-  Check
+  Check,
+  Cloud
 } from 'lucide-react';
 
 interface OpportunityCreationWizardProps {
@@ -32,13 +31,14 @@ interface OpportunityCreationWizardProps {
   onOpenChange: (open: boolean) => void;
 }
 
-type CreationMethod = 'scratch' | 'document' | 'link';
+type CreationMethod = 'scratch' | 'data-sources';
 
 interface DocumentUpload {
   file: File;
   name: string;
   size: string;
   type: string;
+  source: 'computer' | 'google-drive';
 }
 
 interface WebLink {
@@ -62,15 +62,24 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
   const [isProcessing, setIsProcessing] = useState(false);
   const [extractedData, setExtractedData] = useState<Partial<OpportunityFormData> | null>(null);
 
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>, source: 'computer' | 'google-drive' = 'computer') => {
     const files = Array.from(event.target.files || []);
     const newDocuments = files.map(file => ({
       file,
       name: file.name,
       size: formatFileSize(file.size),
-      type: file.type
+      type: file.type,
+      source
     }));
     setDocuments(prev => [...prev, ...newDocuments]);
+  };
+
+  const handleGoogleDriveUpload = () => {
+    // Mock Google Drive integration
+    toast({
+      title: "Google Drive Integration",
+      description: "Google Drive integration would be implemented here.",
+    });
   };
 
   const handleAddLink = () => {
@@ -102,26 +111,17 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
       // Simulate AI processing of documents and links
       await new Promise(resolve => setTimeout(resolve, 2000));
       
-      // Mock extracted data based on creation method
+      // Mock extracted data based on available data sources
       let mockData: Partial<OpportunityFormData> = {};
       
-      if (creationMethod === 'document' && documents.length > 0) {
+      if (documents.length > 0 || links.length > 0) {
         mockData = {
-          opportunityName: 'TechCorp Growth Investment',
+          opportunityName: 'AI-Extracted Investment Opportunity',
           assetClass: 'Growth Equity',
           geography: [{ region: 'North America', percentage: 100 }],
           fundSize: 500000000,
-          opportunityDescription: 'Investment opportunity in technology growth company based on document analysis',
+          opportunityDescription: `Investment opportunity extracted from ${documents.length} documents and ${links.length} web sources.`,
           sector: 'Technology',
-          dealStatus: 'Pre-Screening'
-        };
-      } else if (creationMethod === 'link' && links.length > 0) {
-        mockData = {
-          opportunityName: 'Market Analysis Investment',
-          assetClass: 'Private Equity',
-          geography: [{ region: 'Europe', percentage: 100 }],
-          opportunityDescription: 'Investment opportunity derived from web research and market analysis',
-          sector: 'Financial Services',
           dealStatus: 'Pre-Screening'
         };
       }
@@ -197,7 +197,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
         <p className="text-muted-foreground">Choose the method that best fits your workflow</p>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card 
           className="cursor-pointer hover:shadow-md transition-all border-2 hover:border-primary/50"
           onClick={() => handleMethodSelect('scratch')}
@@ -215,30 +215,18 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
 
         <Card 
           className="cursor-pointer hover:shadow-md transition-all border-2 hover:border-primary/50"
-          onClick={() => handleMethodSelect('document')}
+          onClick={() => handleMethodSelect('data-sources')}
         >
           <CardHeader className="text-center">
-            <Upload className="h-12 w-12 mx-auto text-green-600 mb-2" />
-            <CardTitle className="text-lg">Upload Documents</CardTitle>
+            <div className="flex justify-center space-x-2 mb-2">
+              <Upload className="h-6 w-6 text-green-600" />
+              <Link2 className="h-6 w-6 text-purple-600" />
+            </div>
+            <CardTitle className="text-lg">Use Data Sources</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground text-center">
-              Upload pitch decks, investment memos, or other documents to extract information automatically.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card 
-          className="cursor-pointer hover:shadow-md transition-all border-2 hover:border-primary/50"
-          onClick={() => handleMethodSelect('link')}
-        >
-          <CardHeader className="text-center">
-            <Link2 className="h-12 w-12 mx-auto text-purple-600 mb-2" />
-            <CardTitle className="text-lg">Add Web Links</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground text-center">
-              Provide website URLs, company pages, or online resources to gather information.
+              Upload documents and add web links to automatically extract and populate opportunity information.
             </p>
           </CardContent>
         </Card>
@@ -254,57 +242,76 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
           Back
         </Button>
         <div className="flex-1 text-center">
-          <h3 className="text-xl font-semibold">
-            {creationMethod === 'document' ? 'Upload Documents' : 'Add Web Links'}
-          </h3>
-          <p className="text-muted-foreground">
-            {creationMethod === 'document' 
-              ? 'Upload files to extract opportunity information' 
-              : 'Add website URLs to gather information'}
-          </p>
+          <h3 className="text-xl font-semibold">Add Data Sources</h3>
+          <p className="text-muted-foreground">Upload documents and add web links to extract opportunity information</p>
         </div>
       </div>
 
-      {creationMethod === 'document' && (
-        <div className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <FolderOpen className="h-5 w-5" />
-                <span>Document Upload</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center">
-                <Upload className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                <div className="space-y-2">
-                  <p className="text-lg font-medium">Upload your documents</p>
-                  <p className="text-sm text-muted-foreground">
-                    Drag and drop files here, or click to browse
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Supports PDF, DOCX, PPTX files up to 10MB each
-                  </p>
-                </div>
-                <Input
-                  type="file"
-                  multiple
-                  accept=".pdf,.docx,.pptx"
-                  onChange={handleFileUpload}
-                  className="mt-4"
-                />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Document Upload Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <FolderOpen className="h-5 w-5" />
+              <span>Document Upload</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {/* Computer Upload */}
+            <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center">
+              <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+              <div className="space-y-2">
+                <p className="font-medium">Upload from Computer</p>
+                <p className="text-xs text-muted-foreground">
+                  PDF, DOCX, PPTX files up to 10MB each
+                </p>
               </div>
+              <Input
+                type="file"
+                multiple
+                accept=".pdf,.docx,.pptx"
+                onChange={(e) => handleFileUpload(e, 'computer')}
+                className="mt-3"
+              />
+            </div>
 
-              {documents.length > 0 && (
-                <div className="space-y-2">
-                  <Label>Uploaded Documents ({documents.length})</Label>
+            <Separator />
+
+            {/* Google Drive Upload */}
+            <div className="border-2 border-dashed border-blue-200 rounded-lg p-6 text-center">
+              <Cloud className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+              <div className="space-y-2">
+                <p className="font-medium">Upload from Google Drive</p>
+                <p className="text-xs text-muted-foreground">
+                  Connect your Google Drive to upload files
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleGoogleDriveUpload}
+                className="mt-3"
+              >
+                <Cloud className="h-4 w-4 mr-2" />
+                Connect Google Drive
+              </Button>
+            </div>
+
+            {documents.length > 0 && (
+              <div className="space-y-2">
+                <Label>Uploaded Documents ({documents.length})</Label>
+                <div className="max-h-40 overflow-y-auto space-y-2">
                   {documents.map((doc, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                      <div className="flex items-center space-x-3">
-                        <FileText className="h-5 w-5 text-blue-600" />
+                    <div key={index} className="flex items-center justify-between p-2 border rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        {doc.source === 'google-drive' ? (
+                          <Cloud className="h-4 w-4 text-blue-600" />
+                        ) : (
+                          <FileText className="h-4 w-4 text-blue-600" />
+                        )}
                         <div>
-                          <p className="font-medium">{doc.name}</p>
-                          <p className="text-sm text-muted-foreground">{doc.size}</p>
+                          <p className="text-sm font-medium">{doc.name}</p>
+                          <p className="text-xs text-muted-foreground">{doc.size}</p>
                         </div>
                       </div>
                       <Button
@@ -312,27 +319,26 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
                         size="sm"
                         onClick={() => handleRemoveDocument(index)}
                       >
-                        <X className="h-4 w-4" />
+                        <X className="h-3 w-3" />
                       </Button>
                     </div>
                   ))}
                 </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
-      {creationMethod === 'link' && (
-        <div className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Globe className="h-5 w-5" />
-                <span>Web Links</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+        {/* Web Links Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <Globe className="h-5 w-5" />
+              <span>Web Links</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-3">
               <div className="flex space-x-2">
                 <Input
                   placeholder="Enter website URL (e.g., https://company.com)"
@@ -341,21 +347,26 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
                   onKeyPress={(e) => e.key === 'Enter' && handleAddLink()}
                 />
                 <Button onClick={handleAddLink} disabled={!linkInput.trim()}>
-                  Add Link
+                  Add
                 </Button>
               </div>
+              <p className="text-xs text-muted-foreground">
+                Add company websites, pitch decks, news articles, or any relevant web content
+              </p>
+            </div>
 
-              {links.length > 0 && (
-                <div className="space-y-2">
-                  <Label>Added Links ({links.length})</Label>
+            {links.length > 0 && (
+              <div className="space-y-2">
+                <Label>Added Links ({links.length})</Label>
+                <div className="max-h-40 overflow-y-auto space-y-2">
                   {links.map((link, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                      <div className="flex items-center space-x-3">
-                        <Link2 className="h-5 w-5 text-purple-600" />
-                        <div>
-                          <p className="font-medium">{link.url}</p>
+                    <div key={index} className="flex items-center justify-between p-2 border rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        <Link2 className="h-4 w-4 text-purple-600" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium truncate">{link.url}</p>
                           {link.title && (
-                            <p className="text-sm text-muted-foreground">{link.title}</p>
+                            <p className="text-xs text-muted-foreground truncate">{link.title}</p>
                           )}
                         </div>
                       </div>
@@ -364,23 +375,22 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
                         size="sm"
                         onClick={() => handleRemoveLink(index)}
                       >
-                        <X className="h-4 w-4" />
+                        <X className="h-3 w-3" />
                       </Button>
                     </div>
                   ))}
                 </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
 
       <div className="flex justify-end">
         <Button 
           onClick={handleNext} 
           disabled={
-            (creationMethod === 'document' && documents.length === 0) ||
-            (creationMethod === 'link' && links.length === 0) ||
+            (documents.length === 0 && links.length === 0) ||
             isProcessing
           }
         >
@@ -409,7 +419,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
             <h4 className="font-medium text-green-800">Data Extraction Complete</h4>
           </div>
           <p className="text-sm text-green-700">
-            We've pre-filled the form with information extracted from your {creationMethod === 'document' ? 'documents' : 'links'}. 
+            We've pre-filled the form with information extracted from your data sources. 
             Review and modify the details as needed.
           </p>
         </div>
@@ -433,13 +443,10 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
               <DialogTitle>Create New Opportunity</DialogTitle>
               <DialogDescription>
                 {step === 'method' && 'Choose how you want to create your opportunity'}
-                {step === 'data' && `Add your ${creationMethod === 'document' ? 'documents' : 'links'}`}
+                {step === 'data' && 'Add your data sources'}
                 {step === 'form' && 'Fill in the opportunity details'}
               </DialogDescription>
             </div>
-            <Button variant="ghost" size="sm" onClick={handleClose}>
-              <X className="h-4 w-4" />
-            </Button>
           </div>
           
           {/* Progress indicator */}

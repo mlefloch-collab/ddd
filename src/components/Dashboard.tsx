@@ -31,32 +31,60 @@ export const Dashboard = () => {
   // Mock data for dashboard metrics
   const metrics = [
     {
-      title: 'Active Opportunities',
-      value: '12',
-      change: '+3',
+      title: 'Deals Total',
+      value: '247',
+      change: '+12%',
       icon: Target,
       color: 'text-blue-600'
     },
     {
       title: 'In Due Diligence',
-      value: '5',
-      change: '+2',
+      value: '34',
+      change: '+8%',
       icon: FileText,
       color: 'text-purple-600'
     },
     {
       title: 'Pending Approval',
-      value: '3',
-      change: '-1',
+      value: '8',
+      change: '-2%',
       icon: Clock,
       color: 'text-orange-600'
     },
     {
-      title: 'Approved This Month',
-      value: '8',
-      change: '+4',
+      title: 'Approved',
+      value: '156',
+      change: '+18%',
       icon: CheckCircle,
       color: 'text-green-600'
+    }
+  ];
+
+  // Allocation progress data
+  const allocationData = [
+    {
+      category: 'Private Equity',
+      current: 450,
+      target: 500,
+      percentage: 90
+    },
+    {
+      category: 'Real Estate',
+      current: 280,
+      target: 400,
+      percentage: 70
+    },
+    {
+      category: 'Hedge Funds',
+      current: 150,
+      target: 300,
+      percentage: 50
+    },
+    {
+      category: 'Infrastructure',
+      current: 80,
+      target: 200,
+      percentage: 40
     }
   ];
 
@@ -133,7 +161,7 @@ export const Dashboard = () => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-slate-900">Dashboard</h1>
+        <h1 className="text-3xl font-bold text-slate-900">Investment Dashboard</h1>
         <div className="flex space-x-2">
           <Button variant="outline">Export Report</Button>
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
@@ -179,39 +207,29 @@ export const Dashboard = () => {
 
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Recent Activity */}
+        {/* Allocation Progress */}
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5" />
-              Recent Activity
+              Allocation Progress
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              {recentActivities.map((activity) => (
-                <div key={activity.id} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
-                  <div className={`p-2 rounded-lg ${
-                    activity.type === 'opportunity' ? 'bg-blue-100' :
-                    activity.type === 'approval' ? 'bg-green-100' :
-                    activity.type === 'communication' ? 'bg-purple-100' :
-                    'bg-orange-100'
-                  }`}>
-                    <activity.icon className={`h-4 w-4 ${
-                      activity.type === 'opportunity' ? 'text-blue-600' :
-                      activity.type === 'approval' ? 'text-green-600' :
-                      activity.type === 'communication' ? 'text-purple-600' :
-                      'text-orange-600'
-                    }`} />
+            <div className="space-y-6">
+              {allocationData.map((allocation) => (
+                <div key={allocation.category} className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium">{allocation.category}</span>
+                    <span className="text-sm text-muted-foreground">
+                      ${allocation.current}M / ${allocation.target}M ({allocation.percentage}%)
+                    </span>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-slate-900">{activity.title}</p>
-                    <p className="text-sm text-slate-600">{activity.action}</p>
-                    <div className="flex items-center space-x-2 mt-1">
-                      <span className="text-xs text-slate-500">by {activity.user}</span>
-                      <span className="text-xs text-slate-400">•</span>
-                      <span className="text-xs text-slate-500">{activity.time}</span>
-                    </div>
+                  <div className="w-full bg-muted rounded-full h-2">
+                    <div 
+                      className="bg-foreground h-2 rounded-full transition-all duration-500" 
+                      style={{ width: `${allocation.percentage}%` }}
+                    />
                   </div>
                 </div>
               ))}
@@ -219,64 +237,78 @@ export const Dashboard = () => {
           </CardContent>
         </Card>
 
-        {/* Upcoming Tasks */}
+        {/* Quick Actions */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5" />
-              Upcoming Tasks
-            </CardTitle>
+            <CardTitle>Quick Actions</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {upcomingTasks.map((task) => (
-                <div key={task.id} className="p-3 border rounded-lg hover:bg-slate-50 transition-colors">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-slate-900 line-clamp-2">{task.title}</p>
-                      <div className="flex items-center space-x-2 mt-1">
-                        <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                          task.priority === 'high' ? 'bg-red-100 text-red-800' :
-                          task.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                          'bg-green-100 text-green-800'
-                        }`}>
-                          {task.priority}
-                        </span>
-                        <span className="text-xs text-slate-500">{task.dueDate}</span>
-                      </div>
-                      <p className="text-xs text-slate-500 mt-1">{task.assignee}</p>
-                    </div>
-                  </div>
+              <Button variant="outline" className="w-full justify-start h-auto p-4">
+                <FileText className="h-5 w-5 mr-3" />
+                <div className="text-left">
+                  <div className="font-medium">Review Pending Sniff Tests</div>
                 </div>
-              ))}
+              </Button>
+              <Button variant="outline" className="w-full justify-start h-auto p-4">
+                <Users className="h-5 w-5 mr-3" />
+                <div className="text-left">
+                  <div className="font-medium">IC Meeting Preparation</div>
+                </div>
+              </Button>
+              <Button variant="outline" className="w-full justify-start h-auto p-4">
+                <TrendingUp className="h-5 w-5 mr-3" />
+                <div className="text-left">
+                  <div className="font-medium">Capital Call Requests</div>
+                </div>
+              </Button>
+              <Button variant="outline" className="w-full justify-start h-auto p-4">
+                <AlertTriangle className="h-5 w-5 mr-3" />
+                <div className="text-left">
+                  <div className="font-medium">Overdue Tasks</div>
+                </div>
+              </Button>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* Quick Actions */}
+      {/* Recent Activity */}
       <Card>
         <CardHeader>
-          <CardTitle>Quick Actions</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <MessageCircle className="h-5 w-5" />
+            Recent Activity
+          </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <Button variant="outline" className="h-20 flex-col space-y-2">
-              <Target className="h-6 w-6" />
-              <span className="text-sm">View Opportunities</span>
-            </Button>
-            <Button variant="outline" className="h-20 flex-col space-y-2">
-              <Building2 className="h-6 w-6" />
-              <span className="text-sm">Investment Targets</span>
-            </Button>
-            <Button variant="outline" className="h-20 flex-col space-y-2">
-              <Users className="h-6 w-6" />
-              <span className="text-sm">Team Management</span>
-            </Button>
-            <Button variant="outline" className="h-20 flex-col space-y-2">
-              <FileText className="h-6 w-6" />
-              <span className="text-sm">Generate Report</span>
-            </Button>
+          <div className="space-y-4">
+            {recentActivities.map((activity) => (
+              <div key={activity.id} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-slate-50 transition-colors">
+                <div className={`p-2 rounded-lg ${
+                  activity.type === 'opportunity' ? 'bg-blue-100' :
+                  activity.type === 'approval' ? 'bg-green-100' :
+                  activity.type === 'communication' ? 'bg-purple-100' :
+                  'bg-orange-100'
+                }`}>
+                  <activity.icon className={`h-4 w-4 ${
+                    activity.type === 'opportunity' ? 'text-blue-600' :
+                    activity.type === 'approval' ? 'text-green-600' :
+                    activity.type === 'communication' ? 'text-purple-600' :
+                    'text-orange-600'
+                  }`} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-slate-900">{activity.title}</p>
+                  <p className="text-sm text-slate-600">{activity.action}</p>
+                  <div className="flex items-center space-x-2 mt-1">
+                    <span className="text-xs text-slate-500">by {activity.user}</span>
+                    <span className="text-xs text-slate-400">•</span>
+                    <span className="text-xs text-slate-500">{activity.time}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </CardContent>
       </Card>

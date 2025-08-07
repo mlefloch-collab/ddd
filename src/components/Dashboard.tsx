@@ -33,7 +33,7 @@ export const Dashboard = () => {
   // Mock data for dashboard metrics
   const metrics = [
     {
-      title: 'Deals Total',
+      title: 'Active Deals Total',
       value: '247',
       change: '+12%',
       icon: Target,

@@ -462,16 +462,14 @@ export function VisualCreator({
             <span>Enhanced Visual Creator</span>
             <div className="flex items-center space-x-2">
               <Badge variant="secondary">{visuals.length} created</Badge>
-              <Badge variant="outline">{memoVisuals.length} in memo</Badge>
             </div>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <Tabs defaultValue="create" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="create">Create Visual</TabsTrigger>
               <TabsTrigger value="manage">Manage Visuals</TabsTrigger>
-              <TabsTrigger value="memo">Memo Preview</TabsTrigger>
             </TabsList>
             
             <TabsContent value="create" className="space-y-4">
@@ -611,50 +609,6 @@ export function VisualCreator({
                   No visuals created yet. Use the Create Visual tab to get started.
                 </div>
               )}
-            </TabsContent>
-            
-            <TabsContent value="memo" className="space-y-4">
-              <div className="bg-gray-50 p-4 rounded-lg">
-                <h3 className="font-medium mb-4">Memo Visuals ({memoVisuals.length})</h3>
-                {memoVisuals.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {memoVisuals.map((visual) => (
-                      <Card key={visual.id} className="relative">
-                        <CardHeader className="pb-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium">{visual.title}</span>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              onClick={() => removeFromMemo(visual.id)}
-                              className="text-red-600 h-6 w-6 p-0"
-                            >
-                              <Trash2 className="h-3 w-3" />
-                            </Button>
-                          </div>
-                        </CardHeader>
-                        <CardContent className="p-2">
-                          {visual.canvasData && (
-                            <img 
-                              src={visual.canvasData} 
-                              alt={visual.title}
-                              className="w-full h-24 object-cover rounded"
-                            />
-                          )}
-                          <div className="flex items-center justify-between mt-2 text-xs text-gray-500">
-                            <span>{visual.section}</span>
-                            <span>{visual.type}</span>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-4 text-gray-500">
-                    No visuals added to memo yet.
-                  </div>
-                )}
-              </div>
             </TabsContent>
           </Tabs>
         </CardContent>

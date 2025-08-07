@@ -92,124 +92,6 @@ export const Opportunities: React.FC = () => {
         </Dialog>
       </div>
 
-      {/* Horizontal Filters */}
-      <Card className="mb-6">
-        <CardContent className="p-6">
-          <div className="flex flex-wrap items-center gap-4">
-            {/* Search */}
-            <div className="flex-1 min-w-[250px]">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" size={16} />
-                <Input
-                  placeholder="Search opportunities..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
-
-            {/* Status Filter */}
-            <div className="min-w-[150px]">
-              <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Statuses" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Statuses</SelectItem>
-                  <SelectItem value="pre-screening">Pre-Screening</SelectItem>
-                  <SelectItem value="due-diligence">Due Diligence</SelectItem>
-                  <SelectItem value="ic-review">IC Review</SelectItem>
-                  <SelectItem value="approved">Approved</SelectItem>
-                  <SelectItem value="rejected">Rejected</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            
-            {/* Asset Class Filter */}
-            <div className="min-w-[150px]">
-              <Select value={assetClassFilter} onValueChange={setAssetClassFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Asset Classes" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Asset Classes</SelectItem>
-                  <SelectItem value="private-equity">Private Equity</SelectItem>
-                  <SelectItem value="real-estate">Real Estate</SelectItem>
-                  <SelectItem value="infrastructure">Infrastructure</SelectItem>
-                  <SelectItem value="venture-capital">Venture Capital</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Owner Filter */}
-            <div className="min-w-[150px]">
-              <Select value={ownerFilter} onValueChange={setOwnerFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Owners" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Owners</SelectItem>
-                  {uniqueOwners.map(owner => (
-                    <SelectItem key={owner} value={owner.toLowerCase().replace(' ', '-')}>
-                      {owner}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Investment Target Filter */}
-            <div className="min-w-[180px]">
-              <Select value={investmentTargetFilter} onValueChange={setInvestmentTargetFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Investment Targets" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Investment Targets</SelectItem>
-                  {investmentTargets.map(target => (
-                    <SelectItem key={target} value={target}>
-                      {target}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* View Toggle */}
-            <div className="flex bg-slate-100 rounded-lg p-0.5">
-              <Button
-                variant={view === 'list' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setView('list')}
-                className="px-4"
-              >
-                <LayoutGrid className="h-4 w-4 mr-2" />
-                List
-              </Button>
-              <Button
-                variant={view === 'kanban' ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setView('kanban')}
-                className="px-4"
-              >
-                <Kanban className="h-4 w-4 mr-2" />
-                Kanban
-              </Button>
-            </div>
-
-            {/* Clear Filters */}
-            <Button
-              variant="outline"
-              onClick={clearAllFilters}
-            >
-              <X className="h-4 w-4 mr-2" />
-              Clear All
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
       {/* Main Content Area */}
       <div className="space-y-6">
           {/* Key Metrics */}
@@ -285,6 +167,122 @@ export const Opportunities: React.FC = () => {
               ));
             })()}
           </div>
+
+          {/* Horizontal Filters */}
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex flex-wrap items-center gap-4">
+                {/* Search */}
+                <div className="flex-1 min-w-[250px]">
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400" size={16} />
+                    <Input
+                      placeholder="Search opportunities..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-10"
+                    />
+                  </div>
+                </div>
+
+                {/* Status Filter */}
+                <div className="min-w-[150px]">
+                  <Select value={statusFilter} onValueChange={setStatusFilter}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Statuses" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Statuses</SelectItem>
+                      <SelectItem value="pre-screening">Pre-Screening</SelectItem>
+                      <SelectItem value="due-diligence">Due Diligence</SelectItem>
+                      <SelectItem value="ic-review">IC Review</SelectItem>
+                      <SelectItem value="approved">Approved</SelectItem>
+                      <SelectItem value="rejected">Rejected</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                {/* Asset Class Filter */}
+                <div className="min-w-[150px]">
+                  <Select value={assetClassFilter} onValueChange={setAssetClassFilter}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Asset Classes" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Asset Classes</SelectItem>
+                      <SelectItem value="private-equity">Private Equity</SelectItem>
+                      <SelectItem value="real-estate">Real Estate</SelectItem>
+                      <SelectItem value="infrastructure">Infrastructure</SelectItem>
+                      <SelectItem value="venture-capital">Venture Capital</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Owner Filter */}
+                <div className="min-w-[150px]">
+                  <Select value={ownerFilter} onValueChange={setOwnerFilter}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Owners" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Owners</SelectItem>
+                      {uniqueOwners.map(owner => (
+                        <SelectItem key={owner} value={owner.toLowerCase().replace(' ', '-')}>
+                          {owner}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Investment Target Filter */}
+                <div className="min-w-[180px]">
+                  <Select value={investmentTargetFilter} onValueChange={setInvestmentTargetFilter}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Investment Targets" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Investment Targets</SelectItem>
+                      {investmentTargets.map(target => (
+                        <SelectItem key={target} value={target}>
+                          {target}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* View Toggle */}
+                <div className="flex bg-slate-100 rounded-lg p-0.5">
+                  <Button
+                    variant={view === 'list' ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setView('list')}
+                    className="px-2"
+                  >
+                    <LayoutGrid className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant={view === 'kanban' ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setView('kanban')}
+                    className="px-2"
+                  >
+                    <Kanban className="h-4 w-4" />
+                  </Button>
+                </div>
+
+                {/* Clear Filters */}
+                <Button
+                  variant="outline"
+                  onClick={clearAllFilters}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Clear All
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Render appropriate view */}
           {view === 'list' ? (

@@ -96,9 +96,15 @@ const mockEmails: Email[] = [
   }
 ];
 
-export const CommunicationCenter = () => {
+export const CommunicationCenter = ({ opportunityId }: { opportunityId?: string }) => {
   const { toast } = useToast();
-  const [emails, setEmails] = useState<Email[]>(mockEmails);
+  
+  // Filter emails to only show those associated with the current opportunity
+  const filteredEmailsByOpportunity = opportunityId 
+    ? mockEmails.filter(email => email.dealId === opportunityId)
+    : mockEmails;
+  
+  const [emails, setEmails] = useState<Email[]>(filteredEmailsByOpportunity);
   const [selectedEmail, setSelectedEmail] = useState<Email | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterCategory, setFilterCategory] = useState<string>('all');
@@ -170,8 +176,15 @@ export const CommunicationCenter = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Communications</h1>
-          <p className="text-gray-600">Manage deal-related emails and correspondence</p>
+          <h1 className="text-3xl font-bold text-gray-900">
+            {opportunityId ? 'Opportunity Communications' : 'Communications'}
+          </h1>
+          <p className="text-gray-600">
+            {opportunityId 
+              ? `Emails related to ${opportunityId}` 
+              : 'Manage deal-related emails and correspondence'
+            }
+          </p>
         </div>
         <div className="flex items-center space-x-3">
           <Badge variant="outline" className="px-3 py-1">

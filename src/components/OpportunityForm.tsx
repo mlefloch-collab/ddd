@@ -146,6 +146,36 @@ export const OpportunityForm: React.FC<OpportunityFormProps> = ({
   onBack,
   mode
 }) => {
+  // Strategic fit assessment functions
+  const getStrategicFitAssessment = (targetId: string): string => {
+    const assessments: Record<string, string> = {
+      'IT-2025-001': 'Strong alignment with European Growth Equity strategy. The Nordic Healthcare Platform represents an ideal fit with our thesis of investing in market-leading digital transformation companies in the European healthcare sector. High growth potential (35% revenue growth), strong market position (35% market share), and expansion opportunities align perfectly with our 15-20% IRR target and growth equity mandate.',
+      'IT-2025-004': 'Excellent strategic fit for Infrastructure Transformation theme. This digital healthcare infrastructure investment aligns with our focus on essential digital services with predictable revenue streams. The platform serves critical healthcare infrastructure with high switching costs and network effects, matching our infrastructure investment criteria and target returns.',
+      'IT-2025-005': 'Perfect match for Healthcare Innovation Fund focus. Nordic Healthcare Platform exemplifies our investment thesis in healthcare technology companies driving digital transformation. Strong AI/ML capabilities, proven management team, and clear value creation opportunities align with our healthcare innovation mandate and return expectations.',
+      'default': 'Please select an investment target to assess strategic fit with this opportunity.'
+    };
+    return assessments[targetId] || assessments['default'];
+  };
+
+  const getQualitativeRating = (targetId: string): string => {
+    const ratings: Record<string, string> = {
+      'IT-2025-001': 'Excellent',
+      'IT-2025-004': 'Very Good', 
+      'IT-2025-005': 'Excellent',
+      'default': 'TBD'
+    };
+    return ratings[targetId] || ratings['default'];
+  };
+
+  const getQualitativeRatingColor = (rating: string): string => {
+    switch (rating) {
+      case 'Excellent': return 'bg-green-100 text-green-800';
+      case 'Very Good': return 'bg-blue-100 text-blue-800';
+      case 'Good': return 'bg-amber-100 text-amber-800';
+      case 'Poor': return 'bg-red-100 text-red-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
   const { getVisibleFields, getFieldLabel, getAllFields } = useFieldPreferences();
   
   const [visibilityLevel, setVisibilityLevel] = useState<VisibilityLevel>('L0');
@@ -332,19 +362,67 @@ export const OpportunityForm: React.FC<OpportunityFormProps> = ({
                   
                   <CollapsibleContent>
                      <CardContent className="pt-0">
-                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                         {sectionFields.map(field => (
-                           <div 
-                             key={field.name as string}
-                             className={cn(
-                               field.fullWidth && "md:col-span-2 lg:col-span-3"
-                             )}
-                           >
-                             {renderField(field)}
-                           </div>
-                         ))}
-                       </div>
-                     </CardContent>
+                        {section === 'Strategic Fit Assessment' ? (
+                          <div className="space-y-6">
+                            {/* Investment Target Selection */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                              {sectionFields.map(field => (
+                                <div 
+                                  key={field.name as string}
+                                  className={cn(
+                                    field.fullWidth && "md:col-span-2 lg:col-span-3"
+                                  )}
+                                >
+                                  {renderField(field)}
+                                </div>
+                              ))}
+                            </div>
+                            
+                            {/* Strategic Fit Assessment Display */}
+                            {form.watch('investmentTargets')?.length > 0 && (
+                              <div className="space-y-4">
+                                <Label className="text-lg font-semibold">Fit Assessment</Label>
+                                {form.watch('investmentTargets').map((targetId: string) => (
+                                  <div key={targetId} className="border rounded-lg p-4 space-y-4">
+                                    <div className="flex items-center justify-between">
+                                      <h4 className="font-medium text-sm text-muted-foreground">
+                                        Target: {targetId}
+                                      </h4>
+                                      <Badge 
+                                        variant="secondary" 
+                                        className={cn(
+                                          "text-sm font-medium",
+                                          getQualitativeRatingColor(getQualitativeRating(targetId))
+                                        )}
+                                      >
+                                        {getQualitativeRating(targetId)}
+                                      </Badge>
+                                    </div>
+                                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                                      <p className="text-sm leading-relaxed text-blue-900">
+                                        {getStrategicFitAssessment(targetId)}
+                                      </p>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {sectionFields.map(field => (
+                              <div 
+                                key={field.name as string}
+                                className={cn(
+                                  field.fullWidth && "md:col-span-2 lg:col-span-3"
+                                )}
+                              >
+                                {renderField(field)}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </CardContent>
                   </CollapsibleContent>
                 </Collapsible>
               </Card>

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -46,6 +47,21 @@ interface Comment {
   timestamp: string;
   type: 'review' | 'rejection' | 'adjustment';
 }
+
+const ASSET_CLASSES = [
+  'Private Equity',
+  'Real Estate',
+  'Hedge Funds',
+  'Infrastructure',
+  'Private Credit',
+  'Venture Capital',
+  'Natural Resources',
+  'Commodities',
+  'REITs',
+  'Fixed Income',
+  'Equities',
+  'Multi-Asset'
+];
 
 export const InvestmentTargetReviewModal: React.FC<InvestmentTargetReviewModalProps> = ({
   isOpen,
@@ -523,15 +539,25 @@ export const InvestmentTargetReviewModal: React.FC<InvestmentTargetReviewModalPr
                           <div key={index} className="p-3 bg-muted rounded-lg">
                             <div className="space-y-2">
                               <div className="grid grid-cols-3 gap-2">
-                                <Input
+                                <Select
                                   value={assetClass.name}
-                                  onChange={(e) => {
+                                  onValueChange={(value) => {
                                     const updatedAssetClasses = [...(displayTarget.details?.assetClasses || [])];
-                                    updatedAssetClasses[index] = { ...updatedAssetClasses[index], name: e.target.value };
+                                    updatedAssetClasses[index] = { ...updatedAssetClasses[index], name: value };
                                     updateEditedField('details.assetClasses', updatedAssetClasses);
                                   }}
-                                  placeholder="Asset class name"
-                                />
+                                >
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Asset class name" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {ASSET_CLASSES.map((assetClassName) => (
+                                      <SelectItem key={assetClassName} value={assetClassName}>
+                                        {assetClassName}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
                                 <Input
                                   type="number"
                                   value={assetClass.allocation?.toString().replace('%', '') || ''}

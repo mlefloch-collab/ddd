@@ -603,13 +603,13 @@ export const TasksAndRequests = () => {
           {filteredRequests.map((request) => (
             <Card key={request.id}>
               <CardContent className="p-4">
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <h3 className="font-medium text-slate-900">{request.subject}</h3>
-                    <p className="text-sm text-slate-600 mt-1">{request.description}</p>
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3 gap-3">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-medium text-slate-900 break-words">{request.subject}</h3>
+                    <p className="text-sm text-slate-600 mt-1 break-words">{request.description}</p>
                   </div>
                   
-                  <div className="flex items-center space-x-2">
+                  <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:space-x-2">
                     <Badge className={getPriorityColor(request.priority)}>
                       {request.priority}
                     </Badge>
@@ -619,22 +619,22 @@ export const TasksAndRequests = () => {
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-slate-500">
-                  <div className="flex items-center space-x-1">
-                    <User size={14} />
-                    <span>{request.clientName}</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-500">
+                  <div className="flex items-center space-x-1 min-w-0">
+                    <User size={14} className="flex-shrink-0" />
+                    <span className="truncate">{request.clientName}</span>
                   </div>
-                  <div className="flex items-center space-x-1">
-                    <Building size={14} />
-                    <span>{request.clientCompany}</span>
+                  <div className="flex items-center space-x-1 min-w-0">
+                    <Building size={14} className="flex-shrink-0" />
+                    <span className="truncate">{request.clientCompany}</span>
                   </div>
-                  <div className="flex items-center space-x-1">
-                    <Mail size={14} />
-                    <span>{request.contactEmail}</span>
+                  <div className="flex items-center space-x-1 min-w-0">
+                    <Mail size={14} className="flex-shrink-0" />
+                    <span className="truncate">{request.contactEmail}</span>
                   </div>
-                  <div className="flex items-center space-x-1">
-                    <FileText size={14} />
-                    <span>{request.requestType}</span>
+                  <div className="flex items-center space-x-1 min-w-0">
+                    <FileText size={14} className="flex-shrink-0" />
+                    <span className="truncate">{request.requestType}</span>
                   </div>
                 </div>
                 

@@ -283,18 +283,16 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
               <div className="space-y-2">
                 <p className="font-medium">Upload from Google Drive</p>
                 <p className="text-xs text-muted-foreground">
-                  Connect your Google Drive to upload files
+                  Select files from your Google Drive
                 </p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleGoogleDriveUpload}
+              <Input
+                type="file"
+                multiple
+                accept=".pdf,.docx,.pptx"
+                onChange={(e) => handleFileUpload(e, 'google-drive')}
                 className="mt-3"
-              >
-                <Cloud className="h-4 w-4 mr-2" />
-                Connect Google Drive
-              </Button>
+              />
             </div>
 
             {documents.length > 0 && (

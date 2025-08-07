@@ -2225,9 +2225,9 @@ export const OpportunityDetails = () => {
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex flex-col items-center text-center">
-                            <StickyNote className="h-6 w-6 mb-2 text-yellow-600" />
-                            <span className="font-medium">Recent Notes</span>
-                            <span className="text-xs text-muted-foreground">3 entries for Nordic Digital Health</span>
+                            <StickyNote className="h-6 w-6 mb-2" />
+                            <span className="font-medium">Note from Sarah Johnson</span>
+                            <span className="text-xs text-muted-foreground">3 items</span>
                           </div>
                           <Button size="sm" variant="ghost" className="text-xs opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.stopPropagation(); setActiveActivityTab('notes'); }}>View All</Button>
                         </div>
@@ -2288,12 +2288,8 @@ export const OpportunityDetails = () => {
                                   </div>
                                   <div>
                                     <CardTitle className="text-lg">Sniff Test Report</CardTitle>
-                                    <p className="text-sm text-muted-foreground">Initial opportunity assessment</p>
                                   </div>
                                 </div>
-                                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
-                                  Ready for Review
-                                </Badge>
                               </div>
                             </CardHeader>
                             <CardContent className="space-y-4">
@@ -2419,12 +2415,8 @@ export const OpportunityDetails = () => {
                                   </div>
                                   <div>
                                     <CardTitle className="text-lg">IC Investment Memo</CardTitle>
-                                    <p className="text-sm text-muted-foreground">Comprehensive investment committee document</p>
                                   </div>
                                 </div>
-                                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
-                                  Ready for Review
-                                </Badge>
                               </div>
                             </CardHeader>
                             <CardContent className="space-y-4">
@@ -2608,7 +2600,7 @@ export const OpportunityDetails = () => {
                                   </div>
                                 </div>
                                 <Button size="sm" variant="ghost">
-                                  <Download className="h-4 w-4" />
+                                  <Eye className="h-4 w-4" />
                                 </Button>
                               </div>
                               
@@ -2621,7 +2613,7 @@ export const OpportunityDetails = () => {
                                   </div>
                                 </div>
                                 <Button size="sm" variant="ghost">
-                                  <Download className="h-4 w-4" />
+                                  <Eye className="h-4 w-4" />
                                 </Button>
                               </div>
                               
@@ -2634,7 +2626,7 @@ export const OpportunityDetails = () => {
                                   </div>
                                 </div>
                                 <Button size="sm" variant="ghost">
-                                  <Download className="h-4 w-4" />
+                                  <Eye className="h-4 w-4" />
                                 </Button>
                               </div>
                             </div>

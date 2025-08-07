@@ -111,10 +111,10 @@ export const SniffTestWizard: React.FC<SniffTestWizardProps> = ({
     icon: ShieldCheck
   }, {
     id: 'review',
-    title: 'Review & Approval',
+    title: 'Submit for Approval',
     description: 'Send for review and validation',
     completed: sniffTestData.approvalStatus === 'approved',
-    icon: CheckCircle
+    icon: Send
   }];
   const currentStep = steps[currentStepIndex];
   const progress = (currentStepIndex + 1) / steps.length * 100;

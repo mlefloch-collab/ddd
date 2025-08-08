@@ -126,8 +126,24 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
   const [showRedlines, setShowRedlines] = useState(false);
   const [selectedEdit, setSelectedEdit] = useState<string | null>(null);
 
-  // Use mock data if no deliverable provided or if deliverable lacks content
-  const currentDeliverable = deliverable && deliverable.content ? deliverable : mockSniffTestDeliverable;
+  // Use provided deliverable or fallback based on type
+  const currentDeliverable = deliverable ? {
+    ...deliverable,
+    content: deliverable.content || (deliverable.type === 'investment-memo' ? {
+      investmentOverview: 'Nordic Healthcare Platform is a comprehensive digital health ecosystem serving over 2M+ patients across Scandinavia. The platform integrates telemedicine, electronic health records (EHR), and patient management solutions with cutting-edge AI/ML capabilities for predictive analytics and automated diagnosis support.\n\nThe company has established market leadership in Sweden and Norway with 35% market share and is expanding into Denmark and Finland. Strategic partnerships with 150+ healthcare providers and 25 hospital networks provide strong network effects and competitive moats.',
+      keyInvestmentTerms: {
+        'Investment Size': '€85M',
+        'Ownership %': '25%',
+        'Target IRR': '18-22%',
+        'Target Multiple': '2.2x-2.8x',
+        'Investment Type': 'Primary Growth',
+        'Valuation': '€340M pre-money',
+        'Board Seats': '2 of 7 seats',
+        'Anti-dilution': 'Weighted average',
+        'Liquidation Preference': '1x non-participating preferred'
+      }
+    } : mockSniffTestDeliverable.content)
+  } : mockSniffTestDeliverable;
 
   const renderContentWithEdits = (content: string, section: string) => {
     // Ensure content is a string
@@ -221,7 +237,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             <FileText className="h-5 w-5 mr-2 text-primary" />
             Executive Summary
           </h3>
-          {renderContentWithEdits(content.summary || '', 'Summary')}
+          {renderContentWithEdits((content as any).summary || '', 'Summary')}
         </div>
 
         <Separator />
@@ -229,7 +245,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
         <div>
           <h3 className="text-lg font-semibold mb-3 text-green-700">Key Merits</h3>
           <div className="space-y-2">
-            {(content.keyMerits || []).map((merit, index) => (
+            {((content as any).keyMerits || []).map((merit: string, index: number) => (
               <div key={index} className="flex items-start space-x-2">
                 <div className="h-2 w-2 bg-green-500 rounded-full mt-2 flex-shrink-0" />
                 {renderContentWithEdits(merit || '', 'Key Merits')}
@@ -243,7 +259,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
         <div>
           <h3 className="text-lg font-semibold mb-3 text-red-700">Key Risks</h3>
           <div className="space-y-2">
-            {(content.keyRisks || []).map((risk, index) => (
+            {((content as any).keyRisks || []).map((risk: string, index: number) => (
               <div key={index} className="flex items-start space-x-2">
                 <div className="h-2 w-2 bg-red-500 rounded-full mt-2 flex-shrink-0" />
                 {renderContentWithEdits(risk || '', 'Key Risks')}
@@ -259,7 +275,37 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
             <Target className="h-5 w-5 mr-2 text-primary" />
             Recommendation
           </h3>
-          {renderContentWithEdits(content.recommendation || '', 'Recommendation')}
+          {renderContentWithEdits((content as any).recommendation || '', 'Recommendation')}
+        </div>
+      </div>
+    );
+  };
+
+  const renderInvestmentMemoContent = () => {
+    const content = currentDeliverable?.content || {};
+    
+    return (
+      <div className="space-y-6">
+        <div>
+          <h3 className="text-lg font-semibold mb-3 flex items-center">
+            <Target className="h-5 w-5 mr-2 text-primary" />
+            Investment Overview
+          </h3>
+          {renderContentWithEdits((content as any).investmentOverview || '', 'Investment Overview')}
+        </div>
+
+        <Separator />
+
+        <div>
+          <h3 className="text-lg font-semibold mb-3 text-blue-700">Key Investment Terms</h3>
+          <div className="grid grid-cols-2 gap-4">
+            {Object.entries((content as any).keyInvestmentTerms || {}).map(([key, value]) => (
+              <div key={key} className="flex justify-between p-3 bg-gray-50 rounded-lg">
+                <span className="font-medium">{key}:</span>
+                <span className="text-gray-700">{value as string}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -323,6 +369,7 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
           <ScrollArea className="h-full w-full [&>[data-radix-scroll-area-viewport]]:max-h-[60vh]">
             <div className="py-4 pr-4">
               {(currentDeliverable?.type || 'sniff-test') === 'sniff-test' && renderSniffTestContent()}
+              {(currentDeliverable?.type || 'sniff-test') === 'investment-memo' && renderInvestmentMemoContent()}
             </div>
           </ScrollArea>
         </div>

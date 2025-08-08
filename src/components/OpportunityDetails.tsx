@@ -1992,14 +1992,15 @@ export const OpportunityDetails = () => {
 
                   {/* Navigation Items */}
                   <div className="space-y-1">
-                    {[
-                      { id: 'deliverables', label: 'Deliverables', icon: FileText },
-                      { id: 'todo', label: 'To-Do', icon: CheckSquare },
-                      { id: 'communication', label: 'Communication', icon: MessageCircle },
-                      { id: 'meetings', label: 'Meetings', icon: Calendar },
-                      { id: 'notes', label: 'Notes', icon: StickyNote },
-                      { id: 'team', label: 'Team', icon: Users }
-                    ].map((item) => {
+                     {[
+                       { id: 'dashboard', label: 'Dashboard', icon: Activity },
+                       { id: 'deliverables', label: 'Deliverables', icon: FileText },
+                       { id: 'todo', label: 'To-Do', icon: CheckSquare },
+                       { id: 'communication', label: 'Communication', icon: MessageCircle },
+                       { id: 'meetings', label: 'Meetings', icon: Calendar },
+                       { id: 'notes', label: 'Notes', icon: StickyNote },
+                       { id: 'team', label: 'Team', icon: Users }
+                     ].map((item) => {
                       const Icon = item.icon;
                       return (
                         <button
@@ -2024,6 +2025,88 @@ export const OpportunityDetails = () => {
 
               {/* Main Content Area */}
               <div className="flex-1">
+                {activeActivityTab === 'dashboard' && (
+                  <Card>
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="text-lg flex items-center">
+                          <Activity className="h-5 w-5 mr-2" />
+                          Dashboard
+                        </CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                      {/* Key Metrics */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <Card className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm font-medium text-muted-foreground">Deal Progress</p>
+                              <div className="text-2xl font-bold text-blue-600">65%</div>
+                            </div>
+                            <BarChart3 className="h-8 w-8 text-blue-500" />
+                          </div>
+                        </Card>
+                        <Card className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm font-medium text-muted-foreground">Tasks Complete</p>
+                              <div className="text-2xl font-bold text-green-600">12/18</div>
+                            </div>
+                            <CheckCircle className="h-8 w-8 text-green-500" />
+                          </div>
+                        </Card>
+                        <Card className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm font-medium text-muted-foreground">Days to IC</p>
+                              <div className="text-2xl font-bold text-orange-600">28</div>
+                            </div>
+                            <Calendar className="h-8 w-8 text-orange-500" />
+                          </div>
+                        </Card>
+                        <Card className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <p className="text-sm font-medium text-muted-foreground">Team Members</p>
+                              <div className="text-2xl font-bold text-purple-600">6</div>
+                            </div>
+                            <Users className="h-8 w-8 text-purple-500" />
+                          </div>
+                        </Card>
+                      </div>
+
+                      {/* Recent Activity */}
+                      <div>
+                        <h3 className="text-lg font-semibold mb-4">Recent Activity</h3>
+                        <div className="space-y-4">
+                          <div className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <FileText className="h-5 w-5 text-blue-500 mt-0.5" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium">Sniff Test Report completed</p>
+                              <p className="text-xs text-muted-foreground">2 hours ago by Sarah Johnson</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <MessageCircle className="h-5 w-5 text-green-500 mt-0.5" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium">New comment on investment thesis</p>
+                              <p className="text-xs text-muted-foreground">5 hours ago by Michael Chen</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <CheckSquare className="h-5 w-5 text-purple-500 mt-0.5" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium">Due diligence checklist updated</p>
+                              <p className="text-xs text-muted-foreground">1 day ago by Emma Wilson</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
                 {activeActivityTab === 'deliverables' && (
                   <Card>
                     <CardHeader className="pb-4">

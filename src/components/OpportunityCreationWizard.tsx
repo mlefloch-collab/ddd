@@ -426,19 +426,6 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
             We've pre-filled the form with information extracted from your data sources. 
             Review and modify the details as needed.
           </p>
-          {extractedData.investmentTargets && extractedData.investmentTargets.length > 0 && (
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-3">
-              <p className="text-sm font-medium text-blue-800 mb-2">🎯 Suggested Investment Targets:</p>
-              <div className="flex gap-2">
-                {extractedData.investmentTargets.map((target) => (
-                  <Badge key={target} variant="secondary" className="bg-blue-100 text-blue-800">
-                    {target}
-                  </Badge>
-                ))}
-              </div>
-              <p className="text-xs text-blue-600 mt-2">These targets show strong alignment with your opportunity data.</p>
-            </div>
-          )}
         </div>
       )}
       

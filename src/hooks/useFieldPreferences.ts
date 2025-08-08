@@ -36,7 +36,14 @@ export const useFieldPreferences = () => {
     const stored = localStorage.getItem('fieldPreferences');
     if (stored) {
       try {
-        setPreferences(JSON.parse(stored));
+        const parsed = JSON.parse(stored);
+        // Ensure all required arrays are defined
+        setPreferences({
+          hiddenFields: parsed.hiddenFields || [],
+          customLabels: parsed.customLabels || {},
+          customFields: parsed.customFields || [],
+          summaryFields: parsed.summaryFields || getDefaultSummaryFields()
+        });
       } catch (error) {
         console.error('Failed to parse field preferences:', error);
       }

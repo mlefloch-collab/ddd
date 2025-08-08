@@ -141,8 +141,54 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
         'Board Seats': '2 of 7 seats',
         'Anti-dilution': 'Weighted average',
         'Liquidation Preference': '1x non-participating preferred'
+      },
+      financialMetrics: {
+        'Revenue (2024E)': '€45M',
+        'EBITDA (2024E)': '€12M',
+        'Revenue Growth': '35% CAGR',
+        'EBITDA Margin': '27%',
+        'ARR': '€38M',
+        'Net Revenue Retention': '118%'
+      },
+      marketAnalysis: 'The Nordic digital health market is experiencing robust growth, driven by aging demographics, government digitization initiatives, and increasing healthcare costs. The total addressable market is estimated at €2.8B by 2026, with digital health platforms representing 40% of the market.',
+      competitiveAdvantage: 'Nordic Healthcare Platform benefits from first-mover advantage, regulatory compliance expertise, strong data network effects, and proven scalability across multiple Nordic healthcare systems.',
+      riskAssessment: 'Key risks include regulatory changes, competitive threats from tech giants, customer concentration, and potential economic downturn affecting healthcare IT spending.',
+      managementTeam: 'Experienced leadership team with proven track record in healthcare technology and successful exits. CEO Dr. Anna Lindqvist (former McKinsey Partner), CTO Erik Johansson (ex-Spotify), CFO Maria Svensson (ex-King Digital).'
+    } : mockSniffTestDeliverable.content),
+    edits: deliverable.edits || (deliverable.type === 'investment-memo' ? [
+      {
+        id: 'edit-memo-001',
+        author: 'Michael Chen',
+        timestamp: '2025-01-20T14:30:00Z',
+        section: 'Investment Overview',
+        type: 'modification',
+        originalText: 'over 2M+ patients',
+        newText: 'over 2.3M+ patients',
+        comment: 'Updated with latest patient count from Q4 2024',
+        status: 'accepted'
+      },
+      {
+        id: 'edit-memo-002',
+        author: 'Sarah Johnson',
+        timestamp: '2025-01-20T16:45:00Z',
+        section: 'Market Analysis',
+        type: 'addition',
+        newText: 'The market is also benefiting from EU Digital Health regulations that favor established platforms.',
+        comment: 'Important regulatory tailwind to highlight',
+        status: 'pending'
+      },
+      {
+        id: 'edit-memo-003',
+        author: 'Emma Wilson',
+        timestamp: '2025-01-21T09:15:00Z',
+        section: 'Risk Assessment',
+        type: 'modification',
+        originalText: 'customer concentration',
+        newText: 'customer concentration (top 3 clients = 45% revenue)',
+        comment: 'Added specific concentration metrics for clarity',
+        status: 'accepted'
       }
-    } : mockSniffTestDeliverable.content)
+    ] : mockSniffTestDeliverable.edits)
   } : mockSniffTestDeliverable;
 
   const renderContentWithEdits = (content: string, section: string) => {
@@ -306,6 +352,48 @@ export function DeliverablesViewer({ isOpen, onClose, deliverable }: Deliverable
               </div>
             ))}
           </div>
+        </div>
+
+        <Separator />
+
+        <div>
+          <h3 className="text-lg font-semibold mb-3 text-green-700">Financial Metrics</h3>
+          <div className="grid grid-cols-2 gap-4">
+            {Object.entries((content as any).financialMetrics || {}).map(([key, value]) => (
+              <div key={key} className="flex justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                <span className="font-medium text-green-800">{key}:</span>
+                <span className="text-green-700 font-semibold">{value as string}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <Separator />
+
+        <div>
+          <h3 className="text-lg font-semibold mb-3 text-purple-700">Market Analysis</h3>
+          {renderContentWithEdits((content as any).marketAnalysis || '', 'Market Analysis')}
+        </div>
+
+        <Separator />
+
+        <div>
+          <h3 className="text-lg font-semibold mb-3 text-indigo-700">Competitive Advantage</h3>
+          {renderContentWithEdits((content as any).competitiveAdvantage || '', 'Competitive Advantage')}
+        </div>
+
+        <Separator />
+
+        <div>
+          <h3 className="text-lg font-semibold mb-3 text-amber-700">Risk Assessment</h3>
+          {renderContentWithEdits((content as any).riskAssessment || '', 'Risk Assessment')}
+        </div>
+
+        <Separator />
+
+        <div>
+          <h3 className="text-lg font-semibold mb-3 text-slate-700">Management Team</h3>
+          {renderContentWithEdits((content as any).managementTeam || '', 'Management Team')}
         </div>
       </div>
     );

@@ -2027,86 +2027,6 @@ export const OpportunityDetails = () => {
               <div className="flex-1">
                 {activeActivityTab === 'dashboard' && (
                   <div className="space-y-6">
-                    {/* Recent Activity */}
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center">
-                          <Activity className="h-5 w-5 mr-2" />
-                          Recent Activity
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                            <FileText className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-blue-900">Sniff Test Report completed and approved</p>
-                              <p className="text-xs text-blue-700 mt-1">2 hours ago • Sarah Johnson</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
-                            <MessageCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-green-900">Investment thesis reviewed and commented</p>
-                              <p className="text-xs text-green-700 mt-1">5 hours ago • Michael Chen</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-3 bg-purple-50 rounded-lg border-l-4 border-purple-500">
-                            <CheckSquare className="h-5 w-5 text-purple-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-purple-900">Management presentation scheduled</p>
-                              <p className="text-xs text-purple-700 mt-1">1 day ago • Emma Wilson</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-3 bg-amber-50 rounded-lg border-l-4 border-amber-500">
-                            <Users className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-amber-900">Team members assigned to due diligence</p>
-                              <p className="text-xs text-amber-700 mt-1">2 days ago • David Rodriguez</p>
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    {/* Next Steps */}
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center">
-                          <ArrowRight className="h-5 w-5 mr-2" />
-                          Next Steps
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="flex items-start space-x-3 p-4 bg-red-50 rounded-lg border border-red-200">
-                            <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-red-900">High Priority</p>
-                              <p className="text-sm text-red-800 mt-1">Complete financial due diligence analysis</p>
-                              <p className="text-xs text-red-600 mt-2">Due: Jan 25, 2025 • Assigned: Financial Team</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-4 bg-orange-50 rounded-lg border border-orange-200">
-                            <div className="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-orange-900">Medium Priority</p>
-                              <p className="text-sm text-orange-800 mt-1">Conduct management interviews</p>
-                              <p className="text-xs text-orange-600 mt-2">Due: Jan 30, 2025 • Assigned: Sarah Johnson</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-blue-900">Low Priority</p>
-                              <p className="text-sm text-blue-800 mt-1">Legal documentation review</p>
-                              <p className="text-xs text-blue-600 mt-2">Due: Feb 5, 2025 • Assigned: Legal Team</p>
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-
                     {/* Due Diligence Progress */}
                     <Card>
                       <CardHeader>
@@ -2202,6 +2122,86 @@ export const OpportunityDetails = () => {
                             <div className="text-center">
                               <div className="text-2xl font-bold text-green-600">12/18</div>
                               <div className="text-xs text-muted-foreground">Tasks Complete</div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Recent Activity */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center">
+                          <Activity className="h-5 w-5 mr-2" />
+                          Recent Activity
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                            <FileText className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-blue-900">Sniff Test Report completed and approved</p>
+                              <p className="text-xs text-blue-700 mt-1">2 hours ago • Sarah Johnson</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
+                            <MessageCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-green-900">Investment thesis reviewed and commented</p>
+                              <p className="text-xs text-green-700 mt-1">5 hours ago • Michael Chen</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start space-x-3 p-3 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                            <CheckSquare className="h-5 w-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-purple-900">Management presentation scheduled</p>
+                              <p className="text-xs text-purple-700 mt-1">1 day ago • Emma Wilson</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start space-x-3 p-3 bg-amber-50 rounded-lg border-l-4 border-amber-500">
+                            <Users className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-amber-900">Team members assigned to due diligence</p>
+                              <p className="text-xs text-amber-700 mt-1">2 days ago • David Rodriguez</p>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Next Steps */}
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-lg flex items-center">
+                          <ArrowRight className="h-5 w-5 mr-2" />
+                          Next Steps
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="flex items-start space-x-3 p-4 bg-red-50 rounded-lg border border-red-200">
+                            <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-red-900">High Priority</p>
+                              <p className="text-sm text-red-800 mt-1">Complete financial due diligence analysis</p>
+                              <p className="text-xs text-red-600 mt-2">Due: Jan 25, 2025 • Assigned: Financial Team</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start space-x-3 p-4 bg-orange-50 rounded-lg border border-orange-200">
+                            <div className="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-orange-900">Medium Priority</p>
+                              <p className="text-sm text-orange-800 mt-1">Conduct management interviews</p>
+                              <p className="text-xs text-orange-600 mt-2">Due: Jan 30, 2025 • Assigned: Sarah Johnson</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-blue-900">Low Priority</p>
+                              <p className="text-sm text-blue-800 mt-1">Legal documentation review</p>
+                              <p className="text-xs text-blue-600 mt-2">Due: Feb 5, 2025 • Assigned: Legal Team</p>
                             </div>
                           </div>
                         </div>

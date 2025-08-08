@@ -25,6 +25,7 @@ import { SniffTestWizard } from '@/components/SniffTestWizard';
 import { InvestmentMemoWizard } from '@/components/InvestmentMemoWizard';
 import { DeliverablesViewer } from '@/components/DeliverablesViewer';
 import { DDQManagement } from '@/components/DDQManagement';
+import { Dashboard } from '@/components/Dashboard';
 import { CommunicationCenter } from '@/components/CommunicationCenter';
 import { FieldRenderer } from '@/components/ui/field-renderer';
 import { CommentingSystem } from '@/components/CommentingSystem';
@@ -1993,6 +1994,7 @@ export const OpportunityDetails = () => {
                   {/* Navigation Items */}
                   <div className="space-y-1">
                      {[
+                       { id: 'dashboard', label: 'Dashboard', icon: Activity },
                        { id: 'deliverables', label: 'Deliverables', icon: FileText },
                        { id: 'todo', label: 'To-Do', icon: CheckSquare },
                        { id: 'communication', label: 'Communication', icon: MessageCircle },
@@ -2024,6 +2026,10 @@ export const OpportunityDetails = () => {
 
               {/* Main Content Area */}
               <div className="flex-1">
+                {activeActivityTab === 'dashboard' && (
+                  <Dashboard />
+                )}
+
                 {activeActivityTab === 'deliverables' && (
                   <Card>
                     <CardHeader className="pb-4">

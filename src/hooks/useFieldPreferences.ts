@@ -11,12 +11,21 @@ interface FieldPreferences {
   hiddenFields: string[];
   customLabels: Record<string, string>;
   customFields: CustomField[];
+  summaryFields: string[];
 }
+
+// Get L0 fields (summary fields) as default
+const getDefaultSummaryFields = () => {
+  return OPPORTUNITY_FIELDS
+    .filter(field => field.visibilityLevel === 'L0')
+    .map(field => field.name);
+};
 
 const DEFAULT_PREFERENCES: FieldPreferences = {
   hiddenFields: [],
   customLabels: {},
-  customFields: []
+  customFields: [],
+  summaryFields: getDefaultSummaryFields()
 };
 
 export const useFieldPreferences = () => {
@@ -64,6 +73,15 @@ export const useFieldPreferences = () => {
     return preferences.hiddenFields.includes(fieldName);
   };
 
+  // Get summary fields
+  const getSummaryFields = () => {
+    const allFields = [...OPPORTUNITY_FIELDS, ...preferences.customFields];
+    return allFields.filter(field => 
+      preferences.summaryFields.includes(field.name) && 
+      !preferences.hiddenFields.includes(field.name)
+    );
+  };
+
   // Get all fields including custom ones
   const getAllFields = () => {
     return [...OPPORTUNITY_FIELDS, ...preferences.customFields];
@@ -74,6 +92,7 @@ export const useFieldPreferences = () => {
     getVisibleFields,
     getFieldLabel,
     isFieldHidden,
-    getAllFields
+    getAllFields,
+    getSummaryFields
   };
 };

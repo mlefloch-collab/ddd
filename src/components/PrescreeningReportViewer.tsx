@@ -52,6 +52,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const [showAIPrompt, setShowAIPrompt] = useState(false);
   const [aiPrompt, setAiPrompt] = useState('');
   const [selectedField, setSelectedField] = useState<string | null>(null);
+  const [originalFieldValue, setOriginalFieldValue] = useState<any>(null);
   const [uploadedDocuments, setUploadedDocuments] = useState<File[]>([]);
   const [questions, setQuestions] = useState<string[]>([]);
   const [newQuestion, setNewQuestion] = useState('');
@@ -177,6 +178,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
         formData={formData}
         onFieldClick={(fieldName) => {
           setSelectedField(fieldName);
+          setOriginalFieldValue(formData[fieldName] || '');
           setActiveSection('edit');
           setIsPanelOpen(true);
         }}
@@ -250,8 +252,15 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
           )}
         </div>
 
-        <div className="flex space-x-2">
-          <Button variant="outline" onClick={() => setSelectedField(null)}>
+         <div className="flex space-x-2">
+          <Button variant="outline" onClick={() => {
+            // Restore original value and close edit panel
+            if (selectedField && originalFieldValue !== null) {
+              handleFieldChange(selectedField, originalFieldValue);
+            }
+            setSelectedField(null);
+            setOriginalFieldValue(null);
+          }}>
             Cancel
           </Button>
           <Button 

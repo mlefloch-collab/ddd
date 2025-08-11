@@ -242,16 +242,18 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-4">
-            <p className="text-gray-700 leading-relaxed">
-              {formData.opportunityDescription || 'No description available'}
-            </p>
+            <div 
+              className="text-gray-700 leading-relaxed prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.opportunityDescription || 'No description available' }}
+            />
             <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
               <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
               <div>
                 <h4 className="font-medium text-gray-900">Strategic Fit</h4>
-                <p className="text-sm text-gray-600 mt-1">
-                  {formData.strategicFit || 'Strategic alignment assessment pending'}
-                </p>
+                <div 
+                  className="text-sm text-gray-600 mt-1 prose prose-sm max-w-none"
+                  dangerouslySetInnerHTML={{ __html: formData.strategicFit || 'Strategic alignment assessment pending' }}
+                />
               </div>
             </div>
           </div>
@@ -424,9 +426,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           onEdit={() => onFieldClick('fundStrategy')}
         >
           <div className="space-y-4">
-            <p className="text-gray-700">
-              {formData.fundStrategy || 'Fund strategy details to be provided'}
-            </p>
+            <div 
+              className="text-gray-700 prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.fundStrategy || 'Fund strategy details to be provided' }}
+            />
             <div className="grid grid-cols-2 gap-4">
               <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('investingPeriod')} title="Click to edit investment period">
                 <p className="text-2xl font-bold text-blue-600">{formData.investingPeriod ?? formData.investmentPeriod ?? 'N/A'}</p>
@@ -501,9 +504,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
-            <p className="text-gray-700 mb-4">
-              {formData.trackRecordBrief || 'Track record information to be provided'}
-            </p>
+            <div 
+              className="text-gray-700 mb-4 prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.trackRecordBrief || 'Track record information to be provided' }}
+            />
             <div className="grid grid-cols-3 gap-4">
               <ReportMetricCard
                 title="Total Acquisitions"
@@ -550,9 +554,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           onEdit={() => onFieldClick('managementTeamOverview')}
         >
           <div className="space-y-4">
-            <p className="text-gray-700 text-sm">
-              {formData.managementTeamOverview || 'Team information to be provided'}
-            </p>
+            <div 
+              className="text-gray-700 text-sm prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.managementTeamOverview || 'Team information to be provided' }}
+            />
             <div className="space-y-2">
               <div className="flex items-center space-x-2">
                 <Users className="h-4 w-4 text-blue-600" />

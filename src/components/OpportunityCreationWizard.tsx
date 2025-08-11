@@ -16,6 +16,7 @@ import {
   Upload, 
   Link2, 
   Edit, 
+  Edit3,
   ArrowRight, 
   ArrowLeft, 
   X,
@@ -562,6 +563,17 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
                 {step === 'form' && 'Fill in the opportunity details'}
               </DialogDescription>
             </div>
+            
+            {step === 'prescreening' && (
+              <Button 
+                variant="outline"
+                onClick={() => setStep('form')}
+                className="flex items-center gap-2"
+              >
+                <Edit3 className="h-4 w-4" />
+                Edit Details
+              </Button>
+            )}
           </div>
           
           {/* Progress indicator */}

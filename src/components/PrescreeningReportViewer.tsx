@@ -350,14 +350,31 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             <HelpCircle className="h-3 w-3 mr-1" />
             Ask Question
           </Button>
-          <Button onClick={() => {
+          <Button onClick={async () => {
             // Update the form data with the current field value
             const fieldElement = document.querySelector(`[data-field="${selectedField}"]`) as HTMLInputElement | HTMLTextAreaElement;
             if (fieldElement && selectedField) {
-              handleFieldChange(selectedField, fieldElement.value);
+              const updatedValue = fieldElement.value;
+              const updatedData = { ...formData, [selectedField]: updatedValue };
+              setFormData(updatedData);
+              
+              // Save changes to the parent system
+              try {
+                await onSave(updatedData);
+                toast({ 
+                  title: "Field Saved", 
+                  description: "Changes have been saved and reflected throughout the system." 
+                });
+              } catch (error) {
+                toast({ 
+                  title: "Save Error", 
+                  description: "Failed to save changes. Please try again.",
+                  variant: "destructive"
+                });
+                return;
+              }
             }
             setSelectedField(null);
-            toast({ title: "Field Updated", description: "Changes saved and reflected in report." });
           }}>
             Save Field
           </Button>

@@ -276,15 +276,15 @@ export const ChartEditor: React.FC<ChartEditorProps> = ({
               {/* Color by */}
               <div className="space-y-2">
                 <Label className="text-sm">Color by</Label>
-                <Select 
-                  value={value.colorBy || ''} 
-                  onValueChange={(colorBy) => onChange({ ...value, colorBy })}
-                >
+                 <Select 
+                   value={value.colorBy || 'default'} 
+                   onValueChange={(colorBy) => onChange({ ...value, colorBy: colorBy === 'default' ? undefined : colorBy })}
+                 >
                   <SelectTrigger>
                     <SelectValue placeholder="Select an option" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Default</SelectItem>
+                    <SelectItem value="default">Default</SelectItem>
                     <SelectItem value="series">Series</SelectItem>
                     <SelectItem value="value">Value</SelectItem>
                   </SelectContent>

@@ -34,7 +34,7 @@ export const ReportMetricCard: React.FC<ReportMetricCardProps> = ({
             {badge && <Badge variant="secondary" className="text-xs">{badge}</Badge>}
           </div>
           <div className="space-y-1">
-            <p className="text-2xl font-bold text-gray-900 group-hover:text-primary transition-colors">{value}</p>
+            <p className="text-xl font-bold text-gray-900 group-hover:text-primary transition-colors">{value}</p>
             {subtitle && (
               <p className="text-xs text-muted-foreground">{subtitle}</p>
             )}

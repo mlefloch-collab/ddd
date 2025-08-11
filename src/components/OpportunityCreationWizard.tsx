@@ -574,6 +574,17 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
                 Edit Details
               </Button>
             )}
+            
+            {step === 'form' && (
+              <Button 
+                variant="outline"
+                onClick={() => setStep('prescreening')}
+                className="flex items-center gap-2 shrink-0"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to Prescreening
+              </Button>
+            )}
           </div>
           
           {/* Progress indicator */}

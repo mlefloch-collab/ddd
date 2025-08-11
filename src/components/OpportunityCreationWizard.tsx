@@ -551,7 +551,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className={`${step === 'prescreening' ? 'max-w-[100vw] max-h-[100vh] p-0' : 'max-w-6xl max-h-[90vh]'} overflow-hidden`}>
+      <DialogContent className={`${step === 'prescreening' ? 'max-w-[100vw] max-h-[100vh] p-0' : 'max-w-6xl max-h-[90vh]'} overflow-auto`}>
         <DialogHeader className="px-6 pt-6 pb-4">
           <div className="flex items-start justify-between gap-4">
             <div className="flex-1 min-w-0">

@@ -51,14 +51,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         <div className="relative">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-4xl font-bold mb-2">
-                {formData.opportunityName || 'Investment Opportunity'}
+              <h1 
+                className="text-4xl font-bold mb-2 cursor-pointer hover:bg-white/10 rounded px-2 py-1 transition-colors"
+                onClick={() => onFieldClick('title')}
+                title="Click to edit title"
+              >
+                {formData.title || formData.opportunityName || 'Investment Opportunity'}
               </h1>
               <p className="text-xl opacity-90">Pre-Screening Analysis Report</p>
             </div>
             <div className="text-right">
-              <Badge variant="secondary" className="mb-2 text-blue-900 bg-white/20">
-                {formData.assetClass || 'Private Equity'}
+              <Badge 
+                variant="secondary" 
+                className="mb-2 text-blue-900 bg-white/20 cursor-pointer hover:bg-white/30 transition-colors"
+                onClick={() => onFieldClick('prescreeningRecordType')}
+                title="Click to edit asset class"
+              >
+                {formData.prescreeningRecordType || formData.assetClass || 'Private Equity'}
               </Badge>
               <p className="text-sm opacity-75">Generated: {new Date().toLocaleDateString()}</p>
             </div>
@@ -66,22 +75,38 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           
           {/* Key Metrics Row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('fundSize')}
+              title="Click to edit fund size"
+            >
               <DollarSign className="h-6 w-6 mx-auto mb-2 opacity-75" />
               <p className="text-2xl font-bold">{formatCurrency(formData.fundSize)}</p>
               <p className="text-xs opacity-75">Fund Size</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('targetIRRNet')}
+              title="Click to edit target IRR"
+            >
               <TrendingUp className="h-6 w-6 mx-auto mb-2 opacity-75" />
-              <p className="text-2xl font-bold">{formatPercentage(formData.targetIrrNetFrom)}</p>
+              <p className="text-2xl font-bold">{formatPercentage(formData.targetIRRNetFrom || formData.targetIrrNetFrom)}</p>
               <p className="text-xs opacity-75">Target IRR</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('fundTerm')}
+              title="Click to edit fund term"
+            >
               <Calendar className="h-6 w-6 mx-auto mb-2 opacity-75" />
               <p className="text-2xl font-bold">{formData.fundTerm || 'N/A'}</p>
               <p className="text-xs opacity-75">Fund Term (Years)</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('numberOfAcquisitions')}
+              title="Click to edit number of acquisitions"
+            >
               <Target className="h-6 w-6 mx-auto mb-2 opacity-75" />
               <p className="text-2xl font-bold">{formData.numberOfAcquisitions || 'N/A'}</p>
               <p className="text-xs opacity-75">Portfolio Companies</p>

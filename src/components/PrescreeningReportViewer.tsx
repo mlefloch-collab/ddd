@@ -521,10 +521,10 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
         </div>
       </div>
 
-        {/* Report Content */}
-        <div className="overflow-y-auto p-4">
-          {renderReportPreview()}
-        </div>
+      {/* Report Content */}
+      <div className="flex-1 overflow-y-auto p-4 h-[calc(100vh-120px)]">
+        {renderReportPreview()}
+      </div>
       </div>
 
       {/* Collapsible Right Panel */}

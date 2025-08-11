@@ -168,7 +168,7 @@ export const ReportChart: React.FC<ReportChartProps> = ({
 
   return (
     <Card className={className}>
-      <CardHeader className="pb-2">
+      <CardHeader className="pb-4">
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
       </CardHeader>
       <CardContent className="p-3">

@@ -162,8 +162,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             />
             <ReportMetricCard
               title="Sector Focus"
-              value={formData.sectorFocus || 'Multi-Sector'}
-              onClick={() => onFieldClick('sectorFocus')}
+              value={formData.sector || 'Multi-Sector'}
+              onClick={() => onFieldClick('sector')}
             />
           </div>
         </div>
@@ -237,11 +237,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               {formData.fundStrategy || 'Fund strategy details to be provided'}
             </p>
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
-                <p className="text-2xl font-bold text-blue-600">{formData.investmentPeriod || 'N/A'}</p>
+              <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('investingPeriod')} title="Click to edit investment period">
+                <p className="text-2xl font-bold text-blue-600">{formData.investingPeriod ?? formData.investmentPeriod ?? 'N/A'}</p>
                 <p className="text-xs text-gray-600">Investment Period (Years)</p>
               </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
+              <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('fundTerm')} title="Click to edit fund term">
                 <p className="text-2xl font-bold text-blue-600">{formData.fundTerm || 'N/A'}</p>
                 <p className="text-xs text-gray-600">Fund Term (Years)</p>
               </div>
@@ -255,18 +255,18 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         >
           <div className="space-y-4">
             <div className="space-y-3">
-              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('managementFee')} title="Click to edit management fee">
                 <span className="text-sm font-medium">Management Fee</span>
-                <span className="text-sm">{formData.managementFee || 'TBD'}</span>
+                <span className="text-sm">{formData.managementFee ?? 'TBD'}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('carriedInterest')} title="Click to edit carried interest">
                 <span className="text-sm font-medium">Carried Interest</span>
-                <span className="text-sm">{formData.carriedInterest || 'TBD'}</span>
+                <span className="text-sm">{formData.carriedInterest ?? 'TBD'}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+              <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100" onClick={() => onFieldClick('gpInvestmentPercent')} title="Click to edit GP commitment">
                 <span className="text-sm font-medium">GP Commitment</span>
                 <span className="text-sm font-bold text-green-700">
-                  {formatPercentage(formData.gpCommitmentPercent)} ({formatCurrency(formData.gpCommitmentUsd)})
+                  {formatPercentage(formData.gpInvestmentPercent ?? formData.gpCommitmentPercent)} ({formatCurrency(formData.gpCommitmentUSD ?? formData.gpCommitmentUsd)})
                 </span>
               </div>
             </div>
@@ -293,9 +293,9 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               />
               <ReportMetricCard
                 title="Gross MOIC"
-                value={`${formData.grossMoicAcrossFunds || 'N/A'}x`}
+                value={`${formData.grossMOICFlagshipFunds ?? formData.grossMoicAcrossFunds ?? 'N/A'}x`}
                 trend="up"
-                onClick={() => onFieldClick('grossMoicAcrossFunds')}
+                onClick={() => onFieldClick('grossMOICFlagshipFunds')}
               />
               <ReportMetricCard
                 title="Loss Ratio"
@@ -304,7 +304,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               />
             </div>
           </div>
-          <div>
+          <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance history chart">
             <ReportChart title="Performance History" type="line" />
           </div>
         </div>
@@ -325,7 +325,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <Users className="h-4 w-4 text-blue-600" />
                 <span className="text-sm font-medium">Key Expertise</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6">
+              <p className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary" onClick={() => onFieldClick('keyPartnersExpertise')} title="Click to edit key expertise">
                 {formData.keyPartnersExpertise || 'Partner expertise details pending'}
               </p>
             </div>
@@ -334,7 +334,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <Award className="h-4 w-4 text-green-600" />
                 <span className="text-sm font-medium">Notable Achievements</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6">
+              <p className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary" onClick={() => onFieldClick('notableAchievements')} title="Click to edit notable achievements">
                 {formData.notableAchievements || 'Achievement details pending'}
               </p>
             </div>

@@ -157,6 +157,61 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
         changed = true;
       }
 
+      if (!get('financialOverviewInsights')) {
+        const toNum = (v: any) => {
+          if (v === null || v === undefined) return NaN;
+          const n = parseFloat(String(v).replace(/[^0-9.-]/g, ''));
+          return isNaN(n) ? NaN : n;
+        };
+
+        const irrGFrom = toNum(get('targetIrrGrossFrom') ?? get('targetIRRGrossFrom'));
+        const irrGTo = toNum(get('targetIrrGrossTo') ?? get('targetIRRGrossTo'));
+        const irrNFrom = toNum(get('targetIrrNetFrom') ?? get('targetIRRNetFrom'));
+        const irrNTo = toNum(get('targetIrrNetTo') ?? get('targetIRRNetTo'));
+        const moicGFrom = toNum(get('targetMoicGrossFrom') ?? get('targetMOICGrossFrom'));
+        const moicGTo = toNum(get('targetMoicGrossTo') ?? get('targetMOICGrossTo'));
+        const moicNFrom = toNum(get('targetMoicNetFrom') ?? get('targetMOICNetFrom'));
+        const moicNTo = toNum(get('targetMoicNetTo') ?? get('targetMOICNetTo'));
+
+        const fmtPct = (n: number) => (isNaN(n) ? 'N/A' : `${n}%`);
+        const fmtRangePct = (a: number, b: number) => `${fmtPct(a)} - ${fmtPct(b)}`;
+        const fmtMoic = (n: number) => (isNaN(n) ? 'N/A' : `${n}x`);
+        const fmtRangeMoic = (a: number, b: number) => `${fmtMoic(a)} - ${fmtMoic(b)}`;
+
+        const irrGMid = isNaN(irrGFrom) || isNaN(irrGTo) ? NaN : (irrGFrom + irrGTo) / 2;
+        const irrNMid = isNaN(irrNFrom) || isNaN(irrNTo) ? NaN : (irrNFrom + irrNTo) / 2;
+        const moicGMid = isNaN(moicGFrom) || isNaN(moicGTo) ? NaN : (moicGFrom + moicGTo) / 2;
+        const moicNMid = isNaN(moicNFrom) || isNaN(moicNTo) ? NaN : (moicNFrom + moicNTo) / 2;
+
+        const feeDrag = !isNaN(irrGMid) && !isNaN(irrNMid) ? irrGMid - irrNMid : NaN;
+        const irrNWidth = !isNaN(irrNFrom) && !isNaN(irrNTo) ? Math.abs(irrNTo - irrNFrom) : NaN;
+        const moicNWidth = !isNaN(moicNFrom) && !isNaN(moicNTo) ? Math.abs(moicNTo - moicNFrom) : NaN;
+
+        const irrTone = !isNaN(irrNMid) ? (irrNMid > 18 ? 'ambitious' : irrNMid >= 12 ? 'balanced' : 'conservative') : 'unspecified';
+        const moicTone = !isNaN(moicNMid) ? (moicNMid > 2.0 ? 'ambitious' : moicNMid >= 1.6 ? 'balanced' : 'conservative') : 'unspecified';
+
+        const obs: string[] = [];
+        if (!isNaN(feeDrag)) obs.push(`implied fee drag ~${feeDrag.toFixed(1)}% (gross vs net IRR midpoints)`);
+        if (!isNaN(irrNWidth) && irrNWidth > 8) obs.push('wide net IRR dispersion (>8pp)');
+        if (!isNaN(moicNWidth) && moicNWidth > 0.6) obs.push('wide net MOIC dispersion (>0.6x)');
+        if (!isNaN(irrNMid)) obs.push(`net IRR outlook ${irrTone}`);
+        if (!isNaN(moicNMid)) obs.push(`net MOIC outlook ${moicTone}`);
+
+        const recs: string[] = [];
+        recs.push('Provide base/low/high case drivers and key sensitivities (entry, leverage, exits).');
+        if (!isNaN(feeDrag) && feeDrag > 5) recs.push('Detail fee mechanics and hurdle/catch-up to explain fee drag.');
+        if (!isNaN(irrNMid) && irrNMid < 12) recs.push('Consider de-risking to lift net IRR or clarify downside protection.');
+        if (!isNaN(irrNMid) && irrNMid > 20) recs.push('Substantiate aggressive targets with pipeline evidence and track record.');
+        if (!isNaN(irrNWidth) && irrNWidth > 8) recs.push('Narrow guidance or show probability-weighted case.');
+        recs.push('Benchmark targets vs relevant peer set and recent vintages.');
+
+        updated.financialOverviewInsights =
+`Summary: Gross IRR ${fmtRangePct(irrGFrom, irrGTo)}, Net IRR ${fmtRangePct(irrNFrom, irrNTo)}; Gross MOIC ${fmtRangeMoic(moicGFrom, moicGTo)}, Net MOIC ${fmtRangeMoic(moicNFrom, moicNTo)}.
+Observations: ${obs.length ? obs.join('; ') : 'Targets provided; awaiting further detail.'}
+Recommendations: ${recs.join(' ')}`;
+        changed = true;
+      }
+
       return changed ? updated : prev;
     });
   }, []);

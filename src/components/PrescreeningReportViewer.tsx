@@ -351,30 +351,41 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             Ask Question
           </Button>
           <Button onClick={async () => {
-            // Update the form data with the current field value
+            if (!selectedField) return;
+            
+            // Get the current value from the form element or state
+            let updatedValue;
             const fieldElement = document.querySelector(`[data-field="${selectedField}"]`) as HTMLInputElement | HTMLTextAreaElement;
-            if (fieldElement && selectedField) {
-              const updatedValue = fieldElement.value;
-              const updatedData = { ...formData, [selectedField]: updatedValue };
-              setFormData(updatedData);
-              
-              // Save changes to the parent system
-              try {
-                await onSave(updatedData);
-                toast({ 
-                  title: "Field Saved", 
-                  description: "Changes have been saved and reflected throughout the system." 
-                });
-              } catch (error) {
-                toast({ 
-                  title: "Save Error", 
-                  description: "Failed to save changes. Please try again.",
-                  variant: "destructive"
-                });
-                return;
-              }
+            
+            if (fieldElement) {
+              updatedValue = fieldElement.value;
+            } else {
+              // For complex fields like charts, tables, lists - get from current formData
+              updatedValue = formData[selectedField];
             }
-            setSelectedField(null);
+            
+            // Update form data immediately for instant preview
+            const updatedData = { ...formData, [selectedField]: updatedValue };
+            setFormData(updatedData);
+            
+            // Save changes to the parent system
+            try {
+              await onSave(updatedData);
+              toast({ 
+                title: "Field Saved", 
+                description: "Changes have been saved and reflected in the report preview." 
+              });
+            } catch (error) {
+              toast({ 
+                title: "Save Error", 
+                description: "Failed to save changes. Please try again.",
+                variant: "destructive"
+              });
+              return;
+            }
+            
+            // Keep field selected so user can continue editing if needed
+            setOriginalFieldValue(updatedValue);
           }}>
             Save Field
           </Button>

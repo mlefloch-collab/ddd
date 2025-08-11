@@ -255,7 +255,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             />
           ) : field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'competitiveAdvantages' ? (
             <ListEditor
-              value={formData[field.name] || []}
+              value={Array.isArray(formData[field.name]) ? formData[field.name] : []}
               onChange={(value) => handleFieldChange(field.name, value)}
               placeholder={`Add ${field.label.toLowerCase()} item`}
             />

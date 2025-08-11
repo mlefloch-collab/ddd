@@ -123,10 +123,18 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-4">
-            <p className="text-gray-700 leading-relaxed">
+            <p 
+              className="text-gray-700 leading-relaxed cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+              onClick={() => onFieldClick('opportunityDescription')}
+              title="Click to edit opportunity description"
+            >
               {formData.opportunityDescription || 'No description available'}
             </p>
-            <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
+            <div 
+              className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+              onClick={() => onFieldClick('strategicFit')}
+              title="Click to edit strategic fit"
+            >
               <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
               <div>
                 <h4 className="font-medium text-gray-900">Strategic Fit</h4>
@@ -215,15 +223,27 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           onEdit={() => onFieldClick('fundStrategy')}
         >
           <div className="space-y-4">
-            <p className="text-gray-700">
+            <p 
+              className="text-gray-700 cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+              onClick={() => onFieldClick('fundStrategy')}
+              title="Click to edit fund strategy"
+            >
               {formData.fundStrategy || 'Fund strategy details to be provided'}
             </p>
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
+              <div 
+                className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-muted/30 transition-colors"
+                onClick={() => onFieldClick('investmentPeriod')}
+                title="Click to edit investment period"
+              >
                 <p className="text-2xl font-bold text-blue-600">{formData.investmentPeriod || 'N/A'}</p>
                 <p className="text-xs text-gray-600">Investment Period (Years)</p>
               </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg">
+              <div 
+                className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-muted/30 transition-colors"
+                onClick={() => onFieldClick('fundTerm')}
+                title="Click to edit fund term"
+              >
                 <p className="text-2xl font-bold text-blue-600">{formData.fundTerm || 'N/A'}</p>
                 <p className="text-xs text-gray-600">Fund Term (Years)</p>
               </div>
@@ -237,15 +257,27 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         >
           <div className="space-y-4">
             <div className="space-y-3">
-              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+              <div 
+                className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                onClick={() => onFieldClick('managementFee')}
+                title="Click to edit management fee"
+              >
                 <span className="text-sm font-medium">Management Fee</span>
                 <span className="text-sm">{formData.managementFee || 'TBD'}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+              <div 
+                className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors"
+                onClick={() => onFieldClick('carriedInterest')}
+                title="Click to edit carried interest"
+              >
                 <span className="text-sm font-medium">Carried Interest</span>
                 <span className="text-sm">{formData.carriedInterest || 'TBD'}</span>
               </div>
-              <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+              <div 
+                className="flex justify-between items-center p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                onClick={() => onFieldClick('gpCommitmentPercent')}
+                title="Click to edit GP commitment"
+              >
                 <span className="text-sm font-medium">GP Commitment</span>
                 <span className="text-sm font-bold text-green-700">
                   {formatPercentage(formData.gpCommitmentPercent)} ({formatCurrency(formData.gpCommitmentUsd)})
@@ -264,7 +296,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
-            <p className="text-gray-700 mb-4">
+            <p 
+              className="text-gray-700 mb-4 cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+              onClick={() => onFieldClick('trackRecordBrief')}
+              title="Click to edit track record"
+            >
               {formData.trackRecordBrief || 'Track record information to be provided'}
             </p>
             <div className="grid grid-cols-3 gap-4">
@@ -287,7 +323,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             </div>
           </div>
           <div>
-            <ReportChart title="Performance History" type="line" />
+            <div 
+              className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2"
+              onClick={() => onFieldClick('performanceHistory')}
+              title="Click to edit performance history chart"
+            >
+              <ReportChart title="Performance History" type="line" />
+            </div>
           </div>
         </div>
       </ReportSectionCard>
@@ -299,7 +341,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           onEdit={() => onFieldClick('managementTeamOverview')}
         >
           <div className="space-y-4">
-            <p className="text-gray-700 text-sm">
+            <p 
+              className="text-gray-700 text-sm cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+              onClick={() => onFieldClick('managementTeamOverview')}
+              title="Click to edit team overview"
+            >
               {formData.managementTeamOverview || 'Team information to be provided'}
             </p>
             <div className="space-y-2">
@@ -307,7 +353,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <Users className="h-4 w-4 text-blue-600" />
                 <span className="text-sm font-medium">Key Expertise</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6">
+              <p 
+                className="text-sm text-gray-600 ml-6 cursor-pointer hover:bg-muted/20 rounded p-1 transition-colors"
+                onClick={() => onFieldClick('keyPartnersExpertise')}
+                title="Click to edit key expertise"
+              >
                 {formData.keyPartnersExpertise || 'Partner expertise details pending'}
               </p>
             </div>
@@ -316,7 +366,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <Award className="h-4 w-4 text-green-600" />
                 <span className="text-sm font-medium">Notable Achievements</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6">
+              <p 
+                className="text-sm text-gray-600 ml-6 cursor-pointer hover:bg-muted/20 rounded p-1 transition-colors"
+                onClick={() => onFieldClick('notableAchievements')}
+                title="Click to edit achievements"
+              >
                 {formData.notableAchievements || 'Achievement details pending'}
               </p>
             </div>
@@ -328,7 +382,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           onEdit={() => onFieldClick('currentPortfolioBrief')}
         >
           <div className="space-y-4">
-            <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
+            <div 
+              className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg cursor-pointer hover:from-blue-100 hover:to-indigo-200 transition-colors"
+              onClick={() => onFieldClick('numberOfActiveCompanies')}
+              title="Click to edit number of active companies"
+            >
               <p className="text-3xl font-bold text-blue-600">{formData.numberOfActiveCompanies || 'N/A'}</p>
               <p className="text-sm text-gray-600">Active Portfolio Companies</p>
             </div>
@@ -337,7 +395,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <Building className="h-4 w-4 text-blue-600" />
                 <span className="text-sm font-medium">Sector Distribution</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6">
+              <p 
+                className="text-sm text-gray-600 ml-6 cursor-pointer hover:bg-muted/20 rounded p-1 transition-colors"
+                onClick={() => onFieldClick('sectorsInPortfolio')}
+                title="Click to edit sector distribution"
+              >
                 {formData.sectorsInPortfolio || 'Sector breakdown pending'}
               </p>
             </div>
@@ -346,7 +408,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <MapPin className="h-4 w-4 text-green-600" />
                 <span className="text-sm font-medium">Geographic Spread</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6">
+              <p 
+                className="text-sm text-gray-600 ml-6 cursor-pointer hover:bg-muted/20 rounded p-1 transition-colors"
+                onClick={() => onFieldClick('geographicSpreadPortfolio')}
+                title="Click to edit geographic spread"
+              >
                 {formData.geographicSpreadPortfolio || 'Geographic details pending'}
               </p>
             </div>
@@ -363,13 +429,24 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         >
           <div className="space-y-3">
             {(formData.keyMerits || '').split('\n').filter(Boolean).map((merit: string, index: number) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
+              <div 
+                key={index} 
+                className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                onClick={() => onFieldClick('keyMerits')}
+                title="Click to edit key merits"
+              >
                 <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
                 <span className="text-sm text-gray-700">{merit.replace('•', '').trim()}</span>
               </div>
             ))}
             {!(formData.keyMerits || '').trim() && (
-              <p className="text-gray-500 text-sm">Key merits to be identified</p>
+              <p 
+                className="text-gray-500 text-sm cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+                onClick={() => onFieldClick('keyMerits')}
+                title="Click to add key merits"
+              >
+                Key merits to be identified
+              </p>
             )}
           </div>
         </ReportSectionCard>
@@ -381,13 +458,24 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         >
           <div className="space-y-3">
             {(formData.keyRisks || '').split('\n').filter(Boolean).map((risk: string, index: number) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
+              <div 
+                key={index} 
+                className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg cursor-pointer hover:bg-red-100 transition-colors"
+                onClick={() => onFieldClick('keyRisks')}
+                title="Click to edit key risks"
+              >
                 <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
                 <span className="text-sm text-gray-700">{risk.replace('•', '').trim()}</span>
               </div>
             ))}
             {!(formData.keyRisks || '').trim() && (
-              <p className="text-gray-500 text-sm">Risk assessment to be completed</p>
+              <p 
+                className="text-gray-500 text-sm cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+                onClick={() => onFieldClick('keyRisks')}
+                title="Click to add key risks"
+              >
+                Risk assessment to be completed
+              </p>
             )}
           </div>
         </ReportSectionCard>
@@ -400,20 +488,50 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
-            <h4 className="font-medium text-gray-900 mb-3">Special Conditions</h4>
-            <p className="text-sm text-gray-600">
+            <h4 
+              className="font-medium text-gray-900 mb-3 cursor-pointer hover:text-primary transition-colors p-1 hover:bg-muted/20 rounded"
+              onClick={() => onFieldClick('specialConditions')}
+              title="Click to edit special conditions"
+            >
+              Special Conditions
+            </h4>
+            <p 
+              className="text-sm text-gray-600 cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+              onClick={() => onFieldClick('specialConditions')}
+              title="Click to edit special conditions"
+            >
               {formData.specialConditions || 'No special conditions identified'}
             </p>
           </div>
           <div>
-            <h4 className="font-medium text-gray-900 mb-3">Regulatory Considerations</h4>
-            <p className="text-sm text-gray-600">
+            <h4 
+              className="font-medium text-gray-900 mb-3 cursor-pointer hover:text-primary transition-colors p-1 hover:bg-muted/20 rounded"
+              onClick={() => onFieldClick('regulatoryConcerns')}
+              title="Click to edit regulatory considerations"
+            >
+              Regulatory Considerations
+            </h4>
+            <p 
+              className="text-sm text-gray-600 cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+              onClick={() => onFieldClick('regulatoryConcerns')}
+              title="Click to edit regulatory considerations"
+            >
               {formData.regulatoryConcerns || 'Standard regulatory framework applies'}
             </p>
           </div>
           <div>
-            <h4 className="font-medium text-gray-900 mb-3">Operational Notes</h4>
-            <p className="text-sm text-gray-600">
+            <h4 
+              className="font-medium text-gray-900 mb-3 cursor-pointer hover:text-primary transition-colors p-1 hover:bg-muted/20 rounded"
+              onClick={() => onFieldClick('operationalConsiderations')}
+              title="Click to edit operational notes"
+            >
+              Operational Notes
+            </h4>
+            <p 
+              className="text-sm text-gray-600 cursor-pointer hover:bg-muted/20 rounded p-2 transition-colors"
+              onClick={() => onFieldClick('operationalConsiderations')}
+              title="Click to edit operational notes"
+            >
               {formData.operationalConsiderations || 'Standard operational procedures'}
             </p>
           </div>

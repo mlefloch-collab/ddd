@@ -3,6 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Edit3 } from 'lucide-react';
 
+interface EditableSection {
+  label: string;
+  content: string;
+  onEdit?: () => void;
+}
+
 interface ReportSectionCardProps {
   title: string;
   children: React.ReactNode;
@@ -12,6 +18,7 @@ interface ReportSectionCardProps {
   insights?: string;
   onInsightsEdit?: () => void;
   sentiment?: 'positive' | 'neutral' | 'negative';
+  editableSections?: EditableSection[];
 }
 
 export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
@@ -22,7 +29,8 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
   onEdit,
   insights,
   onInsightsEdit,
-  sentiment
+  sentiment,
+  editableSections
 }) => {
   const SentimentBadge: React.FC<{ sentiment: 'positive' | 'neutral' | 'negative' }> = ({ sentiment }) => {
     const map = {
@@ -59,6 +67,27 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
       </CardHeader>
       <CardContent className="pt-0">
         {children}
+        
+        {/* Editable Sections */}
+        {editableSections && editableSections.map((section, index) => (
+          <div key={index} className="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer relative group" onClick={section.onEdit} title={`Click to edit ${section.label}`}>
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">{section.label}</div>
+              {section.onEdit && (
+                <button
+                  onClick={(e) => { e.stopPropagation(); section.onEdit!(); }}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
+                  aria-label={`Edit ${section.label}`}
+                >
+                  <Edit3 className="h-3 w-3 text-blue-600" />
+                </button>
+              )}
+            </div>
+            <p className="text-sm text-gray-700">{section.content || `Add ${section.label.toLowerCase()}...`}</p>
+          </div>
+        ))}
+
+        {/* Insights & Recommendations */}
         {insights && (
           <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={onInsightsEdit} title="Click to edit Insights & Recommendations">
             <div className="flex items-center justify-between mb-1">

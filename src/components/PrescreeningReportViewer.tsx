@@ -224,13 +224,14 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
         <div className="space-y-2">
           {field.type === 'richtext' || field.type === 'textarea' ? (
             <Textarea
+              data-field={field.name}
               value={formData[field.name] || ''}
               onChange={(e) => handleFieldChange(field.name, e.target.value)}
               rows={6}
             />
           ) : field.type === 'select' ? (
             <Select value={formData[field.name]} onValueChange={(value) => handleFieldChange(field.name, value)}>
-              <SelectTrigger>
+              <SelectTrigger data-field={field.name}>
                 <SelectValue placeholder={`Select ${field.label}`} />
               </SelectTrigger>
               <SelectContent>
@@ -241,6 +242,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             </Select>
           ) : (
             <Input
+              data-field={field.name}
               value={formData[field.name] || ''}
               onChange={(e) => handleFieldChange(field.name, e.target.value)}
               type={field.type === 'number' ? 'number' : 'text'}
@@ -268,8 +270,13 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             Ask Question
           </Button>
           <Button onClick={() => {
+            // Update the form data with the current field value
+            const fieldElement = document.querySelector(`[data-field="${selectedField}"]`) as HTMLInputElement | HTMLTextAreaElement;
+            if (fieldElement && selectedField) {
+              handleFieldChange(selectedField, fieldElement.value);
+            }
             setSelectedField(null);
-            toast({ title: "Field Updated", description: "Changes saved." });
+            toast({ title: "Field Updated", description: "Changes saved and reflected in report." });
           }}>
             Save Field
           </Button>

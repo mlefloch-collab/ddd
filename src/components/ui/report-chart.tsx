@@ -45,29 +45,37 @@ export const ReportChart: React.FC<ReportChartProps> = ({
     switch (type) {
       case 'bar':
         return (
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+          <ResponsiveContainer width="100%" height="100%" minHeight={200}>
+            <BarChart 
+              data={chartData} 
+              margin={{ top: 10, right: 10, left: 10, bottom: 20 }}
+              maxBarSize={60}
+            >
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis 
                 dataKey="name" 
                 stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
+                fontSize={10}
+                tickMargin={5}
               />
               <YAxis 
                 stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
+                fontSize={10}
+                tickMargin={5}
+                width={30}
               />
               <Tooltip 
                 contentStyle={{
                   backgroundColor: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: '6px'
+                  borderRadius: '6px',
+                  fontSize: '12px'
                 }}
               />
               <Bar 
                 dataKey="value" 
                 fill="hsl(var(--primary))" 
-                radius={[4, 4, 0, 0]}
+                radius={[2, 2, 0, 0]}
               />
             </BarChart>
           </ResponsiveContainer>
@@ -75,32 +83,39 @@ export const ReportChart: React.FC<ReportChartProps> = ({
 
       case 'line':
         return (
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+          <ResponsiveContainer width="100%" height="100%" minHeight={200}>
+            <LineChart 
+              data={chartData} 
+              margin={{ top: 10, right: 10, left: 10, bottom: 20 }}
+            >
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis 
                 dataKey="name" 
                 stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
+                fontSize={10}
+                tickMargin={5}
               />
               <YAxis 
                 stroke="hsl(var(--muted-foreground))"
-                fontSize={12}
+                fontSize={10}
+                tickMargin={5}
+                width={30}
               />
               <Tooltip 
                 contentStyle={{
                   backgroundColor: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: '6px'
+                  borderRadius: '6px',
+                  fontSize: '12px'
                 }}
               />
               <Line 
                 type="monotone" 
                 dataKey="value" 
                 stroke="hsl(var(--primary))" 
-                strokeWidth={3}
-                dot={{ fill: 'hsl(var(--primary))', strokeWidth: 2, r: 4 }}
-                activeDot={{ r: 6, stroke: 'hsl(var(--primary))', strokeWidth: 2 }}
+                strokeWidth={2}
+                dot={{ fill: 'hsl(var(--primary))', strokeWidth: 1, r: 3 }}
+                activeDot={{ r: 4, stroke: 'hsl(var(--primary))', strokeWidth: 1 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -156,8 +171,8 @@ export const ReportChart: React.FC<ReportChartProps> = ({
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
       </CardHeader>
-      <CardContent>
-        <div className="h-64 overflow-hidden">
+      <CardContent className="p-3">
+        <div className="h-48 w-full overflow-hidden">
           {renderChart()}
         </div>
       </CardContent>

@@ -61,6 +61,69 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     return [];
   };
 
+  // Sentiment helpers and badge for AI Insights
+  type Sentiment = 'positive' | 'neutral' | 'negative';
+  const SentimentBadge: React.FC<{ sentiment: Sentiment }> = ({ sentiment }) => {
+    const map = {
+      positive: { label: 'Positive', dot: 'bg-green-500', text: 'text-green-700', border: 'border-green-200' },
+      neutral: { label: 'Neutral', dot: 'bg-slate-400', text: 'text-slate-700', border: 'border-slate-200' },
+      negative: { label: 'Negative', dot: 'bg-red-500', text: 'text-red-700', border: 'border-red-200' },
+    } as const;
+    const m = map[sentiment];
+    return (
+      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border ${m.border} ${m.text}`}>
+        <span className={`h-2 w-2 rounded-full ${m.dot}`} />
+        {m.label}
+      </span>
+    );
+  };
+  const toNumber = (v: any): number => {
+    if (v === null || v === undefined) return NaN;
+    const n = parseFloat(String(v).replace(/[^0-9.-]/g, ''));
+    return isNaN(n) ? NaN : n;
+  };
+  const computeFundStrategySentiment = (): Sentiment => {
+    const inv = toNumber(formData.investingPeriod ?? formData.investmentPeriod);
+    const term = toNumber(formData.fundTerm);
+    const score = (inv ? 1 : 0) + (term ? 1 : 0);
+    return score >= 2 ? 'positive' : score === 1 ? 'neutral' : 'neutral';
+  };
+  const computeFeeStructureSentiment = (): Sentiment => {
+    const mgmt = toNumber(formData.managementFee);
+    const carry = toNumber(formData.carriedInterest);
+    const gp = toNumber(formData.gpInvestmentPercent ?? formData.gpCommitmentPercent);
+    let score = 0;
+    if (!isNaN(mgmt) && mgmt <= 2) score++;
+    if (!isNaN(carry) && carry <= 20) score++;
+    if (!isNaN(gp) && gp >= 2) score++;
+    return score >= 2 ? 'positive' : score === 1 ? 'neutral' : 'negative';
+  };
+  const computeTrackRecordSentiment = (): Sentiment => {
+    const moic = toNumber(formData.grossMOICFlagshipFunds ?? formData.grossMoicAcrossFunds);
+    const loss = toNumber(formData.lossRatio);
+    let score = 0;
+    if (!isNaN(moic) && moic >= 2) score++;
+    if (!isNaN(loss) && loss <= 20) score++;
+    return score >= 2 ? 'positive' : score === 1 ? 'neutral' : 'negative';
+  };
+  const computePortfolioSentiment = (): Sentiment => {
+    const num = toNumber(formData.numberOfActiveCompanies ?? formData.numberOfActivePortfolioCompanies);
+    const sectorsStr = formData.sectorsInPortfolio ?? formData.sectorsInCurrentPortfolio;
+    const sectors = Array.isArray(sectorsStr) ? sectorsStr.length : (typeof sectorsStr === 'string' ? sectorsStr.split(',').filter(Boolean).length : 0);
+    let score = 0;
+    if (!isNaN(num) && num >= 10) score++;
+    if (sectors >= 3) score++;
+    return score >= 2 ? 'positive' : score === 1 ? 'neutral' : 'neutral';
+  };
+  const computeMeritsSentiment = (): Sentiment => {
+    const n = (toList(formData.keyMerits) || []).length;
+    return n >= 4 ? 'positive' : n >= 2 ? 'neutral' : 'negative';
+  };
+  const computeRisksSentiment = (): Sentiment => {
+    const n = (toList(formData.keyRisks) || []).length;
+    return n >= 3 ? 'negative' : 'neutral';
+  };
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-6">
       {/* Hero Section */}
@@ -246,6 +309,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <p className="text-xs text-gray-600">Fund Term (Years)</p>
               </div>
             </div>
+            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('fundStrategyInsights')} title="Click to edit AI Insights">
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm font-medium">AI Insights</div>
+                <SentimentBadge sentiment={computeFundStrategySentiment()} />
+              </div>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.fundStrategyInsights || 'Add AI insights and recommendations for Fund Strategy...'}</p>
+            </div>
           </div>
         </ReportSectionCard>
 
@@ -269,6 +339,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                   {formatPercentage(formData.gpInvestmentPercent ?? formData.gpCommitmentPercent)} ({formatCurrency(formData.gpCommitmentUSD ?? formData.gpCommitmentUsd)})
                 </span>
               </div>
+            </div>
+            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('feeStructureInsights')} title="Click to edit AI Insights">
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm font-medium">AI Insights</div>
+                <SentimentBadge sentiment={computeFeeStructureSentiment()} />
+              </div>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.feeStructureInsights || 'Add AI insights and recommendations for Fee Structure...'}</p>
             </div>
           </div>
         </ReportSectionCard>
@@ -307,6 +384,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance history chart">
             <ReportChart title="Performance History" type="line" />
           </div>
+        </div>
+        <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('trackRecordInsights')} title="Click to edit AI Insights">
+          <div className="flex items-center justify-between mb-1">
+            <div className="text-sm font-medium">AI Insights</div>
+            <SentimentBadge sentiment={computeTrackRecordSentiment()} />
+          </div>
+          <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.trackRecordInsights || 'Add AI insights and recommendations for Track Record & Performance...'}</p>
         </div>
       </ReportSectionCard>
 
@@ -368,6 +452,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 {formData.geographicSpreadPortfolio || 'Geographic details pending'}
               </p>
             </div>
+            <div className="mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('currentPortfolioInsights')} title="Click to edit AI Insights">
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm font-medium">AI Insights</div>
+                <SentimentBadge sentiment={computePortfolioSentiment()} />
+              </div>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.currentPortfolioInsights || 'Add AI insights and recommendations for Current Portfolio...'}</p>
+            </div>
           </div>
         </ReportSectionCard>
       </div>
@@ -389,6 +480,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             {toList(formData.keyMerits).length === 0 && (
               <p className="text-gray-500 text-sm">Key merits to be identified</p>
             )}
+            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('keyMeritsInsights')} title="Click to edit AI Insights">
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm font-medium">AI Insights</div>
+                <SentimentBadge sentiment={computeMeritsSentiment()} />
+              </div>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyMeritsInsights || 'Add AI insights and recommendations for Key Merits...'}</p>
+            </div>
           </div>
         </ReportSectionCard>
 
@@ -407,6 +505,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             {toList(formData.keyRisks).length === 0 && (
               <p className="text-gray-500 text-sm">Risk assessment to be completed</p>
             )}
+            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('keyRisksInsights')} title="Click to edit AI Insights">
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm font-medium">AI Insights</div>
+                <SentimentBadge sentiment={computeRisksSentiment()} />
+              </div>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyRisksInsights || 'Add AI insights and recommendations for Key Risks...'}</p>
+            </div>
           </div>
         </ReportSectionCard>
       </div>

@@ -674,6 +674,72 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     isReportSpecific: true,
     fullWidth: true
   },
+  {
+    name: 'fundStrategyInsights',
+    label: 'AI Insights - Fund Strategy',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.FUND_STRATEGY,
+    isReportSpecific: true,
+    fullWidth: true
+  },
+  {
+    name: 'feeStructureInsights',
+    label: 'AI Insights - Fee Structure',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.FEES_ALIGNMENT,
+    isReportSpecific: true,
+    fullWidth: true
+  },
+  {
+    name: 'trackRecordInsights',
+    label: 'AI Insights - Track Record & Performance',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.TRACK_RECORD,
+    isReportSpecific: true,
+    fullWidth: true
+  },
+  {
+    name: 'currentPortfolioInsights',
+    label: 'AI Insights - Current Portfolio',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.CURRENT_PORTFOLIO,
+    isReportSpecific: true,
+    fullWidth: true
+  },
+  {
+    name: 'keyMeritsInsights',
+    label: 'AI Insights - Key Merits',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.MERITS_RISKS,
+    isReportSpecific: true,
+    fullWidth: true
+  },
+  {
+    name: 'keyRisksInsights',
+    label: 'AI Insights - Key Risks',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.MERITS_RISKS,
+    isReportSpecific: true,
+    fullWidth: true
+  },
   // Performance scenario chart field
   {
     name: 'performanceScenario',

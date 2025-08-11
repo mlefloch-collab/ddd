@@ -83,7 +83,18 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
     isReportSpecific: true,
     tooltip: 'Alignment with IC / portfolio strategy',
-    fullWidth: true
+   fullWidth: true
+  },
+  {
+    name: 'investmentTargets',
+    label: 'Investment Targets',
+    type: 'investmentTargetSelect',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    isOpportunityField: true,
+    tooltip: 'Select one or more investment targets this opportunity aligns with'
   },
   {
     name: 'prescreeningRecordType',

@@ -133,6 +133,35 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     return score >= 2 ? 'positive' : score === 1 ? 'neutral' : 'neutral';
   };
 
+  // Strategic Fit helpers
+  const INVESTMENT_TARGETS = [
+    { id: 'IT-2025-001', name: 'European Growth Equity' },
+    { id: 'IT-2025-002', name: 'Asia-Pacific Technology Growth' },
+    { id: 'IT-2025-003', name: 'Emerging Market Opportunities' },
+    { id: 'IT-2025-004', name: 'Infrastructure Transformation' },
+    { id: 'IT-2025-005', name: 'Healthcare Innovation Fund' },
+    { id: 'IT-2025-006', name: 'Global Healthcare Technology Growth' },
+  ];
+  const getTargetName = (id: string) => INVESTMENT_TARGETS.find(t => t.id === id)?.name || id;
+  const getStrategicFitAssessment = (targetId: string): string => {
+    const assessments: Record<string, string> = {
+      'IT-2025-001': 'Strong alignment with European Growth Equity strategy. The Nordic Healthcare Platform represents an ideal fit with our thesis of investing in market-leading digital transformation companies in the European healthcare sector. High growth potential (35% revenue growth), strong market position (35% market share), and expansion opportunities align perfectly with our 15-20% IRR target and growth equity mandate.',
+      'IT-2025-004': 'Excellent strategic fit for Infrastructure Transformation theme. This digital healthcare infrastructure investment aligns with our focus on essential digital services with predictable revenue streams. The platform serves critical healthcare infrastructure with high switching costs and network effects, matching our infrastructure investment criteria and target returns.',
+      'IT-2025-005': 'Perfect match for Healthcare Innovation Fund focus. Nordic Healthcare Platform exemplifies our investment thesis in healthcare technology companies driving digital transformation. Strong AI/ML capabilities, proven management team, and clear value creation opportunities align with our healthcare innovation mandate and return expectations.',
+      'default': 'Please select an investment target to assess strategic fit with this opportunity.'
+    };
+    return assessments[targetId] || assessments['default'];
+  };
+  const getQualitativeRating = (targetId: string): string => {
+    const ratings: Record<string, string> = {
+      'IT-2025-001': 'Excellent',
+      'IT-2025-004': 'Very Good', 
+      'IT-2025-005': 'Excellent',
+      'default': 'TBD'
+    };
+    return ratings[targetId] || ratings['default'];
+  };
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-6">
       {/* Hero Section */}
@@ -237,6 +266,82 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               value={formData.sector || 'Multi-Sector'}
               onClick={() => onFieldClick('sector')}
             />
+          </div>
+        </div>
+      </ReportSectionCard>
+
+      {/* Strategic Fit Assessment */}
+      <ReportSectionCard 
+        title="Strategic Fit Assessment"
+        onEdit={() => onFieldClick('strategicFit')}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Investment Targets */}
+          <div 
+            className="lg:col-span-1 p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer relative group"
+            onClick={() => onFieldClick('investmentTargets')}
+            title="Click to edit investment targets"
+          >
+            <div className="flex items-center justify-between mb-2">
+              <div className="text-sm font-medium">Investment Targets</div>
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('investmentTargets'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
+                aria-label="Edit Investment Targets"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {(formData.investmentTargets || []).length > 0 ? (
+                (formData.investmentTargets as string[]).map((id: string) => (
+                  <Badge key={id} variant="secondary" className="text-xs">{getTargetName(id)}</Badge>
+                ))
+              ) : (
+                <p className="text-xs text-muted-foreground">No targets selected</p>
+              )}
+            </div>
+          </div>
+
+          {/* Fit Assessment */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 relative group">
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm font-medium">Fit Assessment</div>
+                <button
+                  onClick={(e) => { e.stopPropagation(); onFieldClick('strategicFit'); }}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
+                  aria-label="Edit Fit Assessment"
+                >
+                  <Edit3 className="h-3 w-3 text-blue-600" />
+                </button>
+              </div>
+              {(formData.investmentTargets || []).length > 0 ? (
+                <div className="space-y-4">
+                  {(formData.investmentTargets as string[]).map((id: string) => (
+                    <div key={id} className="border rounded-lg p-3">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)} ({id})</h4>
+                        <Badge 
+                          variant="secondary" 
+                          className={
+                            getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' :
+                            getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' :
+                            getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' :
+                            'bg-gray-100 text-gray-800'
+                          }
+                        >
+                          {getQualitativeRating(id)}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-slate-700">{getStrategicFitAssessment(id)}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground">Select investment targets to see the fit assessment</p>
+              )}
+            </div>
           </div>
         </div>
       </ReportSectionCard>

@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/components/ui/use-toast';
+import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
 import { 
   FileText, 
   Edit3, 
@@ -172,61 +173,14 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
 
   const renderReportPreview = () => {
     return (
-      <div className="space-y-8 max-w-4xl mx-auto p-6">
-        <div className="text-center space-y-4 p-8 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
-          <h1 className="text-3xl font-bold text-gray-900">
-            {formData.opportunityName || 'Prescreening Report'}
-          </h1>
-          <p className="text-lg text-gray-600">Investment Opportunity Pre-Screening Analysis</p>
-          <div className="flex justify-center space-x-4 text-sm text-gray-500">
-            <span>Generated: {new Date().toLocaleDateString()}</span>
-            <span>•</span>
-            <span>Status: Draft</span>
-          </div>
-        </div>
-
-        {Object.values(PRESCREENING_SECTIONS).map((sectionName) => {
-          const sectionFields = PRESCREENING_FIELDS.filter(
-            field => field.section === sectionName && formData[field.name]
-          );
-          
-          if (sectionFields.length === 0) return null;
-          
-          return (
-            <div key={sectionName} className="space-y-4">
-              <h2 className="text-xl font-semibold text-gray-900 border-b pb-2">
-                {sectionName}
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {sectionFields.map(field => {
-                  const value = formData[field.name];
-                  if (!value) return null;
-                  
-                  return (
-                    <div 
-                      key={field.name} 
-                      className={`${field.fullWidth ? "md:col-span-2" : ""} group cursor-pointer hover:bg-blue-50 p-3 rounded-lg transition-colors`}
-                      onClick={() => {
-                        setSelectedField(field.name);
-                        setActiveSection('edit');
-                        setIsPanelOpen(true);
-                      }}
-                    >
-                      <h4 className="font-medium text-gray-700 mb-1 flex items-center justify-between">
-                        {field.label}
-                        <Edit3 className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-blue-600" />
-                      </h4>
-                      <div className="text-gray-600">
-                        {typeof value === 'object' ? JSON.stringify(value) : String(value)}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <EnhancedReportPreview 
+        formData={formData}
+        onFieldClick={(fieldName) => {
+          setSelectedField(fieldName);
+          setActiveSection('edit');
+          setIsPanelOpen(true);
+        }}
+      />
     );
   };
 

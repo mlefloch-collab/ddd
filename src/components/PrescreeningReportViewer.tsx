@@ -441,33 +441,85 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   return (
     <div className="flex h-full">
       {/* Main Report Preview */}
-      <div className={`flex-1 transition-all duration-300 ${isPanelOpen ? 'mr-96' : 'mr-0'}`}>
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b bg-white">
-          <div className="flex items-center space-x-4">
-            <Button variant="ghost" onClick={onCancel}>
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
-            </Button>
-            <div>
+    <div className={`flex-1 transition-all duration-300 ${isPanelOpen ? 'mr-96' : 'mr-0'}`}>
+      {/* Header */}
+      <div className="flex items-center justify-between p-6 border-b bg-white">
+        <div className="flex items-center space-x-4">
+          <Button variant="ghost" onClick={onCancel}>
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back
+          </Button>
+          <div>
+            <div className="flex items-center space-x-3">
               <h1 className="text-2xl font-bold">Prescreening Report</h1>
-              <p className="text-muted-foreground">
-                Review the AI-generated report and make enhancements
-              </p>
+              <Badge 
+                variant={formData.reportStatus === 'validated' ? 'default' : 
+                        formData.reportStatus === 'pending' ? 'secondary' : 'outline'}
+                className="text-xs"
+              >
+                {formData.reportStatus || 'Draft'}
+              </Badge>
             </div>
-          </div>
-          
-          <div className="flex items-center space-x-2">
-            <Button variant="outline" onClick={handleSave}>
-              <Save className="h-4 w-4 mr-2" />
-              Save Draft
-            </Button>
-            <Button onClick={handleCreateOpportunity}>
-              <Plus className="h-4 w-4 mr-2" />
-              Create Opportunity
-            </Button>
+            <p className="text-muted-foreground">
+              Review the AI-generated report and make enhancements
+            </p>
           </div>
         </div>
+        
+        <div className="flex items-center space-x-2">
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => {
+              // Mock PDF download
+              toast({
+                title: "PDF Downloaded",
+                description: "Prescreening report has been downloaded as PDF.",
+              });
+            }}
+          >
+            <FileText className="h-4 w-4 mr-1" />
+            PDF
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => {
+              // Mock DOCX download
+              toast({
+                title: "DOCX Downloaded", 
+                description: "Prescreening report has been downloaded as DOCX.",
+              });
+            }}
+          >
+            <FileText className="h-4 w-4 mr-1" />
+            DOCX
+          </Button>
+          <Button 
+            variant="outline"
+            onClick={() => {
+              // Mock send for validation
+              setFormData(prev => ({ ...prev, reportStatus: 'pending' }));
+              toast({
+                title: "Sent for Validation",
+                description: "Report has been sent to reviewers for validation.",
+              });
+            }}
+            disabled={formData.reportStatus === 'pending' || formData.reportStatus === 'validated'}
+          >
+            <Sparkles className="h-4 w-4 mr-2" />
+            Send for Validation
+          </Button>
+          <Button variant="outline" onClick={handleSave}>
+            <Save className="h-4 w-4 mr-2" />
+            Save Draft
+          </Button>
+          <Button onClick={handleCreateOpportunity}>
+            <Plus className="h-4 w-4 mr-2" />
+            Create Opportunity
+          </Button>
+        </div>
+      </div>
 
         {/* Report Content */}
         <div className="overflow-y-auto p-4">

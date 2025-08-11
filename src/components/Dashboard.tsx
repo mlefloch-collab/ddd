@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { OpportunityForm } from '@/components/OpportunityForm';
+import { OpportunityCreationWizard } from '@/components/OpportunityCreationWizard';
 import { OpportunityFormData } from '@/types/opportunity';
 import {
   Target,
@@ -166,23 +165,19 @@ export const Dashboard = () => {
         <h1 className="text-3xl font-bold text-slate-900">Investment Dashboard</h1>
         <div className="flex space-x-2">
           <Button variant="outline">Export Report</Button>
-          <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="h-4 w-4 mr-2" />
-                New Opportunity
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
-              <OpportunityForm 
-                mode="create" 
-                onSubmit={handleCreateOpportunity} 
-                onCancel={() => setIsCreateDialogOpen(false)} 
-              />
-            </DialogContent>
-          </Dialog>
+          <Button onClick={() => setIsCreateDialogOpen(true)}>
+            <Plus className="h-4 w-4 mr-2" />
+            New Opportunity
+          </Button>
         </div>
       </div>
+
+      <OpportunityCreationWizard
+        isOpen={isCreateDialogOpen}
+        onOpenChange={setIsCreateDialogOpen}
+        onSubmit={handleCreateOpportunity}
+        onCancel={() => setIsCreateDialogOpen(false)}
+      />
 
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

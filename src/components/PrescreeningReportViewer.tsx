@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Switch } from '@/components/ui/switch';
 import { TableEditor } from '@/components/ui/table-editor';
 import { ListEditor } from '@/components/ui/list-editor';
+import { ChartEditor, ChartData } from '@/components/ui/chart-editor';
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
 import { 
@@ -232,6 +233,9 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             <Badge variant="outline" className="text-xs">
               {field.type || 'text'}
             </Badge>
+            {(field.name === 'performanceScenario' || field.name.includes('chart') || field.name.includes('Chart') || field.name.includes('scenario')) && (
+              <Badge variant="secondary" className="text-xs">Chart Format</Badge>
+            )}
             {(field.name === 'performanceHistory' || field.name.includes('table') || field.name.includes('Table')) && (
               <Badge variant="secondary" className="text-xs">Table Format</Badge>
             )}
@@ -241,7 +245,22 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
           </div>
 
           {/* Dynamic field rendering based on type */}
-          {field.name === 'performanceHistory' || field.name.includes('table') || field.name.includes('Table') ? (
+          {field.name === 'performanceScenario' || field.name.includes('chart') || field.name.includes('Chart') || field.name.includes('scenario') ? (
+            <ChartEditor
+              value={formData[field.name] || {
+                type: 'bar',
+                title: field.label || 'Performance Chart',
+                data: [
+                  { name: 'Base Case', Series1: 12, Series2: 15, Series3: 18 },
+                  { name: 'Good Case', Series1: 18, Series2: 22, Series3: 25 },
+                  { name: 'Bad Case', Series1: 8, Series2: 10, Series3: 12 }
+                ],
+                series: ['Series1', 'Series2', 'Series3'],
+                labels: { show: true, field: 'name' }
+              }}
+              onChange={(value) => handleFieldChange(field.name, value)}
+            />
+          ) : field.name === 'performanceHistory' || field.name.includes('table') || field.name.includes('Table') ? (
             <TableEditor
               value={formData[field.name] || { 
                 headers: ['Year', 'Revenue', 'Growth %', 'EBITDA'],

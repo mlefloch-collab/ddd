@@ -21,6 +21,16 @@ export interface PrescreeningFieldConfig extends Omit<FieldConfig, 'name'> {
 export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
   // 1. Opportunity Overview (Quick Screening Essentials)
   {
+    name: 'title',
+    label: 'Title',
+    type: 'text',
+    visibilityLevel: 'L0',
+    required: true,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    isOpportunityField: true
+  },
+  {
     name: 'opportunityName',
     label: 'Opportunity Name',
     type: 'text',
@@ -29,6 +39,28 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     stage: 'New',
     section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
     isOpportunityField: true
+  },
+  {
+    name: 'description',
+    label: 'Description',
+    type: 'textarea',
+    visibilityLevel: 'L0',
+    required: true,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    isOpportunityField: true,
+    fullWidth: true
+  },
+  {
+    name: 'executiveSummary',
+    label: 'Executive Summary',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: true,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    isOpportunityField: true,
+    fullWidth: true
   },
   {
     name: 'proposedInvestmentTarget',
@@ -641,5 +673,18 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     section: PRESCREENING_SECTIONS.ADDITIONAL_NOTES,
     isReportSpecific: true,
     fullWidth: true
+  },
+  // Performance scenario chart field
+  {
+    name: 'performanceScenario',
+    label: 'Performance Scenario',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.PERFORMANCE_TARGETS,
+    isReportSpecific: true,
+    fullWidth: true,
+    tooltip: 'Interactive chart showing performance scenarios'
   }
 ];

@@ -7,6 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FieldManagement } from '@/components/FieldManagement';
+import { PrescreeningTemplateManager } from '@/components/PrescreeningTemplateManager';
 import { Settings as SettingsIcon, Users, Bell, Database, Shield, Mail, Globe, Zap, Save, FileText, Plus, Edit, Trash2 } from 'lucide-react';
 export const Settings = () => {
   const [activeTab, setActiveTab] = useState('general');
@@ -21,9 +22,10 @@ export const Settings = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-8">
+        <TabsList className="grid w-full grid-cols-9">
           <TabsTrigger value="general">General</TabsTrigger>
           <TabsTrigger value="fields">Fields</TabsTrigger>
+          <TabsTrigger value="prescreening">Prescreening</TabsTrigger>
           <TabsTrigger value="users">Users</TabsTrigger>
           <TabsTrigger value="notifications">Notifications</TabsTrigger>
           <TabsTrigger value="integrations">Integrations</TabsTrigger>
@@ -102,6 +104,10 @@ export const Settings = () => {
 
         <TabsContent value="fields" className="space-y-6">
           <FieldManagement />
+        </TabsContent>
+
+        <TabsContent value="prescreening" className="space-y-6">
+          <PrescreeningTemplateManager />
         </TabsContent>
 
         <TabsContent value="users" className="space-y-6">

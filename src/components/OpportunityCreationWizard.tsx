@@ -8,6 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { OpportunityForm } from '@/components/OpportunityForm';
+import { PrescreeningReportEditor } from '@/components/PrescreeningReportEditor';
 import { OpportunityFormData } from '@/types/opportunity';
 import { useToast } from '@/components/ui/use-toast';
 import { 
@@ -55,7 +56,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
   onOpenChange
 }) => {
   const { toast } = useToast();
-  const [step, setStep] = useState<'method' | 'data' | 'form'>('method');
+  const [step, setStep] = useState<'method' | 'data' | 'prescreening' | 'form'>('method');
   const [creationMethod, setCreationMethod] = useState<CreationMethod | null>(null);
   const [documents, setDocuments] = useState<DocumentUpload[]>([]);
   const [links, setLinks] = useState<WebLink[]>([]);
@@ -139,7 +140,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
         description: `Successfully extracted information from ${documents.length} documents and ${links.length} links. ${suggestedTargets.length > 0 ? `Suggested ${suggestedTargets.length} matching investment targets.` : ''}`,
       });
       
-      setStep('form');
+      setStep('prescreening');
     } catch (error) {
       toast({
         title: "Processing Error",
@@ -162,7 +163,9 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
 
   const handleBack = () => {
     if (step === 'form') {
-      setStep(creationMethod === 'scratch' ? 'method' : 'data');
+      setStep(creationMethod === 'scratch' ? 'method' : 'prescreening');
+    } else if (step === 'prescreening') {
+      setStep('data');
     } else if (step === 'data') {
       setStep('method');
     }
@@ -414,6 +417,23 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
     </div>
   );
 
+  const renderPrescreeningReport = () => (
+    <PrescreeningReportEditor
+      initialData={extractedData || {}}
+      onSave={async (data) => {
+        setExtractedData(data);
+        toast({
+          title: "Prescreening Report Saved",
+          description: "Your changes have been saved.",
+        });
+      }}
+      onCancel={handleBack}
+      onCreateOpportunity={async (data) => {
+        await handleFormSubmit(data);
+      }}
+    />
+  );
+
   const renderForm = () => (
     <div className="space-y-4">
       {creationMethod !== 'scratch' && extractedData && (
@@ -449,6 +469,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
               <DialogDescription>
                 {step === 'method' && 'Choose how you want to create your opportunity'}
                 {step === 'data' && 'Add your data sources'}
+                {step === 'prescreening' && 'Review and edit the generated prescreening report'}
                 {step === 'form' && 'Fill in the opportunity details'}
               </DialogDescription>
             </div>
@@ -457,17 +478,19 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
           {/* Progress indicator */}
           <div className="space-y-2">
             <div className="flex justify-between text-sm text-muted-foreground">
-              <span>Step {step === 'method' ? 1 : step === 'data' ? 2 : 3} of 3</span>
+              <span>Step {step === 'method' ? 1 : step === 'data' ? 2 : step === 'prescreening' ? 3 : 4} of 4</span>
               <span>
                 {step === 'method' && 'Select Method'}
                 {step === 'data' && 'Add Data Sources'}
+                {step === 'prescreening' && 'Review Prescreening Report'}
                 {step === 'form' && 'Create Opportunity'}
               </span>
             </div>
             <Progress 
               value={
-                step === 'method' ? 33 : 
-                step === 'data' ? 66 : 
+                step === 'method' ? 25 : 
+                step === 'data' ? 50 : 
+                step === 'prescreening' ? 75 :
                 100
               } 
               className="h-2" 
@@ -478,6 +501,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
         <div className="mt-6">
           {step === 'method' && renderMethodSelection()}
           {step === 'data' && renderDataCollection()}
+          {step === 'prescreening' && renderPrescreeningReport()}
           {step === 'form' && renderForm()}
         </div>
       </DialogContent>

@@ -114,11 +114,13 @@ export const ReportChart: React.FC<ReportChartProps> = ({
                 data={chartData}
                 cx="50%"
                 cy="50%"
-                outerRadius={80}
+                outerRadius="70%"
+                innerRadius="0%"
                 paddingAngle={2}
                 dataKey="value"
                 label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                 labelLine={false}
+                fontSize={10}
               >
                 {chartData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -128,10 +130,14 @@ export const ReportChart: React.FC<ReportChartProps> = ({
                 contentStyle={{
                   backgroundColor: 'hsl(var(--background))',
                   border: '1px solid hsl(var(--border))',
-                  borderRadius: '6px'
+                  borderRadius: '6px',
+                  fontSize: '12px'
                 }}
               />
-              <Legend />
+              <Legend 
+                wrapperStyle={{ fontSize: '12px' }}
+                iconSize={8}
+              />
             </PieChart>
           </ResponsiveContainer>
         );

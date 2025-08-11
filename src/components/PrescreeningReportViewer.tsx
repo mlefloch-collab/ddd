@@ -300,7 +300,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
                 <SelectValue placeholder={`Select ${field.label}`} />
               </SelectTrigger>
               <SelectContent className="bg-background border shadow-lg z-50">
-                {field.options?.map(option => (
+                {field.options?.filter(option => option && option.trim() !== '').map(option => (
                   <SelectItem key={option} value={option}>{option}</SelectItem>
                 ))}
               </SelectContent>

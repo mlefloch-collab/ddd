@@ -87,7 +87,7 @@ export const Opportunities: React.FC = () => {
   };
 
   // Get unique owners for filter
-  const uniqueOwners = [...new Set(mockOpportunities.map(opp => opp.owner))];
+  const uniqueOwners = [...new Set(mockOpportunities.map(opp => opp.owner).filter(owner => owner && owner.trim() !== ''))];
   return <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">

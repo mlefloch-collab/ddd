@@ -29,6 +29,7 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
               <button
                 onClick={onEdit}
                 className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
+                aria-label={`Edit ${title}`}
               >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>

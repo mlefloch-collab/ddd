@@ -70,6 +70,97 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
     ]);
   }, []);
 
+  // Auto-generate Insights & Recommendations on load based on current data
+  React.useEffect(() => {
+    const toList = (val: any): string[] => {
+      if (!val) return [];
+      if (Array.isArray(val)) return val
+        .map((item) => {
+          if (typeof item === 'string') return item;
+          if (item && typeof item === 'object') return (item.text ?? item.value ?? '').toString();
+          return String(item ?? '');
+        })
+        .map((s) => s.replace(/^•\s*/, '').trim())
+        .filter((s) => s.length > 0);
+      if (typeof val === 'string') return val
+        .split('\n')
+        .map((s) => s.replace(/^•\s*/, '').trim())
+        .filter(Boolean);
+      return [];
+    };
+
+    setFormData((prev: any) => {
+      const updated: any = { ...prev };
+      let changed = false;
+      const get = (k: string) => prev?.[k];
+
+      if (!get('fundStrategyInsights')) {
+        const period = get('investingPeriod') ?? get('investmentPeriod');
+        const term = get('fundTerm');
+        const industriesVal = get('targetIndustries');
+        const industries = Array.isArray(industriesVal) ? industriesVal.join(', ') : (industriesVal || '');
+        const strategy = get('fundStrategy') || 'Fund strategy not yet detailed';
+        updated.fundStrategyInsights =
+          `Summary: ${strategy}` +
+          `\n\nObservations: Investment period ${period || 'N/A'} years, fund term ${term || 'N/A'} years` +
+          (industries ? `, target industries: ${industries}.` : '.') +
+          `\nRecommendations: Validate pipeline fit and pacing against the ${period || 'N/A'}-year deployment plan; outline sourcing channels and differentiation.`;
+        changed = true;
+      }
+
+      if (!get('feeStructureInsights')) {
+        const mgmt = get('managementFee');
+        const carry = get('carriedInterest');
+        const gp = get('gpInvestmentPercent') ?? get('gpCommitmentPercent');
+        const gpUsd = get('gpCommitmentUSD') ?? get('gpCommitmentUsd');
+        updated.feeStructureInsights =
+          `Summary: Management fee ${mgmt ?? 'TBD'}, carry ${carry ?? 'TBD'}, GP commitment ${gp ?? 'TBD'}%` +
+          (gpUsd ? ` (~$${gpUsd}).` : '.') +
+          `\nRecommendations: Benchmark fees vs peers; confirm hurdle and catch-up; ensure GP commit is funded and aligned.`;
+        changed = true;
+      }
+
+      if (!get('trackRecordInsights')) {
+        const acq = get('numberOfAcquisitions');
+        const moic = get('grossMOICFlagshipFunds') ?? get('grossMoicAcrossFunds');
+        const loss = get('lossRatio');
+        updated.trackRecordInsights =
+          `Summary: ${acq ?? 'N/A'} acquisitions, gross MOIC ${moic ?? 'N/A'}x, loss ratio ${loss ?? 'N/A'}.` +
+          `\nRecommendations: Provide DPI and realized/unrealized split; highlight top exits and lessons from losses.`;
+        changed = true;
+      }
+
+      if (!get('currentPortfolioInsights')) {
+        const num = get('numberOfActiveCompanies') ?? get('numberOfActivePortfolioCompanies');
+        const sectors = get('sectorsInPortfolio') ?? get('sectorsInCurrentPortfolio');
+        const geo = get('geographicSpreadPortfolio') ?? get('geographicSpreadCurrentPortfolio');
+        const sectorsStr = Array.isArray(sectors) ? sectors.join(', ') : (sectors || 'N/A');
+        updated.currentPortfolioInsights =
+          `Summary: ${num ?? 'N/A'} active companies; sectors: ${sectorsStr}; geography: ${geo || 'N/A'}.` +
+          `\nRecommendations: Assess concentration risk; map follow-on needs; include recent marks and pipeline.`;
+        changed = true;
+      }
+
+      if (!get('keyMeritsInsights')) {
+        const merits = toList(prev?.keyMerits || []);
+        updated.keyMeritsInsights =
+          `Summary: ${merits.length ? merits.slice(0, 3).join('; ') : 'Key merits to be articulated.'}` +
+          `\nRecommendations: Prioritize 3-5 investment pillars with evidence and KPIs.`;
+        changed = true;
+      }
+
+      if (!get('keyRisksInsights')) {
+        const risks = toList(prev?.keyRisks || []);
+        updated.keyRisksInsights =
+          `Summary: ${risks.length ? risks.slice(0, 3).join('; ') : 'Key risks to be articulated.'}` +
+          `\nRecommendations: Define mitigants, triggers, and monitoring cadence for top risks.`;
+        changed = true;
+      }
+
+      return changed ? updated : prev;
+    });
+  }, []);
+
   const handleFieldChange = (fieldName: string, value: any) => {
     setFormData((prev: any) => ({
       ...prev,

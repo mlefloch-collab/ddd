@@ -16,7 +16,8 @@ import {
   Calendar,
   Award,
   AlertTriangle,
-  CheckCircle
+  CheckCircle,
+  Edit3
 } from 'lucide-react';
 
 interface EnhancedReportPreviewProps {
@@ -309,12 +310,19 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <p className="text-xs text-gray-600">Fund Term (Years)</p>
               </div>
             </div>
-            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('fundStrategyInsights')} title="Click to edit AI Insights">
+            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('fundStrategyInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">AI Insights</div>
+                <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeFundStrategySentiment()} />
               </div>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.fundStrategyInsights || 'Add AI insights and recommendations for Fund Strategy...'}</p>
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('fundStrategyInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.fundStrategyInsights || 'Add insights and recommendations for Fund Strategy...'}</p>
             </div>
           </div>
         </ReportSectionCard>
@@ -340,12 +348,19 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 </span>
               </div>
             </div>
-            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('feeStructureInsights')} title="Click to edit AI Insights">
+            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('feeStructureInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">AI Insights</div>
+                <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeFeeStructureSentiment()} />
               </div>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.feeStructureInsights || 'Add AI insights and recommendations for Fee Structure...'}</p>
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('feeStructureInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.feeStructureInsights || 'Add insights and recommendations for Fee Structure...'}</p>
             </div>
           </div>
         </ReportSectionCard>
@@ -385,12 +400,19 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             <ReportChart title="Performance History" type="line" />
           </div>
         </div>
-        <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('trackRecordInsights')} title="Click to edit AI Insights">
+        <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('trackRecordInsights')} title="Click to edit Insights & Recommendations">
           <div className="flex items-center justify-between mb-1">
-            <div className="text-sm font-medium">AI Insights</div>
+            <div className="text-sm font-medium">Insights & Recommendations</div>
             <SentimentBadge sentiment={computeTrackRecordSentiment()} />
           </div>
-          <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.trackRecordInsights || 'Add AI insights and recommendations for Track Record & Performance...'}</p>
+          <button
+            onClick={(e) => { e.stopPropagation(); onFieldClick('trackRecordInsights'); }}
+            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+            aria-label="Edit Insights & Recommendations"
+          >
+            <Edit3 className="h-3 w-3 text-blue-600" />
+          </button>
+          <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.trackRecordInsights || 'Add insights and recommendations for Track Record & Performance...'}</p>
         </div>
       </ReportSectionCard>
 
@@ -452,12 +474,19 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 {formData.geographicSpreadPortfolio || 'Geographic details pending'}
               </p>
             </div>
-            <div className="mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('currentPortfolioInsights')} title="Click to edit AI Insights">
+            <div className="mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('currentPortfolioInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">AI Insights</div>
+                <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computePortfolioSentiment()} />
               </div>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.currentPortfolioInsights || 'Add AI insights and recommendations for Current Portfolio...'}</p>
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('currentPortfolioInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.currentPortfolioInsights || 'Add insights and recommendations for Current Portfolio...'}</p>
             </div>
           </div>
         </ReportSectionCard>
@@ -480,12 +509,19 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             {toList(formData.keyMerits).length === 0 && (
               <p className="text-gray-500 text-sm">Key merits to be identified</p>
             )}
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('keyMeritsInsights')} title="Click to edit AI Insights">
+            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyMeritsInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">AI Insights</div>
+                <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeMeritsSentiment()} />
               </div>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyMeritsInsights || 'Add AI insights and recommendations for Key Merits...'}</p>
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('keyMeritsInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyMeritsInsights || 'Add insights and recommendations for Key Merits...'}</p>
             </div>
           </div>
         </ReportSectionCard>
@@ -505,12 +541,19 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             {toList(formData.keyRisks).length === 0 && (
               <p className="text-gray-500 text-sm">Risk assessment to be completed</p>
             )}
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer" onClick={() => onFieldClick('keyRisksInsights')} title="Click to edit AI Insights">
+            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyRisksInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">AI Insights</div>
+                <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeRisksSentiment()} />
               </div>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyRisksInsights || 'Add AI insights and recommendations for Key Risks...'}</p>
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('keyRisksInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyRisksInsights || 'Add insights and recommendations for Key Risks...'}</p>
             </div>
           </div>
         </ReportSectionCard>

@@ -8,6 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Switch } from '@/components/ui/switch';
+import { TableEditor } from '@/components/ui/table-editor';
+import { ListEditor } from '@/components/ui/list-editor';
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
 import { 
@@ -223,31 +226,81 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
           </p>
         )}
 
-        <div className="space-y-2">
-          {field.type === 'richtext' || field.type === 'textarea' ? (
+        <div className="space-y-4">
+          {/* Field Type Indicator */}
+          <div className="flex items-center space-x-2">
+            <Badge variant="outline" className="text-xs">
+              {field.type || 'text'}
+            </Badge>
+            {(field.name === 'performanceHistory' || field.name.includes('table') || field.name.includes('Table')) && (
+              <Badge variant="secondary" className="text-xs">Table Format</Badge>
+            )}
+            {(field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'competitiveAdvantages') && (
+              <Badge variant="secondary" className="text-xs">List Format</Badge>
+            )}
+          </div>
+
+          {/* Dynamic field rendering based on type */}
+          {field.name === 'performanceHistory' || field.name.includes('table') || field.name.includes('Table') ? (
+            <TableEditor
+              value={formData[field.name] || { 
+                headers: ['Year', 'Revenue', 'Growth %', 'EBITDA'],
+                rows: [
+                  ['2023', '$50M', '15%', '$12M'],
+                  ['2022', '$43M', '22%', '$10M'],
+                  ['2021', '$35M', '18%', '$8M']
+                ]
+              }}
+              onChange={(value) => handleFieldChange(field.name, value)}
+            />
+          ) : field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'competitiveAdvantages' ? (
+            <ListEditor
+              value={formData[field.name] || []}
+              onChange={(value) => handleFieldChange(field.name, value)}
+              placeholder={`Add ${field.label.toLowerCase()} item`}
+            />
+          ) : field.type === 'boolean' ? (
+            <div className="flex items-center space-x-2">
+              <Switch
+                checked={formData[field.name] || false}
+                onCheckedChange={(checked) => handleFieldChange(field.name, checked)}
+              />
+              <Label className="text-sm">{field.label}</Label>
+            </div>
+          ) : field.type === 'richtext' || field.type === 'textarea' ? (
             <Textarea
               data-field={field.name}
               value={formData[field.name] || ''}
               onChange={(e) => handleFieldChange(field.name, e.target.value)}
-              rows={6}
+              rows={field.type === 'richtext' ? 8 : 6}
+              placeholder={`Enter ${field.label.toLowerCase()}...`}
             />
           ) : field.type === 'select' ? (
             <Select value={formData[field.name]} onValueChange={(value) => handleFieldChange(field.name, value)}>
               <SelectTrigger data-field={field.name}>
                 <SelectValue placeholder={`Select ${field.label}`} />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-background border shadow-lg z-50">
                 {field.options?.map(option => (
                   <SelectItem key={option} value={option}>{option}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
+          ) : field.type === 'number' ? (
+            <Input
+              data-field={field.name}
+              value={formData[field.name] || ''}
+              onChange={(e) => handleFieldChange(field.name, e.target.value)}
+              type="number"
+              placeholder={`Enter ${field.label.toLowerCase()}...`}
+            />
           ) : (
             <Input
               data-field={field.name}
               value={formData[field.name] || ''}
               onChange={(e) => handleFieldChange(field.name, e.target.value)}
-              type={field.type === 'number' ? 'number' : 'text'}
+              type="text"
+              placeholder={`Enter ${field.label.toLowerCase()}...`}
             />
           )}
         </div>

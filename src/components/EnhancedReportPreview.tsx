@@ -159,33 +159,51 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-4">
-            <h4 className="font-medium text-gray-900 mb-4">Return Targets</h4>
+            <h4 
+              className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded"
+              onClick={() => onFieldClick('performanceTargetsSection')}
+              title="Click to edit performance targets section"
+            >
+              Return Targets
+            </h4>
             <div className="grid grid-cols-2 gap-4">
               <ReportMetricCard
                 title="Gross IRR"
-                value={`${formData.targetIrrGrossFrom || 0}% - ${formData.targetIrrGrossTo || 0}%`}
-                onClick={() => onFieldClick('targetIrrGrossFrom')}
+                value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`}
+                onClick={() => onFieldClick('targetIRRGross')}
               />
               <ReportMetricCard
                 title="Net IRR"
-                value={`${formData.targetIrrNetFrom || 0}% - ${formData.targetIrrNetTo || 0}%`}
-                onClick={() => onFieldClick('targetIrrNetFrom')}
+                value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`}
+                onClick={() => onFieldClick('targetIRRNet')}
               />
               <ReportMetricCard
                 title="Gross MOIC"
-                value={`${formData.targetMoicGrossFrom || 0}x - ${formData.targetMoicGrossTo || 0}x`}
-                onClick={() => onFieldClick('targetMoicGrossFrom')}
+                value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`}
+                onClick={() => onFieldClick('targetMOICGross')}
               />
               <ReportMetricCard
                 title="Net MOIC"
-                value={`${formData.targetMoicNetFrom || 0}x - ${formData.targetMoicNetTo || 0}x`}
-                onClick={() => onFieldClick('targetMoicNetFrom')}
+                value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`}
+                onClick={() => onFieldClick('targetMOICNet')}
               />
             </div>
           </div>
           <div>
-            <h4 className="font-medium text-gray-900 mb-4">Performance Scenarios</h4>
-            <ReportChart title="TVPI Scenarios" type="bar" />
+            <h4 
+              className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded"
+              onClick={() => onFieldClick('performanceScenario')}
+              title="Click to edit performance scenarios chart"
+            >
+              Performance Scenarios
+            </h4>
+            <div 
+              className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2"
+              onClick={() => onFieldClick('performanceScenario')}
+              title="Click to edit performance chart"
+            >
+              <ReportChart title="TVPI Scenarios" type="bar" />
+            </div>
           </div>
         </div>
       </ReportSectionCard>

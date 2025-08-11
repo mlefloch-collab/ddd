@@ -69,6 +69,8 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const [emailCc, setEmailCc] = useState('');
   const [emailSubject, setEmailSubject] = useState('');
   const [emailBody, setEmailBody] = useState('');
+  const [webhookUrl, setWebhookUrl] = useState('');
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
 
   // Add some sample questions for demonstration
   React.useEffect(() => {
@@ -1020,6 +1022,8 @@ Recommendations: ${recs.join(' ')}`;
               <Input className="col-span-5" placeholder="cc@example.com" value={emailCc} onChange={(e) => setEmailCc(e.target.value)} />
               <Label className="col-span-1 text-sm">Subject</Label>
               <Input className="col-span-5" value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} />
+              <Label className="col-span-1 text-sm">Webhook</Label>
+              <Input className="col-span-5" placeholder="https://hooks.zapier.com/hooks/catch/..." value={webhookUrl} onChange={(e) => setWebhookUrl(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label className="text-sm">Email Body</Label>
@@ -1041,6 +1045,42 @@ Recommendations: ${recs.join(' ')}`;
               </Button>
               <div className="space-x-2">
                 <Button variant="outline" onClick={() => setShowEmailDialog(false)}>Cancel</Button>
+                <Button
+                  onClick={async () => {
+                    if (!webhookUrl.trim()) {
+                      toast({ title: 'Error', description: 'Please enter your Zapier webhook URL', variant: 'destructive' });
+                      return;
+                    }
+                    setIsSendingEmail(true);
+                    try {
+                      await fetch(webhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        mode: 'no-cors',
+                        body: JSON.stringify({
+                          to: emailTo,
+                          cc: emailCc,
+                          subject: emailSubject,
+                          body: emailBody,
+                          timestamp: new Date().toISOString(),
+                          triggered_from: window.location.origin,
+                        }),
+                      });
+                      toast({
+                        title: 'Request Sent',
+                        description: "The request was sent to Zapier. Please check your Zap's history to confirm it was triggered.",
+                      });
+                    } catch (error) {
+                      console.error('Error triggering webhook:', error);
+                      toast({ title: 'Error', description: 'Failed to trigger the Zapier webhook. Please check the URL and try again.', variant: 'destructive' });
+                    } finally {
+                      setIsSendingEmail(false);
+                    }
+                  }}
+                  disabled={isSendingEmail}
+                >
+                  {isSendingEmail ? 'Sending...' : 'Send'}
+                </Button>
                 <Button
                   onClick={() => {
                     if (!emailTo.trim()) {

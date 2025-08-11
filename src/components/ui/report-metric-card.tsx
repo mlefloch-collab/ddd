@@ -23,21 +23,27 @@ export const ReportMetricCard: React.FC<ReportMetricCardProps> = ({
 }) => {
   return (
     <Card 
-      className={`group cursor-pointer hover:shadow-md transition-all ${className}`}
+      className={`group cursor-pointer hover:shadow-md transition-all duration-200 hover:bg-muted/20 ${className}`}
       onClick={onClick}
+      title={onClick ? `Click to edit ${title}` : undefined}
     >
       <CardContent className="p-6">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-muted-foreground">{title}</p>
+            <p className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors">{title}</p>
             {badge && <Badge variant="secondary" className="text-xs">{badge}</Badge>}
           </div>
           <div className="space-y-1">
-            <p className="text-2xl font-bold text-gray-900">{value}</p>
+            <p className="text-2xl font-bold text-gray-900 group-hover:text-primary transition-colors">{value}</p>
             {subtitle && (
               <p className="text-xs text-muted-foreground">{subtitle}</p>
             )}
           </div>
+          {onClick && (
+            <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+              <p className="text-xs text-primary font-medium">Click to edit</p>
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

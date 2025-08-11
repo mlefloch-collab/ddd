@@ -507,8 +507,15 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
       </div>
 
       {/* AI Enhancement Dialog */}
-      <Dialog open={showAIPrompt} onOpenChange={setShowAIPrompt}>
-        <DialogContent className="max-w-2xl">
+      <Dialog open={showAIPrompt} onOpenChange={(open) => {
+        setShowAIPrompt(open);
+        if (!open) {
+          setAiPrompt('');
+          setUploadedDocuments([]);
+          setSelectedField(null);
+        }
+      }}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center space-x-2">
               <Sparkles className="h-5 w-5" />
@@ -518,17 +525,79 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             </DialogTitle>
           </DialogHeader>
           
-          <div className="space-y-4">
+          <div className="space-y-6">
+            {/* Custom Prompt */}
             <div className="space-y-2">
-              <Label>Enhancement Instructions</Label>
+              <Label htmlFor="aiPrompt">Enhancement Instructions</Label>
               <Textarea
+                id="aiPrompt"
                 value={aiPrompt}
                 onChange={(e) => setAiPrompt(e.target.value)}
                 placeholder="Describe how you want to enhance this field..."
                 rows={4}
+                className="resize-none"
               />
             </div>
 
+            <Separator />
+
+            {/* Document Upload */}
+            <div className="space-y-4">
+              <div className="flex items-center space-x-2">
+                <Upload className="h-4 w-4 text-blue-600" />
+                <Label className="text-sm font-medium">Upload Additional Documents (Optional)</Label>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Upload additional documents to provide more context for the AI enhancement
+              </p>
+              
+              <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center">
+                <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-2" />
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">Upload Supporting Documents</p>
+                  <p className="text-xs text-muted-foreground">
+                    PDF, DOCX, PPTX files up to 10MB each
+                  </p>
+                </div>
+                <Input
+                  type="file"
+                  multiple
+                  accept=".pdf,.docx,.pptx"
+                  onChange={handleDocumentUpload}
+                  className="mt-2"
+                />
+              </div>
+
+              {uploadedDocuments.length > 0 && (
+                <div className="space-y-2">
+                  <Label className="text-sm">Uploaded Documents ({uploadedDocuments.length})</Label>
+                  <div className="max-h-32 overflow-y-auto space-y-2">
+                    {uploadedDocuments.map((doc, index) => (
+                      <div key={index} className="flex items-center justify-between p-2 border rounded-lg bg-muted/20">
+                        <div className="flex items-center space-x-2">
+                          <FileText className="h-4 w-4 text-blue-600" />
+                          <div>
+                            <p className="text-sm font-medium">{doc.name}</p>
+                            <p className="text-xs text-muted-foreground">{formatFileSize(doc.size)}</p>
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeDocument(index)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Separator />
+            
+            {/* Action Buttons */}
             <div className="flex justify-between">
               <Button variant="outline" onClick={() => setShowAIPrompt(false)}>
                 Cancel
@@ -536,6 +605,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
               <Button 
                 onClick={() => handleAIAssist(selectedField || undefined)}
                 disabled={!aiPrompt.trim() || isProcessing}
+                className="min-w-[120px]"
               >
                 {isProcessing ? (
                   <>

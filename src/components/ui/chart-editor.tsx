@@ -148,7 +148,7 @@ export const ChartEditor: React.FC<ChartEditorProps> = ({
               </div>
             </div>
 
-            <div className="max-h-64 overflow-y-auto">
+            <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr className="border-b bg-muted/20">

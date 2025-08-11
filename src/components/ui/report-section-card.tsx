@@ -9,6 +9,9 @@ interface ReportSectionCardProps {
   badge?: string;
   className?: string;
   onEdit?: () => void;
+  insights?: string;
+  onInsightsEdit?: () => void;
+  sentiment?: 'positive' | 'neutral' | 'negative';
 }
 
 export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
@@ -16,8 +19,25 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
   children,
   badge,
   className = "",
-  onEdit
+  onEdit,
+  insights,
+  onInsightsEdit,
+  sentiment
 }) => {
+  const SentimentBadge: React.FC<{ sentiment: 'positive' | 'neutral' | 'negative' }> = ({ sentiment }) => {
+    const map = {
+      positive: { label: 'Positive', dot: 'bg-green-500', text: 'text-green-700', border: 'border-green-200' },
+      neutral: { label: 'Neutral', dot: 'bg-slate-400', text: 'text-slate-700', border: 'border-slate-200' },
+      negative: { label: 'Negative', dot: 'bg-red-500', text: 'text-red-700', border: 'border-red-200' },
+    } as const;
+    const m = map[sentiment];
+    return (
+      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border transform -translate-x-[3px] ${m.border} ${m.text}`}>
+        <span className={`h-2 w-2 rounded-full ${m.dot}`} />
+        {m.label}
+      </span>
+    );
+  };
   return (
     <Card className={`group hover:shadow-md transition-all ${className}`}>
       <CardHeader className="pb-4">
@@ -39,6 +59,24 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
       </CardHeader>
       <CardContent className="pt-0">
         {children}
+        {insights && (
+          <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={onInsightsEdit} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              {sentiment && <SentimentBadge sentiment={sentiment} />}
+            </div>
+            {onInsightsEdit && (
+              <button
+                onClick={(e) => { e.stopPropagation(); onInsightsEdit(); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+            )}
+            <p className="text-sm text-slate-700 whitespace-pre-wrap">{insights || 'Add insights and recommendations...'}</p>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

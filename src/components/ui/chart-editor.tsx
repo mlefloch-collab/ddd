@@ -49,7 +49,8 @@ export const ChartEditor: React.FC<ChartEditorProps> = ({
   const handleDataChange = (rowIndex: number, field: string, newValue: string | number) => {
     const newData = [...value.data];
     newData[rowIndex] = { ...newData[rowIndex], [field]: newValue };
-    onChange({ ...value, data: newData });
+    const updatedValue = { ...value, data: newData };
+    onChange(updatedValue);
   };
 
   const addRow = () => {
@@ -163,7 +164,13 @@ export const ChartEditor: React.FC<ChartEditorProps> = ({
                           />
                           <Input
                             value={series}
-                            onChange={(e) => handleSeriesNameChange(series, e.target.value)}
+                            onChange={(e) => {
+                              handleSeriesNameChange(series, e.target.value);
+                            }}
+                            onBlur={() => {
+                              // Trigger immediate update when series name changes
+                              onChange({ ...value });
+                            }}
                             className="h-6 text-xs border-none bg-transparent p-1"
                           />
                           <Button
@@ -187,6 +194,10 @@ export const ChartEditor: React.FC<ChartEditorProps> = ({
                         <Input
                           value={row.name}
                           onChange={(e) => handleDataChange(rowIndex, 'name', e.target.value)}
+                          onBlur={() => {
+                            // Force immediate state update
+                            onChange({ ...value });
+                          }}
                           className="h-8 text-sm"
                         />
                       </td>
@@ -195,7 +206,14 @@ export const ChartEditor: React.FC<ChartEditorProps> = ({
                           <Input
                             type="number"
                             value={row[series] || 0}
-                            onChange={(e) => handleDataChange(rowIndex, series, parseFloat(e.target.value) || 0)}
+                            onChange={(e) => {
+                              const newValue = parseFloat(e.target.value) || 0;
+                              handleDataChange(rowIndex, series, newValue);
+                            }}
+                            onBlur={() => {
+                              // Force immediate state update
+                              onChange({ ...value });
+                            }}
                             className="h-8 text-sm"
                           />
                         </td>

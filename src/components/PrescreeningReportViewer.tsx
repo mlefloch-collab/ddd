@@ -290,19 +290,12 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             <Textarea
               data-field={field.name}
               value={formData[field.name] || ''}
-              onChange={(e) => {
-                handleFieldChange(field.name, e.target.value);
-              }}
+              onChange={(e) => handleFieldChange(field.name, e.target.value)}
               rows={field.type === 'richtext' ? 8 : 6}
               placeholder={`Enter ${field.label.toLowerCase()}...`}
             />
           ) : field.type === 'select' ? (
-            <Select 
-              value={formData[field.name] || ''} 
-              onValueChange={(value) => {
-                handleFieldChange(field.name, value);
-              }}
-            >
+            <Select value={formData[field.name]} onValueChange={(value) => handleFieldChange(field.name, value)}>
               <SelectTrigger data-field={field.name}>
                 <SelectValue placeholder={`Select ${field.label}`} />
               </SelectTrigger>
@@ -316,9 +309,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             <Input
               data-field={field.name}
               value={formData[field.name] || ''}
-              onChange={(e) => {
-                handleFieldChange(field.name, e.target.value);
-              }}
+              onChange={(e) => handleFieldChange(field.name, e.target.value)}
               type="number"
               placeholder={`Enter ${field.label.toLowerCase()}...`}
             />
@@ -326,9 +317,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             <Input
               data-field={field.name}
               value={formData[field.name] || ''}
-              onChange={(e) => {
-                handleFieldChange(field.name, e.target.value);
-              }}
+              onChange={(e) => handleFieldChange(field.name, e.target.value)}
               type="text"
               placeholder={`Enter ${field.label.toLowerCase()}...`}
             />
@@ -362,12 +351,15 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             Ask Question
           </Button>
           <Button onClick={() => {
-            // Changes are already reflected in real-time, just close the panel
+            // Update the form data with the current field value
+            const fieldElement = document.querySelector(`[data-field="${selectedField}"]`) as HTMLInputElement | HTMLTextAreaElement;
+            if (fieldElement && selectedField) {
+              handleFieldChange(selectedField, fieldElement.value);
+            }
             setSelectedField(null);
-            setOriginalFieldValue(null);
-            toast({ title: "Editing Complete", description: "Changes are reflected in the report." });
+            toast({ title: "Field Updated", description: "Changes saved and reflected in report." });
           }}>
-            Done Editing
+            Save Field
           </Button>
         </div>
       </div>

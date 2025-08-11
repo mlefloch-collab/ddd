@@ -18,41 +18,47 @@ interface TableEditorProps {
 export const TableEditor: React.FC<TableEditorProps> = ({ value, onChange, className = '' }) => {
   const [editingCell, setEditingCell] = useState<{ row: number; col: number } | null>(null);
 
+  // Ensure value has proper structure with defaults
+  const safeValue = {
+    headers: value?.headers || ['Column 1', 'Column 2', 'Column 3'],
+    rows: value?.rows || [['', '', ''], ['', '', ''], ['', '', '']]
+  };
+
   const updateCell = (rowIndex: number, colIndex: number, newValue: string) => {
-    const newRows = value.rows.map((row, rIdx) =>
+    const newRows = safeValue.rows.map((row, rIdx) =>
       rIdx === rowIndex
         ? row.map((cell, cIdx) => (cIdx === colIndex ? newValue : cell))
         : row
     );
-    onChange({ ...value, rows: newRows });
+    onChange({ ...safeValue, rows: newRows });
   };
 
   const updateHeader = (index: number, newValue: string) => {
-    const newHeaders = value.headers.map((header, idx) =>
+    const newHeaders = safeValue.headers.map((header, idx) =>
       idx === index ? newValue : header
     );
-    onChange({ ...value, headers: newHeaders });
+    onChange({ ...safeValue, headers: newHeaders });
   };
 
   const addRow = () => {
-    const newRow = new Array(value.headers.length).fill('');
-    onChange({ ...value, rows: [...value.rows, newRow] });
+    const newRow = new Array(safeValue.headers.length).fill('');
+    onChange({ ...safeValue, rows: [...safeValue.rows, newRow] });
   };
 
   const removeRow = (index: number) => {
-    const newRows = value.rows.filter((_, idx) => idx !== index);
-    onChange({ ...value, rows: newRows });
+    const newRows = safeValue.rows.filter((_, idx) => idx !== index);
+    onChange({ ...safeValue, rows: newRows });
   };
 
   const addColumn = () => {
-    const newHeaders = [...value.headers, `Column ${value.headers.length + 1}`];
-    const newRows = value.rows.map(row => [...row, '']);
+    const newHeaders = [...safeValue.headers, `Column ${safeValue.headers.length + 1}`];
+    const newRows = safeValue.rows.map(row => [...row, '']);
     onChange({ headers: newHeaders, rows: newRows });
   };
 
   const removeColumn = (index: number) => {
-    const newHeaders = value.headers.filter((_, idx) => idx !== index);
-    const newRows = value.rows.map(row => row.filter((_, idx) => idx !== index));
+    const newHeaders = safeValue.headers.filter((_, idx) => idx !== index);
+    const newRows = safeValue.rows.map(row => row.filter((_, idx) => idx !== index));
     onChange({ headers: newHeaders, rows: newRows });
   };
 
@@ -77,7 +83,7 @@ export const TableEditor: React.FC<TableEditorProps> = ({ value, onChange, class
           <TableHeader>
             <TableRow>
               <TableHead className="w-12">#</TableHead>
-              {value.headers.map((header, index) => (
+              {safeValue.headers.map((header, index) => (
                 <TableHead key={index} className="min-w-32">
                   <div className="flex items-center justify-between group">
                     {editingCell?.row === -1 && editingCell?.col === index ? (
@@ -113,7 +119,7 @@ export const TableEditor: React.FC<TableEditorProps> = ({ value, onChange, class
             </TableRow>
           </TableHeader>
           <TableBody>
-            {value.rows.map((row, rowIndex) => (
+            {safeValue.rows.map((row, rowIndex) => (
               <TableRow key={rowIndex}>
                 <TableCell className="font-medium text-muted-foreground">
                   <div className="flex items-center justify-between group">

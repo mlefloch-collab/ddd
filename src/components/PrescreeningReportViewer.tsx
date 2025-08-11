@@ -298,6 +298,21 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
           <Button variant="outline" onClick={() => setSelectedField(null)}>
             Cancel
           </Button>
+          <Button 
+            variant="outline"
+            onClick={() => {
+              const question = `Need clarification on ${field.label}: What additional information is required?`;
+              setQuestions(prev => [...prev, question]);
+              setActiveSection('questions');
+              toast({ 
+                title: "Question Added", 
+                description: `Added question about "${field.label}" to the questions list.` 
+              });
+            }}
+          >
+            <HelpCircle className="h-3 w-3 mr-1" />
+            Ask Question
+          </Button>
           <Button onClick={() => {
             setSelectedField(null);
             toast({ title: "Field Updated", description: "Changes saved." });

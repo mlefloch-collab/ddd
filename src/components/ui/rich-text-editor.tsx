@@ -1,11 +1,19 @@
 import React, { forwardRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
+import { Table } from '@tiptap/extension-table';
+import { TableRow } from '@tiptap/extension-table-row';
+import { TableHeader } from '@tiptap/extension-table-header';
+import { TableCell } from '@tiptap/extension-table-cell';
+import { Link } from '@tiptap/extension-link';
+import { Image } from '@tiptap/extension-image';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { getAISuggestedPrompts } from '@/utils/aiPrompts';
 import { 
   Bold, 
@@ -16,7 +24,15 @@ import {
   Undo, 
   Redo,
   Bot,
-  Wand2
+  Wand2,
+  Plus,
+  Link as LinkIcon,
+  Image as ImageIcon,
+  Table as TableIcon,
+  FileText,
+  Tag,
+  AlertCircle,
+  Minus
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -34,6 +50,12 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
   ({ content = '', onChange, placeholder, className, onAIPopulate, disabled, fieldName }, ref) => {
     const [showAIDialog, setShowAIDialog] = useState(false);
     const [aiPrompt, setAIPrompt] = useState('');
+    const [showLinkDialog, setShowLinkDialog] = useState(false);
+    const [showImageDialog, setShowImageDialog] = useState(false);
+    const [linkUrl, setLinkUrl] = useState('');
+    const [linkText, setLinkText] = useState('');
+    const [imageUrl, setImageUrl] = useState('');
+    const [imageAlt, setImageAlt] = useState('');
     
     const editor = useEditor({
       extensions: [
@@ -45,6 +67,20 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
           orderedList: {
             keepMarks: true,
             keepAttributes: false,
+          },
+        }),
+        Table.configure({
+          resizable: true,
+        }),
+        TableRow,
+        TableHeader,
+        TableCell,
+        Link.configure({
+          openOnClick: false,
+        }),
+        Image.configure({
+          HTMLAttributes: {
+            class: 'max-w-full h-auto rounded',
           },
         }),
       ],
@@ -85,13 +121,57 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       }
     };
 
+    const handleAddLink = () => {
+      if (linkUrl && editor) {
+        if (linkText) {
+          editor.chain().focus().insertContent(`<a href="${linkUrl}">${linkText}</a>`).run();
+        } else {
+          editor.chain().focus().setLink({ href: linkUrl }).run();
+        }
+        setLinkUrl('');
+        setLinkText('');
+        setShowLinkDialog(false);
+      }
+    };
+
+    const handleAddImage = () => {
+      if (imageUrl && editor) {
+        editor.chain().focus().setImage({ src: imageUrl, alt: imageAlt || 'Image' }).run();
+        setImageUrl('');
+        setImageAlt('');
+        setShowImageDialog(false);
+      }
+    };
+
+    const insertTable = () => {
+      if (editor) {
+        editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+      }
+    };
+
+    const insertCalloutBox = () => {
+      if (editor) {
+        editor.chain().focus().insertContent(`
+          <div style="background: #f3f4f6; border-left: 4px solid #3b82f6; padding: 12px; margin: 8px 0; border-radius: 4px;">
+            <strong>Note:</strong> Add your callout content here
+          </div>
+        `).run();
+      }
+    };
+
+    const insertDividerLine = () => {
+      if (editor) {
+        editor.chain().focus().setHorizontalRule().run();
+      }
+    };
+
     if (!editor) {
       return null;
     }
 
     return (
       <>
-        <div ref={ref} className={cn('border rounded-md', className)}>
+        <div className={cn('border rounded-md', className)}>
           {!disabled && (
             <div className="border-b p-2">
               <div className="flex items-center gap-1 flex-wrap">
@@ -142,6 +222,53 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
                   <Quote className="h-4 w-4" />
                 </Button>
                 <Separator orientation="vertical" className="h-6" />
+                
+                {/* Insert Elements Dropdown */}
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="text-xs"
+                    >
+                      <Plus className="h-4 w-4 mr-1" />
+                      Insert
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-56">
+                    <DropdownMenuItem onClick={() => setShowImageDialog(true)}>
+                      <ImageIcon className="h-4 w-4 mr-2" />
+                      Image or file
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => setShowLinkDialog(true)}>
+                      <LinkIcon className="h-4 w-4 mr-2" />
+                      Link
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={insertTable}>
+                      <TableIcon className="h-4 w-4 mr-2" />
+                      Table
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => editor.chain().focus().insertContent('<div class="template-placeholder" style="background: #fef3c7; padding: 8px; border-radius: 4px; margin: 4px 0;">Template content here</div>').run()}>
+                      <FileText className="h-4 w-4 mr-2" />
+                      Template
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => editor.chain().focus().insertContent('<div class="snippet" style="background: #f0f9ff; padding: 8px; border-radius: 4px; margin: 4px 0; font-family: monospace;">Code snippet</div>').run()}>
+                      <Tag className="h-4 w-4 mr-2" />
+                      Snippet
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={insertCalloutBox}>
+                      <AlertCircle className="h-4 w-4 mr-2" />
+                      Callout box
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={insertDividerLine}>
+                      <Minus className="h-4 w-4 mr-2" />
+                      Divider line
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                
+                <Separator orientation="vertical" className="h-6" />
                 <Button
                   type="button"
                   variant="ghost"
@@ -187,6 +314,80 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
             placeholder={placeholder}
           />
         </div>
+
+        {/* Link Dialog */}
+        <Dialog open={showLinkDialog} onOpenChange={setShowLinkDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Add Link</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="linkUrl">URL</Label>
+                <Input
+                  id="linkUrl"
+                  value={linkUrl}
+                  onChange={(e) => setLinkUrl(e.target.value)}
+                  placeholder="https://example.com"
+                />
+              </div>
+              <div>
+                <Label htmlFor="linkText">Link Text (optional)</Label>
+                <Input
+                  id="linkText"
+                  value={linkText}
+                  onChange={(e) => setLinkText(e.target.value)}
+                  placeholder="Link text"
+                />
+              </div>
+              <div className="flex justify-end space-x-2">
+                <Button variant="outline" onClick={() => setShowLinkDialog(false)}>
+                  Cancel
+                </Button>
+                <Button onClick={handleAddLink}>
+                  Add Link
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Image Dialog */}
+        <Dialog open={showImageDialog} onOpenChange={setShowImageDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Add Image</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="imageUrl">Image URL</Label>
+                <Input
+                  id="imageUrl"
+                  value={imageUrl}
+                  onChange={(e) => setImageUrl(e.target.value)}
+                  placeholder="https://example.com/image.jpg"
+                />
+              </div>
+              <div>
+                <Label htmlFor="imageAlt">Alt Text</Label>
+                <Input
+                  id="imageAlt"
+                  value={imageAlt}
+                  onChange={(e) => setImageAlt(e.target.value)}
+                  placeholder="Image description"
+                />
+              </div>
+              <div className="flex justify-end space-x-2">
+                <Button variant="outline" onClick={() => setShowImageDialog(false)}>
+                  Cancel
+                </Button>
+                <Button onClick={handleAddImage}>
+                  Add Image
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         {/* AI Populate Dialog */}
         <Dialog open={showAIDialog} onOpenChange={setShowAIDialog}>

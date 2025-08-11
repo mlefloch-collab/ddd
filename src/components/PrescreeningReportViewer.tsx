@@ -60,6 +60,8 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const [uploadedDocuments, setUploadedDocuments] = useState<File[]>([]);
   const [questions, setQuestions] = useState<string[]>([]);
   const [newQuestion, setNewQuestion] = useState('');
+  const [showQuestionPrompt, setShowQuestionPrompt] = useState(false);
+  const [questionDraft, setQuestionDraft] = useState('');
 
   // Add some sample questions for demonstration
   React.useEffect(() => {
@@ -484,13 +486,9 @@ Recommendations: ${recs.join(' ')}`;
           <Button 
             variant="outline"
             onClick={() => {
-              const question = `Need clarification on ${field.label}: What additional information is required?`;
-              setQuestions(prev => [...prev, question]);
-              setActiveSection('questions');
-              toast({ 
-                title: "Question Added", 
-                description: `Added question about "${field.label}" to the questions list.` 
-              });
+              const generated = `Need clarification on ${field.label}: What additional information is required?`;
+              setQuestionDraft(generated);
+              setShowQuestionPrompt(true);
             }}
           >
             <HelpCircle className="h-3 w-3 mr-1" />
@@ -906,6 +904,37 @@ Recommendations: ${recs.join(' ')}`;
                   </>
                 )}
               </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Question Dialog */}
+      <Dialog open={showQuestionPrompt} onOpenChange={setShowQuestionPrompt}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Review Question</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Label htmlFor="questionDraft">Edit the question before adding</Label>
+            <Textarea
+              id="questionDraft"
+              value={questionDraft}
+              onChange={(e) => setQuestionDraft(e.target.value)}
+              rows={4}
+              placeholder="Type your question..."
+            />
+            <div className="flex justify-end space-x-2 pt-2">
+              <Button variant="outline" onClick={() => setShowQuestionPrompt(false)}>Cancel</Button>
+              <Button onClick={() => {
+                if (questionDraft.trim()) {
+                  setQuestions(prev => [...prev, questionDraft.trim()]);
+                  setActiveSection('questions');
+                  toast({ title: 'Question Added', description: 'Your question has been added to the list.' });
+                }
+                setShowQuestionPrompt(false);
+                setQuestionDraft('');
+              }}>Add Question</Button>
             </div>
           </div>
         </DialogContent>

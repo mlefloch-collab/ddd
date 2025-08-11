@@ -623,7 +623,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             </div>
 
             {/* Panel Body */}
-            <div className="flex-1 p-4">
+            <div className="flex-1 p-4 h-full">
               {activeSection === 'edit' && renderEditPanel()}
               {activeSection === 'questions' && renderQuestionsPanel()}
               {activeSection === 'ai' && renderAIPanel()}

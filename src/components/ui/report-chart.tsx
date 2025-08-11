@@ -151,7 +151,7 @@ export const ReportChart: React.FC<ReportChartProps> = ({
         <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="h-64">
+        <div className="h-64 overflow-hidden">
           {renderChart()}
         </div>
       </CardContent>

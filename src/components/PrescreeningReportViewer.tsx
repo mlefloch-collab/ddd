@@ -62,6 +62,13 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const [newQuestion, setNewQuestion] = useState('');
   const [showQuestionPrompt, setShowQuestionPrompt] = useState(false);
   const [questionDraft, setQuestionDraft] = useState('');
+  const [editingQuestionIndex, setEditingQuestionIndex] = useState<number | null>(null);
+  const [editingDraft, setEditingDraft] = useState('');
+  const [showEmailDialog, setShowEmailDialog] = useState(false);
+  const [emailTo, setEmailTo] = useState('');
+  const [emailCc, setEmailCc] = useState('');
+  const [emailSubject, setEmailSubject] = useState('');
+  const [emailBody, setEmailBody] = useState('');
 
   // Add some sample questions for demonstration
   React.useEffect(() => {
@@ -566,19 +573,78 @@ Recommendations: ${recs.join(' ')}`;
                 <div className="max-h-60 overflow-y-auto space-y-2">
                   {questions.map((question, index) => (
                     <div key={index} className="flex items-start justify-between p-3 border rounded-lg bg-yellow-50">
-                      <div className="flex items-start space-x-2">
+                      <div className="flex items-start space-x-2 w-full">
                         <HelpCircle className="h-4 w-4 text-yellow-600 mt-0.5" />
-                        <p className="text-sm">{question}</p>
+                        {editingQuestionIndex === index ? (
+                          <div className="space-y-2 w-full">
+                            <Textarea
+                              value={editingDraft}
+                              onChange={(e) => setEditingDraft(e.target.value)}
+                              rows={2}
+                            />
+                            <div className="flex items-center space-x-2">
+                              <Button
+                                size="sm"
+                                onClick={() => {
+                                  if (!editingDraft.trim()) return;
+                                  setQuestions(prev => prev.map((q, i) => i === index ? editingDraft.trim() : q));
+                                  setEditingQuestionIndex(null);
+                                  setEditingDraft('');
+                                  toast({ title: 'Updated', description: 'Question updated.' });
+                                }}
+                              >
+                                Save
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  setEditingQuestionIndex(null);
+                                  setEditingDraft('');
+                                }}
+                              >
+                                Cancel
+                              </Button>
+                            </div>
+                          </div>
+                        ) : (
+                          <p className="text-sm">{question}</p>
+                        )}
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removeQuestion(index)}
-                      >
-                        <X className="h-3 w-3" />
-                      </Button>
+                      <div className="flex items-center space-x-1">
+                        {editingQuestionIndex !== index && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => { setEditingQuestionIndex(index); setEditingDraft(question); }}
+                          >
+                            <Edit3 className="h-3 w-3" />
+                          </Button>
+                        )}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeQuestion(index)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
                     </div>
                   ))}
+                </div>
+                <div className="flex justify-end pt-2">
+                  <Button
+                    onClick={() => {
+                      const subject = `Questions on ${formData.title || formData.opportunityName || 'Prescreening Report'}`;
+                      const body = `Hi,\n\nPlease find our questions:\n\n${questions.map((q, i) => `${i + 1}. ${q}`).join('\n')}\n\nThanks,\n`;
+                      setEmailSubject(subject);
+                      setEmailBody(body);
+                      setShowEmailDialog(true);
+                    }}
+                    disabled={questions.length === 0}
+                  >
+                    Preview Email
+                  </Button>
                 </div>
               </div>
             )}
@@ -935,6 +1001,61 @@ Recommendations: ${recs.join(' ')}`;
                 setShowQuestionPrompt(false);
                 setQuestionDraft('');
               }}>Add Question</Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Email Preview Dialog */}
+      <Dialog open={showEmailDialog} onOpenChange={setShowEmailDialog}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Preview Email</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="grid grid-cols-6 gap-3 items-center">
+              <Label className="col-span-1 text-sm">To</Label>
+              <Input className="col-span-5" placeholder="recipient@example.com" value={emailTo} onChange={(e) => setEmailTo(e.target.value)} />
+              <Label className="col-span-1 text-sm">CC</Label>
+              <Input className="col-span-5" placeholder="cc@example.com" value={emailCc} onChange={(e) => setEmailCc(e.target.value)} />
+              <Label className="col-span-1 text-sm">Subject</Label>
+              <Input className="col-span-5" value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-sm">Email Body</Label>
+              <Textarea rows={10} value={emailBody} onChange={(e) => setEmailBody(e.target.value)} />
+            </div>
+            <div className="flex items-center justify-between pt-2">
+              <Button
+                variant="outline"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(`${emailSubject}\n\n${emailBody}`);
+                    toast({ title: 'Copied', description: 'Email subject and body copied to clipboard.' });
+                  } catch (err) {
+                    toast({ title: 'Copy failed', description: 'Could not copy to clipboard.', variant: 'destructive' });
+                  }
+                }}
+              >
+                Copy
+              </Button>
+              <div className="space-x-2">
+                <Button variant="outline" onClick={() => setShowEmailDialog(false)}>Cancel</Button>
+                <Button
+                  onClick={() => {
+                    if (!emailTo.trim()) {
+                      toast({ title: 'Recipient required', description: 'Please enter at least one recipient email.', variant: 'destructive' });
+                      return;
+                    }
+                    const ccParam = emailCc.trim() ? `&cc=${encodeURIComponent(emailCc.trim())}` : '';
+                    const mailto = `mailto:${encodeURIComponent(emailTo.trim())}?subject=${encodeURIComponent(emailSubject)}${ccParam}&body=${encodeURIComponent(emailBody)}`;
+                    window.location.href = mailto;
+                    setShowEmailDialog(false);
+                  }}
+                >
+                  Open Email Client
+                </Button>
+              </div>
             </div>
           </div>
         </DialogContent>

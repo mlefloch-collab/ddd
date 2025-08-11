@@ -43,6 +43,24 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     return `${value}%`;
   };
 
+  // Normalize list-like fields that may be string, array, or structured objects
+  const toList = (val: any): string[] => {
+    if (!val) return [];
+    if (Array.isArray(val)) return val
+      .map((item) => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item === 'object') return (item.text ?? item.value ?? '').toString();
+        return String(item ?? '');
+      })
+      .map((s) => s.replace(/^•\s*/, '').trim())
+      .filter((s) => s.length > 0);
+    if (typeof val === 'string') return val
+      .split('\n')
+      .map((s) => s.replace(/^•\s*/, '').trim())
+      .filter(Boolean);
+    return [];
+  };
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-6">
       {/* Hero Section */}
@@ -362,13 +380,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           onEdit={() => onFieldClick('keyMerits')}
         >
           <div className="space-y-3">
-            {(formData.keyMerits || '').split('\n').filter(Boolean).map((merit: string, index: number) => (
+            {toList(formData.keyMerits).map((merit: string, index: number) => (
               <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
                 <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-gray-700">{merit.replace('•', '').trim()}</span>
+                <span className="text-sm text-gray-700">{merit}</span>
               </div>
             ))}
-            {!(formData.keyMerits || '').trim() && (
+            {toList(formData.keyMerits).length === 0 && (
               <p className="text-gray-500 text-sm">Key merits to be identified</p>
             )}
           </div>
@@ -380,13 +398,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           onEdit={() => onFieldClick('keyRisks')}
         >
           <div className="space-y-3">
-            {(formData.keyRisks || '').split('\n').filter(Boolean).map((risk: string, index: number) => (
+            {toList(formData.keyRisks).map((risk: string, index: number) => (
               <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
                 <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-gray-700">{risk.replace('•', '').trim()}</span>
+                <span className="text-sm text-gray-700">{risk}</span>
               </div>
             ))}
-            {!(formData.keyRisks || '').trim() && (
+            {toList(formData.keyRisks).length === 0 && (
               <p className="text-gray-500 text-sm">Risk assessment to be completed</p>
             )}
           </div>

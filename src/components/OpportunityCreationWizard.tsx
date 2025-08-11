@@ -551,11 +551,11 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className={`${step === 'prescreening' ? 'max-w-[100vw] max-h-[100vh] p-0' : 'max-w-6xl max-h-[90vh]'} overflow-hidden`}>
-        <DialogHeader>
+        <DialogHeader className="px-6 pt-6 pb-4">
           <div className="flex items-center justify-between">
             <div>
-              <DialogTitle>Create New Opportunity</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-2xl font-bold">Create New Opportunity</DialogTitle>
+              <DialogDescription className="mt-2 text-base">
                 {step === 'method' && 'Choose how you want to create your opportunity'}
                 {step === 'data' && 'Add your data sources'}
                 {step === 'prescreening' && 'Review and edit the generated prescreening report'}
@@ -565,7 +565,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
           </div>
           
           {/* Progress indicator */}
-          <div className="space-y-2">
+          <div className="space-y-3 mt-6">
             <div className="flex justify-between text-sm text-muted-foreground">
               <span>Step {step === 'method' ? 1 : step === 'data' ? 2 : step === 'prescreening' ? 3 : 4} of 4</span>
               <span>
@@ -588,7 +588,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
         </DialogHeader>
 
         {step !== 'prescreening' && (
-          <div className="mt-6">
+          <div className="px-6 pb-6">
             {step === 'method' && renderMethodSelection()}
             {step === 'data' && renderDataCollection()}
             {step === 'form' && renderForm()}

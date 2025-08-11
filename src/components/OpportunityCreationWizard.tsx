@@ -553,8 +553,8 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className={`${step === 'prescreening' ? 'max-w-[100vw] max-h-[100vh] p-0' : 'max-w-6xl max-h-[90vh]'} overflow-hidden`}>
         <DialogHeader className="px-6 pt-6 pb-4">
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex-1 min-w-0">
               <DialogTitle className="text-2xl font-bold">Create New Opportunity</DialogTitle>
               <DialogDescription className="mt-2 text-base">
                 {step === 'method' && 'Choose how you want to create your opportunity'}
@@ -568,7 +568,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
               <Button 
                 variant="outline"
                 onClick={() => setStep('form')}
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 shrink-0"
               >
                 <Edit3 className="h-4 w-4" />
                 Edit Details

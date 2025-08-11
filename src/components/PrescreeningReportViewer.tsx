@@ -14,6 +14,7 @@ import { ListEditor } from '@/components/ui/list-editor';
 import { ChartEditor, ChartData } from '@/components/ui/chart-editor';
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
+import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { 
   FileText, 
   Edit3, 
@@ -443,12 +444,19 @@ Recommendations: ${recs.join(' ')}`;
               />
               <Label className="text-sm">{field.label}</Label>
             </div>
-          ) : field.type === 'richtext' || field.type === 'textarea' ? (
+          ) : field.type === 'richtext' ? (
+            <RichTextEditor
+              content={formData[field.name] || ''}
+              onChange={(content) => handleFieldChange(field.name, content)}
+              placeholder={`Enter ${field.label.toLowerCase()}`}
+              fieldName={field.name}
+            />
+          ) : field.type === 'textarea' ? (
             <Textarea
               data-field={field.name}
               value={formData[field.name] || ''}
               onChange={(e) => handleFieldChange(field.name, e.target.value)}
-              rows={field.type === 'richtext' ? 8 : 6}
+              rows={6}
               placeholder={`Enter ${field.label.toLowerCase()}...`}
             />
           ) : field.type === 'select' ? (

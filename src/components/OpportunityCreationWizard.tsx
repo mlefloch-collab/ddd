@@ -8,7 +8,7 @@ import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { OpportunityForm } from '@/components/OpportunityForm';
-import { PrescreeningReportEditor } from '@/components/PrescreeningReportEditor';
+import { PrescreeningReportViewer } from '@/components/PrescreeningReportViewer';
 import { OpportunityFormData } from '@/types/opportunity';
 import { useToast } from '@/components/ui/use-toast';
 import { 
@@ -507,7 +507,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
   );
 
   const renderPrescreeningReport = () => (
-    <PrescreeningReportEditor
+    <PrescreeningReportViewer
       initialData={extractedData || {}}
       onSave={async (data) => {
         setExtractedData(data);
@@ -550,7 +550,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className={`${step === 'prescreening' ? 'max-w-[100vw] max-h-[100vh] p-0' : 'max-w-6xl max-h-[90vh]'} overflow-hidden`}>
         <DialogHeader>
           <div className="flex items-center justify-between">
             <div>
@@ -587,12 +587,19 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
           </div>
         </DialogHeader>
 
-        <div className="mt-6">
-          {step === 'method' && renderMethodSelection()}
-          {step === 'data' && renderDataCollection()}
-          {step === 'prescreening' && renderPrescreeningReport()}
-          {step === 'form' && renderForm()}
-        </div>
+        {step !== 'prescreening' && (
+          <div className="mt-6">
+            {step === 'method' && renderMethodSelection()}
+            {step === 'data' && renderDataCollection()}
+            {step === 'form' && renderForm()}
+          </div>
+        )}
+        
+        {step === 'prescreening' && (
+          <div className="h-[100vh]">
+            {renderPrescreeningReport()}
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

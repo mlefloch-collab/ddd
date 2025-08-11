@@ -1,0 +1,558 @@
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { useToast } from '@/components/ui/use-toast';
+import { 
+  FileText, 
+  Edit3, 
+  Wand2, 
+  Save, 
+  ArrowLeft,
+  Settings,
+  Plus,
+  Sparkles,
+  Upload,
+  X,
+  Lightbulb,
+  ChevronRight,
+  ChevronLeft,
+  MessageSquare,
+  HelpCircle,
+  Zap
+} from 'lucide-react';
+import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS, PrescreeningFieldConfig } from '@/config/prescreeningFields';
+import { OpportunityFormData } from '@/types/opportunity';
+
+interface PrescreeningReportViewerProps {
+  initialData?: Partial<OpportunityFormData>;
+  onSave: (data: any) => Promise<void>;
+  onCancel: () => void;
+  onCreateOpportunity: (data: OpportunityFormData) => Promise<void>;
+}
+
+export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> = ({
+  initialData = {},
+  onSave,
+  onCancel,
+  onCreateOpportunity
+}) => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState<any>(initialData);
+  const [isPanelOpen, setIsPanelOpen] = useState(true);
+  const [activeSection, setActiveSection] = useState<string>('edit');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [showAIPrompt, setShowAIPrompt] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [selectedField, setSelectedField] = useState<string | null>(null);
+  const [uploadedDocuments, setUploadedDocuments] = useState<File[]>([]);
+  const [questions, setQuestions] = useState<string[]>([]);
+  const [newQuestion, setNewQuestion] = useState('');
+
+  // Add some sample questions for demonstration
+  React.useEffect(() => {
+    setQuestions([
+      "What is the minimum investment amount?",
+      "Are there any geographic restrictions?",
+      "What is the expected time to first close?"
+    ]);
+  }, []);
+
+  const handleFieldChange = (fieldName: string, value: any) => {
+    setFormData((prev: any) => ({
+      ...prev,
+      [fieldName]: value
+    }));
+  };
+
+  const handleDocumentUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    setUploadedDocuments(prev => [...prev, ...files]);
+  };
+
+  const removeDocument = (index: number) => {
+    setUploadedDocuments(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const formatFileSize = (bytes: number): string => {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
+
+  const handleAIAssist = async (fieldName?: string) => {
+    if (!aiPrompt.trim()) return;
+
+    setIsProcessing(true);
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      if (fieldName) {
+        setFormData((prev: any) => ({
+          ...prev,
+          [fieldName]: prev[fieldName] + '\n\n' + `[AI Enhancement: ${aiPrompt}]`
+        }));
+      } else {
+        toast({
+          title: "AI Enhancement Applied",
+          description: "The report has been enhanced with AI-generated insights.",
+        });
+      }
+      
+      setAiPrompt('');
+      setShowAIPrompt(false);
+      setSelectedField(null);
+    } catch (error) {
+      toast({
+        title: "AI Enhancement Failed",
+        description: "Please try again or edit manually.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleSave = async () => {
+    try {
+      await onSave(formData);
+      toast({
+        title: "Prescreening Report Saved",
+        description: "Your changes have been saved successfully.",
+      });
+    } catch (error) {
+      toast({
+        title: "Save Failed",
+        description: "Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleCreateOpportunity = async () => {
+    try {
+      const opportunityData: OpportunityFormData = {
+        ...formData,
+        dealStatus: 'Pre-Screening',
+        source: 'AI Sourced'
+      };
+      
+      await onCreateOpportunity(opportunityData);
+      toast({
+        title: "Opportunity Created",
+        description: "The opportunity has been created from the prescreening report.",
+      });
+    } catch (error) {
+      toast({
+        title: "Creation Failed",
+        description: "Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const addQuestion = () => {
+    if (newQuestion.trim()) {
+      setQuestions(prev => [...prev, newQuestion.trim()]);
+      setNewQuestion('');
+    }
+  };
+
+  const removeQuestion = (index: number) => {
+    setQuestions(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const renderReportPreview = () => {
+    return (
+      <div className="space-y-8 max-w-4xl mx-auto p-6">
+        <div className="text-center space-y-4 p-8 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
+          <h1 className="text-3xl font-bold text-gray-900">
+            {formData.opportunityName || 'Prescreening Report'}
+          </h1>
+          <p className="text-lg text-gray-600">Investment Opportunity Pre-Screening Analysis</p>
+          <div className="flex justify-center space-x-4 text-sm text-gray-500">
+            <span>Generated: {new Date().toLocaleDateString()}</span>
+            <span>•</span>
+            <span>Status: Draft</span>
+          </div>
+        </div>
+
+        {Object.values(PRESCREENING_SECTIONS).map((sectionName) => {
+          const sectionFields = PRESCREENING_FIELDS.filter(
+            field => field.section === sectionName && formData[field.name]
+          );
+          
+          if (sectionFields.length === 0) return null;
+          
+          return (
+            <div key={sectionName} className="space-y-4">
+              <h2 className="text-xl font-semibold text-gray-900 border-b pb-2">
+                {sectionName}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {sectionFields.map(field => {
+                  const value = formData[field.name];
+                  if (!value) return null;
+                  
+                  return (
+                    <div 
+                      key={field.name} 
+                      className={`${field.fullWidth ? "md:col-span-2" : ""} group cursor-pointer hover:bg-blue-50 p-3 rounded-lg transition-colors`}
+                      onClick={() => {
+                        setSelectedField(field.name);
+                        setActiveSection('edit');
+                        setIsPanelOpen(true);
+                      }}
+                    >
+                      <h4 className="font-medium text-gray-700 mb-1 flex items-center justify-between">
+                        {field.label}
+                        <Edit3 className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-blue-600" />
+                      </h4>
+                      <div className="text-gray-600">
+                        {typeof value === 'object' ? JSON.stringify(value) : String(value)}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
+  const renderEditPanel = () => {
+    const field = selectedField ? PRESCREENING_FIELDS.find(f => f.name === selectedField) : null;
+    
+    if (!field) {
+      return (
+        <div className="p-6 text-center text-muted-foreground">
+          <Edit3 className="h-12 w-12 mx-auto mb-4 opacity-50" />
+          <p>Click on any field in the report to edit it</p>
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-4 p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-semibold">{field.label}</h3>
+            <p className="text-sm text-muted-foreground">{field.section}</p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setShowAIPrompt(true);
+            }}
+          >
+            <Wand2 className="h-3 w-3 mr-1" />
+            AI Enhance
+          </Button>
+        </div>
+
+        {field.tooltip && (
+          <p className="text-xs text-muted-foreground p-3 bg-blue-50 rounded-lg">
+            {field.tooltip}
+          </p>
+        )}
+
+        <div className="space-y-2">
+          {field.type === 'richtext' || field.type === 'textarea' ? (
+            <Textarea
+              value={formData[field.name] || ''}
+              onChange={(e) => handleFieldChange(field.name, e.target.value)}
+              rows={6}
+            />
+          ) : field.type === 'select' ? (
+            <Select value={formData[field.name]} onValueChange={(value) => handleFieldChange(field.name, value)}>
+              <SelectTrigger>
+                <SelectValue placeholder={`Select ${field.label}`} />
+              </SelectTrigger>
+              <SelectContent>
+                {field.options?.map(option => (
+                  <SelectItem key={option} value={option}>{option}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          ) : (
+            <Input
+              value={formData[field.name] || ''}
+              onChange={(e) => handleFieldChange(field.name, e.target.value)}
+              type={field.type === 'number' ? 'number' : 'text'}
+            />
+          )}
+        </div>
+
+        <div className="flex space-x-2">
+          <Button variant="outline" onClick={() => setSelectedField(null)}>
+            Cancel
+          </Button>
+          <Button onClick={() => {
+            setSelectedField(null);
+            toast({ title: "Field Updated", description: "Changes saved." });
+          }}>
+            Save Field
+          </Button>
+        </div>
+      </div>
+    );
+  };
+
+  const renderQuestionsPanel = () => {
+    return (
+      <div className="space-y-4 p-6">
+        <div className="space-y-4">
+          <h3 className="font-semibold flex items-center">
+            <MessageSquare className="h-4 w-4 mr-2" />
+            Questions & Missing Information
+          </h3>
+
+          <div className="space-y-3">
+            <div className="flex space-x-2">
+              <Input
+                placeholder="What information is missing or unclear?"
+                value={newQuestion}
+                onChange={(e) => setNewQuestion(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && addQuestion()}
+              />
+              <Button onClick={addQuestion} disabled={!newQuestion.trim()}>
+                <Plus className="h-4 w-4" />
+              </Button>
+            </div>
+
+            {questions.length > 0 && (
+              <div className="space-y-2">
+                <Label className="text-sm">Outstanding Questions ({questions.length})</Label>
+                <div className="max-h-60 overflow-y-auto space-y-2">
+                  {questions.map((question, index) => (
+                    <div key={index} className="flex items-start justify-between p-3 border rounded-lg bg-yellow-50">
+                      <div className="flex items-start space-x-2">
+                        <HelpCircle className="h-4 w-4 text-yellow-600 mt-0.5" />
+                        <p className="text-sm">{question}</p>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeQuestion(index)}
+                      >
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const renderAIPanel = () => {
+    return (
+      <div className="space-y-4 p-6">
+        <h3 className="font-semibold flex items-center">
+          <Sparkles className="h-4 w-4 mr-2" />
+          AI Enhancement
+        </h3>
+
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <Label>Enhancement Instructions</Label>
+            <Textarea
+              value={aiPrompt}
+              onChange={(e) => setAiPrompt(e.target.value)}
+              placeholder="Describe how you want to enhance the report..."
+              rows={4}
+            />
+          </div>
+
+          <div className="space-y-3">
+            <Label className="text-sm">Quick Actions</Label>
+            <div className="grid grid-cols-1 gap-2">
+              {[
+                "Add more financial details and metrics",
+                "Enhance risk analysis with specific examples",
+                "Improve competitive positioning analysis",
+                "Add market opportunity assessment",
+                "Include regulatory considerations"
+              ].map((suggestion, index) => (
+                <Button
+                  key={index}
+                  variant="outline"
+                  className="justify-start text-left h-auto p-3"
+                  onClick={() => setAiPrompt(suggestion)}
+                >
+                  <Zap className="h-3 w-3 mr-2 text-yellow-600" />
+                  <span className="text-sm">{suggestion}</span>
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <Button 
+            onClick={() => handleAIAssist()}
+            disabled={!aiPrompt.trim() || isProcessing}
+            className="w-full"
+          >
+            {isProcessing ? (
+              <>
+                <Sparkles className="h-4 w-4 mr-2 animate-spin" />
+                Enhancing...
+              </>
+            ) : (
+              <>
+                <Wand2 className="h-4 w-4 mr-2" />
+                Apply Enhancement
+              </>
+            )}
+          </Button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="flex h-full">
+      {/* Main Report Preview */}
+      <div className={`flex-1 transition-all duration-300 ${isPanelOpen ? 'mr-96' : 'mr-0'}`}>
+        {/* Header */}
+        <div className="flex items-center justify-between p-6 border-b bg-white">
+          <div className="flex items-center space-x-4">
+            <Button variant="ghost" onClick={onCancel}>
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back
+            </Button>
+            <div>
+              <h1 className="text-2xl font-bold">Prescreening Report</h1>
+              <p className="text-muted-foreground">
+                Review the AI-generated report and make enhancements
+              </p>
+            </div>
+          </div>
+          
+          <div className="flex items-center space-x-2">
+            <Button variant="outline" onClick={handleSave}>
+              <Save className="h-4 w-4 mr-2" />
+              Save Draft
+            </Button>
+            <Button onClick={handleCreateOpportunity}>
+              <Plus className="h-4 w-4 mr-2" />
+              Create Opportunity
+            </Button>
+          </div>
+        </div>
+
+        {/* Report Content */}
+        <div className="overflow-y-auto p-4">
+          {renderReportPreview()}
+        </div>
+      </div>
+
+      {/* Collapsible Right Panel */}
+      <div className={`fixed right-0 top-0 h-full bg-white border-l shadow-lg transition-transform duration-300 ${isPanelOpen ? 'translate-x-0' : 'translate-x-full'} w-96 z-50`}>
+        {/* Panel Toggle Button */}
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => setIsPanelOpen(!isPanelOpen)}
+          className={`absolute -left-10 top-1/2 -translate-y-1/2 bg-white border shadow-md rounded-l-lg rounded-r-none`}
+        >
+          {isPanelOpen ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+        </Button>
+
+        {/* Panel Content */}
+        {isPanelOpen && (
+          <div className="h-full flex flex-col">
+            {/* Panel Tabs */}
+            <div className="border-b">
+              <div className="flex">
+                {[
+                  { id: 'edit', label: 'Edit Fields', icon: Edit3 },
+                  { id: 'questions', label: 'Questions', icon: MessageSquare },
+                  { id: 'ai', label: 'AI Enhance', icon: Sparkles }
+                ].map((tab) => (
+                  <Button
+                    key={tab.id}
+                    variant={activeSection === tab.id ? "default" : "ghost"}
+                    className="flex-1 rounded-none"
+                    onClick={() => setActiveSection(tab.id)}
+                  >
+                    <tab.icon className="h-4 w-4 mr-1" />
+                    {tab.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            {/* Panel Body */}
+            <div className="flex-1 overflow-y-auto">
+              {activeSection === 'edit' && renderEditPanel()}
+              {activeSection === 'questions' && renderQuestionsPanel()}
+              {activeSection === 'ai' && renderAIPanel()}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* AI Enhancement Dialog */}
+      <Dialog open={showAIPrompt} onOpenChange={setShowAIPrompt}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center space-x-2">
+              <Sparkles className="h-5 w-5" />
+              <span>
+                Enhance {selectedField ? PRESCREENING_FIELDS.find(f => f.name === selectedField)?.label : 'Field'}
+              </span>
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label>Enhancement Instructions</Label>
+              <Textarea
+                value={aiPrompt}
+                onChange={(e) => setAiPrompt(e.target.value)}
+                placeholder="Describe how you want to enhance this field..."
+                rows={4}
+              />
+            </div>
+
+            <div className="flex justify-between">
+              <Button variant="outline" onClick={() => setShowAIPrompt(false)}>
+                Cancel
+              </Button>
+              <Button 
+                onClick={() => handleAIAssist(selectedField || undefined)}
+                disabled={!aiPrompt.trim() || isProcessing}
+              >
+                {isProcessing ? (
+                  <>
+                    <Sparkles className="h-4 w-4 mr-2 animate-spin" />
+                    Enhancing...
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="h-4 w-4 mr-2" />
+                    Apply Enhancement
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};

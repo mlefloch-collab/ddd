@@ -124,6 +124,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     const n = (toList(formData.keyRisks) || []).length;
     return n >= 3 ? 'negative' : 'neutral';
   };
+  const computeFinancialOverviewSentiment = (): Sentiment => {
+    const irrNet = toNumber(formData.targetIRRNetFrom ?? formData.targetIrrNetFrom);
+    const moicNet = toNumber(formData.targetMOICNetFrom ?? formData.targetMoicNetFrom);
+    let score = 0;
+    if (!isNaN(irrNet) && irrNet >= 15) score++;
+    if (!isNaN(moicNet) && moicNet >= 1.8) score++;
+    return score >= 2 ? 'positive' : score === 1 ? 'neutral' : 'neutral';
+  };
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-6">
@@ -287,6 +295,20 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               <ReportChart title="TVPI Scenarios" type="bar" />
             </div>
           </div>
+        </div>
+        <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('financialOverviewInsights')} title="Click to edit Insights & Recommendations">
+          <div className="flex items-center justify-between mb-1">
+            <div className="text-sm font-medium">Insights & Recommendations</div>
+            <SentimentBadge sentiment={computeFinancialOverviewSentiment()} />
+          </div>
+          <button
+            onClick={(e) => { e.stopPropagation(); onFieldClick('financialOverviewInsights'); }}
+            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+            aria-label="Edit Insights & Recommendations"
+          >
+            <Edit3 className="h-3 w-3 text-blue-600" />
+          </button>
+          <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.financialOverviewInsights || 'Add insights and recommendations for Financial Overview...'}</p>
         </div>
       </ReportSectionCard>
 

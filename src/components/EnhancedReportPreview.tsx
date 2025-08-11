@@ -72,7 +72,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     } as const;
     const m = map[sentiment];
     return (
-      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border ${m.border} ${m.text}`}>
+      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border transform -translate-x-[3px] ${m.border} ${m.text}`}>
         <span className={`h-2 w-2 rounded-full ${m.dot}`} />
         {m.label}
       </span>

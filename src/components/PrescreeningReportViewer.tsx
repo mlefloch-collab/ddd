@@ -509,109 +509,14 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   };
 
   return (
-    <div className="flex h-full">
-      {/* Main Report Preview */}
-    <div className={`flex-1 transition-all duration-300 ${isPanelOpen ? 'mr-96' : 'mr-0'}`}>
-      {/* Header */}
-      <div className="flex items-center justify-between p-6 border-b bg-white">
-        <div className="flex items-center space-x-4">
-          <Button variant="ghost" onClick={onCancel}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back
-          </Button>
-          <div>
-            <div className="flex items-center space-x-3">
-              <h1 className="text-2xl font-bold">Prescreening Report</h1>
-              <Badge 
-                variant={formData.reportStatus === 'validated' ? 'default' : 
-                        formData.reportStatus === 'pending' ? 'secondary' : 'outline'}
-                className="text-xs"
-              >
-                {formData.reportStatus || 'Draft'}
-              </Badge>
-            </div>
-            <p className="text-muted-foreground">
-              Review the AI-generated report and make enhancements
-            </p>
-          </div>
-        </div>
-        
-        <div className="flex items-center space-x-2">
-          <Button 
-            variant="outline" 
-            size="sm"
-            onClick={() => {
-              // Mock PDF download
-              toast({
-                title: "PDF Downloaded",
-                description: "Prescreening report has been downloaded as PDF.",
-              });
-            }}
-          >
-            <FileText className="h-4 w-4 mr-1" />
-            PDF
-          </Button>
-          <Button 
-            variant="outline" 
-            size="sm"
-            onClick={() => {
-              // Mock DOCX download
-              toast({
-                title: "DOCX Downloaded", 
-                description: "Prescreening report has been downloaded as DOCX.",
-              });
-            }}
-          >
-            <FileText className="h-4 w-4 mr-1" />
-            DOCX
-          </Button>
-          <Button 
-            variant="outline"
-            onClick={() => {
-              // Mock send for validation
-              setFormData(prev => ({ ...prev, reportStatus: 'pending' }));
-              toast({
-                title: "Sent for Validation",
-                description: "Report has been sent to reviewers for validation.",
-              });
-            }}
-            disabled={formData.reportStatus === 'pending' || formData.reportStatus === 'validated'}
-          >
-            <Sparkles className="h-4 w-4 mr-2" />
-            Send for Validation
-          </Button>
-          <Button variant="outline" onClick={handleSave}>
-            <Save className="h-4 w-4 mr-2" />
-            Save Draft
-          </Button>
-          <Button onClick={handleCreateOpportunity}>
-            <Plus className="h-4 w-4 mr-2" />
-            Create Opportunity
-          </Button>
-        </div>
-      </div>
-
-      {/* Report Content */}
-      <div className="flex-1 overflow-y-auto p-4 h-[calc(100vh-120px)]">
-        {renderReportPreview()}
-      </div>
-      </div>
-
-      {/* Collapsible Right Panel */}
-      <div className={`fixed right-0 top-0 h-full bg-white border-l shadow-lg transition-transform duration-300 ${isPanelOpen ? 'translate-x-0' : 'translate-x-full'} w-96 z-50`}>
-        {/* Panel Toggle Button */}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setIsPanelOpen(!isPanelOpen)}
-          className={`absolute -left-10 top-1/2 -translate-y-1/2 bg-white border shadow-md rounded-l-lg rounded-r-none`}
-        >
-          {isPanelOpen ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-        </Button>
-
-        {/* Panel Content */}
-        {isPanelOpen && (
-          <div className="h-full flex flex-col">
+    <>
+      <div className="flex h-full w-full">
+        {/* Left Sidebar Panel */}
+        <div className={`flex-shrink-0 bg-white border-r shadow-lg transition-all duration-300 ${
+          isPanelOpen ? 'w-96' : 'w-0'
+        } overflow-hidden h-full`}>
+          {/* Panel Content */}
+          <div className="h-full flex flex-col w-96">
             {/* Panel Tabs */}
             <div className="border-b">
               <div className="flex">
@@ -640,7 +545,106 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
               {activeSection === 'ai' && renderAIPanel()}
             </div>
           </div>
-        )}
+        </div>
+
+        {/* Panel Toggle Button */}
+        <div className="relative">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsPanelOpen(!isPanelOpen)}
+            className="absolute top-1/2 -translate-y-1/2 bg-white border shadow-md rounded-r-lg rounded-l-none z-10 h-12 w-8 p-0"
+          >
+            {isPanelOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+          </Button>
+        </div>
+
+        {/* Main Report Preview */}
+        <div className="flex-1 flex flex-col min-w-0">
+          {/* Header */}
+          <div className="flex items-center justify-between p-6 border-b bg-white flex-shrink-0">
+            <div className="flex items-center space-x-4">
+              <Button variant="ghost" onClick={onCancel}>
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back
+              </Button>
+              <div>
+                <div className="flex items-center space-x-3">
+                  <h1 className="text-2xl font-bold">Prescreening Report</h1>
+                  <Badge 
+                    variant={formData.reportStatus === 'validated' ? 'default' : 
+                            formData.reportStatus === 'pending' ? 'secondary' : 'outline'}
+                    className="text-xs"
+                  >
+                    {formData.reportStatus || 'Draft'}
+                  </Badge>
+                </div>
+                <p className="text-muted-foreground">
+                  Review the AI-generated report and make enhancements
+                </p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-2">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => {
+                  // Mock PDF download
+                  toast({
+                    title: "PDF Downloaded",
+                    description: "Prescreening report has been downloaded as PDF.",
+                  });
+                }}
+              >
+                <FileText className="h-4 w-4 mr-1" />
+                PDF
+              </Button>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => {
+                  // Mock DOCX download
+                  toast({
+                    title: "DOCX Downloaded", 
+                    description: "Prescreening report has been downloaded as DOCX.",
+                  });
+                }}
+              >
+                <FileText className="h-4 w-4 mr-1" />
+                DOCX
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => {
+                  // Mock send for validation
+                  setFormData(prev => ({ ...prev, reportStatus: 'pending' }));
+                  toast({
+                    title: "Sent for Validation",
+                    description: "Report has been sent to reviewers for validation.",
+                  });
+                }}
+                disabled={formData.reportStatus === 'pending' || formData.reportStatus === 'validated'}
+              >
+                <Sparkles className="h-4 w-4 mr-2" />
+                Send for Validation
+              </Button>
+              <Button variant="outline" onClick={handleSave}>
+                <Save className="h-4 w-4 mr-2" />
+                Save Draft
+              </Button>
+              <Button onClick={handleCreateOpportunity}>
+                <Plus className="h-4 w-4 mr-2" />
+                Create Opportunity
+              </Button>
+            </div>
+          </div>
+
+          {/* Report Content */}
+          <div className="flex-1 overflow-y-auto p-4">
+            {renderReportPreview()}
+          </div>
+        </div>
       </div>
 
       {/* AI Enhancement Dialog */}
@@ -760,6 +764,6 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 };

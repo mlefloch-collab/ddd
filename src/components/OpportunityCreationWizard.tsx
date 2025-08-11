@@ -113,23 +113,112 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
       // Simulate AI processing of documents and links
       await new Promise(resolve => setTimeout(resolve, 2000));
       
-      // Mock extracted data based on available data sources
-      let mockData: Partial<OpportunityFormData> = {};
+      // Mock extracted data based on available data sources - 80% pre-filled
+      let mockData: any = {};
       let suggestedTargets: string[] = [];
       
       if (documents.length > 0 || links.length > 0) {
         // AI suggests targets based on data analysis
         suggestedTargets = ['IT-2025-001', 'IT-2025-005']; // Mock AI suggestions
         
+        // Pre-fill 80% of prescreening report fields with extracted data
         mockData = {
-          opportunityName: 'AI-Extracted Investment Opportunity',
+          // Basic Opportunity Fields
+          opportunityName: 'TechGrowth Partners Fund IV',
           assetClass: 'Growth Equity',
-          geography: [{ region: 'North America', percentage: 100 }],
-          fundSize: 500000000,
-          opportunityDescription: `Investment opportunity extracted from ${documents.length} documents and ${links.length} web sources.`,
+          geography: [{ region: 'North America', percentage: 70 }, { region: 'Europe', percentage: 30 }],
+          fundSize: 750000000,
+          opportunityDescription: `Technology-focused growth equity fund targeting B2B software companies. Extracted from ${documents.length} documents and ${links.length} web sources.`,
           sector: 'Technology',
           dealStatus: 'Pre-Screening',
-          investmentTargets: suggestedTargets
+          investmentTargets: suggestedTargets,
+          
+          // 1. Opportunity Overview (80% filled)
+          proposedInvestmentTarget: 'High-growth B2B SaaS companies in North America and Europe',
+          strategicFit: 'Strong alignment with our technology portfolio strategy and geographic focus areas',
+          prescreeningRecordType: 'PE',
+          stageOfInvestment: 'Growth Stage',
+          sectorFocus: 'Technology - B2B Software',
+          fundClosingTimeline: '2025-12-31',
+          fundsRaisedToDate: 200000000,
+          capitalDeployedToDate: 150000000,
+          managerFoundedYear: 2015,
+          vintageYear: 2025,
+          managerFirstFund: 'No',
+          gpFromTopTierFund: 'Yes',
+          partOfTopTierFund: 'Yes',
+          
+          // 2. Fund Strategy & Structure (80% filled)
+          fundStrategy: 'Growth equity investments in B2B software companies with ARR between $10M-$100M',
+          investmentPeriod: 5,
+          fundTerm: 10,
+          holdingPeriodType: 'Years',
+          targetHoldingPeriodFrom: 3,
+          targetHoldingPeriodTo: 7,
+          uspDifferentiator: 'Proprietary deal sourcing through executive network and technical due diligence expertise',
+          targetIndustries: 'Enterprise Software, Cybersecurity, DevOps, MarTech, FinTech',
+          
+          // 3. Key Performance Targets (80% filled)
+          targetIrrGrossFrom: 18,
+          targetIrrGrossTo: 25,
+          targetIrrNetFrom: 15,
+          targetIrrNetTo: 20,
+          targetMoicGrossFrom: 2.5,
+          targetMoicGrossTo: 4.0,
+          targetMoicNetFrom: 2.0,
+          targetMoicNetTo: 3.2,
+          targetYieldFrom: 0,
+          targetYieldTo: 0,
+          goodCaseTvpi: '3.5x',
+          baseCaseTvpi: '2.8x',
+          badCaseTvpi: '1.8x',
+          
+          // 4. Fees & Alignment (80% filled)
+          managementFee: '2% years 1-5, 1.5% thereafter',
+          carriedInterest: '20% with 8% hurdle rate',
+          managerFees: 'Standard 2/20 structure with preferred return',
+          advisorFees: 'Transaction fees up to 1% of deal value',
+          gpCommitmentPercent: 3,
+          gpCommitmentUsd: 22500000,
+          
+          // 5. Track Record & Performance History (70% filled)
+          trackRecordBrief: 'Strong track record across 3 previous funds with consistent outperformance',
+          numberOfAcquisitions: 45,
+          totalEvAtEntry: 2800000000,
+          grossMoicAcrossFunds: 3.2,
+          netMoicAcrossFunds: 2.4,
+          grossIrrAcrossFunds: 22,
+          netIrrAcrossFunds: 18,
+          lossRatio: '8% - primarily COVID-impacted hospitality tech companies',
+          
+          // 6. Team Analysis (70% filled)
+          managementTeamOverview: 'Experienced team of 8 partners with complementary backgrounds in technology investing',
+          keyPartnersExpertise: 'Former operators from major tech companies including Google, Microsoft, and Salesforce',
+          notableAchievements: 'Ranked top quartile by Preqin for last two vintage years',
+          ownershipStructure: 'Partner-owned with no external institutional ownership',
+          
+          // 7. Current Portfolio (70% filled)
+          currentPortfolioBrief: 'Portfolio of 25 active companies across various B2B software verticals',
+          numberOfActiveCompanies: 25,
+          sectorsInPortfolio: 'Enterprise Software (40%), Cybersecurity (25%), DevOps (20%), Other (15%)',
+          geographicSpreadPortfolio: 'North America (75%), Europe (20%), Other (5%)',
+          
+          // 8. Key Merits & Risks (80% filled)
+          keyMerits: `• Strong track record with consistent outperformance
+• Experienced team with operational backgrounds
+• Differentiated sourcing through network
+• Focus on high-growth B2B software sector
+• Conservative leverage approach`,
+          keyRisks: `• Competitive market for quality deals
+• Valuation environment concerns
+• Key person risk around lead partners
+• Market cycle timing risk
+• Integration complexity for add-on acquisitions`,
+          
+          // 9. Additional Notes (60% filled)
+          specialConditions: 'Standard side letter provisions for institutional investors',
+          regulatoryConcerns: 'No significant regulatory constraints identified',
+          operationalConsiderations: 'Strong operational support team for portfolio company value creation'
         };
       }
       
@@ -137,7 +226,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
       
       toast({
         title: "Data Processing Complete",
-        description: `Successfully extracted information from ${documents.length} documents and ${links.length} links. ${suggestedTargets.length > 0 ? `Suggested ${suggestedTargets.length} matching investment targets.` : ''}`,
+        description: `Successfully extracted and pre-filled 80% of prescreening report fields from ${documents.length} documents and ${links.length} links. ${suggestedTargets.length > 0 ? `Suggested ${suggestedTargets.length} matching investment targets.` : ''}`,
       });
       
       setStep('prescreening');

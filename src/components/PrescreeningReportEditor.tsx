@@ -20,7 +20,10 @@ import {
   Eye,
   Settings,
   Plus,
-  Sparkles
+  Sparkles,
+  Upload,
+  X,
+  Lightbulb
 } from 'lucide-react';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS, PrescreeningFieldConfig } from '@/config/prescreeningFields';
 import { OpportunityFormData } from '@/types/opportunity';
@@ -45,6 +48,80 @@ export const PrescreeningReportEditor: React.FC<PrescreeningReportEditorProps> =
   const [showAIPrompt, setShowAIPrompt] = useState(false);
   const [aiPrompt, setAiPrompt] = useState('');
   const [selectedField, setSelectedField] = useState<string | null>(null);
+  const [uploadedDocuments, setUploadedDocuments] = useState<File[]>([]);
+
+  // Suggested prompts for different field types
+  const getSuggestedPrompts = (fieldName?: string) => {
+    const field = fieldName ? PRESCREENING_FIELDS.find(f => f.name === fieldName) : null;
+    
+    if (!fieldName) {
+      // General report enhancement prompts
+      return [
+        "Make the entire report more professional and detailed",
+        "Add more specific financial metrics and benchmarks",
+        "Enhance the risk analysis with industry-specific considerations",
+        "Improve the competitive positioning analysis",
+        "Add more detailed market opportunity assessment"
+      ];
+    }
+    
+    // Field-specific prompts
+    switch (field?.section) {
+      case 'Opportunity Overview':
+        return [
+          "Provide more detailed strategic rationale for this investment",
+          "Expand on the alignment with current market trends",
+          "Add specific competitive advantages and differentiators"
+        ];
+      case 'Fund Strategy & Structure':
+        return [
+          "Detail the investment approach and sourcing strategy",
+          "Explain the value creation methodology",
+          "Elaborate on the exit strategy considerations"
+        ];
+      case 'Key Performance Targets':
+        return [
+          "Provide detailed assumptions behind the return targets",
+          "Add benchmark comparisons with similar funds",
+          "Include sensitivity analysis for different scenarios"
+        ];
+      case 'Track Record & Performance History':
+        return [
+          "Analyze the consistency of performance across market cycles",
+          "Detail specific successful exits and value creation stories",
+          "Compare performance metrics to industry benchmarks"
+        ];
+      case 'Key Merits & Key Risks':
+        return [
+          "Provide more detailed risk mitigation strategies",
+          "Add specific examples supporting each merit",
+          "Include market-specific risks and opportunities"
+        ];
+      default:
+        return [
+          "Provide more detailed analysis and insights",
+          "Add specific examples and supporting data",
+          "Enhance with industry best practices and benchmarks"
+        ];
+    }
+  };
+
+  const handleDocumentUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    setUploadedDocuments(prev => [...prev, ...files]);
+  };
+
+  const removeDocument = (index: number) => {
+    setUploadedDocuments(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const formatFileSize = (bytes: number): string => {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
 
   const handleFieldChange = (fieldName: string, value: any) => {
     setFormData((prev: any) => ({
@@ -335,33 +412,127 @@ export const PrescreeningReportEditor: React.FC<PrescreeningReportEditorProps> =
       </Tabs>
 
       {/* AI Enhancement Dialog */}
-      <Dialog open={showAIPrompt} onOpenChange={setShowAIPrompt}>
-        <DialogContent className="max-w-2xl">
+      <Dialog open={showAIPrompt} onOpenChange={(open) => {
+        setShowAIPrompt(open);
+        if (!open) {
+          setAiPrompt('');
+          setUploadedDocuments([]);
+          setSelectedField(null);
+        }
+      }}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>
-              {selectedField ? `Enhance ${PRESCREENING_FIELDS.find(f => f.name === selectedField)?.label}` : 'Enhance Report'}
+            <DialogTitle className="flex items-center space-x-2">
+              <Sparkles className="h-5 w-5" />
+              <span>
+                {selectedField ? `Enhance ${PRESCREENING_FIELDS.find(f => f.name === selectedField)?.label}` : 'Enhance Entire Report'}
+              </span>
             </DialogTitle>
           </DialogHeader>
           
-          <div className="space-y-4">
-            <div>
-              <Label htmlFor="aiPrompt">Enhancement Instructions</Label>
+          <div className="space-y-6">
+            {/* Suggested Prompts */}
+            <div className="space-y-3">
+              <div className="flex items-center space-x-2">
+                <Lightbulb className="h-4 w-4 text-yellow-600" />
+                <Label className="text-sm font-medium">Suggested Enhancement Prompts</Label>
+              </div>
+              <div className="grid grid-cols-1 gap-2">
+                {getSuggestedPrompts(selectedField || undefined).map((prompt, index) => (
+                  <Button
+                    key={index}
+                    variant="outline"
+                    className="justify-start text-left h-auto p-3 whitespace-normal"
+                    onClick={() => setAiPrompt(prompt)}
+                  >
+                    <div className="text-sm">{prompt}</div>
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Custom Prompt */}
+            <div className="space-y-2">
+              <Label htmlFor="aiPrompt">Custom Enhancement Instructions</Label>
               <Textarea
                 id="aiPrompt"
                 value={aiPrompt}
                 onChange={(e) => setAiPrompt(e.target.value)}
-                placeholder="Describe how you want to enhance this content..."
+                placeholder="Or write your own custom enhancement instructions..."
                 rows={4}
+                className="resize-none"
               />
             </div>
+
+            <Separator />
+
+            {/* Document Upload */}
+            <div className="space-y-4">
+              <div className="flex items-center space-x-2">
+                <Upload className="h-4 w-4 text-blue-600" />
+                <Label className="text-sm font-medium">Upload Additional Documents (Optional)</Label>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Upload additional documents to provide more context for the AI enhancement
+              </p>
+              
+              <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center">
+                <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-2" />
+                <div className="space-y-1">
+                  <p className="text-sm font-medium">Upload Supporting Documents</p>
+                  <p className="text-xs text-muted-foreground">
+                    PDF, DOCX, PPTX files up to 10MB each
+                  </p>
+                </div>
+                <Input
+                  type="file"
+                  multiple
+                  accept=".pdf,.docx,.pptx"
+                  onChange={handleDocumentUpload}
+                  className="mt-2"
+                />
+              </div>
+
+              {uploadedDocuments.length > 0 && (
+                <div className="space-y-2">
+                  <Label className="text-sm">Uploaded Documents ({uploadedDocuments.length})</Label>
+                  <div className="max-h-32 overflow-y-auto space-y-2">
+                    {uploadedDocuments.map((doc, index) => (
+                      <div key={index} className="flex items-center justify-between p-2 border rounded-lg bg-muted/20">
+                        <div className="flex items-center space-x-2">
+                          <FileText className="h-4 w-4 text-blue-600" />
+                          <div>
+                            <p className="text-sm font-medium">{doc.name}</p>
+                            <p className="text-xs text-muted-foreground">{formatFileSize(doc.size)}</p>
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeDocument(index)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Separator />
             
-            <div className="flex justify-end space-x-2">
+            {/* Action Buttons */}
+            <div className="flex justify-between">
               <Button variant="outline" onClick={() => setShowAIPrompt(false)}>
                 Cancel
               </Button>
               <Button 
                 onClick={() => handleAIAssist(selectedField || undefined)}
                 disabled={!aiPrompt.trim() || isProcessing}
+                className="min-w-[120px]"
               >
                 {isProcessing ? (
                   <>

@@ -7,7 +7,26 @@ import { ReportMetricCard } from '@/components/ui/report-metric-card';
 import { ReportSectionCard } from '@/components/ui/report-section-card';
 import { LogoEditor } from '@/components/ui/logo-editor';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
-import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3 } from 'lucide-react';
+import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical } from 'lucide-react';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import {
+  useSortable,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 interface EnhancedReportPreviewProps {
   formData: any;
   onFieldClick: (fieldName: string) => void;
@@ -20,6 +39,38 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
   const [logoEditorOpen, setLogoEditorOpen] = React.useState(false);
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
+
+  // Section order state for drag and drop
+  const [sectionOrder, setSectionOrder] = React.useState([
+    'executive-summary',
+    'financial-overview', 
+    'fund-strategy-structure',
+    'track-record',
+    'team-portfolio',
+    'risk-merits',
+    'additional-considerations'
+  ]);
+
+  // DnD sensors
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  // Handle drag end
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (over && active.id !== over.id) {
+      setSectionOrder((items) => {
+        const oldIndex = items.indexOf(active.id as string);
+        const newIndex = items.indexOf(over.id as string);
+        return arrayMove(items, oldIndex, newIndex);
+      });
+    }
+  };
   const formatCurrency = (value: number) => {
     if (!value) return 'N/A';
     return new Intl.NumberFormat('en-US', {
@@ -183,6 +234,527 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     };
     return ratings[targetId] || ratings['default'];
   };
+
+  // Sortable Section Component
+  const SortableSection: React.FC<{
+    id: string;
+    children: React.ReactNode;
+  }> = ({ id, children }) => {
+    const {
+      attributes,
+      listeners,
+      setNodeRef,
+      transform,
+      transition,
+    } = useSortable({ id });
+
+    const style = {
+      transform: CSS.Transform.toString(transform),
+      transition,
+    };
+
+    return (
+      <div ref={setNodeRef} style={style} className="relative group">
+        <div
+          {...attributes}
+          {...listeners}
+          className="absolute top-2 left-2 z-10 cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 rounded p-1 shadow-sm hover:bg-white"
+          title="Drag to reorder section"
+        >
+          <GripVertical className="h-4 w-4 text-gray-500" />
+        </div>
+        {children}
+      </div>
+    );
+  };
+
+  // Section rendering functions
+  const renderExecutiveSummary = () => (
+    <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('opportunityDescription')}>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-4">
+          <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+          __html: formData.opportunityDescription || 'No description available'
+        }} />
+          
+          {/* Strategic Fit Assessment integrated */}
+          <div className="space-y-4">
+            <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
+              <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+              <div className="flex-1">
+                <div className="flex items-center justify-between mb-2">
+                  <h4 className="font-medium text-gray-900">Strategic Fit Assessment</h4>
+                  <button onClick={e => {
+                  e.stopPropagation();
+                  onFieldClick('strategicFit');
+                }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-100 rounded" aria-label="Edit Strategic Fit">
+                    <Edit3 className="h-3 w-3 text-blue-600" />
+                  </button>
+                </div>
+                <div className="text-sm text-gray-600 prose prose-sm max-w-none">
+                  {(formData.investmentTargets || []).length > 0 ? <div className="space-y-2">
+                      <p>This opportunity aligns with the following investment targets:</p>
+                      {(formData.investmentTargets as string[]).map((id: string, index: number) => <div key={id} className="flex items-center space-x-2">
+                          <Badge variant="outline" className={`cursor-pointer hover:bg-gray-50 transition-colors ${getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700 hover:bg-green-50' : getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700 hover:bg-blue-50' : getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700 hover:bg-amber-50' : 'border-gray-400 text-gray-600 hover:bg-gray-50'}`} onClick={() => onFieldClick('investmentTargets')} title="Click to edit investment targets">
+                            {getTargetName(id)} - {getQualitativeRating(id)}
+                          </Badge>
+                        </div>)}
+                      <div className="mt-2">
+                        
+                      </div>
+                    </div> : <p>Please select investment targets to see strategic alignment assessment.</p>}
+                </div>
+              </div>
+            </div>
+
+            {/* Fit Assessment Details */}
+            {(formData.investmentTargets || []).length > 0 && <div className="space-y-3">
+                {(formData.investmentTargets as string[]).map((id: string) => <div key={id} className="border rounded-lg p-3 bg-white">
+                    <div className="flex items-center justify-between mb-2">
+                      <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
+                      <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
+                  const currentRating = getQualitativeRating(id);
+                  if (!formData.strategicFitRating) {
+                    // Set current displayed value as default
+                    const event = new CustomEvent('setFieldValue', {
+                      detail: {
+                        fieldName: 'strategicFitRating',
+                        value: currentRating
+                      }
+                    });
+                    window.dispatchEvent(event);
+                  }
+                  onFieldClick('strategicFitRating');
+                }} title="Click to edit assessment rating">
+                        {getQualitativeRating(id)}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors" onClick={() => {
+                const currentAssessment = getStrategicFitAssessment(id);
+                if (!formData.strategicFitAssessment) {
+                  // Set current displayed value as default
+                  const event = new CustomEvent('setFieldValue', {
+                    detail: {
+                      fieldName: 'strategicFitAssessment',
+                      value: currentAssessment
+                    }
+                  });
+                  window.dispatchEvent(event);
+                }
+                onFieldClick('strategicFitAssessment');
+              }} title="Click to edit assessment text">
+                      {getStrategicFitAssessment(id)}
+                    </p>
+                  </div>)}
+              </div>}
+          </div>
+        </div>
+        <div className="space-y-4">
+          <ReportMetricCard title="Investment Stage" value={formData.stageOfInvestment || 'TBD'} onClick={() => onFieldClick('stageOfInvestment')} />
+          <ReportMetricCard title="Sector Focus" value={formData.sector || 'Multi-Sector'} onClick={() => onFieldClick('sector')} />
+        </div>
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderFinancialOverview = () => (
+    <ReportSectionCard title="Financial Overview" badge="Performance Targets" onEdit={() => onFieldClick('targetIrrGrossFrom')}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="space-y-4">
+          <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceTargetsSection')} title="Click to edit performance targets section">
+            Return Targets
+          </h4>
+          <div className="grid grid-cols-2 gap-4">
+            <ReportMetricCard title="Gross IRR" value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`} onClick={() => onFieldClick('targetIRRGross')} />
+            <ReportMetricCard title="Net IRR" value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`} onClick={() => onFieldClick('targetIRRNet')} />
+            <ReportMetricCard title="Gross MOIC" value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`} onClick={() => onFieldClick('targetMOICGross')} />
+            <ReportMetricCard title="Net MOIC" value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`} onClick={() => onFieldClick('targetMOICNet')} />
+          </div>
+        </div>
+        <div>
+          <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance scenarios chart">
+            Performance Scenarios
+          </h4>
+          <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance chart">
+            <ReportChart title="TVPI Scenarios" type={formData.performanceScenario?.type || 'bar'} data={formData.performanceScenario?.data ? formData.performanceScenario.data.map((item: any) => ({
+            name: item.name,
+            value: formData.performanceScenario.series?.[0] ? item[formData.performanceScenario.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
+          })) : Array.isArray(formData.performanceScenarioData) ? formData.performanceScenarioData : []} />
+          </div>
+        </div>
+      </div>
+      <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('financialOverviewInsights')} title="Click to edit Insights & Recommendations">
+        <div className="flex items-center justify-between mb-1">
+          <div className="text-sm font-medium">Insights & Recommendations</div>
+          <SentimentBadge sentiment={computeFinancialOverviewSentiment()} />
+        </div>
+        <button onClick={e => {
+        e.stopPropagation();
+        onFieldClick('financialOverviewInsights');
+      }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+          <Edit3 className="h-3 w-3 text-blue-600" />
+        </button>
+        <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+        __html: formData.financialOverviewInsights || 'Add insights and recommendations for Financial Overview...'
+      }} />
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderFundStrategyStructure = () => (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <ReportSectionCard title="Fund Strategy" onEdit={() => onFieldClick('fundStrategy')}>
+        <div className="space-y-4">
+          <div className="text-gray-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+          __html: formData.fundStrategy || 'Fund strategy details to be provided'
+        }} />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('investingPeriod')} title="Click to edit investment period">
+              <p className="text-2xl font-bold text-blue-600">{formData.investingPeriod ?? formData.investmentPeriod ?? 'N/A'}</p>
+              <p className="text-xs text-gray-600">Investment Period (Years)</p>
+            </div>
+            <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('fundTerm')} title="Click to edit fund term">
+              <p className="text-2xl font-bold text-blue-600">{formData.fundTerm || 'N/A'}</p>
+              <p className="text-xs text-gray-600">Fund Term (Years)</p>
+            </div>
+          </div>
+          <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('fundStrategyInsights')} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              <SentimentBadge sentiment={computeFundStrategySentiment()} />
+            </div>
+            <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('fundStrategyInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <Edit3 className="h-3 w-3 text-blue-600" />
+            </button>
+            <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.fundStrategyInsights || 'Add insights and recommendations for Fund Strategy...'
+          }} />
+          </div>
+        </div>
+      </ReportSectionCard>
+
+      <ReportSectionCard title="Fee Structure" onEdit={() => onFieldClick('managementFee')}>
+        <div className="space-y-4">
+          <div className="space-y-3">
+            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('managementFee')} title="Click to edit management fee">
+              <span className="text-sm font-medium">Management Fee</span>
+              <span className="text-sm">{formData.managementFee ?? 'TBD'}</span>
+            </div>
+            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('carriedInterest')} title="Click to edit carried interest">
+              <span className="text-sm font-medium">Carried Interest</span>
+              <span className="text-sm">{formData.carriedInterest ?? 'TBD'}</span>
+            </div>
+            <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100" onClick={() => onFieldClick('gpInvestmentPercent')} title="Click to edit GP commitment">
+              <span className="text-sm font-medium">GP Commitment</span>
+              <span className="text-sm font-bold text-green-700">
+                {formatPercentage(formData.gpInvestmentPercent ?? formData.gpCommitmentPercent)} ({formatCurrency(formData.gpCommitmentUSD ?? formData.gpCommitmentUsd)})
+              </span>
+            </div>
+          </div>
+          <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('feeStructureInsights')} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              <SentimentBadge sentiment={computeFeeStructureSentiment()} />
+            </div>
+            <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('feeStructureInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <Edit3 className="h-3 w-3 text-blue-600" />
+            </button>
+            <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.feeStructureInsights || 'Add insights and recommendations for Fee Structure...'
+          }} />
+          </div>
+        </div>
+      </ReportSectionCard>
+    </div>
+  );
+
+  const renderTrackRecord = () => (
+    <ReportSectionCard title="Track Record & Performance" badge="Historical Performance" onEdit={() => onFieldClick('trackRecordBrief')}>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+          <div className="text-gray-700 mb-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+          __html: formData.trackRecordBrief || 'Track record information to be provided'
+        }} />
+          <div className="grid grid-cols-3 gap-4">
+            <ReportMetricCard title="Total Acquisitions" value={formData.numberOfAcquisitions || 'N/A'} onClick={() => onFieldClick('numberOfAcquisitions')} />
+            <ReportMetricCard title="Gross MOIC" value={`${formData.grossMOICFlagshipFunds ?? formData.grossMoicAcrossFunds ?? 'N/A'}x`} trend="up" onClick={() => onFieldClick('grossMOICFlagshipFunds')} />
+            <ReportMetricCard title="Loss Ratio" value={formData.lossRatio || 'N/A'} onClick={() => onFieldClick('lossRatio')} />
+          </div>
+        </div>
+        <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('trackRecordChart')} title="Click to edit performance history chart">
+          <ReportChart title="Performance History" type={formData.trackRecordChart?.type || 'line'} data={formData.trackRecordChart?.data ? formData.trackRecordChart.data.map((item: any) => ({
+          name: item.name,
+          value: formData.trackRecordChart.series?.[0] ? item[formData.trackRecordChart.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
+        })) : Array.isArray(formData.trackRecordChartData) ? formData.trackRecordChartData : []} />
+        </div>
+      </div>
+      <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('trackRecordInsights')} title="Click to edit Insights & Recommendations">
+        <div className="flex items-center justify-between mb-1">
+          <div className="text-sm font-medium">Insights & Recommendations</div>
+          <SentimentBadge sentiment={computeTrackRecordSentiment()} />
+        </div>
+        <button onClick={e => {
+        e.stopPropagation();
+        onFieldClick('trackRecordInsights');
+      }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+          <Edit3 className="h-3 w-3 text-blue-600" />
+        </button>
+        <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+        __html: formData.trackRecordInsights || 'Add insights and recommendations for Track Record & Performance...'
+      }} />
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderTeamPortfolio = () => (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <ReportSectionCard title="Team Overview" onEdit={() => onFieldClick('managementTeamOverview')}>
+        <div className="space-y-4">
+          <div className="text-gray-700 text-sm prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+          __html: formData.managementTeamOverview || 'Team information to be provided'
+        }} />
+          <div className="space-y-2">
+            <div className="flex items-center space-x-2">
+              <Users className="h-4 w-4 text-blue-600" />
+              <span className="text-sm font-medium">Key Expertise</span>
+            </div>
+            <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => onFieldClick('keyPartnersExpertise')} title="Click to edit key expertise" dangerouslySetInnerHTML={{
+            __html: formData.keyPartnersExpertise || 'Partner expertise details pending'
+          }} />
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center space-x-2">
+              <Award className="h-4 w-4 text-green-600" />
+              <span className="text-sm font-medium">Notable Achievements</span>
+            </div>
+            <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => onFieldClick('notableAchievements')} title="Click to edit notable achievements" dangerouslySetInnerHTML={{
+            __html: formData.notableAchievements || 'Achievement details pending'
+          }} />
+          </div>
+          <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('teamOverviewInsights')} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              <SentimentBadge sentiment={computeTeamOverviewSentiment()} />
+            </div>
+            <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('teamOverviewInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <Edit3 className="h-3 w-3 text-blue-600" />
+            </button>
+            <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.teamOverviewInsights || 'Add insights and recommendations for Team Overview...'
+          }} />
+          </div>
+        </div>
+      </ReportSectionCard>
+
+      <ReportSectionCard title="Current Portfolio" onEdit={() => onFieldClick('currentPortfolioBrief')}>
+        <div className="space-y-4">
+          <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
+            <p className="text-3xl font-bold text-blue-600">{formData.numberOfActiveCompanies || 'N/A'}</p>
+            <p className="text-sm text-gray-600">Active Portfolio Companies</p>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center space-x-2">
+              <Building className="h-4 w-4 text-blue-600" />
+              <span className="text-sm font-medium">Sector Distribution</span>
+            </div>
+            <p className="text-sm text-gray-600 ml-6">
+              {formData.sectorsInPortfolio || 'Sector breakdown pending'}
+            </p>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center space-x-2">
+              <MapPin className="h-4 w-4 text-green-600" />
+              <span className="text-sm font-medium">Geographic Spread</span>
+            </div>
+            <p className="text-sm text-gray-600 ml-6">
+              {formData.geographicSpreadPortfolio || 'Geographic details pending'}
+            </p>
+          </div>
+          <div className="mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('currentPortfolioInsights')} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              <SentimentBadge sentiment={computePortfolioSentiment()} />
+            </div>
+            <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('currentPortfolioInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <Edit3 className="h-3 w-3 text-blue-600" />
+            </button>
+            <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.currentPortfolioInsights || 'Add insights and recommendations for Current Portfolio...'
+          }} />
+          </div>
+        </div>
+      </ReportSectionCard>
+    </div>
+  );
+
+  const renderRiskMerits = () => (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <ReportSectionCard title="Key Merits" badge="Investment Strengths" onEdit={() => {
+      // Pre-populate current data when editing
+      if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
+        const currentValue = Array.isArray(formData.keyMerits) ? formData.keyMerits.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyMerits;
+        const event = new CustomEvent('setFieldValue', {
+          detail: {
+            fieldName: 'keyMerits',
+            value: currentValue
+          }
+        });
+        window.dispatchEvent(event);
+        setPrePopulatedFields(prev => new Set(prev).add('keyMerits'));
+      }
+      onFieldClick('keyMerits');
+    }}>
+        <div className="space-y-3">
+          {toList(formData.keyMerits).map((merit: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors" onClick={() => {
+          // Pre-populate current data when editing individual item
+          if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
+            const currentValue = Array.isArray(formData.keyMerits) ? formData.keyMerits.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyMerits;
+            const event = new CustomEvent('setFieldValue', {
+              detail: {
+                fieldName: 'keyMerits',
+                value: currentValue
+              }
+            });
+            window.dispatchEvent(event);
+            setPrePopulatedFields(prev => new Set(prev).add('keyMerits'));
+          }
+          onFieldClick('keyMerits');
+        }} title="Click to edit this merit item">
+              <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+              <span className="text-sm text-gray-700">{merit}</span>
+            </div>)}
+          {toList(formData.keyMerits).length === 0 && <p className="text-gray-500 text-sm cursor-pointer hover:text-gray-700 transition-colors p-2 rounded" onClick={() => onFieldClick('keyMerits')} title="Click to add merits">
+              Key merits to be identified
+            </p>}
+          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyMeritsInsights')} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              <SentimentBadge sentiment={computeMeritsSentiment()} />
+            </div>
+            <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('keyMeritsInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <Edit3 className="h-3 w-3 text-blue-600" />
+            </button>
+            <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.keyMeritsInsights || 'Add insights and recommendations for Key Merits...'
+          }} />
+          </div>
+        </div>
+      </ReportSectionCard>
+
+      <ReportSectionCard title="Key Risks" badge="Risk Assessment" onEdit={() => {
+      // Pre-populate current data when editing
+      if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
+        const currentValue = Array.isArray(formData.keyRisks) ? formData.keyRisks.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyRisks;
+        const event = new CustomEvent('setFieldValue', {
+          detail: {
+            fieldName: 'keyRisks',
+            value: currentValue
+          }
+        });
+        window.dispatchEvent(event);
+        setPrePopulatedFields(prev => new Set(prev).add('keyRisks'));
+      }
+      onFieldClick('keyRisks');
+    }}>
+        <div className="space-y-3">
+          {toList(formData.keyRisks).map((risk: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg cursor-pointer hover:bg-red-100 transition-colors" onClick={() => {
+          // Pre-populate current data when editing individual item
+          if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
+            const currentValue = Array.isArray(formData.keyRisks) ? formData.keyRisks.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyRisks;
+            const event = new CustomEvent('setFieldValue', {
+              detail: {
+                fieldName: 'keyRisks',
+                value: currentValue
+              }
+            });
+            window.dispatchEvent(event);
+            setPrePopulatedFields(prev => new Set(prev).add('keyRisks'));
+          }
+          onFieldClick('keyRisks');
+        }} title="Click to edit this risk item">
+              <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
+              <span className="text-sm text-gray-700">{risk}</span>
+            </div>)}
+          {toList(formData.keyRisks).length === 0 && <p className="text-gray-500 text-sm cursor-pointer hover:text-gray-700 transition-colors p-2 rounded" onClick={() => onFieldClick('keyRisks')} title="Click to add risks">
+              Risk assessment to be completed
+            </p>}
+          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyRisksInsights')} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              <SentimentBadge sentiment={computeRisksSentiment()} />
+            </div>
+            <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('keyRisksInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <Edit3 className="h-3 w-3 text-blue-600" />
+            </button>
+            <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.keyRisksInsights || 'Add insights and recommendations for Key Risks...'
+          }} />
+          </div>
+        </div>
+      </ReportSectionCard>
+    </div>
+  );
+
+  const renderAdditionalConsiderations = () => (
+    <ReportSectionCard title="Additional Considerations" onEdit={() => onFieldClick('specialConditions')}>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <h4 className="font-medium text-gray-900 mb-3">Special Conditions</h4>
+          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('specialConditions')}>
+            <div dangerouslySetInnerHTML={{
+            __html: formData.specialConditions || '<span class="text-gray-400">Click to add special conditions...</span>'
+          }} />
+          </div>
+        </div>
+        <div>
+          <h4 className="font-medium text-gray-900 mb-3">Regulatory Considerations</h4>
+          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('regulatoryConcerns')}>
+            <div dangerouslySetInnerHTML={{
+            __html: formData.regulatoryConcerns || '<span class="text-gray-400">Click to add regulatory considerations...</span>'
+          }} />
+          </div>
+        </div>
+        <div>
+          <h4 className="font-medium text-gray-900 mb-3">Operational Notes</h4>
+          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('operationalConsiderations')}>
+            <div dangerouslySetInnerHTML={{
+            __html: formData.operationalConsiderations || '<span class="text-gray-400">Click to add operational notes...</span>'
+          }} />
+          </div>
+        </div>
+      </div>
+    </ReportSectionCard>
+  );
+
+  // Section mapping
+  const sectionComponents = {
+    'executive-summary': renderExecutiveSummary,
+    'financial-overview': renderFinancialOverview,
+    'fund-strategy-structure': renderFundStrategyStructure,
+    'track-record': renderTrackRecord,
+    'team-portfolio': renderTeamPortfolio,
+    'risk-merits': renderRiskMerits,
+    'additional-considerations': renderAdditionalConsiderations,
+  };
+
   return <div className="space-y-8 max-w-7xl mx-auto p-6">
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
@@ -244,474 +816,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
       </div>
 
-      {/* Executive Summary */}
-      <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('opportunityDescription')}>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-4">
-            <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.opportunityDescription || 'No description available'
-          }} />
-            
-            {/* Strategic Fit Assessment integrated */}
-            <div className="space-y-4">
-              <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
-                <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-2">
-                    <h4 className="font-medium text-gray-900">Strategic Fit Assessment</h4>
-                    <button onClick={e => {
-                    e.stopPropagation();
-                    onFieldClick('strategicFit');
-                  }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-100 rounded" aria-label="Edit Strategic Fit">
-                      <Edit3 className="h-3 w-3 text-blue-600" />
-                    </button>
-                  </div>
-                  <div className="text-sm text-gray-600 prose prose-sm max-w-none">
-                    {(formData.investmentTargets || []).length > 0 ? <div className="space-y-2">
-                        <p>This opportunity aligns with the following investment targets:</p>
-                        {(formData.investmentTargets as string[]).map((id: string, index: number) => <div key={id} className="flex items-center space-x-2">
-                            <Badge variant="outline" className={`cursor-pointer hover:bg-gray-50 transition-colors ${getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700 hover:bg-green-50' : getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700 hover:bg-blue-50' : getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700 hover:bg-amber-50' : 'border-gray-400 text-gray-600 hover:bg-gray-50'}`} onClick={() => onFieldClick('investmentTargets')} title="Click to edit investment targets">
-                              {getTargetName(id)} - {getQualitativeRating(id)}
-                            </Badge>
-                          </div>)}
-                        <div className="mt-2">
-                          
-                        </div>
-                      </div> : <p>Please select investment targets to see strategic alignment assessment.</p>}
-                  </div>
-                </div>
-              </div>
-
-
-              {/* Fit Assessment Details */}
-              {(formData.investmentTargets || []).length > 0 && <div className="space-y-3">
-                  {(formData.investmentTargets as string[]).map((id: string) => <div key={id} className="border rounded-lg p-3 bg-white">
-                      <div className="flex items-center justify-between mb-2">
-                        <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
-                        <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
-                    const currentRating = getQualitativeRating(id);
-                    if (!formData.strategicFitRating) {
-                      // Set current displayed value as default
-                      const event = new CustomEvent('setFieldValue', {
-                        detail: {
-                          fieldName: 'strategicFitRating',
-                          value: currentRating
-                        }
-                      });
-                      window.dispatchEvent(event);
-                    }
-                    onFieldClick('strategicFitRating');
-                  }} title="Click to edit assessment rating">
-                          {getQualitativeRating(id)}
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors" onClick={() => {
-                  const currentAssessment = getStrategicFitAssessment(id);
-                  if (!formData.strategicFitAssessment) {
-                    // Set current displayed value as default
-                    const event = new CustomEvent('setFieldValue', {
-                      detail: {
-                        fieldName: 'strategicFitAssessment',
-                        value: currentAssessment
-                      }
-                    });
-                    window.dispatchEvent(event);
-                  }
-                  onFieldClick('strategicFitAssessment');
-                }} title="Click to edit assessment text">
-                        {getStrategicFitAssessment(id)}
-                      </p>
-                    </div>)}
-                </div>}
-            </div>
-          </div>
-          <div className="space-y-4">
-            <ReportMetricCard title="Investment Stage" value={formData.stageOfInvestment || 'TBD'} onClick={() => onFieldClick('stageOfInvestment')} />
-            <ReportMetricCard title="Sector Focus" value={formData.sector || 'Multi-Sector'} onClick={() => onFieldClick('sector')} />
-          </div>
-        </div>
-      </ReportSectionCard>
-
-      {/* Financial Overview */}
-      <ReportSectionCard title="Financial Overview" badge="Performance Targets" onEdit={() => onFieldClick('targetIrrGrossFrom')}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="space-y-4">
-            <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceTargetsSection')} title="Click to edit performance targets section">
-              Return Targets
-            </h4>
-            <div className="grid grid-cols-2 gap-4">
-              <ReportMetricCard title="Gross IRR" value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`} onClick={() => onFieldClick('targetIRRGross')} />
-              <ReportMetricCard title="Net IRR" value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`} onClick={() => onFieldClick('targetIRRNet')} />
-              <ReportMetricCard title="Gross MOIC" value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`} onClick={() => onFieldClick('targetMOICGross')} />
-              <ReportMetricCard title="Net MOIC" value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`} onClick={() => onFieldClick('targetMOICNet')} />
-            </div>
-          </div>
-          <div>
-            <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance scenarios chart">
-              Performance Scenarios
-            </h4>
-            <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance chart">
-              <ReportChart title="TVPI Scenarios" type={formData.performanceScenario?.type || 'bar'} data={formData.performanceScenario?.data ? formData.performanceScenario.data.map((item: any) => ({
-              name: item.name,
-              value: formData.performanceScenario.series?.[0] ? item[formData.performanceScenario.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
-            })) : Array.isArray(formData.performanceScenarioData) ? formData.performanceScenarioData : []} />
-            </div>
-          </div>
-        </div>
-        <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('financialOverviewInsights')} title="Click to edit Insights & Recommendations">
-          <div className="flex items-center justify-between mb-1">
-            <div className="text-sm font-medium">Insights & Recommendations</div>
-            <SentimentBadge sentiment={computeFinancialOverviewSentiment()} />
-          </div>
-          <button onClick={e => {
-          e.stopPropagation();
-          onFieldClick('financialOverviewInsights');
-        }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-            <Edit3 className="h-3 w-3 text-blue-600" />
-          </button>
-          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-          __html: formData.financialOverviewInsights || 'Add insights and recommendations for Financial Overview...'
-        }} />
-        </div>
-      </ReportSectionCard>
-
-      {/* Fund Strategy & Structure */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ReportSectionCard title="Fund Strategy" onEdit={() => onFieldClick('fundStrategy')}>
-          <div className="space-y-4">
-            <div className="text-gray-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.fundStrategy || 'Fund strategy details to be provided'
-          }} />
-            <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('investingPeriod')} title="Click to edit investment period">
-                <p className="text-2xl font-bold text-blue-600">{formData.investingPeriod ?? formData.investmentPeriod ?? 'N/A'}</p>
-                <p className="text-xs text-gray-600">Investment Period (Years)</p>
-              </div>
-              <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('fundTerm')} title="Click to edit fund term">
-                <p className="text-2xl font-bold text-blue-600">{formData.fundTerm || 'N/A'}</p>
-                <p className="text-xs text-gray-600">Fund Term (Years)</p>
-              </div>
-            </div>
-            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('fundStrategyInsights')} title="Click to edit Insights & Recommendations">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Insights & Recommendations</div>
-                <SentimentBadge sentiment={computeFundStrategySentiment()} />
-              </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('fundStrategyInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.fundStrategyInsights || 'Add insights and recommendations for Fund Strategy...'
-            }} />
-            </div>
-          </div>
-        </ReportSectionCard>
-
-        <ReportSectionCard title="Fee Structure" onEdit={() => onFieldClick('managementFee')}>
-          <div className="space-y-4">
-            <div className="space-y-3">
-              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('managementFee')} title="Click to edit management fee">
-                <span className="text-sm font-medium">Management Fee</span>
-                <span className="text-sm">{formData.managementFee ?? 'TBD'}</span>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('carriedInterest')} title="Click to edit carried interest">
-                <span className="text-sm font-medium">Carried Interest</span>
-                <span className="text-sm">{formData.carriedInterest ?? 'TBD'}</span>
-              </div>
-              <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100" onClick={() => onFieldClick('gpInvestmentPercent')} title="Click to edit GP commitment">
-                <span className="text-sm font-medium">GP Commitment</span>
-                <span className="text-sm font-bold text-green-700">
-                  {formatPercentage(formData.gpInvestmentPercent ?? formData.gpCommitmentPercent)} ({formatCurrency(formData.gpCommitmentUSD ?? formData.gpCommitmentUsd)})
-                </span>
-              </div>
-            </div>
-            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('feeStructureInsights')} title="Click to edit Insights & Recommendations">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Insights & Recommendations</div>
-                <SentimentBadge sentiment={computeFeeStructureSentiment()} />
-              </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('feeStructureInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.feeStructureInsights || 'Add insights and recommendations for Fee Structure...'
-            }} />
-            </div>
-          </div>
-        </ReportSectionCard>
-      </div>
-
-      {/* Track Record */}
-      <ReportSectionCard title="Track Record & Performance" badge="Historical Performance" onEdit={() => onFieldClick('trackRecordBrief')}>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2">
-            <div className="text-gray-700 mb-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.trackRecordBrief || 'Track record information to be provided'
-          }} />
-            <div className="grid grid-cols-3 gap-4">
-              <ReportMetricCard title="Total Acquisitions" value={formData.numberOfAcquisitions || 'N/A'} onClick={() => onFieldClick('numberOfAcquisitions')} />
-              <ReportMetricCard title="Gross MOIC" value={`${formData.grossMOICFlagshipFunds ?? formData.grossMoicAcrossFunds ?? 'N/A'}x`} trend="up" onClick={() => onFieldClick('grossMOICFlagshipFunds')} />
-              <ReportMetricCard title="Loss Ratio" value={formData.lossRatio || 'N/A'} onClick={() => onFieldClick('lossRatio')} />
-            </div>
-          </div>
-          <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('trackRecordChart')} title="Click to edit performance history chart">
-            <ReportChart title="Performance History" type={formData.trackRecordChart?.type || 'line'} data={formData.trackRecordChart?.data ? formData.trackRecordChart.data.map((item: any) => ({
-            name: item.name,
-            value: formData.trackRecordChart.series?.[0] ? item[formData.trackRecordChart.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
-          })) : Array.isArray(formData.trackRecordChartData) ? formData.trackRecordChartData : []} />
-          </div>
-        </div>
-        <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('trackRecordInsights')} title="Click to edit Insights & Recommendations">
-          <div className="flex items-center justify-between mb-1">
-            <div className="text-sm font-medium">Insights & Recommendations</div>
-            <SentimentBadge sentiment={computeTrackRecordSentiment()} />
-          </div>
-          <button onClick={e => {
-          e.stopPropagation();
-          onFieldClick('trackRecordInsights');
-        }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-            <Edit3 className="h-3 w-3 text-blue-600" />
-          </button>
-          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-          __html: formData.trackRecordInsights || 'Add insights and recommendations for Track Record & Performance...'
-        }} />
-        </div>
-      </ReportSectionCard>
-
-      {/* Team & Portfolio */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ReportSectionCard title="Team Overview" onEdit={() => onFieldClick('managementTeamOverview')}>
-          <div className="space-y-4">
-            <div className="text-gray-700 text-sm prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.managementTeamOverview || 'Team information to be provided'
-          }} />
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Users className="h-4 w-4 text-blue-600" />
-                <span className="text-sm font-medium">Key Expertise</span>
-              </div>
-              <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => onFieldClick('keyPartnersExpertise')} title="Click to edit key expertise" dangerouslySetInnerHTML={{
-              __html: formData.keyPartnersExpertise || 'Partner expertise details pending'
-            }} />
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Award className="h-4 w-4 text-green-600" />
-                <span className="text-sm font-medium">Notable Achievements</span>
-              </div>
-              <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => onFieldClick('notableAchievements')} title="Click to edit notable achievements" dangerouslySetInnerHTML={{
-              __html: formData.notableAchievements || 'Achievement details pending'
-            }} />
-            </div>
-            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('teamOverviewInsights')} title="Click to edit Insights & Recommendations">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Insights & Recommendations</div>
-                <SentimentBadge sentiment={computeTeamOverviewSentiment()} />
-              </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('teamOverviewInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.teamOverviewInsights || 'Add insights and recommendations for Team Overview...'
-            }} />
-            </div>
-          </div>
-        </ReportSectionCard>
-
-        <ReportSectionCard title="Current Portfolio" onEdit={() => onFieldClick('currentPortfolioBrief')}>
-          <div className="space-y-4">
-            <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
-              <p className="text-3xl font-bold text-blue-600">{formData.numberOfActiveCompanies || 'N/A'}</p>
-              <p className="text-sm text-gray-600">Active Portfolio Companies</p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <Building className="h-4 w-4 text-blue-600" />
-                <span className="text-sm font-medium">Sector Distribution</span>
-              </div>
-              <p className="text-sm text-gray-600 ml-6">
-                {formData.sectorsInPortfolio || 'Sector breakdown pending'}
-              </p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <MapPin className="h-4 w-4 text-green-600" />
-                <span className="text-sm font-medium">Geographic Spread</span>
-              </div>
-              <p className="text-sm text-gray-600 ml-6">
-                {formData.geographicSpreadPortfolio || 'Geographic details pending'}
-              </p>
-            </div>
-            <div className="mt-2 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('currentPortfolioInsights')} title="Click to edit Insights & Recommendations">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Insights & Recommendations</div>
-                <SentimentBadge sentiment={computePortfolioSentiment()} />
-              </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('currentPortfolioInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.currentPortfolioInsights || 'Add insights and recommendations for Current Portfolio...'
-            }} />
-            </div>
-          </div>
-        </ReportSectionCard>
-      </div>
-
-      {/* Risk & Merits Analysis */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ReportSectionCard title="Key Merits" badge="Investment Strengths" onEdit={() => {
-        // Pre-populate current data when editing
-        if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
-          const currentValue = Array.isArray(formData.keyMerits) ? formData.keyMerits.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyMerits;
-          const event = new CustomEvent('setFieldValue', {
-            detail: {
-              fieldName: 'keyMerits',
-              value: currentValue
-            }
-          });
-          window.dispatchEvent(event);
-          setPrePopulatedFields(prev => new Set(prev).add('keyMerits'));
-        }
-        onFieldClick('keyMerits');
-      }}>
-          <div className="space-y-3">
-            {toList(formData.keyMerits).map((merit: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors" onClick={() => {
-            // Pre-populate current data when editing individual item
-            if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
-              const currentValue = Array.isArray(formData.keyMerits) ? formData.keyMerits.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyMerits;
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'keyMerits',
-                  value: currentValue
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('keyMerits'));
-            }
-            onFieldClick('keyMerits');
-          }} title="Click to edit this merit item">
-                <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-gray-700">{merit}</span>
-              </div>)}
-            {toList(formData.keyMerits).length === 0 && <p className="text-gray-500 text-sm cursor-pointer hover:text-gray-700 transition-colors p-2 rounded" onClick={() => onFieldClick('keyMerits')} title="Click to add merits">
-                Key merits to be identified
-              </p>}
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyMeritsInsights')} title="Click to edit Insights & Recommendations">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Insights & Recommendations</div>
-                <SentimentBadge sentiment={computeMeritsSentiment()} />
-              </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('keyMeritsInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.keyMeritsInsights || 'Add insights and recommendations for Key Merits...'
-            }} />
-            </div>
-          </div>
-        </ReportSectionCard>
-
-        <ReportSectionCard title="Key Risks" badge="Risk Assessment" onEdit={() => {
-        // Pre-populate current data when editing
-        if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
-          const currentValue = Array.isArray(formData.keyRisks) ? formData.keyRisks.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyRisks;
-          const event = new CustomEvent('setFieldValue', {
-            detail: {
-              fieldName: 'keyRisks',
-              value: currentValue
-            }
-          });
-          window.dispatchEvent(event);
-          setPrePopulatedFields(prev => new Set(prev).add('keyRisks'));
-        }
-        onFieldClick('keyRisks');
-      }}>
-          <div className="space-y-3">
-            {toList(formData.keyRisks).map((risk: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg cursor-pointer hover:bg-red-100 transition-colors" onClick={() => {
-            // Pre-populate current data when editing individual item
-            if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
-              const currentValue = Array.isArray(formData.keyRisks) ? formData.keyRisks.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyRisks;
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'keyRisks',
-                  value: currentValue
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('keyRisks'));
-            }
-            onFieldClick('keyRisks');
-          }} title="Click to edit this risk item">
-                <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-gray-700">{risk}</span>
-              </div>)}
-            {toList(formData.keyRisks).length === 0 && <p className="text-gray-500 text-sm cursor-pointer hover:text-gray-700 transition-colors p-2 rounded" onClick={() => onFieldClick('keyRisks')} title="Click to add risks">
-                Risk assessment to be completed
-              </p>}
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyRisksInsights')} title="Click to edit Insights & Recommendations">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Insights & Recommendations</div>
-                <SentimentBadge sentiment={computeRisksSentiment()} />
-              </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('keyRisksInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.keyRisksInsights || 'Add insights and recommendations for Key Risks...'
-            }} />
-            </div>
-          </div>
-        </ReportSectionCard>
-      </div>
-
-      {/* Additional Considerations */}
-      <ReportSectionCard title="Additional Considerations" onEdit={() => onFieldClick('specialConditions')}>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div>
-            <h4 className="font-medium text-gray-900 mb-3">Special Conditions</h4>
-            <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('specialConditions')}>
-              <div dangerouslySetInnerHTML={{
-              __html: formData.specialConditions || '<span class="text-gray-400">Click to add special conditions...</span>'
-            }} />
-            </div>
-          </div>
-          <div>
-            <h4 className="font-medium text-gray-900 mb-3">Regulatory Considerations</h4>
-            <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('regulatoryConcerns')}>
-              <div dangerouslySetInnerHTML={{
-              __html: formData.regulatoryConcerns || '<span class="text-gray-400">Click to add regulatory considerations...</span>'
-            }} />
-            </div>
-          </div>
-          <div>
-            <h4 className="font-medium text-gray-900 mb-3">Operational Notes</h4>
-            <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('operationalConsiderations')}>
-              <div dangerouslySetInnerHTML={{
-              __html: formData.operationalConsiderations || '<span class="text-gray-400">Click to add operational notes...</span>'
-            }} />
-            </div>
-          </div>
-        </div>
-      </ReportSectionCard>
+      {/* Sortable Sections */}
+      <DndContext 
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext 
+          items={sectionOrder}
+          strategy={verticalListSortingStrategy}
+        >
+          {sectionOrder.map((sectionId) => (
+            <SortableSection key={sectionId} id={sectionId}>
+              {sectionComponents[sectionId as keyof typeof sectionComponents]()}
+            </SortableSection>
+          ))}
+        </SortableContext>
+      </DndContext>
 
       {/* Footer */}
       <div className="text-center py-8 border-t border-gray-200">

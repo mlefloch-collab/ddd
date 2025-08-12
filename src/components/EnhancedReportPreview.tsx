@@ -8,6 +8,7 @@ import { ReportSectionCard } from '@/components/ui/report-section-card';
 import { LogoEditor } from '@/components/ui/logo-editor';
 import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
+import { RangeFieldHandler } from '@/components/ui/range-field-handler';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical } from 'lucide-react';
 import {
@@ -49,6 +50,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const [logoEditorOpen, setLogoEditorOpen] = React.useState(false);
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
   const [customSections, setCustomSections] = React.useState<CustomSection[]>([]);
+  const [rangeFieldOpen, setRangeFieldOpen] = React.useState(false);
+  const [editingRangeField, setEditingRangeField] = React.useState<string>('');
 
   // Section order state for drag and drop
   const [sectionOrder, setSectionOrder] = React.useState([
@@ -97,6 +100,34 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     setCustomSections(prev => prev.filter(s => s.id !== sectionId));
     setSectionOrder(prev => prev.filter(id => id !== sectionId));
   };
+
+  // Handle range field editing
+  const handleRangeFieldSave = (fromValue: string, toValue: string) => {
+    const fieldConfig = PRESCREENING_FIELDS.find(f => f.name === editingRangeField);
+    if (fieldConfig?.rangeFields) {
+      // Dispatch events for both from and to values
+      const event1 = new CustomEvent('setFieldValue', {
+        detail: {
+          fieldName: fieldConfig.rangeFields.from,
+          value: fromValue
+        }
+      });
+      const event2 = new CustomEvent('setFieldValue', {
+        detail: {
+          fieldName: fieldConfig.rangeFields.to,
+          value: toValue
+        }
+      });
+      window.dispatchEvent(event1);
+      window.dispatchEvent(event2);
+    }
+  };
+
+  const openRangeEditor = (fieldName: string) => {
+    setEditingRangeField(fieldName);
+    setRangeFieldOpen(true);
+  };
+
   const formatCurrency = (value: number) => {
     if (!value) return 'N/A';
     return new Intl.NumberFormat('en-US', {
@@ -394,22 +425,22 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             <ReportMetricCard 
               title="Gross IRR" 
               value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`} 
-              onClick={() => onFieldClick('targetIRRGross')} 
+              onClick={() => openRangeEditor('targetIRRGross')} 
             />
             <ReportMetricCard 
               title="Net IRR" 
               value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`} 
-              onClick={() => onFieldClick('targetIRRNet')} 
+              onClick={() => openRangeEditor('targetIRRNet')} 
             />
             <ReportMetricCard 
               title="Gross MOIC" 
               value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`} 
-              onClick={() => onFieldClick('targetMOICGross')} 
+              onClick={() => openRangeEditor('targetMOICGross')} 
             />
             <ReportMetricCard 
               title="Net MOIC" 
               value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`} 
-              onClick={() => onFieldClick('targetMOICNet')} 
+              onClick={() => openRangeEditor('targetMOICNet')} 
             />
           </div>
         </div>
@@ -925,6 +956,15 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           window.dispatchEvent(event);
         }}
         initialLogo={formData.companyLogo}
+      />
+      
+      {/* Range Field Handler */}
+      <RangeFieldHandler
+        isOpen={rangeFieldOpen}
+        onClose={() => setRangeFieldOpen(false)}
+        fieldName={editingRangeField}
+        formData={formData}
+        onSave={handleRangeFieldSave}
       />
     </div>;
 };

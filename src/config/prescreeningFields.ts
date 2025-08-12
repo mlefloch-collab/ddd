@@ -16,6 +16,10 @@ export interface PrescreeningFieldConfig extends Omit<FieldConfig, 'name'> {
   name: string;
   isOpportunityField?: boolean; // true if this field exists in opportunity fields
   isReportSpecific?: boolean; // true if this field is specific to prescreening report
+  rangeFields?: {
+    from: string;
+    to: string;
+  };
 }
 
 export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
@@ -340,7 +344,11 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     required: true,
     stage: 'New',
     section: PRESCREENING_SECTIONS.PERFORMANCE_TARGETS,
-    isReportSpecific: true
+    isReportSpecific: true,
+    rangeFields: {
+      from: 'targetIrrGrossFrom',
+      to: 'targetIrrGrossTo'
+    }
   },
   {
     name: 'targetIRRNet',
@@ -350,7 +358,11 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     required: true,
     stage: 'New',
     section: PRESCREENING_SECTIONS.PERFORMANCE_TARGETS,
-    isReportSpecific: true
+    isReportSpecific: true,
+    rangeFields: {
+      from: 'targetIrrNetFrom',
+      to: 'targetIrrNetTo'
+    }
   },
   {
     name: 'targetMOICGross',
@@ -360,7 +372,11 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     required: true,
     stage: 'New',
     section: PRESCREENING_SECTIONS.PERFORMANCE_TARGETS,
-    isReportSpecific: true
+    isReportSpecific: true,
+    rangeFields: {
+      from: 'targetMoicGrossFrom',
+      to: 'targetMoicGrossTo'
+    }
   },
   {
     name: 'targetMOICNet',
@@ -370,7 +386,11 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     required: true,
     stage: 'New',
     section: PRESCREENING_SECTIONS.PERFORMANCE_TARGETS,
-    isReportSpecific: true
+    isReportSpecific: true,
+    rangeFields: {
+      from: 'targetMoicNetFrom',
+      to: 'targetMoicNetTo'
+    }
   },
   {
     name: 'targetYieldRange',

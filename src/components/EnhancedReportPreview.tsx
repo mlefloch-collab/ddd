@@ -272,12 +272,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                           <div key={id} className="flex items-center space-x-2">
                             <Badge 
                               variant="outline" 
-                              className={
-                                getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700' :
-                                getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700' :
-                                getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700' :
-                                'border-gray-400 text-gray-600'
-                              }
+                              className={`cursor-pointer hover:bg-gray-50 transition-colors ${
+                                getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700 hover:bg-green-50' :
+                                getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700 hover:bg-blue-50' :
+                                getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700 hover:bg-amber-50' :
+                                'border-gray-400 text-gray-600 hover:bg-gray-50'
+                              }`}
+                              onClick={() => onFieldClick('investmentTargets')}
+                              title="Click to edit investment targets"
                             >
                               {getTargetName(id)} - {getQualitativeRating(id)}
                             </Badge>

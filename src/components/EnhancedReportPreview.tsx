@@ -667,17 +667,58 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         <ReportSectionCard 
           title="Key Merits" 
           badge="Investment Strengths"
-          onEdit={() => onFieldClick('keyMerits')}
+          onEdit={() => {
+            // Pre-populate current data when editing
+            if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
+              const currentValue = Array.isArray(formData.keyMerits) 
+                ? formData.keyMerits.map((item: any) => 
+                    typeof item === 'string' ? item : (item?.text || item?.value || '')
+                  ).join('\n')
+                : formData.keyMerits;
+              const event = new CustomEvent('setFieldValue', { 
+                detail: { fieldName: 'keyMerits', value: currentValue } 
+              });
+              window.dispatchEvent(event);
+              setPrePopulatedFields(prev => new Set(prev).add('keyMerits'));
+            }
+            onFieldClick('keyMerits');
+          }}
         >
           <div className="space-y-3">
             {toList(formData.keyMerits).map((merit: string, index: number) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
+              <div 
+                key={index} 
+                className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors"
+                onClick={() => {
+                  // Pre-populate current data when editing individual item
+                  if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
+                    const currentValue = Array.isArray(formData.keyMerits) 
+                      ? formData.keyMerits.map((item: any) => 
+                          typeof item === 'string' ? item : (item?.text || item?.value || '')
+                        ).join('\n')
+                      : formData.keyMerits;
+                    const event = new CustomEvent('setFieldValue', { 
+                      detail: { fieldName: 'keyMerits', value: currentValue } 
+                    });
+                    window.dispatchEvent(event);
+                    setPrePopulatedFields(prev => new Set(prev).add('keyMerits'));
+                  }
+                  onFieldClick('keyMerits');
+                }}
+                title="Click to edit this merit item"
+              >
                 <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
                 <span className="text-sm text-gray-700">{merit}</span>
               </div>
             ))}
             {toList(formData.keyMerits).length === 0 && (
-              <p className="text-gray-500 text-sm">Key merits to be identified</p>
+              <p 
+                className="text-gray-500 text-sm cursor-pointer hover:text-gray-700 transition-colors p-2 rounded"
+                onClick={() => onFieldClick('keyMerits')}
+                title="Click to add merits"
+              >
+                Key merits to be identified
+              </p>
             )}
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyMeritsInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">

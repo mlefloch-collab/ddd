@@ -14,7 +14,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { getAISuggestedPrompts } from '@/utils/aiPrompts';
+import { OPPORTUNITY_FIELDS } from '@/config/opportunityFields';
 import { 
   Bold, 
   Italic, 
@@ -53,12 +56,14 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
   const [showLinkDialog, setShowLinkDialog] = useState(false);
   const [showImageDialog, setShowImageDialog] = useState(false);
   const [showTableDialog, setShowTableDialog] = useState(false);
+  const [showFieldsDialog, setShowFieldsDialog] = useState(false);
   const [linkUrl, setLinkUrl] = useState('');
   const [linkText, setLinkText] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [imageAlt, setImageAlt] = useState('');
   const [tableRows, setTableRows] = useState(3);
   const [tableCols, setTableCols] = useState(3);
+  const [fieldSearch, setFieldSearch] = useState('');
     
     const editor = useEditor({
       extensions: [
@@ -188,6 +193,14 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       }
     };
 
+    const insertField = (fieldName: string, fieldLabel: string) => {
+      if (editor) {
+        editor.chain().focus().insertContent(`<span class="field-placeholder" style="background: #e0f2fe; padding: 2px 6px; border-radius: 3px; font-weight: 500; color: #0277bd;">{{${fieldName}}}</span>`).run();
+        setShowFieldsDialog(false);
+        setFieldSearch('');
+      }
+    };
+
     const insertCalloutBox = () => {
       if (editor) {
         editor.chain().focus().insertContent(`
@@ -203,6 +216,13 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
         editor.chain().focus().setHorizontalRule().run();
       }
     };
+
+    // Filter fields based on search
+    const filteredFields = OPPORTUNITY_FIELDS.filter(field =>
+      field.label.toLowerCase().includes(fieldSearch.toLowerCase()) ||
+      field.name.toLowerCase().includes(fieldSearch.toLowerCase()) ||
+      field.section.toLowerCase().includes(fieldSearch.toLowerCase())
+    );
 
     if (!editor) {
       return null;
@@ -306,6 +326,49 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+                
+                {/* Opportunity Fields Button */}
+                <Popover open={showFieldsDialog} onOpenChange={setShowFieldsDialog}>
+                  <PopoverTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="text-xs"
+                    >
+                      <Tag className="h-4 w-4 mr-1" />
+                      Fields
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-80 p-0" align="start">
+                    <Command>
+                      <CommandInput 
+                        placeholder="Search opportunity fields..." 
+                        value={fieldSearch}
+                        onValueChange={setFieldSearch}
+                      />
+                      <CommandEmpty>No fields found.</CommandEmpty>
+                      <CommandList className="max-h-[300px]">
+                        <CommandGroup>
+                          {filteredFields.map((field) => (
+                            <CommandItem
+                              key={field.name}
+                              onSelect={() => insertField(field.name, field.label)}
+                              className="cursor-pointer"
+                            >
+                              <div className="flex flex-col">
+                                <span className="font-medium">{field.label}</span>
+                                <span className="text-xs text-muted-foreground">
+                                  {field.section} • {field.name}
+                                </span>
+                              </div>
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      </CommandList>
+                    </Command>
+                  </PopoverContent>
+                </Popover>
                 
                 <Separator orientation="vertical" className="h-6" />
                 <Button

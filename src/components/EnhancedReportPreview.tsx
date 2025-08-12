@@ -313,37 +313,21 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                             'bg-gray-100 text-gray-800'
                           }`}
                           onClick={() => {
-                            const currentRating = getQualitativeRating(id);
-                            if (!formData.strategicFitRating) {
-                              // Set current displayed value as default
-                              const event = new CustomEvent('setFieldValue', { 
-                                detail: { fieldName: 'strategicFitRating', value: currentRating } 
-                              });
-                              window.dispatchEvent(event);
-                            }
                             onFieldClick('strategicFitRating');
                           }}
                           title="Click to edit assessment rating"
                         >
-                          {getQualitativeRating(id)}
+                          {formData.strategicFitRating || getQualitativeRating(id)}
                         </Badge>
                       </div>
                       <p 
                         className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors"
                         onClick={() => {
-                          const currentAssessment = getStrategicFitAssessment(id);
-                          if (!formData.strategicFitAssessment) {
-                            // Set current displayed value as default
-                            const event = new CustomEvent('setFieldValue', { 
-                              detail: { fieldName: 'strategicFitAssessment', value: currentAssessment } 
-                            });
-                            window.dispatchEvent(event);
-                          }
                           onFieldClick('strategicFitAssessment');
                         }}
                         title="Click to edit assessment text"
                       >
-                        {getStrategicFitAssessment(id)}
+                        {formData.strategicFitAssessment || getStrategicFitAssessment(id)}
                       </p>
                     </div>
                   ))}

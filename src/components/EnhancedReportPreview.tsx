@@ -312,7 +312,17 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                             getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' :
                             'bg-gray-100 text-gray-800'
                           }`}
-                          onClick={() => onFieldClick('strategicFitRating')}
+                          onClick={() => {
+                            const currentRating = getQualitativeRating(id);
+                            if (!formData.strategicFitRating) {
+                              // Set current displayed value as default
+                              const event = new CustomEvent('setFieldValue', { 
+                                detail: { fieldName: 'strategicFitRating', value: currentRating } 
+                              });
+                              window.dispatchEvent(event);
+                            }
+                            onFieldClick('strategicFitRating');
+                          }}
                           title="Click to edit assessment rating"
                         >
                           {getQualitativeRating(id)}
@@ -320,7 +330,17 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                       </div>
                       <p 
                         className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors"
-                        onClick={() => onFieldClick('strategicFitAssessment')}
+                        onClick={() => {
+                          const currentAssessment = getStrategicFitAssessment(id);
+                          if (!formData.strategicFitAssessment) {
+                            // Set current displayed value as default
+                            const event = new CustomEvent('setFieldValue', { 
+                              detail: { fieldName: 'strategicFitAssessment', value: currentAssessment } 
+                            });
+                            window.dispatchEvent(event);
+                          }
+                          onFieldClick('strategicFitAssessment');
+                        }}
                         title="Click to edit assessment text"
                       >
                         {getStrategicFitAssessment(id)}

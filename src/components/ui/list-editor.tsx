@@ -1,22 +1,28 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Plus, Trash2, GripVertical } from 'lucide-react';
+import { Plus, Trash2, GripVertical, Hash } from 'lucide-react';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from '@/components/ui/command';
 
 interface ListEditorProps {
   value: string[];
   onChange: (value: string[]) => void;
   placeholder?: string;
   className?: string;
+  opportunityFields?: Array<{ name: string; label: string; value: any }>;
 }
 
 export const ListEditor: React.FC<ListEditorProps> = ({ 
   value, 
   onChange, 
   placeholder = "Enter item",
-  className = '' 
+  className = '',
+  opportunityFields = []
 }) => {
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [showFieldSelector, setShowFieldSelector] = useState<number | null>(null);
+  const [inputRef, setInputRef] = useState<HTMLInputElement | null>(null);
 
   const addItem = () => {
     onChange([...value, '']);
@@ -40,6 +46,37 @@ export const ListEditor: React.FC<ListEditorProps> = ({
     onChange(newItems);
   };
 
+  const insertField = (index: number, fieldName: string, fieldLabel: string) => {
+    if (inputRef) {
+      const currentValue = value[index] || '';
+      const cursorPosition = inputRef.selectionStart || 0;
+      const fieldTag = `{{${fieldName}}}`;
+      const newValue = currentValue.slice(0, cursorPosition) + fieldTag + currentValue.slice(cursorPosition);
+      updateItem(index, newValue);
+      setShowFieldSelector(null);
+      
+      // Focus back to input and position cursor after inserted field
+      setTimeout(() => {
+        if (inputRef) {
+          inputRef.focus();
+          inputRef.setSelectionRange(cursorPosition + fieldTag.length, cursorPosition + fieldTag.length);
+        }
+      }, 0);
+    }
+  };
+
+  const renderValue = (text: string) => {
+    if (!opportunityFields.length) return text;
+    
+    // Replace field placeholders with actual values for display
+    let displayText = text;
+    opportunityFields.forEach(field => {
+      const regex = new RegExp(`\\{\\{${field.name}\\}\\}`, 'g');
+      displayText = displayText.replace(regex, field.value || `[${field.label}]`);
+    });
+    return displayText;
+  };
+
   return (
     <div className={`space-y-3 ${className}`}>
       <div className="flex justify-between items-center">
@@ -57,26 +94,63 @@ export const ListEditor: React.FC<ListEditorProps> = ({
               <GripVertical className="h-4 w-4 text-muted-foreground" />
             </div>
             
-            <div className="flex-1">
+            <div className="flex-1 flex items-center space-x-1">
               {editingIndex === index ? (
-                <Input
-                  value={item}
-                  onChange={(e) => updateItem(index, e.target.value)}
-                  onBlur={() => setEditingIndex(null)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') setEditingIndex(null);
-                    if (e.key === 'Escape') setEditingIndex(null);
-                  }}
-                  placeholder={placeholder}
-                  className="h-8"
-                  autoFocus
-                />
+                <>
+                  <Input
+                    ref={setInputRef}
+                    value={item}
+                    onChange={(e) => updateItem(index, e.target.value)}
+                    onBlur={() => setEditingIndex(null)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') setEditingIndex(null);
+                      if (e.key === 'Escape') setEditingIndex(null);
+                    }}
+                    placeholder={placeholder}
+                    className="h-8 flex-1"
+                    autoFocus
+                  />
+                  {opportunityFields.length > 0 && (
+                    <Popover open={showFieldSelector === index} onOpenChange={(open) => setShowFieldSelector(open ? index : null)}>
+                      <PopoverTrigger asChild>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-8 w-8 p-0"
+                          title="Insert opportunity field"
+                        >
+                          <Hash className="h-3 w-3" />
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-64 p-0" align="start">
+                        <Command>
+                          <CommandInput placeholder="Search fields..." />
+                          <CommandEmpty>No fields found.</CommandEmpty>
+                          <CommandGroup className="max-h-48 overflow-y-auto">
+                            {opportunityFields.map((field) => (
+                              <CommandItem
+                                key={field.name}
+                                onSelect={() => insertField(index, field.name, field.label)}
+                                className="cursor-pointer"
+                              >
+                                <div className="flex flex-col">
+                                  <span className="font-medium">{field.label}</span>
+                                  <span className="text-xs text-muted-foreground">{field.value || 'No value'}</span>
+                                </div>
+                              </CommandItem>
+                            ))}
+                          </CommandGroup>
+                        </Command>
+                      </PopoverContent>
+                    </Popover>
+                  )}
+                </>
               ) : (
                 <div
-                  className="border rounded px-3 py-2 min-h-8 flex items-center cursor-pointer hover:bg-muted/50"
+                  className="border rounded px-3 py-2 min-h-8 flex items-center cursor-pointer hover:bg-muted/50 flex-1"
                   onClick={() => setEditingIndex(index)}
                 >
-                  {item || <span className="text-muted-foreground text-sm">{placeholder}</span>}
+                  {renderValue(item) || <span className="text-muted-foreground text-sm">{placeholder}</span>}
                 </div>
               )}
             </div>

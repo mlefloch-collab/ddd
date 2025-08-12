@@ -206,7 +206,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 </h1>
                 <p className="text-xl opacity-90">Pre-Screening Analysis Report</p>
               </div>
-              <Badge variant="secondary" className="text-blue-900 bg-white/20 cursor-pointer hover:bg-white/30 transition-colors" onClick={() => onFieldClick('prescreeningRecordType')} title="Click to edit asset class">
+              <Badge variant="secondary" className="text-blue-900 bg-white/20 cursor-pointer hover:bg-white/30 transition-colors self-center" onClick={() => onFieldClick('prescreeningRecordType')} title="Click to edit asset class">
                 {formData.prescreeningRecordType || formData.assetClass || 'Private Equity'}
               </Badge>
             </div>

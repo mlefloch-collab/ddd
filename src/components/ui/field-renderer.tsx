@@ -12,6 +12,7 @@ import { GeographySelector } from '@/components/ui/geography-selector';
 import { LiquidityTermsStructured } from '@/components/ui/liquidity-terms-structured';
 import { LockupPeriodsStructured } from '@/components/ui/lockup-periods-structured';
 import { TagSelector } from '@/components/ui/tag-selector';
+import { ListEditor } from '@/components/ui/list-editor';
 import { AssetManagerSelector } from '@/components/ui/asset-manager-selector';
 import { InvestmentTargetSelector } from '@/components/ui/investment-target-selector';
 import { AIService } from '@/services/aiService';
@@ -220,6 +221,19 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
                 onChange={formField.onChange}
                 disabled={isReadonly}
                 placeholder="Select tags for this opportunity..."
+              />
+            </FormControl>
+          )}
+
+          {field.type === 'list' && (
+            <FormControl>
+              <ListEditor
+                value={formField.value || []}
+                onChange={formField.onChange}
+                placeholder={`Enter ${field.label.toLowerCase()}...`}
+                className={cn(
+                  field.fullWidth && 'col-span-full'
+                )}
               />
             </FormControl>
           )}

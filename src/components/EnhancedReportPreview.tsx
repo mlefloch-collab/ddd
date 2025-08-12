@@ -5,6 +5,7 @@ import { Separator } from '@/components/ui/separator';
 import { ReportChart } from '@/components/ui/report-chart';
 import { ReportMetricCard } from '@/components/ui/report-metric-card';
 import { ReportSectionCard } from '@/components/ui/report-section-card';
+import { LogoEditor } from '@/components/ui/logo-editor';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3 } from 'lucide-react';
 interface EnhancedReportPreviewProps {
@@ -17,6 +18,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 }) => {
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
+  const [logoEditorOpen, setLogoEditorOpen] = React.useState(false);
   const formatCurrency = (value: number) => {
     if (!value) return 'N/A';
     return new Intl.NumberFormat('en-US', {
@@ -185,12 +187,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
         <div className="absolute inset-0 bg-opacity-30"></div>
         {/* Editable Logo */}
-        <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => onFieldClick('companyLogo')} title="Click to edit logo">
+        <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => setLogoEditorOpen(true)} title="Click to edit logo">
           {formData.companyLogo ? (
             <img src={formData.companyLogo} alt="Company Logo" className="h-12 w-auto max-w-32 object-contain" />
           ) : (
             <div className="h-12 w-24 bg-white/20 border-2 border-dashed border-white/40 rounded flex items-center justify-center">
-              <span className="text-xs text-white/70">Logo</span>
+              <span className="text-xs text-white/70">+ Logo</span>
             </div>
           )}
         </div>
@@ -714,5 +716,21 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           Generated on {new Date().toLocaleDateString()} • Status: {formData.reportStatus || 'Draft'}
         </p>
       </div>
+      
+      {/* Logo Editor */}
+      <LogoEditor
+        isOpen={logoEditorOpen}
+        onClose={() => setLogoEditorOpen(false)}
+        onSave={(logoDataUrl) => {
+          const event = new CustomEvent('setFieldValue', {
+            detail: {
+              fieldName: 'companyLogo',
+              value: logoDataUrl
+            }
+          });
+          window.dispatchEvent(event);
+        }}
+        initialLogo={formData.companyLogo}
+      />
     </div>;
 };

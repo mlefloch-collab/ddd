@@ -394,66 +394,22 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             <ReportMetricCard 
               title="Gross IRR" 
               value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`} 
-              onClick={() => {
-                // Pre-populate range values
-                const event1 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetIrrGrossFrom', value: formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || '' }
-                });
-                const event2 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetIrrGrossTo', value: formData.targetIrrGrossTo || formData.targetIRRGrossTo || '' }
-                });
-                window.dispatchEvent(event1);
-                window.dispatchEvent(event2);
-                onFieldClick('targetIRRGrossRange');
-              }} 
+              onClick={() => onFieldClick('targetIRRGross')} 
             />
             <ReportMetricCard 
               title="Net IRR" 
               value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`} 
-              onClick={() => {
-                // Pre-populate range values
-                const event1 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetIrrNetFrom', value: formData.targetIrrNetFrom || formData.targetIRRNetFrom || '' }
-                });
-                const event2 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetIrrNetTo', value: formData.targetIrrNetTo || formData.targetIRRNetTo || '' }
-                });
-                window.dispatchEvent(event1);
-                window.dispatchEvent(event2);
-                onFieldClick('targetIRRNetRange');
-              }} 
+              onClick={() => onFieldClick('targetIRRNet')} 
             />
             <ReportMetricCard 
               title="Gross MOIC" 
               value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`} 
-              onClick={() => {
-                // Pre-populate range values
-                const event1 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetMoicGrossFrom', value: formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || '' }
-                });
-                const event2 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetMoicGrossTo', value: formData.targetMoicGrossTo || formData.targetMOICGrossTo || '' }
-                });
-                window.dispatchEvent(event1);
-                window.dispatchEvent(event2);
-                onFieldClick('targetMOICGrossRange');
-              }} 
+              onClick={() => onFieldClick('targetMOICGross')} 
             />
             <ReportMetricCard 
               title="Net MOIC" 
               value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`} 
-              onClick={() => {
-                // Pre-populate range values
-                const event1 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetMoicNetFrom', value: formData.targetMoicNetFrom || formData.targetMOICNetFrom || '' }
-                });
-                const event2 = new CustomEvent('setFieldValue', {
-                  detail: { fieldName: 'targetMoicNetTo', value: formData.targetMoicNetTo || formData.targetMOICNetTo || '' }
-                });
-                window.dispatchEvent(event1);
-                window.dispatchEvent(event2);
-                onFieldClick('targetMOICNetRange');
-              }} 
+              onClick={() => onFieldClick('targetMOICNet')} 
             />
           </div>
         </div>

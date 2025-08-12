@@ -849,9 +849,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
             <h4 className="font-medium text-gray-900 mb-3">Special Conditions</h4>
-            <p className="text-sm text-gray-600">
-              {formData.specialConditions || 'No special conditions identified'}
-            </p>
+            <div 
+              className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+              onClick={() => onFieldClick('specialConditions')}
+            >
+              <div dangerouslySetInnerHTML={{ 
+                __html: formData.specialConditions || '<span class="text-gray-400">Click to add special conditions...</span>' 
+              }} />
+            </div>
           </div>
           <div>
             <h4 className="font-medium text-gray-900 mb-3">Regulatory Considerations</h4>

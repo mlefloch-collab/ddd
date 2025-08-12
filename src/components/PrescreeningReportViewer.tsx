@@ -12,6 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { TableEditor } from '@/components/ui/table-editor';
 import { ListEditor } from '@/components/ui/list-editor';
 import { ChartEditor, ChartData } from '@/components/ui/chart-editor';
+import { InvestmentTargetSelector } from '@/components/ui/investment-target-selector';
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
 import { RichTextEditor } from '@/components/ui/rich-text-editor';
@@ -618,6 +619,12 @@ Recommendations: ${recs.join(' ')}`;
               onChange={(e) => handleFieldChange(field.name, e.target.value)}
               type="number"
               placeholder={`Enter ${field.label.toLowerCase()}...`}
+            />
+          ) : field.type === 'investmentTargetSelect' ? (
+            <InvestmentTargetSelector
+              value={Array.isArray(formData[field.name]) ? formData[field.name] : []}
+              onChange={(value) => handleFieldChange(field.name, value)}
+              placeholder="Select investment targets..."
             />
           ) : (
             <Input

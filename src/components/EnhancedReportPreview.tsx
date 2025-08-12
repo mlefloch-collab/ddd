@@ -427,7 +427,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                     name: item.name,
                     value: formData.performanceScenario.series?.[0] ? item[formData.performanceScenario.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
                   })) 
-                  : formData.performanceScenarioData}
+                  : (Array.isArray(formData.performanceScenarioData) ? formData.performanceScenarioData : [])}
               />
             </div>
           </div>
@@ -565,7 +565,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                   name: item.name,
                   value: formData.trackRecordChart.series?.[0] ? item[formData.trackRecordChart.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
                 })) 
-                : formData.trackRecordChartData}
+                : (Array.isArray(formData.trackRecordChartData) ? formData.trackRecordChartData : [])}
             />
           </div>
         </div>

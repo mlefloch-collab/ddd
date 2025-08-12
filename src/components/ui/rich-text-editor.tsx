@@ -66,11 +66,24 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
           bulletList: {
             keepMarks: true,
             keepAttributes: false,
+            HTMLAttributes: {
+              class: 'list-disc list-inside ml-4',
+            },
           },
           orderedList: {
             keepMarks: true,
             keepAttributes: false,
+            HTMLAttributes: {
+              class: 'list-decimal list-inside ml-4',
+            },
           },
+          listItem: {
+            HTMLAttributes: {
+              class: 'mb-1',
+            },
+          },
+          // Disable the built-in link to avoid duplicates
+          link: false,
         }),
         Table.configure({
           resizable: true,
@@ -95,6 +108,9 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
         }),
         Link.configure({
           openOnClick: false,
+          HTMLAttributes: {
+            class: 'text-blue-600 underline',
+          },
         }),
         Image.configure({
           HTMLAttributes: {

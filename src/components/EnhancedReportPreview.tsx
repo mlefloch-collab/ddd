@@ -184,6 +184,16 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
         <div className="absolute inset-0 bg-opacity-30"></div>
+        {/* Editable Logo */}
+        <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => onFieldClick('companyLogo')} title="Click to edit logo">
+          {formData.companyLogo ? (
+            <img src={formData.companyLogo} alt="Company Logo" className="h-12 w-auto max-w-32 object-contain" />
+          ) : (
+            <div className="h-12 w-24 bg-white/20 border-2 border-dashed border-white/40 rounded flex items-center justify-center">
+              <span className="text-xs text-white/70">Logo</span>
+            </div>
+          )}
+        </div>
         <div className="relative">
           <div className="flex items-center justify-between mb-6">
             <div>

@@ -306,17 +306,25 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                         <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
                         <Badge 
                           variant="secondary" 
-                          className={
+                          className={`cursor-pointer hover:opacity-80 transition-opacity ${
                             getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' :
                             getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' :
                             getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' :
                             'bg-gray-100 text-gray-800'
-                          }
+                          }`}
+                          onClick={() => onFieldClick('strategicFitRating')}
+                          title="Click to edit assessment rating"
                         >
                           {getQualitativeRating(id)}
                         </Badge>
                       </div>
-                      <p className="text-sm text-slate-700">{getStrategicFitAssessment(id)}</p>
+                      <p 
+                        className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors"
+                        onClick={() => onFieldClick('strategicFitAssessment')}
+                        title="Click to edit assessment text"
+                      >
+                        {getStrategicFitAssessment(id)}
+                      </p>
                     </div>
                   ))}
                 </div>

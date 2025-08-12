@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Canvas as FabricCanvas, Circle, Rect, Triangle, Textbox, FabricImage } from 'fabric';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
-import { Type, Square, Circle as CircleIcon, Triangle as TriangleIcon, Download, Trash2, Palette, Upload } from 'lucide-react';
+import { Type, Square, Circle as CircleIcon, Triangle as TriangleIcon, Download, Trash2, Palette, Upload, X } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface LogoEditorProps {
@@ -42,13 +41,16 @@ export const LogoEditor: React.FC<LogoEditorProps> = ({
     // Load initial logo if provided
     if (initialLogo) {
       FabricImage.fromURL(initialLogo).then((img) => {
-        img.scaleToWidth(canvas.width!);
-        img.scaleToHeight(canvas.height!);
-        img.set({ selectable: false });
+        const scale = Math.min(canvas.width! / img.width!, canvas.height! / img.height!) * 0.8;
+        img.scale(scale);
+        img.set({ 
+          left: (canvas.width! - img.width! * scale) / 2,
+          top: (canvas.height! - img.height! * scale) / 2,
+          selectable: true 
+        });
         canvas.add(img);
-        canvas.sendObjectToBack(img);
         canvas.renderAll();
-      });
+      }).catch(console.error);
     }
 
     return () => {
@@ -137,14 +139,23 @@ export const LogoEditor: React.FC<LogoEditorProps> = ({
 
     const reader = new FileReader();
     reader.onload = (e) => {
-      if (e.target?.result) {
+      if (e.target?.result && fabricCanvas) {
+        console.log('Loading image:', e.target.result);
         FabricImage.fromURL(e.target.result as string).then((img) => {
-          img.scaleToWidth(fabricCanvas.width!);
-          img.scaleToHeight(fabricCanvas.height!);
-          img.set({ selectable: false });
+          console.log('Image loaded successfully');
+          const scale = Math.min(fabricCanvas.width! / img.width!, fabricCanvas.height! / img.height!) * 0.8;
+          img.scale(scale);
+          img.set({ 
+            left: (fabricCanvas.width! - img.width! * scale) / 2,
+            top: (fabricCanvas.height! - img.height! * scale) / 2,
+            selectable: true 
+          });
           fabricCanvas.add(img);
-          fabricCanvas.sendObjectToBack(img);
           fabricCanvas.renderAll();
+          toast('Image added successfully!');
+        }).catch((error) => {
+          console.error('Error loading image:', error);
+          toast.error('Failed to load image');
         });
       }
     };
@@ -171,113 +182,122 @@ export const LogoEditor: React.FC<LogoEditorProps> = ({
     '#000000', '#6b7280', '#ffffff'
   ];
 
+  if (!isOpen) return null;
+
   return (
-    <>
-      <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Logo Editor</DialogTitle>
-          </DialogHeader>
-          
-          <div className="space-y-4">
-            {/* Toolbar */}
-            <div className="flex flex-wrap gap-2 p-4 bg-muted/50 rounded-lg">
-              <Badge 
-                variant={activeTool === 'select' ? 'default' : 'secondary'}
-                className="cursor-pointer"
-                onClick={() => setActiveTool('select')}
-              >
-                Select
-              </Badge>
-              <Badge 
-                variant={activeTool === 'text' ? 'default' : 'secondary'}
-                className="cursor-pointer flex items-center gap-1"
-                onClick={() => handleToolClick('text')}
-              >
-                <Type className="h-3 w-3" />
-                Text
-              </Badge>
-              <Badge 
-                variant={activeTool === 'rectangle' ? 'default' : 'secondary'}
-                className="cursor-pointer flex items-center gap-1"
-                onClick={() => handleToolClick('rectangle')}
-              >
-                <Square className="h-3 w-3" />
-                Rectangle
-              </Badge>
-              <Badge 
-                variant={activeTool === 'circle' ? 'default' : 'secondary'}
-                className="cursor-pointer flex items-center gap-1"
-                onClick={() => handleToolClick('circle')}
-              >
-                <CircleIcon className="h-3 w-3" />
-                Circle
-              </Badge>
-              <Badge 
-                variant={activeTool === 'triangle' ? 'default' : 'secondary'}
-                className="cursor-pointer flex items-center gap-1"
-                onClick={() => handleToolClick('triangle')}
-              >
-                <TriangleIcon className="h-3 w-3" />
-                Triangle
-              </Badge>
-              
-              <Separator orientation="vertical" className="h-6" />
-              
-              <Button size="sm" variant="outline" onClick={handleUpload}>
-                <Upload className="h-3 w-3 mr-1" />
-                Upload
-              </Button>
-              <Button size="sm" variant="outline" onClick={handleClear}>
-                <Trash2 className="h-3 w-3 mr-1" />
-                Clear
-              </Button>
-            </div>
+    <div className="fixed left-0 top-0 w-80 h-full bg-background border-r border-border z-50 flex flex-col">
+      {/* Header */}
+      <div className="flex items-center justify-between p-4 border-b">
+        <h2 className="text-lg font-semibold">Logo Editor</h2>
+        <Button variant="ghost" size="sm" onClick={onClose}>
+          <X className="h-4 w-4" />
+        </Button>
+      </div>
 
-            {/* Color Picker */}
-            <div className="space-y-2">
-              <Label className="flex items-center gap-2">
-                <Palette className="h-4 w-4" />
-                Color
-              </Label>
-              <div className="flex flex-wrap gap-2">
-                {colorOptions.map((color) => (
-                  <button
-                    key={color}
-                    className={`w-8 h-8 rounded-full border-2 ${
-                      activeColor === color ? 'border-primary' : 'border-muted'
-                    }`}
-                    style={{ backgroundColor: color }}
-                    onClick={() => handleColorChange(color)}
-                  />
-                ))}
-                <Input
-                  type="color"
-                  value={activeColor}
-                  onChange={(e) => handleColorChange(e.target.value)}
-                  className="w-8 h-8 p-0 border-0 cursor-pointer"
-                />
-              </div>
-            </div>
-
-            {/* Canvas */}
-            <div className="border border-border rounded-lg bg-white p-4 flex justify-center">
-              <canvas ref={canvasRef} className="border border-muted rounded" />
-            </div>
-
-            {/* Actions */}
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={onClose}>
-                Cancel
-              </Button>
-              <Button onClick={handleSave}>
-                <Download className="h-4 w-4 mr-2" />
-                Save Logo
-              </Button>
-            </div>
+      <div className="flex-1 p-4 space-y-4 overflow-y-auto">
+        {/* Toolbar */}
+        <div className="space-y-2">
+          <Label>Tools</Label>
+          <div className="flex flex-wrap gap-2">
+            <Badge 
+              variant={activeTool === 'select' ? 'default' : 'secondary'}
+              className="cursor-pointer"
+              onClick={() => setActiveTool('select')}
+            >
+              Select
+            </Badge>
+            <Badge 
+              variant={activeTool === 'text' ? 'default' : 'secondary'}
+              className="cursor-pointer flex items-center gap-1"
+              onClick={() => handleToolClick('text')}
+            >
+              <Type className="h-3 w-3" />
+              Text
+            </Badge>
+            <Badge 
+              variant={activeTool === 'rectangle' ? 'default' : 'secondary'}
+              className="cursor-pointer flex items-center gap-1"
+              onClick={() => handleToolClick('rectangle')}
+            >
+              <Square className="h-3 w-3" />
+              Rectangle
+            </Badge>
+            <Badge 
+              variant={activeTool === 'circle' ? 'default' : 'secondary'}
+              className="cursor-pointer flex items-center gap-1"
+              onClick={() => handleToolClick('circle')}
+            >
+              <CircleIcon className="h-3 w-3" />
+              Circle
+            </Badge>
+            <Badge 
+              variant={activeTool === 'triangle' ? 'default' : 'secondary'}
+              className="cursor-pointer flex items-center gap-1"
+              onClick={() => handleToolClick('triangle')}
+            >
+              <TriangleIcon className="h-3 w-3" />
+              Triangle
+            </Badge>
           </div>
-        </DialogContent>
-      </Dialog>
+        </div>
+
+        <Separator />
+
+        {/* Color Picker */}
+        <div className="space-y-2">
+          <Label className="flex items-center gap-2">
+            <Palette className="h-4 w-4" />
+            Color
+          </Label>
+          <div className="grid grid-cols-4 gap-2">
+            {colorOptions.map((color) => (
+              <button
+                key={color}
+                className={`w-8 h-8 rounded-full border-2 ${
+                  activeColor === color ? 'border-primary' : 'border-muted'
+                }`}
+                style={{ backgroundColor: color }}
+                onClick={() => handleColorChange(color)}
+              />
+            ))}
+          </div>
+          <Input
+            type="color"
+            value={activeColor}
+            onChange={(e) => handleColorChange(e.target.value)}
+            className="w-full h-8"
+          />
+        </div>
+
+        <Separator />
+
+        {/* Actions */}
+        <div className="space-y-2">
+          <Button variant="outline" onClick={handleUpload} className="w-full">
+            <Upload className="h-4 w-4 mr-2" />
+            Upload Image
+          </Button>
+          <Button variant="outline" onClick={handleClear} className="w-full">
+            <Trash2 className="h-4 w-4 mr-2" />
+            Clear Canvas
+          </Button>
+        </div>
+
+        <Separator />
+
+        {/* Save Button */}
+        <Button onClick={handleSave} className="w-full">
+          <Download className="h-4 w-4 mr-2" />
+          Save Logo
+        </Button>
+      </div>
+
+      {/* Canvas positioned on the right side of the panel */}
+      <div className="absolute left-80 top-0 p-4">
+        <div className="border border-border rounded-lg bg-white p-4">
+          <canvas ref={canvasRef} className="border border-muted rounded" />
+        </div>
+      </div>
 
       <input
         ref={fileInputRef}
@@ -286,6 +306,6 @@ export const LogoEditor: React.FC<LogoEditorProps> = ({
         onChange={handleFileUpload}
         className="hidden"
       />
-    </>
+    </div>
   );
 };

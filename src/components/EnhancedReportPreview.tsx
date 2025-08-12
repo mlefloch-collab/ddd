@@ -401,7 +401,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             >
               <ReportChart 
                 title="TVPI Scenarios" 
-                type="bar" 
+                type={formData.performanceScenarioType || 'bar'}
                 data={formData.performanceScenarioData}
               />
             </div>
@@ -534,7 +534,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('trackRecordChart')} title="Click to edit performance history chart">
             <ReportChart 
               title="Performance History" 
-              type="line" 
+              type={formData.trackRecordChartType || 'line'}
               data={formData.trackRecordChartData}
             />
           </div>

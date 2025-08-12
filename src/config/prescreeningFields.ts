@@ -811,5 +811,17 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     isReportSpecific: true,
     fullWidth: true,
     tooltip: 'Interactive chart showing performance history'
+  },
+  {
+    name: 'teamOverviewInsights',
+    label: 'Team Overview Insights & Recommendations',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.TEAM_ANALYSIS,
+    isReportSpecific: true,
+    fullWidth: true,
+    tooltip: 'Insights and recommendations for Team Overview section'
   }
 ];

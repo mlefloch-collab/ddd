@@ -134,6 +134,16 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     if (!isNaN(moicNet) && moicNet >= 1.8) score++;
     return score >= 2 ? 'positive' : score === 1 ? 'neutral' : 'neutral';
   };
+  const computeTeamOverviewSentiment = (): Sentiment => {
+    const hasTeamInfo = formData.managementTeamOverview && formData.managementTeamOverview.length > 50;
+    const hasExpertise = formData.keyPartnersExpertise && formData.keyPartnersExpertise.length > 20;
+    const hasAchievements = formData.notableAchievements && formData.notableAchievements.length > 20;
+    let score = 0;
+    if (hasTeamInfo) score++;
+    if (hasExpertise) score++;
+    if (hasAchievements) score++;
+    return score >= 3 ? 'positive' : score >= 2 ? 'neutral' : 'negative';
+  };
 
   // Strategic Fit helpers
   const INVESTMENT_TARGETS = [
@@ -620,10 +630,24 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 dangerouslySetInnerHTML={{ __html: formData.notableAchievements || 'Achievement details pending' }}
               />
             </div>
+            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('teamOverviewInsights')} title="Click to edit Insights & Recommendations">
+              <div className="flex items-center justify-between mb-1">
+                <div className="text-sm font-medium">Insights & Recommendations</div>
+                <SentimentBadge sentiment={computeTeamOverviewSentiment()} />
+              </div>
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('teamOverviewInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
+                <Edit3 className="h-3 w-3 text-blue-600" />
+              </button>
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.teamOverviewInsights || 'Add insights and recommendations for Team Overview...' }} />
+            </div>
           </div>
         </ReportSectionCard>
 
-        <ReportSectionCard 
+        <ReportSectionCard
           title="Current Portfolio" 
           onEdit={() => onFieldClick('currentPortfolioBrief')}
         >

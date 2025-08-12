@@ -48,14 +48,17 @@ interface RichTextEditorProps {
 
 export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
   ({ content = '', onChange, placeholder, className, onAIPopulate, disabled, fieldName }, ref) => {
-    const [showAIDialog, setShowAIDialog] = useState(false);
-    const [aiPrompt, setAIPrompt] = useState('');
-    const [showLinkDialog, setShowLinkDialog] = useState(false);
-    const [showImageDialog, setShowImageDialog] = useState(false);
-    const [linkUrl, setLinkUrl] = useState('');
-    const [linkText, setLinkText] = useState('');
-    const [imageUrl, setImageUrl] = useState('');
-    const [imageAlt, setImageAlt] = useState('');
+  const [showAIDialog, setShowAIDialog] = useState(false);
+  const [aiPrompt, setAIPrompt] = useState('');
+  const [showLinkDialog, setShowLinkDialog] = useState(false);
+  const [showImageDialog, setShowImageDialog] = useState(false);
+  const [showTableDialog, setShowTableDialog] = useState(false);
+  const [linkUrl, setLinkUrl] = useState('');
+  const [linkText, setLinkText] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [imageAlt, setImageAlt] = useState('');
+  const [tableRows, setTableRows] = useState(3);
+  const [tableCols, setTableCols] = useState(3);
     
     const editor = useEditor({
       extensions: [
@@ -71,10 +74,25 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
         }),
         Table.configure({
           resizable: true,
+          HTMLAttributes: {
+            class: 'border-collapse border border-black',
+          },
         }),
-        TableRow,
-        TableHeader,
-        TableCell,
+        TableRow.configure({
+          HTMLAttributes: {
+            class: 'border border-black',
+          },
+        }),
+        TableHeader.configure({
+          HTMLAttributes: {
+            class: 'border border-black bg-gray-100 font-bold p-2',
+          },
+        }),
+        TableCell.configure({
+          HTMLAttributes: {
+            class: 'border border-black p-2',
+          },
+        }),
         Link.configure({
           openOnClick: false,
         }),
@@ -143,9 +161,14 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       }
     };
 
-    const insertTable = () => {
-      if (editor) {
-        editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+    const handleCreateTable = () => {
+      if (editor && tableRows > 0 && tableCols > 0) {
+        editor.chain().focus().insertTable({ 
+          rows: tableRows, 
+          cols: tableCols, 
+          withHeaderRow: true 
+        }).run();
+        setShowTableDialog(false);
       }
     };
 
@@ -245,7 +268,7 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
                       <LinkIcon className="h-4 w-4 mr-2" />
                       Link
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={insertTable}>
+                    <DropdownMenuItem onClick={() => setShowTableDialog(true)}>
                       <TableIcon className="h-4 w-4 mr-2" />
                       Table
                     </DropdownMenuItem>
@@ -441,6 +464,49 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
                 <Button onClick={handleAIPopulate} disabled={!aiPrompt.trim()}>
                   <Wand2 className="h-4 w-4 mr-2" />
                   Generate Content
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Table Creation Dialog */}
+        <Dialog open={showTableDialog} onOpenChange={setShowTableDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Create Table</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="tableRows">Number of Rows</Label>
+                <Input
+                  id="tableRows"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value={tableRows}
+                  onChange={(e) => setTableRows(parseInt(e.target.value) || 1)}
+                  placeholder="3"
+                />
+              </div>
+              <div>
+                <Label htmlFor="tableCols">Number of Columns</Label>
+                <Input
+                  id="tableCols"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value={tableCols}
+                  onChange={(e) => setTableCols(parseInt(e.target.value) || 1)}
+                  placeholder="3"
+                />
+              </div>
+              <div className="flex justify-end space-x-2">
+                <Button variant="outline" onClick={() => setShowTableDialog(false)}>
+                  Cancel
+                </Button>
+                <Button onClick={handleCreateTable}>
+                  Create Table
                 </Button>
               </div>
             </div>

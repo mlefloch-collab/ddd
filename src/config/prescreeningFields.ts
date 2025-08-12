@@ -787,5 +787,17 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     isReportSpecific: true,
     fullWidth: true,
     tooltip: 'Interactive chart showing performance scenarios'
+  },
+  {
+    name: 'financialOverviewInsights',
+    label: 'Financial Overview Insights & Recommendations',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.PERFORMANCE_TARGETS,
+    isReportSpecific: true,
+    fullWidth: true,
+    tooltip: 'Insights and recommendations for Financial Overview section'
   }
 ];

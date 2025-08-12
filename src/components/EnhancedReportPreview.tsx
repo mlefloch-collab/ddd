@@ -29,6 +29,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
   onFieldClick
 }) => {
+  // Track if we've pre-populated data to avoid duplicate events
+  const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
   const formatCurrency = (value: number) => {
     if (!value) return 'N/A';
     return new Intl.NumberFormat('en-US', {
@@ -697,17 +699,58 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         <ReportSectionCard 
           title="Key Risks" 
           badge="Risk Assessment"
-          onEdit={() => onFieldClick('keyRisks')}
+          onEdit={() => {
+            // Pre-populate current data when editing
+            if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
+              const currentValue = Array.isArray(formData.keyRisks) 
+                ? formData.keyRisks.map((item: any) => 
+                    typeof item === 'string' ? item : (item?.text || item?.value || '')
+                  ).join('\n')
+                : formData.keyRisks;
+              const event = new CustomEvent('setFieldValue', { 
+                detail: { fieldName: 'keyRisks', value: currentValue } 
+              });
+              window.dispatchEvent(event);
+              setPrePopulatedFields(prev => new Set(prev).add('keyRisks'));
+            }
+            onFieldClick('keyRisks');
+          }}
         >
           <div className="space-y-3">
             {toList(formData.keyRisks).map((risk: string, index: number) => (
-              <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
+              <div 
+                key={index} 
+                className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg cursor-pointer hover:bg-red-100 transition-colors"
+                onClick={() => {
+                  // Pre-populate current data when editing individual item
+                  if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
+                    const currentValue = Array.isArray(formData.keyRisks) 
+                      ? formData.keyRisks.map((item: any) => 
+                          typeof item === 'string' ? item : (item?.text || item?.value || '')
+                        ).join('\n')
+                      : formData.keyRisks;
+                    const event = new CustomEvent('setFieldValue', { 
+                      detail: { fieldName: 'keyRisks', value: currentValue } 
+                    });
+                    window.dispatchEvent(event);
+                    setPrePopulatedFields(prev => new Set(prev).add('keyRisks'));
+                  }
+                  onFieldClick('keyRisks');
+                }}
+                title="Click to edit this risk item"
+              >
                 <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
                 <span className="text-sm text-gray-700">{risk}</span>
               </div>
             ))}
             {toList(formData.keyRisks).length === 0 && (
-              <p className="text-gray-500 text-sm">Risk assessment to be completed</p>
+              <p 
+                className="text-gray-500 text-sm cursor-pointer hover:text-gray-700 transition-colors p-2 rounded"
+                onClick={() => onFieldClick('keyRisks')}
+                title="Click to add risks"
+              >
+                Risk assessment to be completed
+              </p>
             )}
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyRisksInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">

@@ -399,7 +399,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               onClick={() => onFieldClick('performanceScenario')}
               title="Click to edit performance chart"
             >
-              <ReportChart title="TVPI Scenarios" type="bar" />
+              <ReportChart 
+                title="TVPI Scenarios" 
+                type="bar" 
+                data={formData.performanceScenarioData}
+              />
             </div>
           </div>
         </div>
@@ -527,8 +531,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               />
             </div>
           </div>
-          <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance history chart">
-            <ReportChart title="Performance History" type="line" />
+          <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('trackRecordChart')} title="Click to edit performance history chart">
+            <ReportChart 
+              title="Performance History" 
+              type="line" 
+              data={formData.trackRecordChartData}
+            />
           </div>
         </div>
         <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('trackRecordInsights')} title="Click to edit Insights & Recommendations">

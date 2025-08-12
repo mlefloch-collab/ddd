@@ -6,6 +6,8 @@ import { ReportChart } from '@/components/ui/report-chart';
 import { ReportMetricCard } from '@/components/ui/report-metric-card';
 import { ReportSectionCard } from '@/components/ui/report-section-card';
 import { LogoEditor } from '@/components/ui/logo-editor';
+import { SectionBuilder } from '@/components/ui/section-builder';
+import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical } from 'lucide-react';
 import {
@@ -27,6 +29,13 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+interface CustomSection {
+  id: string;
+  title: string;
+  layout: any;
+  data: Record<string, any>;
+}
+
 interface EnhancedReportPreviewProps {
   formData: any;
   onFieldClick: (fieldName: string) => void;
@@ -39,6 +48,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
   const [logoEditorOpen, setLogoEditorOpen] = React.useState(false);
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
+  const [customSections, setCustomSections] = React.useState<CustomSection[]>([]);
 
   // Section order state for drag and drop
   const [sectionOrder, setSectionOrder] = React.useState([
@@ -70,6 +80,22 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         return arrayMove(items, oldIndex, newIndex);
       });
     }
+  };
+
+  // Handle custom sections
+  const handleAddSection = (section: CustomSection) => {
+    setCustomSections(prev => [...prev, section]);
+    setSectionOrder(prev => [...prev, section.id]);
+  };
+
+  const handleEditSection = (section: CustomSection) => {
+    // For now, just log - could open edit dialog
+    console.log('Edit section:', section);
+  };
+
+  const handleDeleteSection = (sectionId: string) => {
+    setCustomSections(prev => prev.filter(s => s.id !== sectionId));
+    setSectionOrder(prev => prev.filter(id => id !== sectionId));
   };
   const formatCurrency = (value: number) => {
     if (!value) return 'N/A';
@@ -755,6 +781,25 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     'additional-considerations': renderAdditionalConsiderations,
   };
 
+  // Render section based on type
+  const renderSection = (sectionId: string) => {
+    // Check if it's a custom section
+    const customSection = customSections.find(s => s.id === sectionId);
+    if (customSection) {
+      return (
+        <CustomSectionRenderer
+          section={customSection}
+          onEdit={handleEditSection}
+          onDelete={handleDeleteSection}
+        />
+      );
+    }
+    
+    // Render standard section
+    const component = sectionComponents[sectionId as keyof typeof sectionComponents];
+    return component ? component() : null;
+  };
+
   return <div className="space-y-8 max-w-7xl mx-auto p-6">
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
@@ -828,12 +873,17 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         >
           {sectionOrder.map((sectionId) => (
             <SortableSection key={sectionId} id={sectionId}>
-              {sectionComponents[sectionId as keyof typeof sectionComponents]()}
+              {renderSection(sectionId)}
             </SortableSection>
           ))}
         </SortableContext>
       </DndContext>
 
+      {/* Section Builder */}
+      <SectionBuilder
+        onAddSection={handleAddSection}
+        existingSections={customSections}
+      />
       {/* Footer */}
       <div className="text-center py-8 border-t border-gray-200">
         <p className="text-sm text-gray-500">

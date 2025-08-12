@@ -201,6 +201,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           <div className="flex items-start justify-between mb-6">
             <div>
               <div className="flex items-center gap-4 mb-2">
+                <img src="/lovable-uploads/d41d50c5-ea9d-46c6-b1af-903845b046c1.png" alt="Company Logo" className="h-12 w-12 rounded-full object-cover" />
                 <h1 className="text-4xl font-bold cursor-pointer hover:bg-white/10 rounded px-2 py-1 transition-colors" onClick={() => onFieldClick('title')} title="Click to edit title">
                   {formData.title || formData.opportunityName || 'Investment Opportunity'}
                 </h1>

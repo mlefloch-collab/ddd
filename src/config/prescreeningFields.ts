@@ -653,26 +653,26 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
   {
     name: 'keyMerits',
     label: 'Key Merits',
-    type: 'richtext',
+    type: 'list',
     visibilityLevel: 'L0',
     required: true,
     stage: 'New',
     section: PRESCREENING_SECTIONS.MERITS_RISKS,
     isReportSpecific: true,
     fullWidth: true,
-    tooltip: 'Bulleted list of key advantages'
+    tooltip: 'List of key advantages and merits'
   },
   {
     name: 'keyRisks',
     label: 'Key Risks',
-    type: 'richtext',
+    type: 'list',
     visibilityLevel: 'L0',
     required: true,
     stage: 'New',
     section: PRESCREENING_SECTIONS.MERITS_RISKS,
     isReportSpecific: true,
     fullWidth: true,
-    tooltip: 'Bulleted list of key risks'
+    tooltip: 'List of key risks and concerns'
   },
 
   // 9. Additional Notes

@@ -237,7 +237,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       {/* Executive Summary */}
       <ReportSectionCard 
         title="Executive Summary" 
-        badge="Key Highlights"
+        badge="Key Highlights & Strategic Fit"
         onEdit={() => onFieldClick('opportunityDescription')}
       >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -246,84 +246,63 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               className="text-gray-700 leading-relaxed prose prose-sm max-w-none"
               dangerouslySetInnerHTML={{ __html: formData.opportunityDescription || 'No description available' }}
             />
-            <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
-              <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
-              <div>
-                <h4 className="font-medium text-gray-900">Strategic Fit</h4>
-                <div 
-                  className="text-sm text-gray-600 mt-1 prose prose-sm max-w-none"
-                  dangerouslySetInnerHTML={{ __html: formData.strategicFit || 'Strategic alignment assessment pending' }}
-                />
+            
+            {/* Strategic Fit Assessment integrated */}
+            <div className="space-y-4">
+              <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
+                <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="font-medium text-gray-900">Strategic Fit Assessment</h4>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); onFieldClick('strategicFit'); }}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-100 rounded"
+                      aria-label="Edit Strategic Fit"
+                    >
+                      <Edit3 className="h-3 w-3 text-blue-600" />
+                    </button>
+                  </div>
+                  <div 
+                    className="text-sm text-gray-600 prose prose-sm max-w-none"
+                    dangerouslySetInnerHTML={{ __html: formData.strategicFit || 'Strategic alignment assessment pending' }}
+                  />
+                </div>
               </div>
-            </div>
-          </div>
-          <div className="space-y-4">
-            <ReportMetricCard
-              title="Investment Stage"
-              value={formData.stageOfInvestment || 'TBD'}
-              onClick={() => onFieldClick('stageOfInvestment')}
-            />
-            <ReportMetricCard
-              title="Sector Focus"
-              value={formData.sector || 'Multi-Sector'}
-              onClick={() => onFieldClick('sector')}
-            />
-          </div>
-        </div>
-      </ReportSectionCard>
 
-      {/* Strategic Fit Assessment */}
-      <ReportSectionCard 
-        title="Strategic Fit Assessment"
-        onEdit={() => onFieldClick('strategicFit')}
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Investment Targets */}
-          <div 
-            className="lg:col-span-1 p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer relative group"
-            onClick={() => onFieldClick('investmentTargets')}
-            title="Click to edit investment targets"
-          >
-            <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-medium">Investment Targets</div>
-              <button
-                onClick={(e) => { e.stopPropagation(); onFieldClick('investmentTargets'); }}
-                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
-                aria-label="Edit Investment Targets"
+              {/* Investment Targets */}
+              <div 
+                className="p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer relative group"
+                onClick={() => onFieldClick('investmentTargets')}
+                title="Click to edit investment targets"
               >
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {(formData.investmentTargets || []).length > 0 ? (
-                (formData.investmentTargets as string[]).map((id: string) => (
-                  <Badge key={id} variant="secondary" className="text-xs">{getTargetName(id)}</Badge>
-                ))
-              ) : (
-                <p className="text-xs text-muted-foreground">No targets selected</p>
-              )}
-            </div>
-          </div>
-
-          {/* Fit Assessment */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 relative group">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Fit Assessment</div>
-                <button
-                  onClick={(e) => { e.stopPropagation(); onFieldClick('strategicFit'); }}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
-                  aria-label="Edit Fit Assessment"
-                >
-                  <Edit3 className="h-3 w-3 text-blue-600" />
-                </button>
+                <div className="flex items-center justify-between mb-2">
+                  <div className="text-sm font-medium">Investment Targets</div>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); onFieldClick('investmentTargets'); }}
+                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
+                    aria-label="Edit Investment Targets"
+                  >
+                    <Edit3 className="h-3 w-3 text-blue-600" />
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(formData.investmentTargets || []).length > 0 ? (
+                    (formData.investmentTargets as string[]).map((id: string) => (
+                      <Badge key={id} variant="secondary" className="text-xs">{getTargetName(id)}</Badge>
+                    ))
+                  ) : (
+                    <p className="text-xs text-muted-foreground">No targets selected</p>
+                  )}
+                </div>
               </div>
-              {(formData.investmentTargets || []).length > 0 ? (
-                <div className="space-y-4">
+
+              {/* Fit Assessment Details */}
+              {(formData.investmentTargets || []).length > 0 && (
+                <div className="space-y-3">
                   {(formData.investmentTargets as string[]).map((id: string) => (
-                    <div key={id} className="border rounded-lg p-3">
+                    <div key={id} className="border rounded-lg p-3 bg-white">
                       <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)} ({id})</h4>
+                        <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
                         <Badge 
                           variant="secondary" 
                           className={
@@ -340,10 +319,20 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                     </div>
                   ))}
                 </div>
-              ) : (
-                <p className="text-xs text-muted-foreground">Select investment targets to see the fit assessment</p>
               )}
             </div>
+          </div>
+          <div className="space-y-4">
+            <ReportMetricCard
+              title="Investment Stage"
+              value={formData.stageOfInvestment || 'TBD'}
+              onClick={() => onFieldClick('stageOfInvestment')}
+            />
+            <ReportMetricCard
+              title="Sector Focus"
+              value={formData.sector || 'Multi-Sector'}
+              onClick={() => onFieldClick('sector')}
+            />
           </div>
         </div>
       </ReportSectionCard>

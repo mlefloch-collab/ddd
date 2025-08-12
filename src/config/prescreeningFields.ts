@@ -699,6 +699,17 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     fullWidth: true
   },
   {
+    name: 'regulatoryConcerns',
+    label: 'Regulatory Considerations',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.ADDITIONAL_NOTES,
+    isReportSpecific: true,
+    fullWidth: true
+  },
+  {
     name: 'operationalConsiderations',
     label: 'Operational Considerations',
     type: 'richtext',

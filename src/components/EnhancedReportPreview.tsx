@@ -6,11 +6,25 @@ import { ReportChart } from '@/components/ui/report-chart';
 import { ReportMetricCard } from '@/components/ui/report-metric-card';
 import { ReportSectionCard } from '@/components/ui/report-section-card';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
-import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3 } from 'lucide-react';
+import { 
+  TrendingUp, 
+  Users, 
+  MapPin, 
+  Building, 
+  DollarSign,
+  Target,
+  Calendar,
+  Award,
+  AlertTriangle,
+  CheckCircle,
+  Edit3
+} from 'lucide-react';
+
 interface EnhancedReportPreviewProps {
   formData: any;
   onFieldClick: (fieldName: string) => void;
 }
+
 export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
   onFieldClick
@@ -21,9 +35,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 0,
-      maximumFractionDigits: 0
+      maximumFractionDigits: 0,
     }).format(value);
   };
+
   const formatPercentage = (value: number) => {
     if (!value) return 'N/A';
     return `${value}%`;
@@ -32,47 +47,36 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   // Normalize list-like fields that may be string, array, or structured objects
   const toList = (val: any): string[] => {
     if (!val) return [];
-    if (Array.isArray(val)) return val.map(item => {
-      if (typeof item === 'string') return item;
-      if (item && typeof item === 'object') return (item.text ?? item.value ?? '').toString();
-      return String(item ?? '');
-    }).map(s => s.replace(/^•\s*/, '').trim()).filter(s => s.length > 0);
-    if (typeof val === 'string') return val.split('\n').map(s => s.replace(/^•\s*/, '').trim()).filter(Boolean);
+    if (Array.isArray(val)) return val
+      .map((item) => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item === 'object') return (item.text ?? item.value ?? '').toString();
+        return String(item ?? '');
+      })
+      .map((s) => s.replace(/^•\s*/, '').trim())
+      .filter((s) => s.length > 0);
+    if (typeof val === 'string') return val
+      .split('\n')
+      .map((s) => s.replace(/^•\s*/, '').trim())
+      .filter(Boolean);
     return [];
   };
 
   // Sentiment helpers and badge for AI Insights
   type Sentiment = 'positive' | 'neutral' | 'negative';
-  const SentimentBadge: React.FC<{
-    sentiment: Sentiment;
-  }> = ({
-    sentiment
-  }) => {
+  const SentimentBadge: React.FC<{ sentiment: Sentiment }> = ({ sentiment }) => {
     const map = {
-      positive: {
-        label: 'Positive',
-        dot: 'bg-green-500',
-        text: 'text-green-700',
-        border: 'border-green-200'
-      },
-      neutral: {
-        label: 'Neutral',
-        dot: 'bg-slate-400',
-        text: 'text-slate-700',
-        border: 'border-slate-200'
-      },
-      negative: {
-        label: 'Negative',
-        dot: 'bg-red-500',
-        text: 'text-red-700',
-        border: 'border-red-200'
-      }
+      positive: { label: 'Positive', dot: 'bg-green-500', text: 'text-green-700', border: 'border-green-200' },
+      neutral: { label: 'Neutral', dot: 'bg-slate-400', text: 'text-slate-700', border: 'border-slate-200' },
+      negative: { label: 'Negative', dot: 'bg-red-500', text: 'text-red-700', border: 'border-red-200' },
     } as const;
     const m = map[sentiment];
-    return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border transform -translate-x-[32px] ${m.border} ${m.text}`}>
+    return (
+      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs border transform -translate-x-[32px] ${m.border} ${m.text}`}>
         <span className={`h-2 w-2 rounded-full ${m.dot}`} />
         {m.label}
-      </span>;
+      </span>
+    );
   };
   const toNumber = (v: any): number => {
     if (v === null || v === undefined) return NaN;
@@ -106,7 +110,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const computePortfolioSentiment = (): Sentiment => {
     const num = toNumber(formData.numberOfActiveCompanies ?? formData.numberOfActivePortfolioCompanies);
     const sectorsStr = formData.sectorsInPortfolio ?? formData.sectorsInCurrentPortfolio;
-    const sectors = Array.isArray(sectorsStr) ? sectorsStr.length : typeof sectorsStr === 'string' ? sectorsStr.split(',').filter(Boolean).length : 0;
+    const sectors = Array.isArray(sectorsStr) ? sectorsStr.length : (typeof sectorsStr === 'string' ? sectorsStr.split(',').filter(Boolean).length : 0);
     let score = 0;
     if (!isNaN(num) && num >= 10) score++;
     if (sectors >= 3) score++;
@@ -130,25 +134,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   };
 
   // Strategic Fit helpers
-  const INVESTMENT_TARGETS = [{
-    id: 'IT-2025-001',
-    name: 'European Growth Equity'
-  }, {
-    id: 'IT-2025-002',
-    name: 'Asia-Pacific Technology Growth'
-  }, {
-    id: 'IT-2025-003',
-    name: 'Emerging Market Opportunities'
-  }, {
-    id: 'IT-2025-004',
-    name: 'Infrastructure Transformation'
-  }, {
-    id: 'IT-2025-005',
-    name: 'Healthcare Innovation Fund'
-  }, {
-    id: 'IT-2025-006',
-    name: 'Global Healthcare Technology Growth'
-  }];
+  const INVESTMENT_TARGETS = [
+    { id: 'IT-2025-001', name: 'European Growth Equity' },
+    { id: 'IT-2025-002', name: 'Asia-Pacific Technology Growth' },
+    { id: 'IT-2025-003', name: 'Emerging Market Opportunities' },
+    { id: 'IT-2025-004', name: 'Infrastructure Transformation' },
+    { id: 'IT-2025-005', name: 'Healthcare Innovation Fund' },
+    { id: 'IT-2025-006', name: 'Global Healthcare Technology Growth' },
+  ];
   const getTargetName = (id: string) => INVESTMENT_TARGETS.find(t => t.id === id)?.name || id;
   const getStrategicFitAssessment = (targetId: string): string => {
     const assessments: Record<string, string> = {
@@ -162,26 +155,37 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const getQualitativeRating = (targetId: string): string => {
     const ratings: Record<string, string> = {
       'IT-2025-001': 'Excellent',
-      'IT-2025-004': 'Very Good',
+      'IT-2025-004': 'Very Good', 
       'IT-2025-005': 'Excellent',
       'default': 'TBD'
     };
     return ratings[targetId] || ratings['default'];
   };
-  return <div className="space-y-8 max-w-7xl mx-auto p-6">
+
+  return (
+    <div className="space-y-8 max-w-7xl mx-auto p-6">
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
         <div className="absolute inset-0 bg-opacity-30"></div>
         <div className="relative">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-4xl font-bold mb-2 cursor-pointer hover:bg-white/10 rounded px-2 py-1 transition-colors" onClick={() => onFieldClick('title')} title="Click to edit title">
+              <h1 
+                className="text-4xl font-bold mb-2 cursor-pointer hover:bg-white/10 rounded px-2 py-1 transition-colors"
+                onClick={() => onFieldClick('title')}
+                title="Click to edit title"
+              >
                 {formData.title || formData.opportunityName || 'Investment Opportunity'}
               </h1>
               <p className="text-xl opacity-90">Pre-Screening Analysis Report</p>
             </div>
             <div className="text-right">
-              <Badge variant="secondary" className="mb-2 text-blue-900 bg-white/20 cursor-pointer hover:bg-white/30 transition-colors" onClick={() => onFieldClick('prescreeningRecordType')} title="Click to edit asset class">
+              <Badge 
+                variant="secondary" 
+                className="mb-2 text-blue-900 bg-white/20 cursor-pointer hover:bg-white/30 transition-colors"
+                onClick={() => onFieldClick('prescreeningRecordType')}
+                title="Click to edit asset class"
+              >
                 {formData.prescreeningRecordType || formData.assetClass || 'Private Equity'}
               </Badge>
               <p className="text-sm opacity-75">Generated: {new Date().toLocaleDateString()}</p>
@@ -190,22 +194,38 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           
           {/* Key Metrics Row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors" onClick={() => onFieldClick('fundSize')} title="Click to edit fund size">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('fundSize')}
+              title="Click to edit fund size"
+            >
               <DollarSign className="h-6 w-6 mx-auto mb-2 opacity-75" />
               <p className="text-2xl font-bold">{formatCurrency(formData.fundSize)}</p>
               <p className="text-xs opacity-75">Fund Size</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors" onClick={() => onFieldClick('targetIRRNet')} title="Click to edit target IRR">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('targetIRRNet')}
+              title="Click to edit target IRR"
+            >
               <TrendingUp className="h-6 w-6 mx-auto mb-2 opacity-75" />
               <p className="text-2xl font-bold">{formatPercentage(formData.targetIRRNetFrom || formData.targetIrrNetFrom)}</p>
               <p className="text-xs opacity-75">Target IRR</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors" onClick={() => onFieldClick('fundTerm')} title="Click to edit fund term">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('fundTerm')}
+              title="Click to edit fund term"
+            >
               <Calendar className="h-6 w-6 mx-auto mb-2 opacity-75" />
               <p className="text-2xl font-bold">{formData.fundTerm || 'N/A'}</p>
               <p className="text-xs opacity-75">Fund Term (Years)</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors" onClick={() => onFieldClick('numberOfAcquisitions')} title="Click to edit number of acquisitions">
+            <div 
+              className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center cursor-pointer hover:bg-white/20 transition-colors"
+              onClick={() => onFieldClick('numberOfAcquisitions')}
+              title="Click to edit number of acquisitions"
+            >
               <Target className="h-6 w-6 mx-auto mb-2 opacity-75" />
               <p className="text-2xl font-bold">{formData.numberOfAcquisitions || 'N/A'}</p>
               <p className="text-xs opacity-75">Portfolio Companies</p>
@@ -215,103 +235,170 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       </div>
 
       {/* Executive Summary */}
-      <ReportSectionCard title="Executive Summary" badge="Key Highlights" onEdit={() => onFieldClick('opportunityDescription')}>
+      <ReportSectionCard 
+        title="Executive Summary" 
+        badge="Key Highlights & Strategic Fit"
+        onEdit={() => onFieldClick('opportunityDescription')}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-4">
-            <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.opportunityDescription || 'No description available'
-          }} />
-            <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
-              <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
-              <div>
-                <h4 className="font-medium text-gray-900">Strategic Fit Assessment
-
-This opportunity aligns with the following investment targets:
-
-Global Healthcare Technology Growth - TBD</h4>
-                <div className="text-sm text-gray-600 mt-1 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-                __html: formData.strategicFit || 'Strategic alignment assessment pending'
-              }} />
+            <div 
+              className="text-gray-700 leading-relaxed prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.opportunityDescription || 'No description available' }}
+            />
+            
+            {/* Strategic Fit Assessment integrated */}
+            <div className="space-y-4">
+              <div className="flex items-start space-x-4 p-4 bg-blue-50 rounded-lg">
+                <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="font-medium text-gray-900">Strategic Fit Assessment</h4>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); onFieldClick('strategicFit'); }}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-100 rounded"
+                      aria-label="Edit Strategic Fit"
+                    >
+                      <Edit3 className="h-3 w-3 text-blue-600" />
+                    </button>
+                  </div>
+                  <div 
+                    className="text-sm text-gray-600 prose prose-sm max-w-none"
+                  >
+                    {(formData.investmentTargets || []).length > 0 ? (
+                      <div className="space-y-2">
+                        <p>This opportunity aligns with the following investment targets:</p>
+                        {(formData.investmentTargets as string[]).map((id: string, index: number) => (
+                          <div key={id} className="flex items-center space-x-2">
+                            <Badge 
+                              variant="outline" 
+                              className={`cursor-pointer hover:bg-gray-50 transition-colors ${
+                                getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700 hover:bg-green-50' :
+                                getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700 hover:bg-blue-50' :
+                                getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700 hover:bg-amber-50' :
+                                'border-gray-400 text-gray-600 hover:bg-gray-50'
+                              }`}
+                              onClick={() => onFieldClick('investmentTargets')}
+                              title="Click to edit investment targets"
+                            >
+                              {getTargetName(id)} - {getQualitativeRating(id)}
+                            </Badge>
+                          </div>
+                        ))}
+                        <div className="mt-2">
+                          <div dangerouslySetInnerHTML={{ __html: formData.strategicFit || 'Detailed strategic alignment assessment pending based on selected targets.' }} />
+                        </div>
+                      </div>
+                    ) : (
+                      <p>Please select investment targets to see strategic alignment assessment.</p>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-          <div className="space-y-4">
-            <ReportMetricCard title="Investment Stage" value={formData.stageOfInvestment || 'TBD'} onClick={() => onFieldClick('stageOfInvestment')} />
-            <ReportMetricCard title="Sector Focus" value={formData.sector || 'Multi-Sector'} onClick={() => onFieldClick('sector')} />
-          </div>
-        </div>
-      </ReportSectionCard>
 
-      {/* Strategic Fit Assessment */}
-      <ReportSectionCard title="Strategic Fit Assessment" onEdit={() => onFieldClick('strategicFit')}>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Investment Targets */}
-          <div className="lg:col-span-1 p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer relative group" onClick={() => onFieldClick('investmentTargets')} title="Click to edit investment targets">
-            <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-medium">Investment Targets</div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('investmentTargets');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded" aria-label="Edit Investment Targets">
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {(formData.investmentTargets || []).length > 0 ? (formData.investmentTargets as string[]).map((id: string) => <Badge key={id} variant="secondary" className="text-xs">{getTargetName(id)}</Badge>) : <p className="text-xs text-muted-foreground">No targets selected</p>}
-            </div>
-          </div>
 
-          {/* Fit Assessment */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 relative group">
-              <div className="flex items-center justify-between mb-1">
-                <div className="text-sm font-medium">Fit Assessment</div>
-                <button onClick={e => {
-                e.stopPropagation();
-                onFieldClick('strategicFit');
-              }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded" aria-label="Edit Fit Assessment">
-                  <Edit3 className="h-3 w-3 text-blue-600" />
-                </button>
-              </div>
-              {(formData.investmentTargets || []).length > 0 ? <div className="space-y-4">
-                  {(formData.investmentTargets as string[]).map((id: string) => <div key={id} className="border rounded-lg p-3">
+              {/* Fit Assessment Details */}
+              {(formData.investmentTargets || []).length > 0 && (
+                <div className="space-y-3">
+                  {(formData.investmentTargets as string[]).map((id: string) => (
+                    <div key={id} className="border rounded-lg p-3 bg-white">
                       <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)} ({id})</h4>
-                        <Badge variant="secondary" className={getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}>
+                        <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
+                        <Badge 
+                          variant="secondary" 
+                          className={
+                            getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' :
+                            getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' :
+                            getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' :
+                            'bg-gray-100 text-gray-800'
+                          }
+                        >
                           {getQualitativeRating(id)}
                         </Badge>
                       </div>
                       <p className="text-sm text-slate-700">{getStrategicFitAssessment(id)}</p>
-                    </div>)}
-                </div> : <p className="text-xs text-muted-foreground">Select investment targets to see the fit assessment</p>}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
+          </div>
+          <div className="space-y-4">
+            <ReportMetricCard
+              title="Investment Stage"
+              value={formData.stageOfInvestment || 'TBD'}
+              onClick={() => onFieldClick('stageOfInvestment')}
+            />
+            <ReportMetricCard
+              title="Sector Focus"
+              value={formData.sector || 'Multi-Sector'}
+              onClick={() => onFieldClick('sector')}
+            />
           </div>
         </div>
       </ReportSectionCard>
 
       {/* Financial Overview */}
-      <ReportSectionCard title="Financial Overview" badge="Performance Targets" onEdit={() => onFieldClick('targetIrrGrossFrom')}>
+      <ReportSectionCard 
+        title="Financial Overview" 
+        badge="Performance Targets"
+        onEdit={() => onFieldClick('targetIrrGrossFrom')}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-4">
-            <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceTargetsSection')} title="Click to edit performance targets section">
+            <h4 
+              className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded"
+              onClick={() => onFieldClick('performanceTargetsSection')}
+              title="Click to edit performance targets section"
+            >
               Return Targets
             </h4>
             <div className="grid grid-cols-2 gap-4">
-              <ReportMetricCard title="Gross IRR" value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`} onClick={() => onFieldClick('targetIRRGross')} />
-              <ReportMetricCard title="Net IRR" value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`} onClick={() => onFieldClick('targetIRRNet')} />
-              <ReportMetricCard title="Gross MOIC" value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`} onClick={() => onFieldClick('targetMOICGross')} />
-              <ReportMetricCard title="Net MOIC" value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`} onClick={() => onFieldClick('targetMOICNet')} />
+              <ReportMetricCard
+                title="Gross IRR"
+                value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`}
+                onClick={() => onFieldClick('targetIRRGross')}
+              />
+              <ReportMetricCard
+                title="Net IRR"
+                value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`}
+                onClick={() => onFieldClick('targetIRRNet')}
+              />
+              <ReportMetricCard
+                title="Gross MOIC"
+                value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`}
+                onClick={() => onFieldClick('targetMOICGross')}
+              />
+              <ReportMetricCard
+                title="Net MOIC"
+                value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`}
+                onClick={() => onFieldClick('targetMOICNet')}
+              />
             </div>
           </div>
           <div>
-            <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance scenarios chart">
+            <h4 
+              className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded"
+              onClick={() => onFieldClick('performanceScenario')}
+              title="Click to edit performance scenarios chart"
+            >
               Performance Scenarios
             </h4>
-            <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('performanceScenario')} title="Click to edit performance chart">
-              <ReportChart title="TVPI Scenarios" type={formData.performanceScenario?.type || 'bar'} data={formData.performanceScenario?.data ? formData.performanceScenario.data.map((item: any) => ({
-              name: item.name,
-              value: formData.performanceScenario.series?.[0] ? item[formData.performanceScenario.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
-            })) : formData.performanceScenarioData} />
+            <div 
+              className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2"
+              onClick={() => onFieldClick('performanceScenario')}
+              title="Click to edit performance chart"
+            >
+              <ReportChart 
+                title="TVPI Scenarios" 
+                type={formData.performanceScenario?.type || 'bar'}
+                data={formData.performanceScenario?.data ? 
+                  formData.performanceScenario.data.map((item: any) => ({
+                    name: item.name,
+                    value: formData.performanceScenario.series?.[0] ? item[formData.performanceScenario.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
+                  })) 
+                  : formData.performanceScenarioData}
+              />
             </div>
           </div>
         </div>
@@ -320,25 +407,28 @@ Global Healthcare Technology Growth - TBD</h4>
             <div className="text-sm font-medium">Insights & Recommendations</div>
             <SentimentBadge sentiment={computeFinancialOverviewSentiment()} />
           </div>
-          <button onClick={e => {
-          e.stopPropagation();
-          onFieldClick('financialOverviewInsights');
-        }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+          <button
+            onClick={(e) => { e.stopPropagation(); onFieldClick('financialOverviewInsights'); }}
+            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+            aria-label="Edit Insights & Recommendations"
+          >
             <Edit3 className="h-3 w-3 text-blue-600" />
           </button>
-          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-          __html: formData.financialOverviewInsights || 'Add insights and recommendations for Financial Overview...'
-        }} />
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.financialOverviewInsights || 'Add insights and recommendations for Financial Overview...' }} />
         </div>
       </ReportSectionCard>
 
       {/* Fund Strategy & Structure */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ReportSectionCard title="Fund Strategy" onEdit={() => onFieldClick('fundStrategy')}>
+        <ReportSectionCard 
+          title="Fund Strategy" 
+          onEdit={() => onFieldClick('fundStrategy')}
+        >
           <div className="space-y-4">
-            <div className="text-gray-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.fundStrategy || 'Fund strategy details to be provided'
-          }} />
+            <div 
+              className="text-gray-700 prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.fundStrategy || 'Fund strategy details to be provided' }}
+            />
             <div className="grid grid-cols-2 gap-4">
               <div className="text-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" onClick={() => onFieldClick('investingPeriod')} title="Click to edit investment period">
                 <p className="text-2xl font-bold text-blue-600">{formData.investingPeriod ?? formData.investmentPeriod ?? 'N/A'}</p>
@@ -354,20 +444,22 @@ Global Healthcare Technology Growth - TBD</h4>
                 <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeFundStrategySentiment()} />
               </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('fundStrategyInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('fundStrategyInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.fundStrategyInsights || 'Add insights and recommendations for Fund Strategy...'
-            }} />
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.fundStrategyInsights || 'Add insights and recommendations for Fund Strategy...' }} />
             </div>
           </div>
         </ReportSectionCard>
 
-        <ReportSectionCard title="Fee Structure" onEdit={() => onFieldClick('managementFee')}>
+        <ReportSectionCard 
+          title="Fee Structure" 
+          onEdit={() => onFieldClick('managementFee')}
+        >
           <div className="space-y-4">
             <div className="space-y-3">
               <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('managementFee')} title="Click to edit management fee">
@@ -390,38 +482,61 @@ Global Healthcare Technology Growth - TBD</h4>
                 <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeFeeStructureSentiment()} />
               </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('feeStructureInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('feeStructureInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.feeStructureInsights || 'Add insights and recommendations for Fee Structure...'
-            }} />
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.feeStructureInsights || 'Add insights and recommendations for Fee Structure...' }} />
             </div>
           </div>
         </ReportSectionCard>
       </div>
 
       {/* Track Record */}
-      <ReportSectionCard title="Track Record & Performance" badge="Historical Performance" onEdit={() => onFieldClick('trackRecordBrief')}>
+      <ReportSectionCard 
+        title="Track Record & Performance" 
+        badge="Historical Performance"
+        onEdit={() => onFieldClick('trackRecordBrief')}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
-            <div className="text-gray-700 mb-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.trackRecordBrief || 'Track record information to be provided'
-          }} />
+            <div 
+              className="text-gray-700 mb-4 prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.trackRecordBrief || 'Track record information to be provided' }}
+            />
             <div className="grid grid-cols-3 gap-4">
-              <ReportMetricCard title="Total Acquisitions" value={formData.numberOfAcquisitions || 'N/A'} onClick={() => onFieldClick('numberOfAcquisitions')} />
-              <ReportMetricCard title="Gross MOIC" value={`${formData.grossMOICFlagshipFunds ?? formData.grossMoicAcrossFunds ?? 'N/A'}x`} trend="up" onClick={() => onFieldClick('grossMOICFlagshipFunds')} />
-              <ReportMetricCard title="Loss Ratio" value={formData.lossRatio || 'N/A'} onClick={() => onFieldClick('lossRatio')} />
+              <ReportMetricCard
+                title="Total Acquisitions"
+                value={formData.numberOfAcquisitions || 'N/A'}
+                onClick={() => onFieldClick('numberOfAcquisitions')}
+              />
+              <ReportMetricCard
+                title="Gross MOIC"
+                value={`${formData.grossMOICFlagshipFunds ?? formData.grossMoicAcrossFunds ?? 'N/A'}x`}
+                trend="up"
+                onClick={() => onFieldClick('grossMOICFlagshipFunds')}
+              />
+              <ReportMetricCard
+                title="Loss Ratio"
+                value={formData.lossRatio || 'N/A'}
+                onClick={() => onFieldClick('lossRatio')}
+              />
             </div>
           </div>
           <div className="cursor-pointer hover:bg-muted/10 rounded-lg transition-colors p-2" onClick={() => onFieldClick('trackRecordChart')} title="Click to edit performance history chart">
-            <ReportChart title="Performance History" type={formData.trackRecordChart?.type || 'line'} data={formData.trackRecordChart?.data ? formData.trackRecordChart.data.map((item: any) => ({
-            name: item.name,
-            value: formData.trackRecordChart.series?.[0] ? item[formData.trackRecordChart.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
-          })) : formData.trackRecordChartData} />
+            <ReportChart 
+              title="Performance History" 
+              type={formData.trackRecordChart?.type || 'line'}
+              data={formData.trackRecordChart?.data ? 
+                formData.trackRecordChart.data.map((item: any) => ({
+                  name: item.name,
+                  value: formData.trackRecordChart.series?.[0] ? item[formData.trackRecordChart.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
+                })) 
+                : formData.trackRecordChartData}
+            />
           </div>
         </div>
         <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('trackRecordInsights')} title="Click to edit Insights & Recommendations">
@@ -429,25 +544,28 @@ Global Healthcare Technology Growth - TBD</h4>
             <div className="text-sm font-medium">Insights & Recommendations</div>
             <SentimentBadge sentiment={computeTrackRecordSentiment()} />
           </div>
-          <button onClick={e => {
-          e.stopPropagation();
-          onFieldClick('trackRecordInsights');
-        }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+          <button
+            onClick={(e) => { e.stopPropagation(); onFieldClick('trackRecordInsights'); }}
+            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+            aria-label="Edit Insights & Recommendations"
+          >
             <Edit3 className="h-3 w-3 text-blue-600" />
           </button>
-          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-          __html: formData.trackRecordInsights || 'Add insights and recommendations for Track Record & Performance...'
-        }} />
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.trackRecordInsights || 'Add insights and recommendations for Track Record & Performance...' }} />
         </div>
       </ReportSectionCard>
 
       {/* Team & Portfolio */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ReportSectionCard title="Team Overview" onEdit={() => onFieldClick('managementTeamOverview')}>
+        <ReportSectionCard 
+          title="Team Overview" 
+          onEdit={() => onFieldClick('managementTeamOverview')}
+        >
           <div className="space-y-4">
-            <div className="text-gray-700 text-sm prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-            __html: formData.managementTeamOverview || 'Team information to be provided'
-          }} />
+            <div 
+              className="text-gray-700 text-sm prose prose-sm max-w-none"
+              dangerouslySetInnerHTML={{ __html: formData.managementTeamOverview || 'Team information to be provided' }}
+            />
             <div className="space-y-2">
               <div className="flex items-center space-x-2">
                 <Users className="h-4 w-4 text-blue-600" />
@@ -469,7 +587,10 @@ Global Healthcare Technology Growth - TBD</h4>
           </div>
         </ReportSectionCard>
 
-        <ReportSectionCard title="Current Portfolio" onEdit={() => onFieldClick('currentPortfolioBrief')}>
+        <ReportSectionCard 
+          title="Current Portfolio" 
+          onEdit={() => onFieldClick('currentPortfolioBrief')}
+        >
           <div className="space-y-4">
             <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
               <p className="text-3xl font-bold text-blue-600">{formData.numberOfActiveCompanies || 'N/A'}</p>
@@ -498,15 +619,14 @@ Global Healthcare Technology Growth - TBD</h4>
                 <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computePortfolioSentiment()} />
               </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('currentPortfolioInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('currentPortfolioInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.currentPortfolioInsights || 'Add insights and recommendations for Current Portfolio...'
-            }} />
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.currentPortfolioInsights || 'Add insights and recommendations for Current Portfolio...' }} />
             </div>
           </div>
         </ReportSectionCard>
@@ -514,59 +634,76 @@ Global Healthcare Technology Growth - TBD</h4>
 
       {/* Risk & Merits Analysis */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ReportSectionCard title="Key Merits" badge="Investment Strengths" onEdit={() => onFieldClick('keyMerits')}>
+        <ReportSectionCard 
+          title="Key Merits" 
+          badge="Investment Strengths"
+          onEdit={() => onFieldClick('keyMerits')}
+        >
           <div className="space-y-3">
-            {toList(formData.keyMerits).map((merit: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
+            {toList(formData.keyMerits).map((merit: string, index: number) => (
+              <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
                 <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
                 <span className="text-sm text-gray-700">{merit}</span>
-              </div>)}
-            {toList(formData.keyMerits).length === 0 && <p className="text-gray-500 text-sm">Key merits to be identified</p>}
+              </div>
+            ))}
+            {toList(formData.keyMerits).length === 0 && (
+              <p className="text-gray-500 text-sm">Key merits to be identified</p>
+            )}
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyMeritsInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
                 <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeMeritsSentiment()} />
               </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('keyMeritsInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('keyMeritsInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.keyMeritsInsights || 'Add insights and recommendations for Key Merits...'
-            }} />
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.keyMeritsInsights || 'Add insights and recommendations for Key Merits...' }} />
             </div>
           </div>
         </ReportSectionCard>
 
-        <ReportSectionCard title="Key Risks" badge="Risk Assessment" onEdit={() => onFieldClick('keyRisks')}>
+        <ReportSectionCard 
+          title="Key Risks" 
+          badge="Risk Assessment"
+          onEdit={() => onFieldClick('keyRisks')}
+        >
           <div className="space-y-3">
-            {toList(formData.keyRisks).map((risk: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
+            {toList(formData.keyRisks).map((risk: string, index: number) => (
+              <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
                 <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
                 <span className="text-sm text-gray-700">{risk}</span>
-              </div>)}
-            {toList(formData.keyRisks).length === 0 && <p className="text-gray-500 text-sm">Risk assessment to be completed</p>}
+              </div>
+            ))}
+            {toList(formData.keyRisks).length === 0 && (
+              <p className="text-gray-500 text-sm">Risk assessment to be completed</p>
+            )}
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('keyRisksInsights')} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
                 <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeRisksSentiment()} />
               </div>
-              <button onClick={e => {
-              e.stopPropagation();
-              onFieldClick('keyRisksInsights');
-            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <button
+                onClick={(e) => { e.stopPropagation(); onFieldClick('keyRisksInsights'); }}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2"
+                aria-label="Edit Insights & Recommendations"
+              >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-              __html: formData.keyRisksInsights || 'Add insights and recommendations for Key Risks...'
-            }} />
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.keyRisksInsights || 'Add insights and recommendations for Key Risks...' }} />
             </div>
           </div>
         </ReportSectionCard>
       </div>
 
       {/* Additional Considerations */}
-      <ReportSectionCard title="Additional Considerations" onEdit={() => onFieldClick('specialConditions')}>
+      <ReportSectionCard 
+        title="Additional Considerations" 
+        onEdit={() => onFieldClick('specialConditions')}
+      >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div>
             <h4 className="font-medium text-gray-900 mb-3">Special Conditions</h4>
@@ -598,5 +735,6 @@ Global Healthcare Technology Growth - TBD</h4>
           Generated on {new Date().toLocaleDateString()} • Status: {formData.reportStatus || 'Draft'}
         </p>
       </div>
-    </div>;
+    </div>
+  );
 };

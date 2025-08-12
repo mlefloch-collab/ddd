@@ -630,7 +630,47 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 dangerouslySetInnerHTML={{ __html: formData.notableAchievements || 'Achievement details pending' }}
               />
             </div>
-            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('teamOverviewInsights')} title="Click to edit Insights & Recommendations">
+            <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => {
+              // Pre-populate with insights based on current team data
+              if (!formData.teamOverviewInsights && !prePopulatedFields.has('teamOverviewInsights')) {
+                const teamInfo = formData.managementTeamOverview || '';
+                const expertise = formData.keyPartnersExpertise || '';
+                const achievements = formData.notableAchievements || '';
+                
+                let insights = '<h4>Team Assessment Summary:</h4><ul>';
+                
+                if (teamInfo.length > 50) {
+                  insights += '<li><strong>Team Strength:</strong> Management team overview indicates solid foundation with detailed background information provided.</li>';
+                } else {
+                  insights += '<li><strong>Information Gap:</strong> Management team overview requires more detailed information for proper assessment.</li>';
+                }
+                
+                if (expertise.length > 20) {
+                  insights += '<li><strong>Expertise Evaluation:</strong> Key partners demonstrate relevant industry expertise and experience.</li>';
+                } else {
+                  insights += '<li><strong>Expertise Review Needed:</strong> Partner expertise details should be expanded to assess capability fit.</li>';
+                }
+                
+                if (achievements.length > 20) {
+                  insights += '<li><strong>Track Record:</strong> Notable achievements provide credibility and demonstrate past success.</li>';
+                } else {
+                  insights += '<li><strong>Achievement Documentation:</strong> Additional notable achievements and rankings would strengthen the assessment.</li>';
+                }
+                
+                insights += '</ul><h4>Recommendations:</h4><ul>';
+                insights += '<li>Request detailed CVs and track records for key team members</li>';
+                insights += '<li>Evaluate team experience in similar investment strategies and market conditions</li>';
+                insights += '<li>Assess succession planning and key person risk mitigation</li>';
+                insights += '</ul>';
+                
+                const event = new CustomEvent('setFieldValue', { 
+                  detail: { fieldName: 'teamOverviewInsights', value: insights } 
+                });
+                window.dispatchEvent(event);
+                setPrePopulatedFields(prev => new Set(prev).add('teamOverviewInsights'));
+              }
+              onFieldClick('teamOverviewInsights');
+            }} title="Click to edit Insights & Recommendations">
               <div className="flex items-center justify-between mb-1">
                 <div className="text-sm font-medium">Insights & Recommendations</div>
                 <SentimentBadge sentiment={computeTeamOverviewSentiment()} />

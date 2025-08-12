@@ -367,22 +367,132 @@ Recommendations: ${recs.join(' ')}`;
             <h3 className="font-semibold">{field.label}</h3>
             <p className="text-sm text-muted-foreground">{field.section}</p>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setShowAIPrompt(true);
-            }}
-          >
-            <Wand2 className="h-3 w-3 mr-1" />
-            AI Enhance
-          </Button>
         </div>
 
         {field.tooltip && (
           <p className="text-xs text-muted-foreground p-3 bg-blue-50 rounded-lg">
             {field.tooltip}
           </p>
+        )}
+
+        {/* AI Enhancement Section */}
+        {showAIPrompt && (
+          <div className="space-y-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <div className="flex items-center justify-between">
+              <h4 className="font-medium flex items-center text-blue-700">
+                <Sparkles className="h-4 w-4 mr-2" />
+                AI Enhancement
+              </h4>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setShowAIPrompt(false);
+                  setAiPrompt('');
+                  setUploadedDocuments([]);
+                }}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+
+            <div className="space-y-4">
+              {/* Custom Prompt */}
+              <div className="space-y-2">
+                <Label htmlFor="aiPrompt" className="text-sm">Enhancement Instructions</Label>
+                <Textarea
+                  id="aiPrompt"
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  placeholder="Describe how you want to enhance this field..."
+                  rows={3}
+                  className="resize-none"
+                />
+              </div>
+
+              {/* Document Upload */}
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <Upload className="h-3 w-3 text-blue-600" />
+                  <Label className="text-xs font-medium">Upload Supporting Documents (Optional)</Label>
+                </div>
+                
+                <div className="border-2 border-dashed border-blue-200 rounded-lg p-3 text-center">
+                  <Upload className="h-4 w-4 mx-auto text-blue-500 mb-1" />
+                  <div className="space-y-1">
+                    <p className="text-xs font-medium">Upload Documents</p>
+                    <p className="text-xs text-muted-foreground">PDF, DOCX, PPTX up to 10MB</p>
+                  </div>
+                  <Input
+                    type="file"
+                    multiple
+                    accept=".pdf,.docx,.pptx"
+                    onChange={handleDocumentUpload}
+                    className="mt-2 text-xs"
+                  />
+                </div>
+
+                {uploadedDocuments.length > 0 && (
+                  <div className="space-y-2">
+                    <Label className="text-xs">Uploaded Documents ({uploadedDocuments.length})</Label>
+                    <div className="max-h-24 overflow-y-auto space-y-1">
+                      {uploadedDocuments.map((doc, index) => (
+                        <div key={index} className="flex items-center justify-between p-2 border rounded bg-white">
+                          <div className="flex items-center space-x-2">
+                            <FileText className="h-3 w-3 text-blue-600" />
+                            <div>
+                              <p className="text-xs font-medium">{doc.name}</p>
+                              <p className="text-xs text-muted-foreground">{formatFileSize(doc.size)}</p>
+                            </div>
+                          </div>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeDocument(index)}
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex justify-between pt-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    setShowAIPrompt(false);
+                    setAiPrompt('');
+                    setUploadedDocuments([]);
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  size="sm"
+                  onClick={() => handleAIAssist(selectedField || undefined)}
+                  disabled={!aiPrompt.trim() || isProcessing}
+                  className="min-w-[100px]"
+                >
+                  {isProcessing ? (
+                    <>
+                      <Sparkles className="h-3 w-3 mr-1 animate-spin" />
+                      Enhancing...
+                    </>
+                  ) : (
+                    <>
+                      <Wand2 className="h-3 w-3 mr-1" />
+                      Apply Enhancement
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
         )}
 
         <div className="space-y-4">
@@ -400,6 +510,15 @@ Recommendations: ${recs.join(' ')}`;
             {(field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'competitiveAdvantages') && (
               <Badge variant="secondary" className="text-xs">List Format</Badge>
             )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowAIPrompt(true)}
+              disabled={showAIPrompt}
+            >
+              <Wand2 className="h-3 w-3 mr-1" />
+              AI Enhance
+            </Button>
           </div>
 
           {/* Dynamic field rendering based on type */}
@@ -866,124 +985,6 @@ Recommendations: ${recs.join(' ')}`;
           </div>
         </div>
       </div>
-
-      {/* AI Enhancement Dialog */}
-      <Dialog open={showAIPrompt} onOpenChange={(open) => {
-        setShowAIPrompt(open);
-        if (!open) {
-          setAiPrompt('');
-          setUploadedDocuments([]);
-          setSelectedField(null);
-        }
-      }}>
-        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="flex items-center space-x-2">
-              <Sparkles className="h-5 w-5" />
-              <span>
-                Enhance {selectedField ? PRESCREENING_FIELDS.find(f => f.name === selectedField)?.label : 'Field'}
-              </span>
-            </DialogTitle>
-          </DialogHeader>
-          
-          <div className="space-y-6">
-            {/* Custom Prompt */}
-            <div className="space-y-2">
-              <Label htmlFor="aiPrompt">Enhancement Instructions</Label>
-              <Textarea
-                id="aiPrompt"
-                value={aiPrompt}
-                onChange={(e) => setAiPrompt(e.target.value)}
-                placeholder="Describe how you want to enhance this field..."
-                rows={4}
-                className="resize-none"
-              />
-            </div>
-
-            <Separator />
-
-            {/* Document Upload */}
-            <div className="space-y-4">
-              <div className="flex items-center space-x-2">
-                <Upload className="h-4 w-4 text-blue-600" />
-                <Label className="text-sm font-medium">Upload Additional Documents (Optional)</Label>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Upload additional documents to provide more context for the AI enhancement
-              </p>
-              
-              <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4 text-center">
-                <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-2" />
-                <div className="space-y-1">
-                  <p className="text-sm font-medium">Upload Supporting Documents</p>
-                  <p className="text-xs text-muted-foreground">
-                    PDF, DOCX, PPTX files up to 10MB each
-                  </p>
-                </div>
-                <Input
-                  type="file"
-                  multiple
-                  accept=".pdf,.docx,.pptx"
-                  onChange={handleDocumentUpload}
-                  className="mt-2"
-                />
-              </div>
-
-              {uploadedDocuments.length > 0 && (
-                <div className="space-y-2">
-                  <Label className="text-sm">Uploaded Documents ({uploadedDocuments.length})</Label>
-                  <div className="max-h-32 overflow-y-auto space-y-2">
-                    {uploadedDocuments.map((doc, index) => (
-                      <div key={index} className="flex items-center justify-between p-2 border rounded-lg bg-muted/20">
-                        <div className="flex items-center space-x-2">
-                          <FileText className="h-4 w-4 text-blue-600" />
-                          <div>
-                            <p className="text-sm font-medium">{doc.name}</p>
-                            <p className="text-xs text-muted-foreground">{formatFileSize(doc.size)}</p>
-                          </div>
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removeDocument(index)}
-                        >
-                          <X className="h-3 w-3" />
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Separator />
-            
-            {/* Action Buttons */}
-            <div className="flex justify-between">
-              <Button variant="outline" onClick={() => setShowAIPrompt(false)}>
-                Cancel
-              </Button>
-              <Button 
-                onClick={() => handleAIAssist(selectedField || undefined)}
-                disabled={!aiPrompt.trim() || isProcessing}
-                className="min-w-[120px]"
-              >
-                {isProcessing ? (
-                  <>
-                    <Sparkles className="h-4 w-4 mr-2 animate-spin" />
-                    Enhancing...
-                  </>
-                ) : (
-                  <>
-                    <Wand2 className="h-4 w-4 mr-2" />
-                    Apply Enhancement
-                  </>
-                )}
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* Question Dialog */}
       <Dialog open={showQuestionPrompt} onOpenChange={setShowQuestionPrompt}>

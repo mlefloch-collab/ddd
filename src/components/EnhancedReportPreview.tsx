@@ -402,7 +402,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               <ReportChart 
                 title="TVPI Scenarios" 
                 type={formData.performanceScenario?.type || 'bar'}
-                data={formData.performanceScenario?.data || formData.performanceScenarioData}
+                data={formData.performanceScenario?.data ? 
+                  formData.performanceScenario.data.map((item: any) => ({
+                    name: item.name,
+                    value: formData.performanceScenario.series?.[0] ? item[formData.performanceScenario.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
+                  })) 
+                  : formData.performanceScenarioData}
               />
             </div>
           </div>
@@ -535,7 +540,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             <ReportChart 
               title="Performance History" 
               type={formData.trackRecordChart?.type || 'line'}
-              data={formData.trackRecordChart?.data || formData.trackRecordChartData}
+              data={formData.trackRecordChart?.data ? 
+                formData.trackRecordChart.data.map((item: any) => ({
+                  name: item.name,
+                  value: formData.trackRecordChart.series?.[0] ? item[formData.trackRecordChart.series[0]] : Object.values(item).find(v => typeof v === 'number') || 0
+                })) 
+                : formData.trackRecordChartData}
             />
           </div>
         </div>

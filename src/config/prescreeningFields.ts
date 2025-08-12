@@ -799,5 +799,17 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     isReportSpecific: true,
     fullWidth: true,
     tooltip: 'Insights and recommendations for Financial Overview section'
+  },
+  {
+    name: 'trackRecordChart',
+    label: 'Track Record Performance Chart',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.TRACK_RECORD,
+    isReportSpecific: true,
+    fullWidth: true,
+    tooltip: 'Interactive chart showing performance history'
   }
 ];

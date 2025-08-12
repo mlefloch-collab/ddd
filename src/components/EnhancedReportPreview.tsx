@@ -296,32 +296,6 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 </div>
               </div>
 
-              {/* Investment Targets */}
-              <div 
-                className="p-3 bg-gray-50 rounded-lg border border-gray-200 cursor-pointer relative group"
-                onClick={() => onFieldClick('investmentTargets')}
-                title="Click to edit investment targets"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="text-sm font-medium">Investment Targets</div>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); onFieldClick('investmentTargets'); }}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
-                    aria-label="Edit Investment Targets"
-                  >
-                    <Edit3 className="h-3 w-3 text-blue-600" />
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {(formData.investmentTargets || []).length > 0 ? (
-                    (formData.investmentTargets as string[]).map((id: string) => (
-                      <Badge key={id} variant="secondary" className="text-xs">{getTargetName(id)}</Badge>
-                    ))
-                  ) : (
-                    <p className="text-xs text-muted-foreground">No targets selected</p>
-                  )}
-                </div>
-              </div>
 
               {/* Fit Assessment Details */}
               {(formData.investmentTargets || []).length > 0 && (

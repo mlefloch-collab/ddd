@@ -264,8 +264,33 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                   </div>
                   <div 
                     className="text-sm text-gray-600 prose prose-sm max-w-none"
-                    dangerouslySetInnerHTML={{ __html: formData.strategicFit || 'Strategic alignment assessment pending' }}
-                  />
+                  >
+                    {(formData.investmentTargets || []).length > 0 ? (
+                      <div className="space-y-2">
+                        <p>This opportunity aligns with the following investment targets:</p>
+                        {(formData.investmentTargets as string[]).map((id: string, index: number) => (
+                          <div key={id} className="flex items-center space-x-2">
+                            <Badge 
+                              variant="outline" 
+                              className={
+                                getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700' :
+                                getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700' :
+                                getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700' :
+                                'border-gray-400 text-gray-600'
+                              }
+                            >
+                              {getTargetName(id)} - {getQualitativeRating(id)}
+                            </Badge>
+                          </div>
+                        ))}
+                        <div className="mt-2">
+                          <div dangerouslySetInnerHTML={{ __html: formData.strategicFit || 'Detailed strategic alignment assessment pending based on selected targets.' }} />
+                        </div>
+                      </div>
+                    ) : (
+                      <p>Please select investment targets to see strategic alignment assessment.</p>
+                    )}
+                  </div>
                 </div>
               </div>
 

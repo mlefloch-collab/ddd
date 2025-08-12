@@ -433,7 +433,22 @@ Recommendations: ${recs.join(' ')}`;
             />
           ) : field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'competitiveAdvantages' ? (
             <ListEditor
-              value={Array.isArray(formData[field.name]) ? formData[field.name] : []}
+              value={(() => {
+                const fieldValue = formData[field.name];
+                if (!fieldValue) return [];
+                if (Array.isArray(fieldValue)) {
+                  return fieldValue.map((item: any) => 
+                    typeof item === 'string' ? item : (item?.text || item?.value || String(item))
+                  );
+                }
+                if (typeof fieldValue === 'string') {
+                  return fieldValue
+                    .split('\n')
+                    .map((s: string) => s.replace(/^•\s*/, '').trim())
+                    .filter(Boolean);
+                }
+                return [];
+              })()}
               onChange={(value) => handleFieldChange(field.name, value)}
               placeholder={`Add ${field.label.toLowerCase()} item`}
             />

@@ -8,7 +8,6 @@ import { ReportSectionCard } from '@/components/ui/report-section-card';
 import { LogoEditor } from '@/components/ui/logo-editor';
 import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
-import { RangeFieldHandler } from '@/components/ui/range-field-handler';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical } from 'lucide-react';
 import {
@@ -50,8 +49,6 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const [logoEditorOpen, setLogoEditorOpen] = React.useState(false);
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
   const [customSections, setCustomSections] = React.useState<CustomSection[]>([]);
-  const [rangeFieldOpen, setRangeFieldOpen] = React.useState(false);
-  const [editingRangeField, setEditingRangeField] = React.useState<string>('');
 
   // Section order state for drag and drop
   const [sectionOrder, setSectionOrder] = React.useState([
@@ -102,30 +99,34 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   };
 
   // Handle range field editing
-  const handleRangeFieldSave = (fromValue: string, toValue: string) => {
-    const fieldConfig = PRESCREENING_FIELDS.find(f => f.name === editingRangeField);
+  const handleRangeFieldEdit = (fieldName: string) => {
+    const fieldConfig = PRESCREENING_FIELDS.find(f => f.name === fieldName);
     if (fieldConfig?.rangeFields) {
-      // Dispatch events for both from and to values
+      // Pre-populate both from and to values in the form
+      const fromValue = formData[fieldConfig.rangeFields.from] || '';
+      const toValue = formData[fieldConfig.rangeFields.to] || '';
+      
+      // Set the from value
       const event1 = new CustomEvent('setFieldValue', {
         detail: {
           fieldName: fieldConfig.rangeFields.from,
           value: fromValue
         }
       });
+      // Set the to value  
       const event2 = new CustomEvent('setFieldValue', {
         detail: {
           fieldName: fieldConfig.rangeFields.to,
           value: toValue
         }
       });
+      
       window.dispatchEvent(event1);
       window.dispatchEvent(event2);
+      
+      // Trigger the original field click to open the editing panel
+      onFieldClick(fieldName);
     }
-  };
-
-  const openRangeEditor = (fieldName: string) => {
-    setEditingRangeField(fieldName);
-    setRangeFieldOpen(true);
   };
 
   const formatCurrency = (value: number) => {
@@ -425,22 +426,22 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             <ReportMetricCard 
               title="Gross IRR" 
               value={`${formData.targetIrrGrossFrom || formData.targetIRRGrossFrom || 0}% - ${formData.targetIrrGrossTo || formData.targetIRRGrossTo || 0}%`} 
-              onClick={() => openRangeEditor('targetIRRGross')} 
+              onClick={() => handleRangeFieldEdit('targetIRRGross')} 
             />
             <ReportMetricCard 
               title="Net IRR" 
               value={`${formData.targetIrrNetFrom || formData.targetIRRNetFrom || 0}% - ${formData.targetIrrNetTo || formData.targetIRRNetTo || 0}%`} 
-              onClick={() => openRangeEditor('targetIRRNet')} 
+              onClick={() => handleRangeFieldEdit('targetIRRNet')} 
             />
             <ReportMetricCard 
               title="Gross MOIC" 
               value={`${formData.targetMoicGrossFrom || formData.targetMOICGrossFrom || 0}x - ${formData.targetMoicGrossTo || formData.targetMOICGrossTo || 0}x`} 
-              onClick={() => openRangeEditor('targetMOICGross')} 
+              onClick={() => handleRangeFieldEdit('targetMOICGross')} 
             />
             <ReportMetricCard 
               title="Net MOIC" 
               value={`${formData.targetMoicNetFrom || formData.targetMOICNetFrom || 0}x - ${formData.targetMoicNetTo || formData.targetMOICNetTo || 0}x`} 
-              onClick={() => openRangeEditor('targetMOICNet')} 
+              onClick={() => handleRangeFieldEdit('targetMOICNet')} 
             />
           </div>
         </div>
@@ -956,15 +957,6 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           window.dispatchEvent(event);
         }}
         initialLogo={formData.companyLogo}
-      />
-      
-      {/* Range Field Handler */}
-      <RangeFieldHandler
-        isOpen={rangeFieldOpen}
-        onClose={() => setRangeFieldOpen(false)}
-        fieldName={editingRangeField}
-        formData={formData}
-        onSave={handleRangeFieldSave}
       />
     </div>;
 };

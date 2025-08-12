@@ -601,18 +601,24 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 <Users className="h-4 w-4 text-blue-600" />
                 <span className="text-sm font-medium">Key Expertise</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary" onClick={() => onFieldClick('keyPartnersExpertise')} title="Click to edit key expertise">
-                {formData.keyPartnersExpertise || 'Partner expertise details pending'}
-              </p>
+              <div 
+                className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" 
+                onClick={() => onFieldClick('keyPartnersExpertise')} 
+                title="Click to edit key expertise"
+                dangerouslySetInnerHTML={{ __html: formData.keyPartnersExpertise || 'Partner expertise details pending' }}
+              />
             </div>
             <div className="space-y-2">
               <div className="flex items-center space-x-2">
                 <Award className="h-4 w-4 text-green-600" />
                 <span className="text-sm font-medium">Notable Achievements</span>
               </div>
-              <p className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary" onClick={() => onFieldClick('notableAchievements')} title="Click to edit notable achievements">
-                {formData.notableAchievements || 'Achievement details pending'}
-              </p>
+              <div 
+                className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" 
+                onClick={() => onFieldClick('notableAchievements')} 
+                title="Click to edit notable achievements"
+                dangerouslySetInnerHTML={{ __html: formData.notableAchievements || 'Achievement details pending' }}
+              />
             </div>
           </div>
         </ReportSectionCard>

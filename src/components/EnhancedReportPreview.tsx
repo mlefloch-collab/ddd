@@ -857,10 +857,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             <h4 className="font-medium text-gray-900 mb-3">Regulatory Considerations</h4>
             <div 
               className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
-              onClick={() => onFieldClick('regulatoryConstraints')}
+              onClick={() => onFieldClick('regulatoryConcerns')}
             >
               <div dangerouslySetInnerHTML={{ 
-                __html: formData.regulatoryConstraints || '<span class="text-gray-400">Click to add regulatory considerations...</span>' 
+                __html: formData.regulatoryConcerns || '<span class="text-gray-400">Click to add regulatory considerations...</span>' 
               }} />
             </div>
           </div>

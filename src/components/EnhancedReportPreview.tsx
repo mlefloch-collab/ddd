@@ -19,6 +19,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
   const [logoEditorOpen, setLogoEditorOpen] = React.useState(false);
+  const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
   const formatCurrency = (value: number) => {
     if (!value) return 'N/A';
     return new Intl.NumberFormat('en-US', {
@@ -188,8 +189,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         <div className="absolute inset-0 bg-opacity-30"></div>
         {/* Editable Logo */}
         <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => setLogoEditorOpen(true)} title="Click to edit logo">
-          {formData.companyLogo ? (
-            <img src={formData.companyLogo} alt="Company Logo" className="h-12 w-auto max-w-32 object-contain" />
+          {companyLogo ? (
+            <img src={companyLogo} alt="Company Logo" className="h-12 w-auto max-w-32 object-contain" />
           ) : (
             <div className="h-12 w-24 bg-white/20 border-2 border-dashed border-white/40 rounded flex items-center justify-center">
               <span className="text-xs text-white/70">+ Logo</span>
@@ -722,6 +723,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         isOpen={logoEditorOpen}
         onClose={() => setLogoEditorOpen(false)}
         onSave={(logoDataUrl) => {
+          setCompanyLogo(logoDataUrl);
           const event = new CustomEvent('setFieldValue', {
             detail: {
               fieldName: 'companyLogo',

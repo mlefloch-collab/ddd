@@ -400,15 +400,6 @@ Recommendations: ${recs.join(' ')}`;
             {(field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'competitiveAdvantages') && (
               <Badge variant="secondary" className="text-xs">List Format</Badge>
             )}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowAIPrompt(true)}
-              disabled={showAIPrompt}
-            >
-              <Wand2 className="h-3 w-3 mr-1" />
-              AI Enhance
-            </Button>
           </div>
 
           {/* Dynamic field rendering based on type */}

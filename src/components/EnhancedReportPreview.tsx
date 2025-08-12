@@ -424,7 +424,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           >
             <Edit3 className="h-3 w-3 text-blue-600" />
           </button>
-          <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.financialOverviewInsights || 'Add insights and recommendations for Financial Overview...'}</p>
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.financialOverviewInsights || 'Add insights and recommendations for Financial Overview...' }} />
         </div>
       </ReportSectionCard>
 
@@ -461,7 +461,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.fundStrategyInsights || 'Add insights and recommendations for Fund Strategy...'}</p>
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.fundStrategyInsights || 'Add insights and recommendations for Fund Strategy...' }} />
             </div>
           </div>
         </ReportSectionCard>
@@ -499,7 +499,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.feeStructureInsights || 'Add insights and recommendations for Fee Structure...'}</p>
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.feeStructureInsights || 'Add insights and recommendations for Fee Structure...' }} />
             </div>
           </div>
         </ReportSectionCard>
@@ -561,7 +561,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           >
             <Edit3 className="h-3 w-3 text-blue-600" />
           </button>
-          <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.trackRecordInsights || 'Add insights and recommendations for Track Record & Performance...'}</p>
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.trackRecordInsights || 'Add insights and recommendations for Track Record & Performance...' }} />
         </div>
       </ReportSectionCard>
 
@@ -636,7 +636,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.currentPortfolioInsights || 'Add insights and recommendations for Current Portfolio...'}</p>
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.currentPortfolioInsights || 'Add insights and recommendations for Current Portfolio...' }} />
             </div>
           </div>
         </ReportSectionCard>
@@ -671,7 +671,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyMeritsInsights || 'Add insights and recommendations for Key Merits...'}</p>
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.keyMeritsInsights || 'Add insights and recommendations for Key Merits...' }} />
             </div>
           </div>
         </ReportSectionCard>
@@ -703,7 +703,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               >
                 <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
-              <p className="text-sm text-slate-700 whitespace-pre-wrap">{formData.keyRisksInsights || 'Add insights and recommendations for Key Risks...'}</p>
+              <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: formData.keyRisksInsights || 'Add insights and recommendations for Key Risks...' }} />
             </div>
           </div>
         </ReportSectionCard>

@@ -86,6 +86,30 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
    fullWidth: true
   },
   {
+    name: 'strategicFitAssessment',
+    label: 'Strategic Fit Assessment Details',
+    type: 'richtext',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    isReportSpecific: true,
+    tooltip: 'Detailed assessment of strategic alignment',
+    fullWidth: true
+  },
+  {
+    name: 'strategicFitRating',
+    label: 'Strategic Fit Rating',
+    type: 'select',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    options: ['Excellent', 'Very Good', 'Good', 'Fair', 'Poor'],
+    isReportSpecific: true,
+    tooltip: 'Overall strategic fit rating'
+  },
+  {
     name: 'investmentTargets',
     label: 'Investment Targets',
     type: 'investmentTargetSelect',

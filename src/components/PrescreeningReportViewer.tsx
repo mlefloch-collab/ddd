@@ -431,7 +431,7 @@ Recommendations: ${recs.join(' ')}`;
               }}
               onChange={(value) => handleFieldChange(field.name, value)}
             />
-          ) : field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'competitiveAdvantages' ? (
+          ) : field.name.includes('list') || field.name.includes('List') || field.name === 'keyRisks' || field.name === 'keyMerits' || field.name === 'competitiveAdvantages' ? (
             <ListEditor
               value={(() => {
                 const fieldValue = formData[field.name];

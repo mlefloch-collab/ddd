@@ -419,7 +419,7 @@ Recommendations: ${recs.join(' ')}`;
               }}
               onChange={(value) => handleFieldChange(field.name, value)}
             />
-          ) : field.name === 'performanceHistory' || field.name.includes('table') || field.name.includes('Table') ? (
+          ) : field.name === 'performanceHistory' || (field.name.includes('table') && !field.name.includes('notable')) || field.name.includes('Table') ? (
             <TableEditor
               value={formData[field.name] || { 
                 headers: ['Year', 'Revenue', 'Growth %', 'EBITDA'],

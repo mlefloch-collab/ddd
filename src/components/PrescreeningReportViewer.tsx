@@ -72,6 +72,8 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const [emailBody, setEmailBody] = useState('');
   const [webhookUrl, setWebhookUrl] = useState('');
   const [isSendingEmail, setIsSendingEmail] = useState(false);
+  const [aiEnhancementPreview, setAiEnhancementPreview] = useState('');
+  const [showPreview, setShowPreview] = useState(false);
 
   // Add some sample questions for demonstration
   React.useEffect(() => {
@@ -252,36 +254,44 @@ Recommendations: ${recs.join(' ')}`;
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
-  const handleAIAssist = async (fieldName?: string) => {
+  const handleAIGenerate = async () => {
     if (!aiPrompt.trim()) return;
 
     setIsProcessing(true);
     try {
       await new Promise(resolve => setTimeout(resolve, 1500));
       
-      if (fieldName) {
-        setFormData((prev: any) => ({
-          ...prev,
-          [fieldName]: prev[fieldName] + '\n\n' + `[AI Enhancement: ${aiPrompt}]`
-        }));
-      } else {
-        toast({
-          title: "AI Enhancement Applied",
-          description: "The report has been enhanced with AI-generated insights.",
-        });
-      }
+      // Generate sample enhanced content
+      const sampleEnhancement = `Enhanced content based on: "${aiPrompt}"\n\nThis is a sample AI-generated enhancement that would be more detailed and comprehensive in a real implementation. The content would be tailored to the specific field and prompt provided.`;
       
-      setAiPrompt('');
-      setShowAIPrompt(false);
-      setSelectedField(null);
+      setAiEnhancementPreview(sampleEnhancement);
+      setShowPreview(true);
     } catch (error) {
       toast({
-        title: "AI Enhancement Failed",
+        title: "AI Generation Failed",
         description: "Please try again or edit manually.",
         variant: "destructive",
       });
     } finally {
       setIsProcessing(false);
+    }
+  };
+
+  const handleApplyEnhancement = () => {
+    if (selectedField && aiEnhancementPreview) {
+      setFormData((prev: any) => ({
+        ...prev,
+        [selectedField]: aiEnhancementPreview
+      }));
+      setShowAIPrompt(false);
+      setShowPreview(false);
+      setAiPrompt('');
+      setAiEnhancementPreview('');
+      setUploadedDocuments([]);
+      toast({
+        title: "Enhancement Applied",
+        description: "The AI-generated content has been applied to the field.",
+      });
     }
   };
 
@@ -375,126 +385,6 @@ Recommendations: ${recs.join(' ')}`;
           </p>
         )}
 
-        {/* AI Enhancement Section */}
-        {showAIPrompt && (
-          <div className="space-y-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <div className="flex items-center justify-between">
-              <h4 className="font-medium flex items-center text-blue-700">
-                <Sparkles className="h-4 w-4 mr-2" />
-                AI Enhancement
-              </h4>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setShowAIPrompt(false);
-                  setAiPrompt('');
-                  setUploadedDocuments([]);
-                }}
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-
-            <div className="space-y-4">
-              {/* Custom Prompt */}
-              <div className="space-y-2">
-                <Label htmlFor="aiPrompt" className="text-sm">Enhancement Instructions</Label>
-                <Textarea
-                  id="aiPrompt"
-                  value={aiPrompt}
-                  onChange={(e) => setAiPrompt(e.target.value)}
-                  placeholder="Describe how you want to enhance this field..."
-                  rows={3}
-                  className="resize-none"
-                />
-              </div>
-
-              {/* Document Upload */}
-              <div className="space-y-3">
-                <div className="flex items-center space-x-2">
-                  <Upload className="h-3 w-3 text-blue-600" />
-                  <Label className="text-xs font-medium">Upload Supporting Documents (Optional)</Label>
-                </div>
-                
-                <div className="border-2 border-dashed border-blue-200 rounded-lg p-3 text-center">
-                  <Upload className="h-4 w-4 mx-auto text-blue-500 mb-1" />
-                  <div className="space-y-1">
-                    <p className="text-xs font-medium">Upload Documents</p>
-                    <p className="text-xs text-muted-foreground">PDF, DOCX, PPTX up to 10MB</p>
-                  </div>
-                  <Input
-                    type="file"
-                    multiple
-                    accept=".pdf,.docx,.pptx"
-                    onChange={handleDocumentUpload}
-                    className="mt-2 text-xs"
-                  />
-                </div>
-
-                {uploadedDocuments.length > 0 && (
-                  <div className="space-y-2">
-                    <Label className="text-xs">Uploaded Documents ({uploadedDocuments.length})</Label>
-                    <div className="max-h-24 overflow-y-auto space-y-1">
-                      {uploadedDocuments.map((doc, index) => (
-                        <div key={index} className="flex items-center justify-between p-2 border rounded bg-white">
-                          <div className="flex items-center space-x-2">
-                            <FileText className="h-3 w-3 text-blue-600" />
-                            <div>
-                              <p className="text-xs font-medium">{doc.name}</p>
-                              <p className="text-xs text-muted-foreground">{formatFileSize(doc.size)}</p>
-                            </div>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => removeDocument(index)}
-                          >
-                            <X className="h-3 w-3" />
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex justify-between pt-2">
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => {
-                    setShowAIPrompt(false);
-                    setAiPrompt('');
-                    setUploadedDocuments([]);
-                  }}
-                >
-                  Cancel
-                </Button>
-                <Button 
-                  size="sm"
-                  onClick={() => handleAIAssist(selectedField || undefined)}
-                  disabled={!aiPrompt.trim() || isProcessing}
-                  className="min-w-[100px]"
-                >
-                  {isProcessing ? (
-                    <>
-                      <Sparkles className="h-3 w-3 mr-1 animate-spin" />
-                      Enhancing...
-                    </>
-                  ) : (
-                    <>
-                      <Wand2 className="h-3 w-3 mr-1" />
-                      Apply Enhancement
-                    </>
-                  )}
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-
         <div className="space-y-4">
           {/* Field Type Indicator */}
           <div className="flex items-center space-x-2">
@@ -564,12 +454,153 @@ Recommendations: ${recs.join(' ')}`;
               <Label className="text-sm">{field.label}</Label>
             </div>
           ) : field.type === 'richtext' ? (
-            <RichTextEditor
-              content={formData[field.name] || ''}
-              onChange={(content) => handleFieldChange(field.name, content)}
-              placeholder={`Enter ${field.label.toLowerCase()}`}
-              fieldName={field.name}
-            />
+            <>
+              <RichTextEditor
+                content={formData[field.name] || ''}
+                onChange={(content) => handleFieldChange(field.name, content)}
+                placeholder={`Enter ${field.label.toLowerCase()}`}
+                fieldName={field.name}
+              />
+              
+              {/* AI Enhancement Section - appears after rich text field */}
+              <div className="space-y-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-medium flex items-center text-blue-700">
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    AI Enhancement
+                  </h4>
+                  {showAIPrompt && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setShowAIPrompt(false);
+                        setAiPrompt('');
+                        setUploadedDocuments([]);
+                        setShowPreview(false);
+                        setAiEnhancementPreview('');
+                      }}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  )}
+                </div>
+
+                {!showAIPrompt ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowAIPrompt(true)}
+                    className="w-full"
+                  >
+                    <Wand2 className="h-3 w-3 mr-1" />
+                    Enhance with AI
+                  </Button>
+                ) : (
+                  <div className="space-y-4">
+                    {/* Prompt Suggestions */}
+                    <div className="space-y-3">
+                      <Label className="text-sm font-medium">Quick Prompts</Label>
+                      <div className="grid grid-cols-1 gap-2">
+                        {[
+                          "Make this more detailed and comprehensive",
+                          "Add specific examples and case studies",
+                          "Include relevant metrics and benchmarks",
+                          "Improve clarity and structure",
+                          "Add regulatory and compliance considerations"
+                        ].map((suggestion, index) => (
+                          <Button
+                            key={index}
+                            variant="outline"
+                            className="justify-start text-left h-auto p-2 text-xs"
+                            onClick={() => setAiPrompt(suggestion)}
+                          >
+                            <Lightbulb className="h-3 w-3 mr-2 text-yellow-600" />
+                            <span>{suggestion}</span>
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Custom Prompt */}
+                    <div className="space-y-2">
+                      <Label htmlFor="aiPrompt" className="text-sm">Custom Enhancement Instructions</Label>
+                      <Textarea
+                        id="aiPrompt"
+                        value={aiPrompt}
+                        onChange={(e) => setAiPrompt(e.target.value)}
+                        placeholder="Describe how you want to enhance this field..."
+                        rows={3}
+                        className="resize-none"
+                      />
+                    </div>
+
+                    {/* Preview Section */}
+                    {showPreview && aiEnhancementPreview && (
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium">Preview Generated Content</Label>
+                        <div className="p-3 bg-white border rounded-lg max-h-40 overflow-y-auto">
+                          <div className="text-sm whitespace-pre-wrap">{aiEnhancementPreview}</div>
+                        </div>
+                        <div className="flex justify-between">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => {
+                              setShowPreview(false);
+                              setAiEnhancementPreview('');
+                            }}
+                          >
+                            Regenerate
+                          </Button>
+                          <Button 
+                            size="sm"
+                            onClick={handleApplyEnhancement}
+                          >
+                            Apply to Field
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Action Buttons */}
+                    {!showPreview && (
+                      <div className="flex justify-between pt-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => {
+                            setShowAIPrompt(false);
+                            setAiPrompt('');
+                            setUploadedDocuments([]);
+                          }}
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          size="sm"
+                          onClick={() => handleAIGenerate()}
+                          disabled={!aiPrompt.trim() || isProcessing}
+                          className="min-w-[100px]"
+                        >
+                          {isProcessing ? (
+                            <>
+                              <Sparkles className="h-3 w-3 mr-1 animate-spin" />
+                              Generating...
+                            </>
+                          ) : (
+                            <>
+                              <Wand2 className="h-3 w-3 mr-1" />
+                              Generate Preview
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </>
           ) : field.type === 'textarea' ? (
             <Textarea
               data-field={field.name}
@@ -826,7 +857,7 @@ Recommendations: ${recs.join(' ')}`;
           </div>
 
           <Button 
-            onClick={() => handleAIAssist()}
+            onClick={() => handleAIGenerate()}
             disabled={!aiPrompt.trim() || isProcessing}
             className="w-full"
           >

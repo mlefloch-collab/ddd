@@ -10,6 +10,7 @@ import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical, MessageCircle } from 'lucide-react';
+import { CommentBadge } from '@/components/ui/comment-badge';
 import {
   DndContext,
   closestCenter,
@@ -41,12 +42,14 @@ interface EnhancedReportPreviewProps {
   onFieldClick: (fieldName: string) => void;
   onSectionComment?: (sectionId: string) => void;
   sectionComments?: Record<string, any[]>;
+  unresolvedCommentCounts?: Record<string, number>;
 }
 export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
   onFieldClick,
   onSectionComment,
-  sectionComments = {}
+  sectionComments = {},
+  unresolvedCommentCounts = {}
 }) => {
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
@@ -350,7 +353,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   // Section rendering functions
   const renderExecutiveSummary = () => (
-    <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('opportunityDescription')}>
+    <ReportSectionCard 
+      title="Executive Summary" 
+      badge="Key Highlights & Strategic Fit" 
+      onEdit={() => onFieldClick('opportunityDescription')}
+      unresolvedCommentCount={unresolvedCommentCounts['executive-summary'] || 0}
+      onCommentClick={() => onSectionComment?.('executive-summary')}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <div 
@@ -516,7 +525,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   );
 
   const renderFinancialOverview = () => (
-    <ReportSectionCard title="Financial Overview" badge="Performance Targets" onEdit={() => onFieldClick('targetIrrGrossFrom')}>
+    <ReportSectionCard 
+      title="Financial Overview" 
+      badge="Performance Targets" 
+      onEdit={() => onFieldClick('targetIrrGrossFrom')}
+      unresolvedCommentCount={unresolvedCommentCounts['financial-overview'] || 0}
+      onCommentClick={() => onSectionComment?.('financial-overview')}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
           <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceTargetsSection')} title="Click to edit performance targets section">
@@ -663,7 +678,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   );
 
   const renderTrackRecord = () => (
-    <ReportSectionCard title="Track Record & Performance" badge="Historical Performance" onEdit={() => onFieldClick('trackRecordBrief')}>
+    <ReportSectionCard 
+      title="Track Record & Performance" 
+      badge="Historical Performance" 
+      onEdit={() => onFieldClick('trackRecordBrief')}
+      unresolvedCommentCount={unresolvedCommentCounts['track-record'] || 0}
+      onCommentClick={() => onSectionComment?.('track-record')}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <div className="text-gray-700 mb-4 prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors" onClick={() => {
@@ -845,7 +866,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   const renderRiskMerits = () => (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <ReportSectionCard title="Key Merits" badge="Investment Strengths" onEdit={() => {
+      <ReportSectionCard 
+        title="Key Merits" 
+        badge="Investment Strengths" 
+        unresolvedCommentCount={unresolvedCommentCounts['key-merits'] || 0}
+        onCommentClick={() => onSectionComment?.('key-merits')}
+        onEdit={() => {
       // Pre-populate current data when editing
       if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
         const currentValue = Array.isArray(formData.keyMerits) ? formData.keyMerits.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyMerits;
@@ -900,7 +926,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
       </ReportSectionCard>
 
-      <ReportSectionCard title="Key Risks" badge="Risk Assessment" onEdit={() => {
+      <ReportSectionCard 
+        title="Key Risks" 
+        badge="Risk Assessment" 
+        unresolvedCommentCount={unresolvedCommentCounts['key-risks'] || 0}
+        onCommentClick={() => onSectionComment?.('key-risks')}
+        onEdit={() => {
       // Pre-populate current data when editing
       if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
         const currentValue = Array.isArray(formData.keyRisks) ? formData.keyRisks.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyRisks;

@@ -32,10 +32,7 @@ import {
   ChevronLeft,
   MessageSquare,
   HelpCircle,
-  Zap,
-  MessageCircle,
-  Clock,
-  User
+  Zap
 } from 'lucide-react';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS, PrescreeningFieldConfig } from '@/config/prescreeningFields';
 import { OpportunityFormData } from '@/types/opportunity';
@@ -78,11 +75,6 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const [isSendingEmail, setIsSendingEmail] = useState(false);
   const [aiEnhancementPreview, setAiEnhancementPreview] = useState('');
   const [showPreview, setShowPreview] = useState(false);
-  
-  // Comments state
-  const [comments, setComments] = useState<Record<string, { id: string; author: string; text: string; timestamp: Date; sectionId: string }[]>>({});
-  const [newComment, setNewComment] = useState('');
-  const [selectedSectionForComment, setSelectedSectionForComment] = useState<string | null>(null);
 
   // Add some sample questions for demonstration
   React.useEffect(() => {
@@ -374,12 +366,6 @@ Recommendations: ${recs.join(' ')}`;
           setActiveSection('edit');
           setIsPanelOpen(true);
         }}
-        onSectionComment={(sectionId) => {
-          setSelectedSectionForComment(sectionId);
-          setActiveSection('comments');
-          setIsPanelOpen(true);
-        }}
-        sectionComments={comments}
       />
     );
   };
@@ -800,135 +786,6 @@ Recommendations: ${recs.join(' ')}`;
     );
   };
 
-  const renderCommentsPanel = () => {
-    const allComments = Object.values(comments).flat().sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
-    const selectedSectionComments = selectedSectionForComment ? comments[selectedSectionForComment] || [] : [];
-
-    const addComment = () => {
-      if (!newComment.trim() || !selectedSectionForComment) return;
-      
-      const comment = {
-        id: Date.now().toString(),
-        author: 'Current User',
-        text: newComment.trim(),
-        timestamp: new Date(),
-        sectionId: selectedSectionForComment
-      };
-
-      setComments(prev => ({
-        ...prev,
-        [selectedSectionForComment]: [...(prev[selectedSectionForComment] || []), comment]
-      }));
-      
-      setNewComment('');
-      toast({ title: 'Comment Added', description: 'Your comment has been added to the section.' });
-    };
-
-    const removeComment = (commentId: string, sectionId: string) => {
-      setComments(prev => ({
-        ...prev,
-        [sectionId]: prev[sectionId]?.filter(c => c.id !== commentId) || []
-      }));
-      toast({ title: 'Comment Removed', description: 'Comment has been deleted.' });
-    };
-
-    return (
-      <div className="space-y-4 p-6">
-        <div className="space-y-4">
-          <h3 className="font-semibold flex items-center">
-            <MessageCircle className="h-4 w-4 mr-2" />
-            Section Comments
-          </h3>
-
-          {selectedSectionForComment ? (
-            <>
-              <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                <p className="text-sm font-medium text-blue-800">
-                  Commenting on: {selectedSectionForComment.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex space-x-2">
-                  <Textarea
-                    placeholder="Add a comment about this section..."
-                    value={newComment}
-                    onChange={(e) => setNewComment(e.target.value)}
-                    rows={2}
-                    onKeyPress={(e) => e.key === 'Enter' && e.ctrlKey && addComment()}
-                  />
-                  <Button onClick={addComment} disabled={!newComment.trim()}>
-                    <Plus className="h-4 w-4" />
-                  </Button>
-                </div>
-                <p className="text-xs text-muted-foreground">Press Ctrl+Enter to add comment</p>
-
-                {selectedSectionComments.length > 0 && (
-                  <div className="space-y-2">
-                    <Label className="text-sm">Comments on this section ({selectedSectionComments.length})</Label>
-                    <div className="max-h-60 overflow-y-auto space-y-2">
-                      {selectedSectionComments.map((comment) => (
-                        <div key={comment.id} className="p-3 border rounded-lg bg-gray-50">
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-2 mb-1">
-                                <User className="h-3 w-3 text-gray-500" />
-                                <span className="text-xs font-medium text-gray-700">{comment.author}</span>
-                                <Clock className="h-3 w-3 text-gray-400" />
-                                <span className="text-xs text-gray-500">
-                                  {comment.timestamp.toLocaleDateString()} {comment.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                </span>
-                              </div>
-                              <p className="text-sm text-gray-800">{comment.text}</p>
-                            </div>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => removeComment(comment.id, comment.sectionId)}
-                            >
-                              <X className="h-3 w-3" />
-                            </Button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </>
-          ) : (
-            <div className="text-center text-muted-foreground py-8">
-              <MessageCircle className="h-12 w-12 mx-auto mb-4 opacity-50" />
-              <p className="mb-2">No section selected</p>
-              <p className="text-sm">Click the comment icon on any section in the report to add comments</p>
-            </div>
-          )}
-
-          {allComments.length > 0 && (
-            <div className="border-t pt-4">
-              <Label className="text-sm font-medium">All Comments ({allComments.length})</Label>
-              <div className="mt-2 max-h-40 overflow-y-auto space-y-2">
-                {allComments.slice(0, 5).map((comment) => (
-                  <div key={comment.id} className="p-2 bg-gray-50 rounded text-xs">
-                    <div className="font-medium text-gray-700">
-                      {comment.sectionId.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
-                    </div>
-                    <div className="text-gray-600 truncate">{comment.text}</div>
-                  </div>
-                ))}
-                {allComments.length > 5 && (
-                  <p className="text-xs text-center text-muted-foreground">
-                    +{allComments.length - 5} more comments
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
-
   const renderQuestionsPanel = () => {
     return (
       <div className="space-y-4 p-6">
@@ -1116,7 +973,6 @@ Recommendations: ${recs.join(' ')}`;
               <div className="flex">
                 {[
                   { id: 'edit', label: 'Edit Fields', icon: Edit3 },
-                  { id: 'comments', label: 'Comments', icon: MessageCircle },
                   { id: 'questions', label: 'Questions', icon: MessageSquare },
                   { id: 'ai', label: 'AI Enhance', icon: Sparkles }
                 ].map((tab) => (
@@ -1136,7 +992,6 @@ Recommendations: ${recs.join(' ')}`;
             {/* Panel Body */}
             <div className="flex-1 overflow-y-auto">
               {activeSection === 'edit' && renderEditPanel()}
-              {activeSection === 'comments' && renderCommentsPanel()}
               {activeSection === 'questions' && renderQuestionsPanel()}
               {activeSection === 'ai' && renderAIPanel()}
             </div>

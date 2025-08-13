@@ -641,6 +641,61 @@ Recommendations: ${recs.join(' ')}`;
               onChange={(value) => handleFieldChange(field.name, value)}
               placeholder="Select investment targets..."
             />
+          ) : field.type === 'file' ? (
+            <div className="space-y-2">
+              <Input
+                type="file"
+                accept={field.acceptedFileTypes?.join(',') || 'image/*'}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    // Convert to base64 for image fields
+                    if (field.acceptedFileTypes?.some(type => type.startsWith('image'))) {
+                      const reader = new FileReader();
+                      reader.onload = (event) => {
+                        const dataUrl = event.target?.result as string;
+                        handleFieldChange(field.name, dataUrl);
+                      };
+                      reader.readAsDataURL(file);
+                    } else {
+                      handleFieldChange(field.name, file);
+                    }
+                  }
+                }}
+                data-field={field.name}
+              />
+              {field.acceptedFileTypes && (
+                <p className="text-xs text-muted-foreground">
+                  Accepted formats: {field.acceptedFileTypes.join(', ')}
+                </p>
+              )}
+              {formData[field.name] && (
+                <div className="space-y-2">
+                  {/* Image preview for logo fields */}
+                  {field.acceptedFileTypes?.some(type => type.startsWith('image')) && 
+                   typeof formData[field.name] === 'string' && 
+                   formData[field.name].startsWith('data:') ? (
+                    <div className="flex items-center space-x-2 p-2 bg-muted/50 rounded">
+                      <img 
+                        src={formData[field.name]} 
+                        alt="Logo preview" 
+                        className="h-12 w-12 object-contain rounded border"
+                      />
+                      <span className="text-sm text-muted-foreground">Logo uploaded</span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center space-x-2 p-2 bg-muted/50 rounded text-sm">
+                      <span className="text-sm text-muted-foreground">
+                        {typeof formData[field.name] === 'string' 
+                          ? 'File uploaded' 
+                          : formData[field.name].name
+                        }
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           ) : (
             <Input
               data-field={field.name}

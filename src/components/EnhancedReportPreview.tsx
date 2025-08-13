@@ -355,9 +355,22 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         <div className="lg:col-span-2 space-y-4">
           <div 
             className="text-gray-700 leading-relaxed prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors group" 
-            onClick={() => onFieldClick('opportunityDescription')}
+            onClick={() => {
+              // Pre-populate existing value when editing
+              if (formData.executiveSummary && !prePopulatedFields.has('executiveSummary')) {
+                const event = new CustomEvent('setFieldValue', {
+                  detail: {
+                    fieldName: 'executiveSummary',
+                    value: formData.executiveSummary
+                  }
+                });
+                window.dispatchEvent(event);
+                setPrePopulatedFields(prev => new Set(prev).add('executiveSummary'));
+              }
+              onFieldClick('executiveSummary');
+            }}
             dangerouslySetInnerHTML={{
-            __html: formData.opportunityDescription || 'No description available'
+            __html: formData.executiveSummary || 'No executive summary available - click to add'
           }} />
           
           {/* Strategic Fit Assessment integrated */}

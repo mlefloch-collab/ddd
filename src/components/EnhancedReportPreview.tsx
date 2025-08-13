@@ -469,6 +469,15 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                          const fieldName = 'strategicFitAssessment';
                          const existingContent = formData[`${fieldName}_${id}`] || getStrategicFitAssessment(id);
                          
+                         console.log('Strategic fit click debug:', {
+                           id,
+                           fieldName,
+                           existingContent,
+                           formDataKeys: Object.keys(formData),
+                           targetSpecificField: `${fieldName}_${id}`,
+                           targetSpecificValue: formData[`${fieldName}_${id}`]
+                         });
+                         
                          // Set current content and the target ID for editing
                          const event1 = new CustomEvent('setFieldValue', {
                            detail: {
@@ -483,14 +492,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                            }
                          });
                          
-                         // Wait a bit to ensure the events are processed
+                         // Dispatch events and call onFieldClick immediately
                          window.dispatchEvent(event1);
                          window.dispatchEvent(event2);
-                         
-                         // Small delay to ensure form data is updated before opening the panel
-                         setTimeout(() => {
-                           onFieldClick(fieldName);
-                         }, 50);
+                         onFieldClick(fieldName);
                        }} title="Click to edit assessment text" dangerouslySetInnerHTML={{
                          __html: formData[`strategicFitAssessment_${id}`] || getStrategicFitAssessment(id)
                        }} />

@@ -239,6 +239,19 @@ Recommendations: ${recs.join(' ')}`;
     });
   }, []);
 
+  // Listen for setFieldValue events from EnhancedReportPreview
+  React.useEffect(() => {
+    const handleSetFieldValue = (event: CustomEvent) => {
+      const { fieldName, value } = event.detail;
+      handleFieldChange(fieldName, value);
+    };
+
+    window.addEventListener('setFieldValue', handleSetFieldValue as EventListener);
+    return () => {
+      window.removeEventListener('setFieldValue', handleSetFieldValue as EventListener);
+    };
+  }, []);
+
   const handleFieldChange = (fieldName: string, value: any) => {
     // Handle target-specific strategic fit assessments
     if (fieldName === 'strategicFitAssessment' && formData.currentTargetId) {

@@ -122,7 +122,7 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
         // AI suggests targets based on data analysis
         suggestedTargets = ['IT-2025-001', 'IT-2025-005']; // Mock AI suggestions
         
-        // Pre-fill 80% of prescreening report fields with extracted data
+          // Pre-fill 80% of prescreening report fields with extracted data
         mockData = {
           // Basic Opportunity Fields
           opportunityName: 'TechGrowth Partners Fund IV',
@@ -130,6 +130,17 @@ export const OpportunityCreationWizard: React.FC<OpportunityCreationWizardProps>
           geography: [{ region: 'North America', percentage: 70 }, { region: 'Europe', percentage: 30 }],
           fundSize: 750000000,
           opportunityDescription: `Technology-focused growth equity fund targeting B2B software companies. Extracted from ${documents.length} documents and ${links.length} web sources.`,
+          
+          // AI-Generated Executive Summary based on available data
+          executiveSummary: `<p><strong>Investment Opportunity:</strong> TechGrowth Partners Fund IV represents a compelling growth equity opportunity targeting high-growth B2B software companies across North America and Europe.</p>
+
+<p><strong>Fund Overview:</strong> This $750M fund focuses on growth-stage technology investments, specifically targeting B2B SaaS companies with ARR between $10M-$100M. The fund benefits from an experienced team of 8 partners with complementary backgrounds from major tech companies including Google, Microsoft, and Salesforce.</p>
+
+<p><strong>Performance Profile:</strong> The fund targets attractive returns with gross IRR expectations of 18-25% and net IRR of 15-20%, supported by strong MOIC targets of 2.5-4.0x gross and 2.0-3.2x net. The team's track record demonstrates consistent outperformance across 3 previous funds with a gross MOIC of 3.2x and manageable loss ratio of 8%.</p>
+
+<p><strong>Strategic Advantages:</strong> Key differentiators include proprietary deal sourcing through an extensive executive network, deep technical due diligence expertise, and sector specialization in Enterprise Software, Cybersecurity, DevOps, MarTech, and FinTech. The GP commitment of 3% ($22.5M) demonstrates strong alignment.</p>
+
+<p><strong>Market Position:</strong> Well-positioned to capitalize on continued digital transformation trends, with a focused approach on established growth-stage companies that have demonstrated product-market fit and scalable business models.</p>`,
           sector: 'Technology',
           dealStatus: 'Pre-Screening',
           investmentTargets: suggestedTargets,

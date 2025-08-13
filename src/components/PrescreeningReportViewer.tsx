@@ -428,6 +428,21 @@ Recommendations: ${recs.join(' ')}`;
             )}
           </div>
 
+          {/* Investment Target Selection Section for Strategic Fit */}
+          {field.name === 'strategicFit' && (
+            <div className="space-y-3 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+              <div className="flex items-center justify-between">
+                <h4 className="font-medium text-blue-700">Investment Targets</h4>
+                <Badge variant="secondary" className="text-xs">Related Opportunities</Badge>
+              </div>
+              <p className="text-sm text-gray-600">Select investment targets for strategic fit assessment</p>
+              <InvestmentTargetSelector
+                value={formData.investmentTargets || []}
+                onChange={(targets) => handleFieldChange('investmentTargets', targets)}
+                placeholder="Select investment targets..."
+              />
+            </div>
+          )}
 
           {/* Dynamic field rendering based on type */}
           {field.name === 'performanceScenario' || field.name.includes('chart') || field.name.includes('Chart') || field.name.includes('scenario') ? (

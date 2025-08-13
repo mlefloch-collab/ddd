@@ -55,21 +55,11 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
             {badge && <Badge variant="outline" className="text-xs">{badge}</Badge>}
             {onEdit && (
               <button
-                onClick={(e) => {
-                  console.log('Report section card edit button clicked');
-                  console.log('onEdit function:', onEdit);
-                  e.stopPropagation();
-                  if (onEdit) {
-                    onEdit();
-                  } else {
-                    console.log('No onEdit function provided');
-                  }
-                }}
-                className="opacity-100 hover:opacity-100 transition-opacity p-2 hover:bg-blue-50 rounded border border-blue-200 bg-blue-50"
+                onClick={onEdit}
+                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
                 aria-label={`Edit ${title}`}
-                title={`Edit ${title}`}
               >
-                <Edit3 className="h-4 w-4 text-blue-600" />
+                <Edit3 className="h-3 w-3 text-blue-600" />
               </button>
             )}
           </div>

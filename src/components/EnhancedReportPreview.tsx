@@ -353,9 +353,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('opportunityDescription')}>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
-          <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-          __html: formData.opportunityDescription || 'No description available'
-        }} />
+          <div 
+            className="text-gray-700 leading-relaxed prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors group" 
+            onClick={() => onFieldClick('opportunityDescription')}
+            dangerouslySetInnerHTML={{
+            __html: formData.opportunityDescription || 'No description available'
+          }} />
           
           {/* Strategic Fit Assessment integrated */}
           <div className="space-y-4">

@@ -464,23 +464,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                           {getQualitativeRating(id)}
                         </Badge>
                       </div>
-                      <div className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors prose prose-sm max-w-none" onClick={() => {
-                        // Pre-populate with existing value or current assessment
-                        const existingContent = formData.strategicFitAssessment || getStrategicFitAssessment(id);
-                        if (existingContent && !prePopulatedFields.has('strategicFitAssessment')) {
-                          const event = new CustomEvent('setFieldValue', {
-                            detail: {
-                              fieldName: 'strategicFitAssessment',
-                              value: existingContent
-                            }
-                          });
-                          window.dispatchEvent(event);
-                          setPrePopulatedFields(prev => new Set(prev).add('strategicFitAssessment'));
-                        }
-                        onFieldClick('strategicFitAssessment');
-                      }} title="Click to edit assessment text" dangerouslySetInnerHTML={{
-                        __html: formData.strategicFitAssessment || getStrategicFitAssessment(id)
-                      }} />
+                       <div className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors prose prose-sm max-w-none" onClick={() => {
+                         // Use target-specific field name for each strategic fit assessment
+                         const targetFieldName = `strategicFitAssessment_${id}`;
+                         const existingContent = formData[targetFieldName] || getStrategicFitAssessment(id);
+                         
+                         // Always set the current content for editing
+                         const event = new CustomEvent('setFieldValue', {
+                           detail: {
+                             fieldName: targetFieldName,
+                             value: existingContent
+                           }
+                         });
+                         window.dispatchEvent(event);
+                         onFieldClick(targetFieldName);
+                       }} title="Click to edit assessment text" dangerouslySetInnerHTML={{
+                         __html: formData[`strategicFitAssessment_${id}`] || getStrategicFitAssessment(id)
+                       }} />
                     </div>
                   ))}
                 </div>

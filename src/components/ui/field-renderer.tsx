@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
+import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { GeographySelector } from '@/components/ui/geography-selector';
 import { LiquidityTermsStructured } from '@/components/ui/liquidity-terms-structured';
 import { LockupPeriodsStructured } from '@/components/ui/lockup-periods-structured';
@@ -94,13 +95,24 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
                   }}
                 />
               ) : (
-                <Textarea
-                  value={formField.value || ''}
-                  onChange={(e) => formField.onChange(e.target.value)}
+                <RichTextEditor
+                  content={formField.value || ''}
+                  onChange={formField.onChange}
                   placeholder={`Enter ${field.label.toLowerCase()}...`}
+                  fieldName={field.name}
+                  onAIPopulate={
+                    field.aiPopulate
+                      ? async () => {
+                          const aiContent = await AIService.populateField({
+                            fieldName: field.name as string,
+                            opportunityData: form.getValues(),
+                          });
+                          return aiContent;
+                        }
+                      : undefined
+                  }
                   disabled={isReadonly}
                   className={cn(
-                    'min-h-[100px]',
                     field.fullWidth && 'col-span-full'
                   )}
                 />

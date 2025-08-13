@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
+import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { 
   ChevronLeft,
   ChevronRight,
@@ -819,24 +820,25 @@ The analysis includes interactive visualizations and data-driven insights to sup
                       </div>
                     </CardHeader>
                     <CardContent>
-                       <Textarea
-                         value={data.content}
-                         onChange={(e) => {
-                           setMemoData(prev => ({
-                             ...prev,
-                             sections: {
-                               ...prev.sections,
-                               [section]: {
-                                 ...prev.sections[section],
-                                 content: e.target.value,
-                                 aiGenerated: false
-                               }
-                             }
-                           }));
-                         }}
-                         placeholder={`Edit content for ${section}...`}
-                         className="min-h-[200px]"
-                       />
+                      <RichTextEditor
+                        content={data.content}
+                        onChange={(newContent) => {
+                          setMemoData(prev => ({
+                            ...prev,
+                            sections: {
+                              ...prev.sections,
+                              [section]: {
+                                ...prev.sections[section],
+                                content: newContent,
+                                aiGenerated: false
+                              }
+                            }
+                          }));
+                        }}
+                        placeholder={`Edit content for ${section}...`}
+                        fieldName={section}
+                        className="min-h-[200px]"
+                      />
                       
                       {/* Visual Elements and Diagrams Preview */}
                       {data.visualElements && data.visualElements.length > 0 && (

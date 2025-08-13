@@ -447,8 +447,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                     <div key={id} className="border rounded-lg p-3 bg-white">
                       <div className="flex items-center justify-between mb-2">
                         <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
-                        <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
-                          const currentRating = getQualitativeRating(id);
+                        <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${(formData.strategicFitRating || getQualitativeRating(id)) === 'Excellent' ? 'bg-green-100 text-green-800' : (formData.strategicFitRating || getQualitativeRating(id)) === 'Very Good' ? 'bg-blue-100 text-blue-800' : (formData.strategicFitRating || getQualitativeRating(id)) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
+                          const currentRating = formData.strategicFitRating || getQualitativeRating(id);
                           if (!formData.strategicFitRating) {
                             // Set current displayed value as default
                             const event = new CustomEvent('setFieldValue', {
@@ -461,11 +461,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                           }
                           onFieldClick('strategicFitRating');
                         }} title="Click to edit assessment rating">
-                          {getQualitativeRating(id)}
+                          {formData.strategicFitRating || getQualitativeRating(id)}
                         </Badge>
                       </div>
                       <p className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors" onClick={() => {
-                        const currentAssessment = getStrategicFitAssessment(id);
+                        const currentAssessment = formData.strategicFitAssessment || getStrategicFitAssessment(id);
                         if (!formData.strategicFitAssessment) {
                           // Set current displayed value as default
                           const event = new CustomEvent('setFieldValue', {
@@ -478,7 +478,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                         }
                         onFieldClick('strategicFitAssessment');
                       }} title="Click to edit assessment text">
-                        {getStrategicFitAssessment(id)}
+                        {formData.strategicFitAssessment || getStrategicFitAssessment(id)}
                       </p>
                     </div>
                   ))}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Edit3 } from 'lucide-react';
+import { Edit3, MessageSquare } from 'lucide-react';
 
 interface EditableSection {
   label: string;
@@ -19,6 +19,8 @@ interface ReportSectionCardProps {
   onInsightsEdit?: () => void;
   sentiment?: 'positive' | 'neutral' | 'negative';
   editableSections?: EditableSection[];
+  onComment?: () => void;
+  commentCount?: number;
 }
 
 export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
@@ -30,7 +32,9 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
   insights,
   onInsightsEdit,
   sentiment,
-  editableSections
+  editableSections,
+  onComment,
+  commentCount = 0
 }) => {
   const SentimentBadge: React.FC<{ sentiment: 'positive' | 'neutral' | 'negative' }> = ({ sentiment }) => {
     const map = {
@@ -53,15 +57,31 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
           <CardTitle className="text-lg font-semibold text-gray-900">{title}</CardTitle>
           <div className="flex items-center space-x-2">
             {badge && <Badge variant="outline" className="text-xs">{badge}</Badge>}
-            {onEdit && (
-              <button
-                onClick={onEdit}
-                className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
-                aria-label={`Edit ${title}`}
-              >
-                <Edit3 className="h-3 w-3 text-blue-600" />
-              </button>
-            )}
+            <div className="flex items-center space-x-1">
+              {onComment && (
+                <button
+                  onClick={onComment}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-slate-50 rounded relative"
+                  aria-label={`Comment on ${title}`}
+                >
+                  <MessageSquare className="h-3 w-3 text-slate-600" />
+                  {commentCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">
+                      {commentCount}
+                    </span>
+                  )}
+                </button>
+              )}
+              {onEdit && (
+                <button
+                  onClick={onEdit}
+                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
+                  aria-label={`Edit ${title}`}
+                >
+                  <Edit3 className="h-3 w-3 text-blue-600" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </CardHeader>

@@ -15,7 +15,8 @@ import {
   Clock,
   User,
   AtSign,
-  Hash
+  Hash,
+  Reply
 } from 'lucide-react';
 
 interface Comment {
@@ -30,6 +31,8 @@ interface Comment {
   mentions?: string[];
   edited?: boolean;
   editedAt?: Date;
+  parentId?: string;
+  replies?: Comment[];
 }
 
 interface CommentingSystemProps {
@@ -95,6 +98,8 @@ export const CommentingSystem = ({
   const [selectedSection, setSelectedSection] = useState<string>('all');
   const [editingComment, setEditingComment] = useState<string | null>(null);
   const [editContent, setEditContent] = useState('');
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
+  const [replyContent, setReplyContent] = useState('');
 
   const isReadonly = false; // Always allow comments
 
@@ -119,11 +124,36 @@ export const CommentingSystem = ({
       timestamp: new Date(),
       section: selectedSection === 'all' ? undefined : selectedSection,
       isPinned: false,
-      mentions: extractMentions(newComment)
+      mentions: extractMentions(newComment),
+      replies: []
     };
 
     setComments([comment, ...comments]);
     setNewComment('');
+  };
+
+  const addReply = (parentId: string) => {
+    if (!replyContent.trim()) return;
+
+    const reply: Comment = {
+      id: `reply_${Date.now()}`,
+      content: replyContent.trim(),
+      author: currentUser,
+      authorInitials: currentUser.split(' ').map(n => n[0]).join(''),
+      timestamp: new Date(),
+      isPinned: false,
+      mentions: extractMentions(replyContent),
+      parentId: parentId,
+      replies: []
+    };
+
+    setComments(comments.map(comment => 
+      comment.id === parentId 
+        ? { ...comment, replies: [...(comment.replies || []), reply] }
+        : comment
+    ));
+    setReplyContent('');
+    setReplyingTo(null);
   };
 
   const extractMentions = (text: string): string[] => {
@@ -175,6 +205,16 @@ export const CommentingSystem = ({
   const cancelEdit = () => {
     setEditingComment(null);
     setEditContent('');
+  };
+
+  const startReply = (commentId: string) => {
+    setReplyingTo(commentId);
+    setReplyContent('');
+  };
+
+  const cancelReply = () => {
+    setReplyingTo(null);
+    setReplyContent('');
   };
 
   const formatTimestamp = (timestamp: Date) => {
@@ -315,6 +355,14 @@ export const CommentingSystem = ({
                         <Button
                           variant="ghost"
                           size="sm"
+                          onClick={() => startReply(comment.id)}
+                          className="h-6 w-6 p-0"
+                        >
+                          <Reply className="h-3 w-3" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
                           onClick={() => togglePin(comment.id)}
                           className="h-6 w-6 p-0"
                         >
@@ -385,6 +433,70 @@ export const CommentingSystem = ({
                           <AtSign className="h-2 w-2 mr-1" />
                           {mention}
                         </Badge>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Reply Input */}
+                  {replyingTo === comment.id && (
+                    <div className="mt-3 ml-6 space-y-2">
+                      <Textarea
+                        value={replyContent}
+                        onChange={(e) => setReplyContent(e.target.value)}
+                        placeholder="Write a reply..."
+                        rows={2}
+                        className="resize-none text-sm"
+                      />
+                      <div className="flex gap-2">
+                        <Button size="sm" onClick={() => addReply(comment.id)}>
+                          <Send className="h-3 w-3 mr-1" />
+                          Reply
+                        </Button>
+                        <Button size="sm" variant="outline" onClick={cancelReply}>
+                          Cancel
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Replies */}
+                  {comment.replies && comment.replies.length > 0 && (
+                    <div className="mt-3 ml-6 space-y-3">
+                      {comment.replies.map(reply => (
+                        <div key={reply.id} className="flex gap-2 p-2 bg-slate-50 rounded-lg">
+                          <Avatar className="h-6 w-6">
+                            <AvatarFallback className="text-xs">
+                              {reply.authorInitials}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="font-medium text-xs">{reply.author}</span>
+                              <span className="text-xs text-muted-foreground">
+                                {formatTimestamp(reply.timestamp)}
+                              </span>
+                            </div>
+                            <div className="text-sm">
+                              {reply.content.split(/(@\w+|#\w+)/).map((part, index) => {
+                                if (part.startsWith('@')) {
+                                  return (
+                                    <span key={index} className="text-blue-600 font-medium">
+                                      {part}
+                                    </span>
+                                  );
+                                } else if (part.startsWith('#')) {
+                                  return (
+                                    <span key={index} className="text-purple-600 font-medium">
+                                      {part}
+                                    </span>
+                                  );
+                                } else {
+                                  return <span key={index}>{part}</span>;
+                                }
+                              })}
+                            </div>
+                          </div>
+                        </div>
                       ))}
                     </div>
                   )}

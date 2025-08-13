@@ -265,89 +265,105 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
             </FormControl>
           )}
           
-          {field.type === 'range' && (
+          {field.type === 'range' && field.rangeFields && (
+            // Handle range fields as two separate number fields
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label className="text-xs font-medium text-muted-foreground">From</label>
+                <FormField
+                  control={form.control}
+                  name={field.rangeFields.from}
+                  render={({ field: fromField }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          placeholder="Min"
+                          {...fromField}
+                          disabled={isReadonly}
+                          className="text-sm"
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium text-muted-foreground">To</label>
+                <FormField
+                  control={form.control}
+                  name={field.rangeFields.to}
+                  render={({ field: toField }) => (
+                    <FormItem>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          placeholder="Max"
+                          {...toField}
+                          disabled={isReadonly}
+                          className="text-sm"
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+          )}
+
+          {field.type === 'range' && !field.rangeFields && (
+            // Handle standard range fields with min/max object structure
             <FormControl>
-              {field.rangeFields ? (
-                // Handle prescreening-style range fields with separate from/to field names
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="space-y-1">
-                    <label className="text-xs text-muted-foreground">From</label>
-                    <Input
-                      type="number"
-                      placeholder="Min"
-                      value={form.watch(field.rangeFields.from) || ''}
-                      onChange={(e) => {
-                        form.setValue(field.rangeFields.from, e.target.value);
-                      }}
-                      disabled={isReadonly}
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs text-muted-foreground">To</label>
-                    <Input
-                      type="number"
-                      placeholder="Max"
-                      value={form.watch(field.rangeFields.to) || ''}
-                      onChange={(e) => {
-                        form.setValue(field.rangeFields.to, e.target.value);
-                      }}
-                      disabled={isReadonly}
-                    />
-                  </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-muted-foreground">From</label>
+                  <Input
+                    type="number"
+                    placeholder="Min"
+                    value={formField.value?.min || formField.value?.from || ''}
+                    onChange={(e) => {
+                      const newValue = e.target.value;
+                      if (formField.value?.max !== undefined || formField.value?.min !== undefined) {
+                        formField.onChange({
+                          ...formField.value,
+                          min: newValue
+                        });
+                      } else {
+                        formField.onChange({
+                          ...formField.value,
+                          from: newValue
+                        });
+                      }
+                    }}
+                    disabled={isReadonly}
+                    className="text-sm"
+                  />
                 </div>
-              ) : (
-                // Handle standard range fields with min/max or from/to object structure
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="space-y-1">
-                    <label className="text-xs text-muted-foreground">From</label>
-                    <Input
-                      type="number"
-                      placeholder="Min"
-                      value={formField.value?.min || formField.value?.from || ''}
-                      onChange={(e) => {
-                        const newValue = e.target.value;
-                        // Handle both min/max format and from/to format
-                        if (formField.value?.max !== undefined || formField.value?.min !== undefined) {
-                          formField.onChange({
-                            ...formField.value,
-                            min: newValue
-                          });
-                        } else {
-                          formField.onChange({
-                            ...formField.value,
-                            from: newValue
-                          });
-                        }
-                      }}
-                      disabled={isReadonly}
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs text-muted-foreground">To</label>
-                    <Input
-                      type="number"
-                      placeholder="Max"
-                      value={formField.value?.max || formField.value?.to || ''}
-                      onChange={(e) => {
-                        const newValue = e.target.value;
-                        // Handle both min/max format and from/to format
-                        if (formField.value?.max !== undefined || formField.value?.min !== undefined) {
-                          formField.onChange({
-                            ...formField.value,
-                            max: newValue
-                          });
-                        } else {
-                          formField.onChange({
-                            ...formField.value,
-                            to: newValue
-                          });
-                        }
-                      }}
-                      disabled={isReadonly}
-                    />
-                  </div>
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-muted-foreground">To</label>
+                  <Input
+                    type="number"
+                    placeholder="Max"
+                    value={formField.value?.max || formField.value?.to || ''}
+                    onChange={(e) => {
+                      const newValue = e.target.value;
+                      if (formField.value?.max !== undefined || formField.value?.min !== undefined) {
+                        formField.onChange({
+                          ...formField.value,
+                          max: newValue
+                        });
+                      } else {
+                        formField.onChange({
+                          ...formField.value,
+                          to: newValue
+                        });
+                      }
+                    }}
+                    disabled={isReadonly}
+                    className="text-sm"
+                  />
                 </div>
-              )}
+              </div>
             </FormControl>
           )}
           

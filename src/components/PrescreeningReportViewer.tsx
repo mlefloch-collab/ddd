@@ -236,6 +236,17 @@ Recommendations: ${recs.join(' ')}`;
       ...prev,
       [fieldName]: value
     }));
+    
+    // Dispatch event for logo updates so EnhancedReportPreview can listen
+    if (fieldName === 'companyLogo' || fieldName === 'opportunityLogo') {
+      const event = new CustomEvent('setFieldValue', {
+        detail: {
+          fieldName: fieldName,
+          value: value
+        }
+      });
+      window.dispatchEvent(event);
+    }
   };
 
   const handleDocumentUpload = (event: React.ChangeEvent<HTMLInputElement>) => {

@@ -482,9 +482,15 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                              value: id
                            }
                          });
+                         
+                         // Wait a bit to ensure the events are processed
                          window.dispatchEvent(event1);
                          window.dispatchEvent(event2);
-                         onFieldClick(fieldName);
+                         
+                         // Small delay to ensure form data is updated before opening the panel
+                         setTimeout(() => {
+                           onFieldClick(fieldName);
+                         }, 50);
                        }} title="Click to edit assessment text" dangerouslySetInnerHTML={{
                          __html: formData[`strategicFitAssessment_${id}`] || getStrategicFitAssessment(id)
                        }} />

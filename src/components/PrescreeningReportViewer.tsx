@@ -380,7 +380,12 @@ Recommendations: ${recs.join(' ')}`;
         formData={formData}
         onFieldClick={(fieldName) => {
           setSelectedField(fieldName);
-          setOriginalFieldValue(formData[fieldName] || '');
+          // For strategic fit assessments, get the target-specific content
+          let fieldValue = formData[fieldName] || '';
+          if (fieldName === 'strategicFitAssessment' && formData.currentTargetId) {
+            fieldValue = formData[`strategicFitAssessment_${formData.currentTargetId}`] || '';
+          }
+          setOriginalFieldValue(fieldValue);
           setActiveSection('edit');
           setIsPanelOpen(true);
         }}
@@ -514,10 +519,16 @@ Recommendations: ${recs.join(' ')}`;
           ) : field.type === 'richtext' ? (
             <>
               <RichTextEditor
-                content={formData[field.name] || ''}
-                onChange={(content) => handleFieldChange(field.name, content)}
+                content={(() => {
+                  // For strategic fit assessments, get target-specific content
+                  if (selectedField === 'strategicFitAssessment' && formData.currentTargetId) {
+                    return formData[`strategicFitAssessment_${formData.currentTargetId}`] || '';
+                  }
+                  return formData[selectedField] || '';
+                })()}
+                onChange={(content) => handleFieldChange(selectedField, content)}
                 placeholder={`Enter ${field.label.toLowerCase()}`}
-                fieldName={field.name}
+                fieldName={selectedField}
               />
               
               {/* AI Enhancement Section - appears after rich text field */}

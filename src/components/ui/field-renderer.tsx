@@ -395,11 +395,20 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
                 <div className="space-y-2">
                   <Input
                     type="file"
-                    accept={field.acceptedFileTypes?.join(',')}
+                    accept={field.acceptedFileTypes?.join(',') || 'image/*'}
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) {
-                        formField.onChange(file);
+                        // Convert to base64 for image fields
+                        if (field.acceptedFileTypes?.some(type => type.startsWith('image'))) {
+                          const reader = new FileReader();
+                          reader.onload = (event) => {
+                            formField.onChange(event.target?.result as string);
+                          };
+                          reader.readAsDataURL(file);
+                        } else {
+                          formField.onChange(file);
+                        }
                       }
                     }}
                     disabled={isReadonly}
@@ -410,14 +419,28 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
                     </p>
                   )}
                   {formField.value && (
-                    <div className="flex items-center space-x-2 p-2 bg-muted/50 rounded text-sm">
-                      <FileText className="h-4 w-4 text-muted-foreground" />
-                      <span>
-                        {typeof formField.value === 'string' 
-                          ? formField.value 
-                          : formField.value.name
-                        }
-                      </span>
+                    <div className="space-y-2">
+                      {/* Image preview for logo fields */}
+                      {field.acceptedFileTypes?.some(type => type.startsWith('image')) && typeof formField.value === 'string' && formField.value.startsWith('data:') ? (
+                        <div className="flex items-center space-x-2 p-2 bg-muted/50 rounded">
+                          <img 
+                            src={formField.value} 
+                            alt="Logo preview" 
+                            className="h-12 w-12 object-contain rounded border"
+                          />
+                          <span className="text-sm text-muted-foreground">Logo uploaded</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center space-x-2 p-2 bg-muted/50 rounded text-sm">
+                          <FileText className="h-4 w-4 text-muted-foreground" />
+                          <span>
+                            {typeof formField.value === 'string' 
+                              ? formField.value 
+                              : formField.value.name
+                            }
+                          </span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

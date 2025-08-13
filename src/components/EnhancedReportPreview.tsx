@@ -47,6 +47,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
+  const [opportunityLogo, setOpportunityLogo] = React.useState<string | null>(formData.opportunityLogo || null);
   const [customSections, setCustomSections] = React.useState<CustomSection[]>([]);
 
   // Section order state for drag and drop
@@ -96,6 +97,24 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     setCustomSections(prev => prev.filter(s => s.id !== sectionId));
     setSectionOrder(prev => prev.filter(id => id !== sectionId));
   };
+
+  // Listen for field value changes (logos)
+  React.useEffect(() => {
+    const handleFieldValueChange = (event: CustomEvent) => {
+      const { fieldName, value } = event.detail;
+      
+      if (fieldName === 'companyLogo') {
+        setCompanyLogo(value);
+      } else if (fieldName === 'opportunityLogo') {
+        setOpportunityLogo(value);
+      }
+    };
+
+    window.addEventListener('setFieldValue', handleFieldValueChange as EventListener);
+    return () => {
+      window.removeEventListener('setFieldValue', handleFieldValueChange as EventListener);
+    };
+  }, []);
 
   // Handle range field editing
   const handleRangeFieldEdit = (fieldName: string) => {
@@ -851,13 +870,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
         <div className="absolute inset-0 bg-opacity-30"></div>
-        {/* Editable Logo */}
-        <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => onFieldClick('companyLogo')} title="Click to edit logo">
-          {companyLogo ? (
-            <img src={companyLogo} alt="Company Logo" className="h-12 w-auto max-w-32 object-contain" />
+        {/* Editable Opportunity Logo */}
+        <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => onFieldClick('opportunityLogo')} title="Click to edit opportunity logo">
+          {opportunityLogo ? (
+            <img src={opportunityLogo} alt="Opportunity Logo" className="h-12 w-auto max-w-32 object-contain" />
           ) : (
-            <div className="h-12 w-24 bg-white/20 border-2 border-dashed border-white/40 rounded flex items-center justify-center">
-              <span className="text-xs text-white/70">+ Logo</span>
+            <div className="h-12 w-32 bg-white/20 rounded flex items-center justify-center text-xs text-white/70">
+              Opportunity Logo
             </div>
           )}
         </div>

@@ -181,6 +181,8 @@ export interface Opportunity {
   capTable?: File | string;
   companyProfile?: File | string;
   otherDocuments?: File | string;
+  companyLogo?: File | string;
+  opportunityLogo?: File | string;
   
   // Tags & Metadata
   tags?: string[];

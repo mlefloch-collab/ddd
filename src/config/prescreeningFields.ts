@@ -859,11 +859,24 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     name: 'companyLogo',
     label: 'Company Logo',
     type: 'file',
+    acceptedFileTypes: ['image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/svg+xml'],
     visibilityLevel: 'L0',
     required: false,
     stage: 'New',
     section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
     isReportSpecific: true,
-    tooltip: 'Upload company or fund logo for the report header'
+    tooltip: 'Upload company logo for the report header (left side)'
+  },
+  {
+    name: 'opportunityLogo',
+    label: 'Opportunity Logo', 
+    type: 'file',
+    acceptedFileTypes: ['image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/svg+xml'],
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    isReportSpecific: true,
+    tooltip: 'Upload opportunity logo for the report header (right side)'
   }
 ];

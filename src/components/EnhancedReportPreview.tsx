@@ -465,19 +465,26 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                         </Badge>
                       </div>
                        <div className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors prose prose-sm max-w-none" onClick={() => {
-                         // Use target-specific field name for each strategic fit assessment
-                         const targetFieldName = `strategicFitAssessment_${id}`;
-                         const existingContent = formData[targetFieldName] || getStrategicFitAssessment(id);
+                         // Use a single field name but store target-specific content
+                         const fieldName = 'strategicFitAssessment';
+                         const existingContent = formData[`${fieldName}_${id}`] || getStrategicFitAssessment(id);
                          
-                         // Always set the current content for editing
-                         const event = new CustomEvent('setFieldValue', {
+                         // Set current content and the target ID for editing
+                         const event1 = new CustomEvent('setFieldValue', {
                            detail: {
-                             fieldName: targetFieldName,
+                             fieldName: fieldName,
                              value: existingContent
                            }
                          });
-                         window.dispatchEvent(event);
-                         onFieldClick(targetFieldName);
+                         const event2 = new CustomEvent('setFieldValue', {
+                           detail: {
+                             fieldName: 'currentTargetId',
+                             value: id
+                           }
+                         });
+                         window.dispatchEvent(event1);
+                         window.dispatchEvent(event2);
+                         onFieldClick(fieldName);
                        }} title="Click to edit assessment text" dangerouslySetInnerHTML={{
                          __html: formData[`strategicFitAssessment_${id}`] || getStrategicFitAssessment(id)
                        }} />

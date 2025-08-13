@@ -240,10 +240,20 @@ Recommendations: ${recs.join(' ')}`;
   }, []);
 
   const handleFieldChange = (fieldName: string, value: any) => {
-    setFormData((prev: any) => ({
-      ...prev,
-      [fieldName]: value
-    }));
+    // Handle target-specific strategic fit assessments
+    if (fieldName === 'strategicFitAssessment' && formData.currentTargetId) {
+      const targetSpecificFieldName = `strategicFitAssessment_${formData.currentTargetId}`;
+      setFormData((prev: any) => ({
+        ...prev,
+        [targetSpecificFieldName]: value,
+        [fieldName]: value // Also store in the main field for editing
+      }));
+    } else {
+      setFormData((prev: any) => ({
+        ...prev,
+        [fieldName]: value
+      }));
+    }
     
     // Dispatch event for logo updates so EnhancedReportPreview can listen
     if (fieldName === 'companyLogo' || fieldName === 'opportunityLogo') {

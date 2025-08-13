@@ -356,12 +356,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           <div 
             className="text-gray-700 leading-relaxed prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors group" 
             onClick={() => {
-              // Pre-populate existing value when editing
-              if (formData.executiveSummary && !prePopulatedFields.has('executiveSummary')) {
+              // Pre-populate with existing executive summary or opportunity description
+              const existingContent = formData.executiveSummary || formData.opportunityDescription;
+              if (existingContent && !prePopulatedFields.has('executiveSummary')) {
                 const event = new CustomEvent('setFieldValue', {
                   detail: {
                     fieldName: 'executiveSummary',
-                    value: formData.executiveSummary
+                    value: existingContent
                   }
                 });
                 window.dispatchEvent(event);
@@ -370,7 +371,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               onFieldClick('executiveSummary');
             }}
             dangerouslySetInnerHTML={{
-            __html: formData.executiveSummary || 'No executive summary available - click to add'
+            __html: formData.executiveSummary || formData.opportunityDescription || 'No executive summary available - click to add'
           }} />
           
           {/* Strategic Fit Assessment integrated */}

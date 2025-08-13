@@ -214,4 +214,8 @@ export interface FieldConfig {
   aiPopulate?: boolean; // Enable AI autopopulation for this field
   fullWidth?: boolean; // Field should take full width
   acceptedFileTypes?: string[]; // Accepted file extensions for file fields
+  rangeFields?: {
+    from: string;
+    to: string;
+  };
 }

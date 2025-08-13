@@ -5,7 +5,6 @@ import { Separator } from '@/components/ui/separator';
 import { ReportChart } from '@/components/ui/report-chart';
 import { ReportMetricCard } from '@/components/ui/report-metric-card';
 import { ReportSectionCard } from '@/components/ui/report-section-card';
-import { RangeFieldEditor } from '@/components/ui/range-field-editor';
 
 import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
@@ -50,13 +49,6 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
   const [opportunityLogo, setOpportunityLogo] = React.useState<string | null>(formData.opportunityLogo || null);
   const [customSections, setCustomSections] = React.useState<CustomSection[]>([]);
-  const [editingRange, setEditingRange] = React.useState<{
-    fieldName: string;
-    label: string;
-    fromField: string;
-    toField: string;
-    suffix?: string;
-  } | null>(null);
 
   // Section order state for drag and drop
   const [sectionOrder, setSectionOrder] = React.useState([
@@ -128,31 +120,21 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const handleRangeFieldEdit = (fieldName: string) => {
     const fieldConfig = PRESCREENING_FIELDS.find(f => f.name === fieldName);
     if (fieldConfig?.rangeFields) {
-      const suffix = fieldName.toLowerCase().includes('irr') ? '%' : 
-                     fieldName.toLowerCase().includes('moic') ? 'x' : '';
+      // Pre-populate both from and to values in the form
+      const fromValue = formData[fieldConfig.rangeFields.from] || '';
+      const toValue = formData[fieldConfig.rangeFields.to] || '';
       
-      setEditingRange({
-        fieldName,
-        label: fieldConfig.label,
-        fromField: fieldConfig.rangeFields.from,
-        toField: fieldConfig.rangeFields.to,
-        suffix
-      });
-    }
-  };
-
-  const handleRangeSave = (fromValue: string, toValue: string) => {
-    if (editingRange) {
-      // Dispatch events to update both fields
+      // Set the from value
       const event1 = new CustomEvent('setFieldValue', {
         detail: {
-          fieldName: editingRange.fromField,
+          fieldName: fieldConfig.rangeFields.from,
           value: fromValue
         }
       });
+      // Set the to value  
       const event2 = new CustomEvent('setFieldValue', {
         detail: {
-          fieldName: editingRange.toField,
+          fieldName: fieldConfig.rangeFields.to,
           value: toValue
         }
       });
@@ -160,12 +142,9 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       window.dispatchEvent(event1);
       window.dispatchEvent(event2);
       
-      setEditingRange(null);
+      // Trigger the original field click to open the editing panel
+      onFieldClick(fieldName);
     }
-  };
-
-  const handleRangeCancel = () => {
-    setEditingRange(null);
   };
 
   const formatCurrency = (value: number) => {
@@ -892,23 +871,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   };
 
   return (
-    <>
-      {/* Fixed Range Editor Panel */}
-      {editingRange && (
-        <div className="fixed left-4 top-1/2 -translate-y-1/2 z-50">
-          <RangeFieldEditor
-            fieldName={editingRange.fieldName}
-            label={editingRange.label}
-            fromValue={formData[editingRange.fromField] || ''}
-            toValue={formData[editingRange.toField] || ''}
-            suffix={editingRange.suffix}
-            onSave={handleRangeSave}
-            onCancel={handleRangeCancel}
-          />
-        </div>
-      )}
-      
-      <div className="space-y-8 max-w-7xl mx-auto p-6">
+    <div className="space-y-8 max-w-7xl mx-auto p-6">
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
         <div className="absolute inset-0 bg-opacity-30"></div>
@@ -1008,7 +971,6 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </p>
       </div>
       
-      </div>
-    </>
+    </div>
   );
 };

@@ -428,6 +428,20 @@ Recommendations: ${recs.join(' ')}`;
             )}
           </div>
 
+          {/* Investment Target Selection Section */}
+          <div className="space-y-3 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="flex items-center justify-between">
+              <h4 className="font-medium text-blue-700">Investment Targets</h4>
+              <Badge variant="secondary" className="text-xs">Related Opportunities</Badge>
+            </div>
+            <p className="text-sm text-gray-600">Link this field to relevant investment targets</p>
+            <InvestmentTargetSelector
+              value={formData[`${field.name}_targets`] || []}
+              onChange={(targets) => handleFieldChange(`${field.name}_targets`, targets)}
+              placeholder="Select related investment targets..."
+            />
+          </div>
+
           {/* Dynamic field rendering based on type */}
           {field.name === 'performanceScenario' || field.name.includes('chart') || field.name.includes('Chart') || field.name.includes('scenario') ? (
             <ChartEditor

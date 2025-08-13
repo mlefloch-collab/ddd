@@ -1,6 +1,7 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { BarChart3 } from 'lucide-react';
 
 interface ReportMetricCardProps {
   title: string;
@@ -10,6 +11,7 @@ interface ReportMetricCardProps {
   badge?: string;
   className?: string;
   onClick?: () => void;
+  isRange?: boolean;
 }
 
 export const ReportMetricCard: React.FC<ReportMetricCardProps> = ({
@@ -19,7 +21,8 @@ export const ReportMetricCard: React.FC<ReportMetricCardProps> = ({
   trend,
   badge,
   className = "",
-  onClick
+  onClick,
+  isRange = false
 }) => {
   return (
     <Card 
@@ -30,7 +33,12 @@ export const ReportMetricCard: React.FC<ReportMetricCardProps> = ({
       <CardContent className="p-6">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors">{title}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors">{title}</p>
+              {isRange && (
+                <BarChart3 className="h-3 w-3 text-muted-foreground group-hover:text-primary transition-colors" />
+              )}
+            </div>
             {badge && <Badge variant="secondary" className="text-xs">{badge}</Badge>}
           </div>
           <div className="space-y-1">

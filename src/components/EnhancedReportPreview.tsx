@@ -5,7 +5,7 @@ import { Separator } from '@/components/ui/separator';
 import { ReportChart } from '@/components/ui/report-chart';
 import { ReportMetricCard } from '@/components/ui/report-metric-card';
 import { ReportSectionCard } from '@/components/ui/report-section-card';
-import { LogoEditor } from '@/components/ui/logo-editor';
+
 import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
@@ -46,7 +46,6 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 }) => {
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
-  const [logoEditorOpen, setLogoEditorOpen] = React.useState(false);
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);
   const [customSections, setCustomSections] = React.useState<CustomSection[]>([]);
 
@@ -853,7 +852,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white p-8">
         <div className="absolute inset-0 bg-opacity-30"></div>
         {/* Editable Logo */}
-        <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => setLogoEditorOpen(true)} title="Click to edit logo">
+        <div className="absolute top-4 right-4 cursor-pointer hover:bg-white/10 rounded-lg p-2 transition-colors" onClick={() => onFieldClick('companyLogo')} title="Click to edit logo">
           {companyLogo ? (
             <img src={companyLogo} alt="Company Logo" className="h-12 w-auto max-w-32 object-contain" />
           ) : (
@@ -866,7 +865,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           <div className="flex items-start justify-between mb-6">
             <div>
               <div className="flex items-center gap-4 mb-2">
-                <img src="/lovable-uploads/d41d50c5-ea9d-46c6-b1af-903845b046c1.png" alt="Company Logo" className="h-12 w-12 rounded-full object-cover cursor-pointer hover:opacity-80 transition-opacity" onClick={() => setLogoEditorOpen(true)} title="Click to edit logo" />
+                
                 <h1 className="text-4xl font-bold cursor-pointer hover:bg-white/10 rounded px-2 py-1 transition-colors" onClick={() => onFieldClick('title')} title="Click to edit title">
                   {formData.title || formData.opportunityName || 'Investment Opportunity'}
                 </h1>
@@ -942,21 +941,5 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </p>
       </div>
       
-      {/* Logo Editor */}
-      <LogoEditor
-        isOpen={logoEditorOpen}
-        onClose={() => setLogoEditorOpen(false)}
-        onSave={(logoDataUrl) => {
-          setCompanyLogo(logoDataUrl);
-          const event = new CustomEvent('setFieldValue', {
-            detail: {
-              fieldName: 'companyLogo',
-              value: logoDataUrl
-            }
-          });
-          window.dispatchEvent(event);
-        }}
-        initialLogo={formData.companyLogo}
-      />
     </div>;
 };

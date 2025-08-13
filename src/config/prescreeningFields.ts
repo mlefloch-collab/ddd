@@ -854,5 +854,16 @@ export const PRESCREENING_FIELDS: PrescreeningFieldConfig[] = [
     isReportSpecific: true,
     fullWidth: true,
     tooltip: 'Insights and recommendations for Team Overview section'
+  },
+  {
+    name: 'companyLogo',
+    label: 'Company Logo',
+    type: 'file',
+    visibilityLevel: 'L0',
+    required: false,
+    stage: 'New',
+    section: PRESCREENING_SECTIONS.OPPORTUNITY_OVERVIEW,
+    isReportSpecific: true,
+    tooltip: 'Upload company or fund logo for the report header'
   }
 ];

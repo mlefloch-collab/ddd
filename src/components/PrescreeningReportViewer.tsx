@@ -369,8 +369,10 @@ Recommendations: ${recs.join(' ')}`;
       <EnhancedReportPreview 
         formData={formData}
         onFieldClick={(fieldName) => {
+          console.log('onFieldClick called with:', fieldName);
           setSelectedField(fieldName);
           setOriginalFieldValue(formData[fieldName] || '');
+          console.log('Setting active section to edit and opening panel');
           setActiveSection('edit');
           setIsPanelOpen(true);
         }}
@@ -385,13 +387,17 @@ Recommendations: ${recs.join(' ')}`;
   };
 
   const renderEditPanel = () => {
+    console.log('renderEditPanel called, selectedField:', selectedField);
     const field = selectedField ? PRESCREENING_FIELDS.find(f => f.name === selectedField) : null;
+    console.log('Found field:', field);
     
     if (!field) {
+      console.log('No field found for selectedField:', selectedField);
       return (
         <div className="p-6 text-center text-muted-foreground">
           <Edit3 className="h-12 w-12 mx-auto mb-4 opacity-50" />
           <p>Click on any field in the report to edit it</p>
+          <p className="text-xs mt-2">Debug: selectedField = {selectedField}</p>
         </div>
       );
     }

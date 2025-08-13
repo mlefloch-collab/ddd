@@ -15,7 +15,7 @@ import { ChartEditor, ChartData } from '@/components/ui/chart-editor';
 import { InvestmentTargetSelector } from '@/components/ui/investment-target-selector';
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
-import { CommentingSystem } from '@/components/CommentingSystem';
+import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { 
   FileText, 
   Edit3, 
@@ -80,15 +80,9 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const [showPreview, setShowPreview] = useState(false);
   
   // Comments state
-  const [unresolvedCommentCounts, setUnresolvedCommentCounts] = useState<Record<string, number>>({});
+  const [comments, setComments] = useState<Record<string, { id: string; author: string; text: string; timestamp: Date; sectionId: string }[]>>({});
+  const [newComment, setNewComment] = useState('');
   const [selectedSectionForComment, setSelectedSectionForComment] = useState<string | null>(null);
-
-  const handleCommentCountChange = (sectionId: string, unresolvedCount: number) => {
-    setUnresolvedCommentCounts(prev => ({
-      ...prev,
-      [sectionId]: unresolvedCount
-    }));
-  };
 
   // Add some sample questions for demonstration
   React.useEffect(() => {
@@ -245,34 +239,11 @@ Recommendations: ${recs.join(' ')}`;
     });
   }, []);
 
-  // Listen for setFieldValue events from EnhancedReportPreview
-  React.useEffect(() => {
-    const handleSetFieldValue = (event: CustomEvent) => {
-      const { fieldName, value } = event.detail;
-      handleFieldChange(fieldName, value);
-    };
-
-    window.addEventListener('setFieldValue', handleSetFieldValue as EventListener);
-    return () => {
-      window.removeEventListener('setFieldValue', handleSetFieldValue as EventListener);
-    };
-  }, []);
-
   const handleFieldChange = (fieldName: string, value: any) => {
-    // Handle target-specific strategic fit assessments
-    if (fieldName === 'strategicFitAssessment' && formData.currentTargetId) {
-      const targetSpecificFieldName = `strategicFitAssessment_${formData.currentTargetId}`;
-      setFormData((prev: any) => ({
-        ...prev,
-        [targetSpecificFieldName]: value,
-        [fieldName]: value // Also store in the main field for editing
-      }));
-    } else {
-      setFormData((prev: any) => ({
-        ...prev,
-        [fieldName]: value
-      }));
-    }
+    setFormData((prev: any) => ({
+      ...prev,
+      [fieldName]: value
+    }));
     
     // Dispatch event for logo updates so EnhancedReportPreview can listen
     if (fieldName === 'companyLogo' || fieldName === 'opportunityLogo') {
@@ -399,12 +370,7 @@ Recommendations: ${recs.join(' ')}`;
         formData={formData}
         onFieldClick={(fieldName) => {
           setSelectedField(fieldName);
-          // For strategic fit assessments, get the target-specific content
-          let fieldValue = formData[fieldName] || '';
-          if (fieldName === 'strategicFitAssessment' && formData.currentTargetId) {
-            fieldValue = formData[`strategicFitAssessment_${formData.currentTargetId}`] || '';
-          }
-          setOriginalFieldValue(fieldValue);
+          setOriginalFieldValue(formData[fieldName] || '');
           setActiveSection('edit');
           setIsPanelOpen(true);
         }}
@@ -413,7 +379,7 @@ Recommendations: ${recs.join(' ')}`;
           setActiveSection('comments');
           setIsPanelOpen(true);
         }}
-        unresolvedCommentCounts={unresolvedCommentCounts}
+        sectionComments={comments}
       />
     );
   };
@@ -461,22 +427,6 @@ Recommendations: ${recs.join(' ')}`;
               <Badge variant="secondary" className="text-xs">List Format</Badge>
             )}
           </div>
-
-          {/* Investment Target Selection Section for Strategic Fit */}
-          {field.name === 'strategicFit' && (
-            <div className="space-y-3 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-              <div className="flex items-center justify-between">
-                <h4 className="font-medium text-blue-700">Investment Targets</h4>
-                <Badge variant="secondary" className="text-xs">Related Opportunities</Badge>
-              </div>
-              <p className="text-sm text-gray-600">Select investment targets for strategic fit assessment</p>
-              <InvestmentTargetSelector
-                value={formData.investmentTargets || []}
-                onChange={(targets) => handleFieldChange('investmentTargets', targets)}
-                placeholder="Select investment targets..."
-              />
-            </div>
-          )}
 
           {/* Dynamic field rendering based on type */}
           {field.name === 'performanceScenario' || field.name.includes('chart') || field.name.includes('Chart') || field.name.includes('scenario') ? (
@@ -537,17 +487,11 @@ Recommendations: ${recs.join(' ')}`;
             </div>
           ) : field.type === 'richtext' ? (
             <>
-              <Textarea
-                content={(() => {
-                  // For strategic fit assessments, get target-specific content
-                  if (selectedField === 'strategicFitAssessment' && formData.currentTargetId) {
-                    return formData[`strategicFitAssessment_${formData.currentTargetId}`] || '';
-                  }
-                  return formData[selectedField] || '';
-                })()}
-                onChange={(content) => handleFieldChange(selectedField, content)}
+              <RichTextEditor
+                content={formData[field.name] || ''}
+                onChange={(content) => handleFieldChange(field.name, content)}
                 placeholder={`Enter ${field.label.toLowerCase()}`}
-                
+                fieldName={field.name}
               />
               
               {/* AI Enhancement Section - appears after rich text field */}
@@ -857,15 +801,130 @@ Recommendations: ${recs.join(' ')}`;
   };
 
   const renderCommentsPanel = () => {
+    const allComments = Object.values(comments).flat().sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
+    const selectedSectionComments = selectedSectionForComment ? comments[selectedSectionForComment] || [] : [];
+
+    const addComment = () => {
+      if (!newComment.trim() || !selectedSectionForComment) return;
+      
+      const comment = {
+        id: Date.now().toString(),
+        author: 'Current User',
+        text: newComment.trim(),
+        timestamp: new Date(),
+        sectionId: selectedSectionForComment
+      };
+
+      setComments(prev => ({
+        ...prev,
+        [selectedSectionForComment]: [...(prev[selectedSectionForComment] || []), comment]
+      }));
+      
+      setNewComment('');
+      toast({ title: 'Comment Added', description: 'Your comment has been added to the section.' });
+    };
+
+    const removeComment = (commentId: string, sectionId: string) => {
+      setComments(prev => ({
+        ...prev,
+        [sectionId]: prev[sectionId]?.filter(c => c.id !== commentId) || []
+      }));
+      toast({ title: 'Comment Removed', description: 'Comment has been deleted.' });
+    };
+
     return (
-      <div className="h-full overflow-hidden">
-        <CommentingSystem
-          opportunityId="prescreening-report"
-          currentUser="Current User"
-          mode="edit"
-          sectionId={selectedSectionForComment || undefined}
-          onCommentCountChange={handleCommentCountChange}
-        />
+      <div className="space-y-4 p-6">
+        <div className="space-y-4">
+          <h3 className="font-semibold flex items-center">
+            <MessageCircle className="h-4 w-4 mr-2" />
+            Section Comments
+          </h3>
+
+          {selectedSectionForComment ? (
+            <>
+              <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                <p className="text-sm font-medium text-blue-800">
+                  Commenting on: {selectedSectionForComment.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex space-x-2">
+                  <Textarea
+                    placeholder="Add a comment about this section..."
+                    value={newComment}
+                    onChange={(e) => setNewComment(e.target.value)}
+                    rows={2}
+                    onKeyPress={(e) => e.key === 'Enter' && e.ctrlKey && addComment()}
+                  />
+                  <Button onClick={addComment} disabled={!newComment.trim()}>
+                    <Plus className="h-4 w-4" />
+                  </Button>
+                </div>
+                <p className="text-xs text-muted-foreground">Press Ctrl+Enter to add comment</p>
+
+                {selectedSectionComments.length > 0 && (
+                  <div className="space-y-2">
+                    <Label className="text-sm">Comments on this section ({selectedSectionComments.length})</Label>
+                    <div className="max-h-60 overflow-y-auto space-y-2">
+                      {selectedSectionComments.map((comment) => (
+                        <div key={comment.id} className="p-3 border rounded-lg bg-gray-50">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center space-x-2 mb-1">
+                                <User className="h-3 w-3 text-gray-500" />
+                                <span className="text-xs font-medium text-gray-700">{comment.author}</span>
+                                <Clock className="h-3 w-3 text-gray-400" />
+                                <span className="text-xs text-gray-500">
+                                  {comment.timestamp.toLocaleDateString()} {comment.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                </span>
+                              </div>
+                              <p className="text-sm text-gray-800">{comment.text}</p>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => removeComment(comment.id, comment.sectionId)}
+                            >
+                              <X className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="text-center text-muted-foreground py-8">
+              <MessageCircle className="h-12 w-12 mx-auto mb-4 opacity-50" />
+              <p className="mb-2">No section selected</p>
+              <p className="text-sm">Click the comment icon on any section in the report to add comments</p>
+            </div>
+          )}
+
+          {allComments.length > 0 && (
+            <div className="border-t pt-4">
+              <Label className="text-sm font-medium">All Comments ({allComments.length})</Label>
+              <div className="mt-2 max-h-40 overflow-y-auto space-y-2">
+                {allComments.slice(0, 5).map((comment) => (
+                  <div key={comment.id} className="p-2 bg-gray-50 rounded text-xs">
+                    <div className="font-medium text-gray-700">
+                      {comment.sectionId.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
+                    </div>
+                    <div className="text-gray-600 truncate">{comment.text}</div>
+                  </div>
+                ))}
+                {allComments.length > 5 && (
+                  <p className="text-xs text-center text-muted-foreground">
+                    +{allComments.length - 5} more comments
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     );
   };

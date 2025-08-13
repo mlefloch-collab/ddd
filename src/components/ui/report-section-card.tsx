@@ -2,7 +2,6 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Edit3 } from 'lucide-react';
-import { CommentBadge } from '@/components/ui/comment-badge';
 
 interface EditableSection {
   label: string;
@@ -20,8 +19,6 @@ interface ReportSectionCardProps {
   onInsightsEdit?: () => void;
   sentiment?: 'positive' | 'neutral' | 'negative';
   editableSections?: EditableSection[];
-  unresolvedCommentCount?: number;
-  onCommentClick?: () => void;
 }
 
 export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
@@ -33,9 +30,7 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
   insights,
   onInsightsEdit,
   sentiment,
-  editableSections,
-  unresolvedCommentCount = 0,
-  onCommentClick
+  editableSections
 }) => {
   const SentimentBadge: React.FC<{ sentiment: 'positive' | 'neutral' | 'negative' }> = ({ sentiment }) => {
     const map = {
@@ -58,10 +53,6 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
           <CardTitle className="text-lg font-semibold text-gray-900">{title}</CardTitle>
           <div className="flex items-center space-x-2">
             {badge && <Badge variant="outline" className="text-xs">{badge}</Badge>}
-            <CommentBadge 
-              count={unresolvedCommentCount} 
-              onClick={onCommentClick}
-            />
             {onEdit && (
               <button
                 onClick={onEdit}

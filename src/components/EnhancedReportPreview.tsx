@@ -10,7 +10,6 @@ import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical, MessageCircle } from 'lucide-react';
-import { CommentBadge } from '@/components/ui/comment-badge';
 import {
   DndContext,
   closestCenter,
@@ -42,14 +41,12 @@ interface EnhancedReportPreviewProps {
   onFieldClick: (fieldName: string) => void;
   onSectionComment?: (sectionId: string) => void;
   sectionComments?: Record<string, any[]>;
-  unresolvedCommentCounts?: Record<string, number>;
 }
 export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
   onFieldClick,
   onSectionComment,
-  sectionComments = {},
-  unresolvedCommentCounts = {}
+  sectionComments = {}
 }) => {
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
@@ -353,35 +350,12 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   // Section rendering functions
   const renderExecutiveSummary = () => (
-    <ReportSectionCard 
-      title="Executive Summary" 
-      badge="Key Highlights & Strategic Fit" 
-      onEdit={() => onFieldClick('opportunityDescription')}
-      unresolvedCommentCount={unresolvedCommentCounts['executive-summary'] || 0}
-      onCommentClick={() => onSectionComment?.('executive-summary')}
-    >
+    <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('opportunityDescription')}>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
-          <div 
-            className="text-gray-700 leading-relaxed prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors group" 
-            onClick={() => {
-              // Pre-populate with existing executive summary or opportunity description
-              const existingContent = formData.executiveSummary || formData.opportunityDescription;
-              if (existingContent && !prePopulatedFields.has('executiveSummary')) {
-                const event = new CustomEvent('setFieldValue', {
-                  detail: {
-                    fieldName: 'executiveSummary',
-                    value: existingContent
-                  }
-                });
-                window.dispatchEvent(event);
-                setPrePopulatedFields(prev => new Set(prev).add('executiveSummary'));
-              }
-              onFieldClick('executiveSummary');
-            }}
-            dangerouslySetInnerHTML={{
-            __html: formData.executiveSummary || formData.opportunityDescription || 'No executive summary available - click to add'
-          }} />
+          <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+          __html: formData.opportunityDescription || 'No description available'
+        }} />
           
           {/* Strategic Fit Assessment integrated */}
           <div className="space-y-4">
@@ -398,122 +372,61 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                   </button>
                 </div>
                 <div className="text-sm text-gray-600 prose prose-sm max-w-none">
-                  {(() => {
-                    // Collect all investment targets from various sources
-                    const mainTargets = formData.investmentTargets || [];
-                    const fieldTargets = Object.keys(formData)
-                      .filter(key => key.endsWith('_targets'))
-                      .flatMap(key => formData[key] || []);
-                    const allTargets = [...new Set([...mainTargets, ...fieldTargets])];
-                    
-                    return allTargets.length > 0 ? (
-                      <div className="space-y-2">
-                        <p>This opportunity aligns with the following investment targets:</p>
-                        {allTargets.map((id: string, index: number) => (
-                          <div key={id} className="flex items-center space-x-2">
-                            <Badge 
-                              variant="outline" 
-                              className={`cursor-pointer hover:bg-gray-50 transition-colors ${
-                                getQualitativeRating(id) === 'Excellent' 
-                                  ? 'border-green-500 text-green-700 hover:bg-green-50' 
-                                  : getQualitativeRating(id) === 'Very Good' 
-                                  ? 'border-blue-500 text-blue-700 hover:bg-blue-50' 
-                                  : getQualitativeRating(id) === 'Good' 
-                                  ? 'border-amber-500 text-amber-700 hover:bg-amber-50' 
-                                  : 'border-gray-400 text-gray-600 hover:bg-gray-50'
-                              }`} 
-                              onClick={() => onFieldClick('investmentTargets')} 
-                              title="Click to edit investment targets"
-                            >
-                              {getTargetName(id)} - {getQualitativeRating(id)}
-                            </Badge>
-                          </div>
-                        ))}
-                        <div className="mt-2">
-                          
-                        </div>
+                  {(formData.investmentTargets || []).length > 0 ? <div className="space-y-2">
+                      <p>This opportunity aligns with the following investment targets:</p>
+                      {(formData.investmentTargets as string[]).map((id: string, index: number) => <div key={id} className="flex items-center space-x-2">
+                          <Badge variant="outline" className={`cursor-pointer hover:bg-gray-50 transition-colors ${getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700 hover:bg-green-50' : getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700 hover:bg-blue-50' : getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700 hover:bg-amber-50' : 'border-gray-400 text-gray-600 hover:bg-gray-50'}`} onClick={() => onFieldClick('investmentTargets')} title="Click to edit investment targets">
+                            {getTargetName(id)} - {getQualitativeRating(id)}
+                          </Badge>
+                        </div>)}
+                      <div className="mt-2">
+                        
                       </div>
-                    ) : (
-                      <p>Please select investment targets to see strategic alignment assessment.</p>
-                    );
-                  })()}
+                    </div> : <p>Please select investment targets to see strategic alignment assessment.</p>}
                 </div>
               </div>
             </div>
 
             {/* Fit Assessment Details */}
-            {(() => {
-              // Collect all investment targets from various sources
-              const mainTargets = formData.investmentTargets || [];
-              const fieldTargets = Object.keys(formData)
-                .filter(key => key.endsWith('_targets'))
-                .flatMap(key => formData[key] || []);
-              const allTargets = [...new Set([...mainTargets, ...fieldTargets])];
-              
-              return allTargets.length > 0 && (
-                <div className="space-y-3">
-                  {allTargets.map((id: string) => (
-                    <div key={id} className="border rounded-lg p-3 bg-white">
-                      <div className="flex items-center justify-between mb-2">
-                        <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
-                        <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
-                          const currentRating = getQualitativeRating(id);
-                          if (!formData.strategicFitRating) {
-                            // Set current displayed value as default
-                            const event = new CustomEvent('setFieldValue', {
-                              detail: {
-                                fieldName: 'strategicFitRating',
-                                value: currentRating
-                              }
-                            });
-                            window.dispatchEvent(event);
-                          }
-                          onFieldClick('strategicFitRating');
-                        }} title="Click to edit assessment rating">
-                          {getQualitativeRating(id)}
-                        </Badge>
-                      </div>
-                       <div className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors prose prose-sm max-w-none" onClick={() => {
-                         // Use a single field name but store target-specific content
-                         const fieldName = 'strategicFitAssessment';
-                         const existingContent = formData[`${fieldName}_${id}`] || getStrategicFitAssessment(id);
-                         
-                         console.log('Strategic fit click debug:', {
-                           id,
-                           fieldName,
-                           existingContent,
-                           formDataKeys: Object.keys(formData),
-                           targetSpecificField: `${fieldName}_${id}`,
-                           targetSpecificValue: formData[`${fieldName}_${id}`]
-                         });
-                         
-                         // Set current content and the target ID for editing
-                         const event1 = new CustomEvent('setFieldValue', {
-                           detail: {
-                             fieldName: fieldName,
-                             value: existingContent
-                           }
-                         });
-                         const event2 = new CustomEvent('setFieldValue', {
-                           detail: {
-                             fieldName: 'currentTargetId',
-                             value: id
-                           }
-                         });
-                         
-                         // Dispatch events and call onFieldClick immediately
-                         window.dispatchEvent(event1);
-                         window.dispatchEvent(event2);
-                         onFieldClick(fieldName);
-                         }} title="Click to edit assessment text" 
-                           dangerouslySetInnerHTML={{
-                             __html: formData[`strategicFitAssessment_${id}`] || getStrategicFitAssessment(id)
-                           }} />
-                     </div>
-                  ))}
-                </div>
-              );
-            })()}
+            {(formData.investmentTargets || []).length > 0 && <div className="space-y-3">
+                {(formData.investmentTargets as string[]).map((id: string) => <div key={id} className="border rounded-lg p-3 bg-white">
+                    <div className="flex items-center justify-between mb-2">
+                      <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
+                      <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
+                  const currentRating = getQualitativeRating(id);
+                  if (!formData.strategicFitRating) {
+                    // Set current displayed value as default
+                    const event = new CustomEvent('setFieldValue', {
+                      detail: {
+                        fieldName: 'strategicFitRating',
+                        value: currentRating
+                      }
+                    });
+                    window.dispatchEvent(event);
+                  }
+                  onFieldClick('strategicFitRating');
+                }} title="Click to edit assessment rating">
+                        {getQualitativeRating(id)}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors" onClick={() => {
+                const currentAssessment = getStrategicFitAssessment(id);
+                if (!formData.strategicFitAssessment) {
+                  // Set current displayed value as default
+                  const event = new CustomEvent('setFieldValue', {
+                    detail: {
+                      fieldName: 'strategicFitAssessment',
+                      value: currentAssessment
+                    }
+                  });
+                  window.dispatchEvent(event);
+                }
+                onFieldClick('strategicFitAssessment');
+              }} title="Click to edit assessment text">
+                      {getStrategicFitAssessment(id)}
+                    </p>
+                  </div>)}
+              </div>}
           </div>
         </div>
         <div className="space-y-4">
@@ -525,13 +438,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   );
 
   const renderFinancialOverview = () => (
-    <ReportSectionCard 
-      title="Financial Overview" 
-      badge="Performance Targets" 
-      onEdit={() => onFieldClick('targetIrrGrossFrom')}
-      unresolvedCommentCount={unresolvedCommentCounts['financial-overview'] || 0}
-      onCommentClick={() => onSectionComment?.('financial-overview')}
-    >
+    <ReportSectionCard title="Financial Overview" badge="Performance Targets" onEdit={() => onFieldClick('targetIrrGrossFrom')}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
           <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceTargetsSection')} title="Click to edit performance targets section">
@@ -594,21 +501,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <ReportSectionCard title="Fund Strategy" onEdit={() => onFieldClick('fundStrategy')}>
         <div className="space-y-4">
-          <div className="text-gray-700 prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors" onClick={() => {
-            // Pre-populate with existing value
-            const existingContent = formData.fundStrategy;
-            if (existingContent && !prePopulatedFields.has('fundStrategy')) {
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'fundStrategy',
-                  value: existingContent
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('fundStrategy'));
-            }
-            onFieldClick('fundStrategy');
-          }} title="Click to edit fund strategy" dangerouslySetInnerHTML={{
+          <div className="text-gray-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
           __html: formData.fundStrategy || 'Fund strategy details to be provided'
         }} />
           <div className="grid grid-cols-2 gap-4">
@@ -678,30 +571,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   );
 
   const renderTrackRecord = () => (
-    <ReportSectionCard 
-      title="Track Record & Performance" 
-      badge="Historical Performance" 
-      onEdit={() => onFieldClick('trackRecordBrief')}
-      unresolvedCommentCount={unresolvedCommentCounts['track-record'] || 0}
-      onCommentClick={() => onSectionComment?.('track-record')}
-    >
+    <ReportSectionCard title="Track Record & Performance" badge="Historical Performance" onEdit={() => onFieldClick('trackRecordBrief')}>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-          <div className="text-gray-700 mb-4 prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors" onClick={() => {
-            // Pre-populate with existing value
-            const existingContent = formData.trackRecordBrief;
-            if (existingContent && !prePopulatedFields.has('trackRecordBrief')) {
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'trackRecordBrief',
-                  value: existingContent
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('trackRecordBrief'));
-            }
-            onFieldClick('trackRecordBrief');
-          }} title="Click to edit track record brief" dangerouslySetInnerHTML={{
+          <div className="text-gray-700 mb-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
           __html: formData.trackRecordBrief || 'Track record information to be provided'
         }} />
           <div className="grid grid-cols-3 gap-4">
@@ -739,21 +612,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <ReportSectionCard title="Team Overview" onEdit={() => onFieldClick('managementTeamOverview')}>
         <div className="space-y-4">
-          <div className="text-gray-700 text-sm prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors" onClick={() => {
-            // Pre-populate with existing value
-            const existingContent = formData.managementTeamOverview;
-            if (existingContent && !prePopulatedFields.has('managementTeamOverview')) {
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'managementTeamOverview',
-                  value: existingContent
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('managementTeamOverview'));
-            }
-            onFieldClick('managementTeamOverview');
-          }} title="Click to edit management team overview" dangerouslySetInnerHTML={{
+          <div className="text-gray-700 text-sm prose prose-sm max-w-none" dangerouslySetInnerHTML={{
           __html: formData.managementTeamOverview || 'Team information to be provided'
         }} />
           <div className="space-y-2">
@@ -761,21 +620,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               <Users className="h-4 w-4 text-blue-600" />
               <span className="text-sm font-medium">Key Expertise</span>
             </div>
-            <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => {
-              // Pre-populate with existing value
-              const existingContent = formData.keyPartnersExpertise;
-              if (existingContent && !prePopulatedFields.has('keyPartnersExpertise')) {
-                const event = new CustomEvent('setFieldValue', {
-                  detail: {
-                    fieldName: 'keyPartnersExpertise',
-                    value: existingContent
-                  }
-                });
-                window.dispatchEvent(event);
-                setPrePopulatedFields(prev => new Set(prev).add('keyPartnersExpertise'));
-              }
-              onFieldClick('keyPartnersExpertise');
-            }} title="Click to edit key expertise" dangerouslySetInnerHTML={{
+            <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => onFieldClick('keyPartnersExpertise')} title="Click to edit key expertise" dangerouslySetInnerHTML={{
             __html: formData.keyPartnersExpertise || 'Partner expertise details pending'
           }} />
           </div>
@@ -784,21 +629,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
               <Award className="h-4 w-4 text-green-600" />
               <span className="text-sm font-medium">Notable Achievements</span>
             </div>
-            <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => {
-              // Pre-populate with existing value
-              const existingContent = formData.notableAchievements;
-              if (existingContent && !prePopulatedFields.has('notableAchievements')) {
-                const event = new CustomEvent('setFieldValue', {
-                  detail: {
-                    fieldName: 'notableAchievements',
-                    value: existingContent
-                  }
-                });
-                window.dispatchEvent(event);
-                setPrePopulatedFields(prev => new Set(prev).add('notableAchievements'));
-              }
-              onFieldClick('notableAchievements');
-            }} title="Click to edit notable achievements" dangerouslySetInnerHTML={{
+            <div className="text-sm text-gray-600 ml-6 cursor-pointer hover:text-primary prose prose-sm max-w-none" onClick={() => onFieldClick('notableAchievements')} title="Click to edit notable achievements" dangerouslySetInnerHTML={{
             __html: formData.notableAchievements || 'Achievement details pending'
           }} />
           </div>
@@ -866,12 +697,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   const renderRiskMerits = () => (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <ReportSectionCard 
-        title="Key Merits" 
-        badge="Investment Strengths" 
-        unresolvedCommentCount={unresolvedCommentCounts['key-merits'] || 0}
-        onCommentClick={() => onSectionComment?.('key-merits')}
-        onEdit={() => {
+      <ReportSectionCard title="Key Merits" badge="Investment Strengths" onEdit={() => {
       // Pre-populate current data when editing
       if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
         const currentValue = Array.isArray(formData.keyMerits) ? formData.keyMerits.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyMerits;
@@ -926,12 +752,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
       </ReportSectionCard>
 
-      <ReportSectionCard 
-        title="Key Risks" 
-        badge="Risk Assessment" 
-        unresolvedCommentCount={unresolvedCommentCounts['key-risks'] || 0}
-        onCommentClick={() => onSectionComment?.('key-risks')}
-        onEdit={() => {
+      <ReportSectionCard title="Key Risks" badge="Risk Assessment" onEdit={() => {
       // Pre-populate current data when editing
       if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
         const currentValue = Array.isArray(formData.keyRisks) ? formData.keyRisks.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyRisks;
@@ -993,21 +814,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
           <h4 className="font-medium text-gray-900 mb-3">Special Conditions</h4>
-          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors prose prose-sm max-w-none" onClick={() => {
-            // Pre-populate with existing value
-            const existingContent = formData.specialConditions;
-            if (existingContent && !prePopulatedFields.has('specialConditions')) {
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'specialConditions',
-                  value: existingContent
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('specialConditions'));
-            }
-            onFieldClick('specialConditions');
-          }}>
+          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('specialConditions')}>
             <div dangerouslySetInnerHTML={{
             __html: formData.specialConditions || '<span class="text-gray-400">Click to add special conditions...</span>'
           }} />
@@ -1015,21 +822,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
         <div>
           <h4 className="font-medium text-gray-900 mb-3">Regulatory Considerations</h4>
-          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors prose prose-sm max-w-none" onClick={() => {
-            // Pre-populate with existing value
-            const existingContent = formData.regulatoryConcerns;
-            if (existingContent && !prePopulatedFields.has('regulatoryConcerns')) {
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'regulatoryConcerns',
-                  value: existingContent
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('regulatoryConcerns'));
-            }
-            onFieldClick('regulatoryConcerns');
-          }}>
+          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('regulatoryConcerns')}>
             <div dangerouslySetInnerHTML={{
             __html: formData.regulatoryConcerns || '<span class="text-gray-400">Click to add regulatory considerations...</span>'
           }} />
@@ -1037,21 +830,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
         <div>
           <h4 className="font-medium text-gray-900 mb-3">Operational Notes</h4>
-          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors prose prose-sm max-w-none" onClick={() => {
-            // Pre-populate with existing value
-            const existingContent = formData.operationalConsiderations;
-            if (existingContent && !prePopulatedFields.has('operationalConsiderations')) {
-              const event = new CustomEvent('setFieldValue', {
-                detail: {
-                  fieldName: 'operationalConsiderations',
-                  value: existingContent
-                }
-              });
-              window.dispatchEvent(event);
-              setPrePopulatedFields(prev => new Set(prev).add('operationalConsiderations'));
-            }
-            onFieldClick('operationalConsiderations');
-          }}>
+          <div className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-2 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors" onClick={() => onFieldClick('operationalConsiderations')}>
             <div dangerouslySetInnerHTML={{
             __html: formData.operationalConsiderations || '<span class="text-gray-400">Click to add operational notes...</span>'
           }} />

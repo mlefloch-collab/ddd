@@ -15,7 +15,6 @@ import { ChartEditor, ChartData } from '@/components/ui/chart-editor';
 import { InvestmentTargetSelector } from '@/components/ui/investment-target-selector';
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
-import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { 
   FileText, 
   Edit3, 
@@ -531,17 +530,17 @@ Recommendations: ${recs.join(' ')}`;
             </div>
           ) : field.type === 'richtext' ? (
             <>
-              <RichTextEditor
-                content={(() => {
+              <Textarea
+                value={(() => {
                   // For strategic fit assessments, get target-specific content
                   if (selectedField === 'strategicFitAssessment' && formData.currentTargetId) {
                     return formData[`strategicFitAssessment_${formData.currentTargetId}`] || '';
                   }
                   return formData[selectedField] || '';
                 })()}
-                onChange={(content) => handleFieldChange(selectedField, content)}
+                onChange={(e) => handleFieldChange(selectedField, e.target.value)}
                 placeholder={`Enter ${field.label.toLowerCase()}`}
-                fieldName={selectedField}
+                className="min-h-[200px]"
               />
               
               {/* AI Enhancement Section - appears after rich text field */}

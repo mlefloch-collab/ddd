@@ -14,7 +14,6 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
-import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { GeographySelector } from '@/components/ui/geography-selector';
 import { LiquidityTermsStructured } from '@/components/ui/liquidity-terms-structured';
 import { LockupPeriodsStructured } from '@/components/ui/lockup-periods-structured';

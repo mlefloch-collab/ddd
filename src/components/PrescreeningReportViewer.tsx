@@ -762,9 +762,14 @@ Recommendations: ${recs.join(' ')}`;
             try {
               await onSave(updatedData);
               toast({ 
-                title: "Field Saved", 
-                description: "Changes have been saved and reflected in the report preview." 
+                title: "Field Saved Successfully", 
+                description: "Your changes have been saved and applied to the report." 
               });
+              
+              // Collapse the left panel after successful save
+              setIsPanelOpen(false);
+              setSelectedField(null);
+              setOriginalFieldValue(null);
             } catch (error) {
               toast({ 
                 title: "Save Error", 
@@ -773,9 +778,6 @@ Recommendations: ${recs.join(' ')}`;
               });
               return;
             }
-            
-            // Keep field selected so user can continue editing if needed
-            setOriginalFieldValue(updatedValue);
           }}>
             Save Field
           </Button>

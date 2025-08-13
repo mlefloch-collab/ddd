@@ -350,14 +350,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   // Section rendering functions
   const renderExecutiveSummary = () => (
-    <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('executiveSummary')}>
+    <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('opportunityDescription')}>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <div 
             className="text-gray-700 leading-relaxed prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors group" 
-            onClick={() => onFieldClick('executiveSummary')}
+            onClick={() => onFieldClick('opportunityDescription')}
             dangerouslySetInnerHTML={{
-            __html: formData.executiveSummary || 'No executive summary available'
+            __html: formData.opportunityDescription || 'No description available'
           }} />
           
           {/* Strategic Fit Assessment integrated */}

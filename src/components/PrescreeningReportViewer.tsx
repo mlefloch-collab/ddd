@@ -243,7 +243,14 @@ Recommendations: ${recs.join(' ')}`;
   React.useEffect(() => {
     const handleSetFieldValue = (event: CustomEvent) => {
       const { fieldName, value } = event.detail;
-      handleFieldChange(fieldName, value);
+      console.log('setFieldValue event received:', { fieldName, value });
+      
+      // Use functional update to ensure we have latest state
+      setFormData((prev: any) => {
+        const newData = { ...prev, [fieldName]: value };
+        console.log('Updated formData:', newData);
+        return newData;
+      });
     };
 
     window.addEventListener('setFieldValue', handleSetFieldValue as EventListener);
@@ -253,9 +260,12 @@ Recommendations: ${recs.join(' ')}`;
   }, []);
 
   const handleFieldChange = (fieldName: string, value: any) => {
+    console.log('handleFieldChange called:', { fieldName, value, currentTargetId: formData.currentTargetId });
+    
     // Handle target-specific strategic fit assessments
     if (fieldName === 'strategicFitAssessment' && formData.currentTargetId) {
       const targetSpecificFieldName = `strategicFitAssessment_${formData.currentTargetId}`;
+      console.log('Saving to target-specific field:', targetSpecificFieldName);
       setFormData((prev: any) => ({
         ...prev,
         [targetSpecificFieldName]: value,
@@ -532,14 +542,24 @@ Recommendations: ${recs.join(' ')}`;
           ) : field.type === 'richtext' ? (
             <>
               <RichTextEditor
+                key={selectedField === 'strategicFitAssessment' ? `${selectedField}_${formData.currentTargetId}` : selectedField}
                 content={(() => {
                   // For strategic fit assessments, get target-specific content
                   if (selectedField === 'strategicFitAssessment' && formData.currentTargetId) {
-                    return formData[`strategicFitAssessment_${formData.currentTargetId}`] || '';
+                    const content = formData[`strategicFitAssessment_${formData.currentTargetId}`] || '';
+                    console.log('RichTextEditor content for target:', { 
+                      targetId: formData.currentTargetId, 
+                      fieldName: `strategicFitAssessment_${formData.currentTargetId}`,
+                      content 
+                    });
+                    return content;
                   }
                   return formData[selectedField] || '';
                 })()}
-                onChange={(content) => handleFieldChange(selectedField, content)}
+                onChange={(content) => {
+                  console.log('RichTextEditor onChange:', { selectedField, content, currentTargetId: formData.currentTargetId });
+                  handleFieldChange(selectedField, content);
+                }}
                 placeholder={`Enter ${field.label.toLowerCase()}`}
                 fieldName={selectedField}
               />

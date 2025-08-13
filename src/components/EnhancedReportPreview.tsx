@@ -352,7 +352,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     <ReportSectionCard 
       title="Executive Summary" 
       badge="Key Highlights & Strategic Fit" 
-      onEdit={() => onFieldClick('executiveSummary')}
+      onEdit={() => {
+        console.log('Executive Summary edit button clicked');
+        console.log('onFieldClick function:', onFieldClick);
+        onFieldClick('executiveSummary');
+      }}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">

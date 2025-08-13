@@ -496,12 +496,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                          window.dispatchEvent(event1);
                          window.dispatchEvent(event2);
                          onFieldClick(fieldName);
-                        }} title="Click to edit assessment text">
-                          <div dangerouslySetInnerHTML={{
-                            __html: formData[`strategicFitAssessment_${id}`] || getStrategicFitAssessment(id)
-                          }} />
-                        </div>
-                    </div>
+                         }} title="Click to edit assessment text" 
+                           dangerouslySetInnerHTML={{
+                             __html: formData[`strategicFitAssessment_${id}`] || getStrategicFitAssessment(id)
+                           }} />
+                     </div>
                   ))}
                 </div>
               );

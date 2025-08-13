@@ -9,7 +9,7 @@ import { ReportSectionCard } from '@/components/ui/report-section-card';
 import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
-import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical } from 'lucide-react';
+import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical, MessageCircle } from 'lucide-react';
 import {
   DndContext,
   closestCenter,
@@ -39,10 +39,14 @@ interface CustomSection {
 interface EnhancedReportPreviewProps {
   formData: any;
   onFieldClick: (fieldName: string) => void;
+  onSectionComment?: (sectionId: string) => void;
+  sectionComments?: Record<string, any[]>;
 }
 export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
-  onFieldClick
+  onFieldClick,
+  onSectionComment,
+  sectionComments = {}
 }) => {
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
@@ -849,21 +853,61 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   // Render section based on type
   const renderSection = (sectionId: string) => {
+    const sectionCommentCount = sectionComments[sectionId]?.length || 0;
+    
     // Check if it's a custom section
     const customSection = customSections.find(s => s.id === sectionId);
     if (customSection) {
       return (
-        <CustomSectionRenderer
-          section={customSection}
-          onEdit={handleEditSection}
-          onDelete={handleDeleteSection}
-        />
+        <div className="relative group">
+          <CustomSectionRenderer
+            section={customSection}
+            onEdit={handleEditSection}
+            onDelete={handleDeleteSection}
+          />
+          {/* Comment indicator and button */}
+          <div className="absolute top-2 right-2 flex items-center space-x-1">
+            {sectionCommentCount > 0 && (
+              <Badge variant="secondary" className="text-xs">
+                {sectionCommentCount} comment{sectionCommentCount !== 1 ? 's' : ''}
+              </Badge>
+            )}
+            <button
+              onClick={() => onSectionComment?.(sectionId)}
+              className="p-1 rounded bg-white/80 hover:bg-white shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+              title="Add comment to this section"
+            >
+              <MessageCircle className="h-3 w-3 text-gray-600" />
+            </button>
+          </div>
+        </div>
       );
     }
     
-    // Render standard section
+    // Render standard section with comment functionality
     const component = sectionComponents[sectionId as keyof typeof sectionComponents];
-    return component ? component() : null;
+    if (!component) return null;
+    
+    return (
+      <div className="relative group">
+        {component()}
+        {/* Comment indicator and button */}
+        <div className="absolute top-2 right-2 flex items-center space-x-1">
+          {sectionCommentCount > 0 && (
+            <Badge variant="secondary" className="text-xs">
+              {sectionCommentCount} comment{sectionCommentCount !== 1 ? 's' : ''}
+            </Badge>
+          )}
+          <button
+            onClick={() => onSectionComment?.(sectionId)}
+            className="p-1 rounded bg-white/80 hover:bg-white shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+            title="Add comment to this section"
+          >
+            <MessageCircle className="h-3 w-3 text-gray-600" />
+          </button>
+        </div>
+      </div>
+    );
   };
 
   return <div className="space-y-8 max-w-7xl mx-auto p-6">

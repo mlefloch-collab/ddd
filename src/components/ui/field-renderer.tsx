@@ -265,58 +265,30 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
             </FormControl>
           )}
           
-          {field.type === 'range' && field.rangeFields && (
-            // Handle range fields as two separate number fields
+          {field.type === 'range' && (
+            // Always handle range fields as two separate number fields
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="text-xs font-medium text-muted-foreground">From</label>
-                <FormField
-                  control={form.control}
-                  name={field.rangeFields.from}
-                  render={({ field: fromField }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Input
-                          type="number"
-                          placeholder="Min"
-                          {...fromField}
-                          disabled={isReadonly}
-                          className="text-sm"
-                        />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-muted-foreground">To</label>
-                <FormField
-                  control={form.control}
-                  name={field.rangeFields.to}
-                  render={({ field: toField }) => (
-                    <FormItem>
-                      <FormControl>
-                        <Input
-                          type="number"
-                          placeholder="Max"
-                          {...toField}
-                          disabled={isReadonly}
-                          className="text-sm"
-                        />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </div>
-          )}
-
-          {field.type === 'range' && !field.rangeFields && (
-            // Handle standard range fields with min/max object structure
-            <FormControl>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-muted-foreground">From</label>
+                {field.rangeFields ? (
+                  <FormField
+                    control={form.control}
+                    name={field.rangeFields.from}
+                    render={({ field: fromField }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            placeholder="Min"
+                            {...fromField}
+                            disabled={isReadonly}
+                            className="text-sm"
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
+                  />
+                ) : (
                   <Input
                     type="number"
                     placeholder="Min"
@@ -338,9 +310,29 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
                     disabled={isReadonly}
                     className="text-sm"
                   />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-muted-foreground">To</label>
+                )}
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-medium text-muted-foreground">To</label>
+                {field.rangeFields ? (
+                  <FormField
+                    control={form.control}
+                    name={field.rangeFields.to}
+                    render={({ field: toField }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input
+                            type="number"
+                            placeholder="Max"
+                            {...toField}
+                            disabled={isReadonly}
+                            className="text-sm"
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
+                  />
+                ) : (
                   <Input
                     type="number"
                     placeholder="Max"
@@ -362,9 +354,9 @@ export const FieldRenderer: React.FC<FieldRendererProps> = ({ field, form, mode 
                     disabled={isReadonly}
                     className="text-sm"
                   />
-                </div>
+                )}
               </div>
-            </FormControl>
+            </div>
           )}
           
           {field.type === 'date' && (

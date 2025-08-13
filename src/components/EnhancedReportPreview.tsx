@@ -375,61 +375,102 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                   </button>
                 </div>
                 <div className="text-sm text-gray-600 prose prose-sm max-w-none">
-                  {(formData.investmentTargets || []).length > 0 ? <div className="space-y-2">
-                      <p>This opportunity aligns with the following investment targets:</p>
-                      {(formData.investmentTargets as string[]).map((id: string, index: number) => <div key={id} className="flex items-center space-x-2">
-                          <Badge variant="outline" className={`cursor-pointer hover:bg-gray-50 transition-colors ${getQualitativeRating(id) === 'Excellent' ? 'border-green-500 text-green-700 hover:bg-green-50' : getQualitativeRating(id) === 'Very Good' ? 'border-blue-500 text-blue-700 hover:bg-blue-50' : getQualitativeRating(id) === 'Good' ? 'border-amber-500 text-amber-700 hover:bg-amber-50' : 'border-gray-400 text-gray-600 hover:bg-gray-50'}`} onClick={() => onFieldClick('investmentTargets')} title="Click to edit investment targets">
-                            {getTargetName(id)} - {getQualitativeRating(id)}
-                          </Badge>
-                        </div>)}
-                      <div className="mt-2">
-                        
+                  {(() => {
+                    // Collect all investment targets from various sources
+                    const mainTargets = formData.investmentTargets || [];
+                    const fieldTargets = Object.keys(formData)
+                      .filter(key => key.endsWith('_targets'))
+                      .flatMap(key => formData[key] || []);
+                    const allTargets = [...new Set([...mainTargets, ...fieldTargets])];
+                    
+                    return allTargets.length > 0 ? (
+                      <div className="space-y-2">
+                        <p>This opportunity aligns with the following investment targets:</p>
+                        {allTargets.map((id: string, index: number) => (
+                          <div key={id} className="flex items-center space-x-2">
+                            <Badge 
+                              variant="outline" 
+                              className={`cursor-pointer hover:bg-gray-50 transition-colors ${
+                                getQualitativeRating(id) === 'Excellent' 
+                                  ? 'border-green-500 text-green-700 hover:bg-green-50' 
+                                  : getQualitativeRating(id) === 'Very Good' 
+                                  ? 'border-blue-500 text-blue-700 hover:bg-blue-50' 
+                                  : getQualitativeRating(id) === 'Good' 
+                                  ? 'border-amber-500 text-amber-700 hover:bg-amber-50' 
+                                  : 'border-gray-400 text-gray-600 hover:bg-gray-50'
+                              }`} 
+                              onClick={() => onFieldClick('investmentTargets')} 
+                              title="Click to edit investment targets"
+                            >
+                              {getTargetName(id)} - {getQualitativeRating(id)}
+                            </Badge>
+                          </div>
+                        ))}
+                        <div className="mt-2">
+                          
+                        </div>
                       </div>
-                    </div> : <p>Please select investment targets to see strategic alignment assessment.</p>}
+                    ) : (
+                      <p>Please select investment targets to see strategic alignment assessment.</p>
+                    );
+                  })()}
                 </div>
               </div>
             </div>
 
             {/* Fit Assessment Details */}
-            {(formData.investmentTargets || []).length > 0 && <div className="space-y-3">
-                {(formData.investmentTargets as string[]).map((id: string) => <div key={id} className="border rounded-lg p-3 bg-white">
-                    <div className="flex items-center justify-between mb-2">
-                      <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
-                      <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
-                  const currentRating = getQualitativeRating(id);
-                  if (!formData.strategicFitRating) {
-                    // Set current displayed value as default
-                    const event = new CustomEvent('setFieldValue', {
-                      detail: {
-                        fieldName: 'strategicFitRating',
-                        value: currentRating
-                      }
-                    });
-                    window.dispatchEvent(event);
-                  }
-                  onFieldClick('strategicFitRating');
-                }} title="Click to edit assessment rating">
-                        {getQualitativeRating(id)}
-                      </Badge>
+            {(() => {
+              // Collect all investment targets from various sources
+              const mainTargets = formData.investmentTargets || [];
+              const fieldTargets = Object.keys(formData)
+                .filter(key => key.endsWith('_targets'))
+                .flatMap(key => formData[key] || []);
+              const allTargets = [...new Set([...mainTargets, ...fieldTargets])];
+              
+              return allTargets.length > 0 && (
+                <div className="space-y-3">
+                  {allTargets.map((id: string) => (
+                    <div key={id} className="border rounded-lg p-3 bg-white">
+                      <div className="flex items-center justify-between mb-2">
+                        <h5 className="font-medium text-sm text-muted-foreground">Target: {getTargetName(id)}</h5>
+                        <Badge variant="secondary" className={`cursor-pointer hover:opacity-80 transition-opacity ${getQualitativeRating(id) === 'Excellent' ? 'bg-green-100 text-green-800' : getQualitativeRating(id) === 'Very Good' ? 'bg-blue-100 text-blue-800' : getQualitativeRating(id) === 'Good' ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-800'}`} onClick={() => {
+                          const currentRating = getQualitativeRating(id);
+                          if (!formData.strategicFitRating) {
+                            // Set current displayed value as default
+                            const event = new CustomEvent('setFieldValue', {
+                              detail: {
+                                fieldName: 'strategicFitRating',
+                                value: currentRating
+                              }
+                            });
+                            window.dispatchEvent(event);
+                          }
+                          onFieldClick('strategicFitRating');
+                        }} title="Click to edit assessment rating">
+                          {getQualitativeRating(id)}
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors" onClick={() => {
+                        const currentAssessment = getStrategicFitAssessment(id);
+                        if (!formData.strategicFitAssessment) {
+                          // Set current displayed value as default
+                          const event = new CustomEvent('setFieldValue', {
+                            detail: {
+                              fieldName: 'strategicFitAssessment',
+                              value: currentAssessment
+                            }
+                          });
+                          window.dispatchEvent(event);
+                        }
+                        onFieldClick('strategicFitAssessment');
+                      }} title="Click to edit assessment text">
+                        {getStrategicFitAssessment(id)}
+                      </p>
                     </div>
-                    <p className="text-sm text-slate-700 cursor-pointer hover:bg-muted/10 rounded p-1 -m-1 transition-colors" onClick={() => {
-                const currentAssessment = getStrategicFitAssessment(id);
-                if (!formData.strategicFitAssessment) {
-                  // Set current displayed value as default
-                  const event = new CustomEvent('setFieldValue', {
-                    detail: {
-                      fieldName: 'strategicFitAssessment',
-                      value: currentAssessment
-                    }
-                  });
-                  window.dispatchEvent(event);
-                }
-                onFieldClick('strategicFitAssessment');
-              }} title="Click to edit assessment text">
-                      {getStrategicFitAssessment(id)}
-                    </p>
-                  </div>)}
-              </div>}
+                  ))}
+                </div>
+              );
+            })()}
           </div>
         </div>
         <div className="space-y-4">

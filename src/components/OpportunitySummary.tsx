@@ -15,7 +15,7 @@ import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
 import { OpportunityForm } from './OpportunityForm';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive, Shield, MapPin, DollarSign, Building2, Briefcase, Calendar as CalendarIcon, Globe, TrendingDown, Coins } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive, Shield, MapPin, DollarSign, Building2, Briefcase, Calendar as CalendarIcon, Globe, TrendingDown, Coins, ClipboardCheck } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
@@ -196,7 +196,7 @@ const OpportunitySummary = () => {
   const deliverables = [{
     name: 'Prescreening Report',
     status: 'In progress',
-    icon: Circle
+    icon: ClipboardCheck
   }, {
     name: 'Investment Memo',
     status: 'Not started',

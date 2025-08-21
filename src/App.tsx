@@ -11,6 +11,7 @@ import { Dashboard } from "@/components/Dashboard";
 
 import { Opportunities } from "@/pages/Opportunities";
 import { OpportunityDetails } from "@/components/OpportunityDetails";
+import OpportunitySummary from "@/components/OpportunitySummary";
 import { InvestmentTargets } from "@/components/InvestmentTargets";
 import { SniffTestReview } from "@/components/SniffTestReview";
 import { ApprovalInterface } from "@/components/ApprovalInterface";
@@ -52,7 +53,9 @@ const App = () => (
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="opportunities" element={<Opportunities />} />
-            <Route path="opportunities/:id" element={<OpportunityDetails />} />
+            <Route path="opportunities/:id" element={<OpportunitySummary />} />
+            <Route path="opportunities/:id/details" element={<OpportunityDetails />} />
+            <Route path="opportunities/:id/activity" element={<OpportunityDetails />} />
             <Route path="investment-targets" element={<InvestmentTargets />} />
             <Route path="sniff-test/:id" element={<SniffTestReview />} />
             <Route path="approval/:id" element={<ApprovalInterface />} />

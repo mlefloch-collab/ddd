@@ -264,121 +264,192 @@ const OpportunitySummary = () => {
         </div>
       </div>
 
-      {/* Opportunity Summary - First Priority Section */}
-      <Card className="border-2 border-primary/20">
-        <CardHeader className="pb-4 bg-gradient-to-r from-primary/5 to-primary/10">
-          <CardTitle className="text-2xl font-bold tracking-tight">OPPORTUNITY SUMMARY</CardTitle>
-          <p className="text-sm text-muted-foreground">Key investment metrics and critical information</p>
-        </CardHeader>
-        <CardContent className="space-y-6 pt-6">
-          {/* Top Priority Information - Grid Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            {/* Investment Metrics */}
-            <div className="space-y-4">
-              <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Investment Metrics</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Investment Size</span>
-                  <span className="font-bold text-lg text-primary">{opportunity.investmentSize}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Target Return</span>
-                  <span className="font-bold text-lg text-green-600">{opportunity.targetReturn}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Investment Type</span>
-                  <Badge variant="outline" className="font-medium">{opportunity.investmentType}</Badge>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Priority</span>
-                  <Badge variant={opportunity.priority === 'High' ? 'destructive' : 'secondary'} className="font-medium">
-                    {opportunity.priority}
-                  </Badge>
-                </div>
-              </div>
-            </div>
+      {/* Opportunity Summary - Modern Design */}
+      <div className="bg-gradient-to-br from-background via-background/95 to-primary/5 backdrop-blur-sm border border-border/50 rounded-2xl shadow-2xl overflow-hidden">
+        {/* Modern Header */}
+        <div className="relative bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 px-8 py-6 border-b border-border/20">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-50" />
+          <div className="relative">
+            <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
+              OPPORTUNITY OVERVIEW
+            </h2>
+            <p className="text-muted-foreground mt-2 font-medium">
+              Complete investment analysis and key metrics
+            </p>
+          </div>
+        </div>
 
-            {/* Market & Geography */}
-            <div className="space-y-4">
-              <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Market & Geography</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Sector Focus</span>
-                  <span className="font-medium">{opportunity.sectorFocus}</span>
+        <div className="p-8 space-y-8">
+          {/* Key Metrics Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950/20 dark:to-green-900/10 border-green-200/50 dark:border-green-800/30 hover:shadow-lg transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-green-500/10 rounded-lg">
+                    <TrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
+                  </div>
+                  <span className="text-sm font-medium text-green-700 dark:text-green-300">Investment Size</span>
                 </div>
-                <div className="flex justify-between items-start">
-                  <span className="text-sm text-muted-foreground">Geography</span>
-                  <span className="font-medium text-right text-sm">{opportunity.geoAllocation}</span>
+                <div className="text-2xl font-bold text-green-800 dark:text-green-200">{opportunity.investmentSize}</div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/20 dark:to-blue-900/10 border-blue-200/50 dark:border-blue-800/30 hover:shadow-lg transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-blue-500/10 rounded-lg">
+                    <Target className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                  </div>
+                  <span className="text-sm font-medium text-blue-700 dark:text-blue-300">Target Return</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Asset Manager</span>
-                  <span className="font-medium">{opportunity.assetManager}</span>
+                <div className="text-2xl font-bold text-blue-800 dark:text-blue-200">{opportunity.targetReturn}</div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-950/20 dark:to-purple-900/10 border-purple-200/50 dark:border-purple-800/30 hover:shadow-lg transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-purple-500/10 rounded-lg">
+                    <Building className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                  </div>
+                  <span className="text-sm font-medium text-purple-700 dark:text-purple-300">Asset Class</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Asset Class</span>
-                  <Badge variant="outline" className="font-medium">{opportunity.assetClass}</Badge>
+                <div className="text-lg font-bold text-purple-800 dark:text-purple-200">{opportunity.assetClass}</div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-orange-50 to-orange-100/50 dark:from-orange-950/20 dark:to-orange-900/10 border-orange-200/50 dark:border-orange-800/30 hover:shadow-lg transition-all duration-300">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-orange-500/10 rounded-lg">
+                    <AlertTriangle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
+                  </div>
+                  <span className="text-sm font-medium text-orange-700 dark:text-orange-300">Priority</span>
                 </div>
-              </div>
-            </div>
+                <Badge variant={opportunity.priority === 'High' ? 'destructive' : 'secondary'} className="text-lg font-bold px-3 py-1">
+                  {opportunity.priority}
+                </Badge>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Main Information Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Investment Details */}
+            <Card className="bg-gradient-to-br from-background to-muted/20 hover:shadow-lg transition-all duration-300">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Investment Details
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center py-2 border-b border-border/30">
+                    <span className="text-sm text-muted-foreground">Investment Type</span>
+                    <Badge variant="outline" className="font-medium">{opportunity.investmentType}</Badge>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border/30">
+                    <span className="text-sm text-muted-foreground">Sector Focus</span>
+                    <span className="font-medium">{opportunity.sectorFocus}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border/30">
+                    <span className="text-sm text-muted-foreground">Asset Manager</span>
+                    <span className="font-medium">{opportunity.assetManager}</span>
+                  </div>
+                  <div className="flex justify-between items-start py-2">
+                    <span className="text-sm text-muted-foreground">Geography</span>
+                    <span className="font-medium text-right text-sm max-w-[60%]">{opportunity.geoAllocation}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Timeline & Status */}
-            <div className="space-y-4">
-              <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Timeline & Status</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Current Stage</span>
-                  <Badge variant="default" className="font-medium">{opportunity.stage}</Badge>
+            <Card className="bg-gradient-to-br from-background to-muted/20 hover:shadow-lg transition-all duration-300">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
+                  <Clock className="h-5 w-5" />
+                  Timeline & Status
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center py-2 border-b border-border/30">
+                    <span className="text-sm text-muted-foreground">Current Stage</span>
+                    <Badge variant="default" className="font-medium">{opportunity.stage}</Badge>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border/30">
+                    <span className="text-sm text-muted-foreground">Closing Date</span>
+                    <span className="font-medium">{opportunity.closingDate}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border/30">
+                    <span className="text-sm text-muted-foreground">Created</span>
+                    <span className="font-medium">{opportunity.created}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2">
+                    <span className="text-sm text-muted-foreground">Source</span>
+                    <Badge variant="outline" className="font-medium">{opportunity.source}</Badge>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Closing Date</span>
-                  <span className="font-medium">{opportunity.closingDate}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Created</span>
-                  <span className="font-medium">{opportunity.created}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Source</span>
-                  <Badge variant="outline" className="font-medium">{opportunity.source}</Badge>
-                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card className="bg-gradient-to-br from-background to-muted/20 hover:shadow-lg transition-all duration-300">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
+                  <CheckSquare className="h-5 w-5" />
+                  Quick Actions
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button 
+                  className="w-full justify-start" 
+                  variant="ghost" 
+                  onClick={() => navigate(`/opportunities/${id}/details`)}
+                >
+                  <FileText className="h-4 w-4 mr-3" />
+                  View Full Details
+                  <ChevronRight className="h-4 w-4 ml-auto" />
+                </Button>
+                <Button 
+                  className="w-full justify-start" 
+                  variant="ghost" 
+                  onClick={() => navigate(`/opportunities/${id}/activity`)}
+                >
+                  <TrendingUp className="h-4 w-4 mr-3" />
+                  Activity Timeline
+                  <ChevronRight className="h-4 w-4 ml-auto" />
+                </Button>
+                <Button 
+                  className="w-full justify-start" 
+                  variant="ghost"
+                >
+                  <Share className="h-4 w-4 mr-3" />
+                  Share Opportunity
+                  <ChevronRight className="h-4 w-4 ml-auto" />
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Investment Thesis */}
+          <Card className="bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20 hover:shadow-lg transition-all duration-300">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
+                <FileText className="h-5 w-5" />
+                Investment Thesis
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="bg-background/50 backdrop-blur-sm p-6 rounded-xl border border-border/50">
+                <p className="text-foreground leading-relaxed font-medium">{opportunity.investmentThesis}</p>
               </div>
-            </div>
-          </div>
-
-          {/* Investment Thesis - Full Width */}
-          <div className="space-y-3">
-            <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Investment Thesis</h3>
-            <div className="bg-gradient-to-r from-muted/50 to-muted/30 p-4 rounded-lg border-l-4 border-primary">
-              <p className="text-sm leading-relaxed">{opportunity.investmentThesis}</p>
-            </div>
-          </div>
-
-          {/* Navigation Actions */}
-          <div className="pt-6 border-t">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <Button 
-                className="w-full" 
-                variant="default" 
-                onClick={() => navigate(`/opportunities/${id}/details`)}
-              >
-                <FileText className="h-4 w-4 mr-2" />
-                View Full Details
-                <ChevronRight className="h-4 w-4 ml-auto" />
-              </Button>
-              <Button 
-                className="w-full" 
-                variant="outline" 
-                onClick={() => navigate(`/opportunities/${id}/activity`)}
-              >
-                <TrendingUp className="h-4 w-4 mr-2" />
-                View Activity Timeline
-                <ChevronRight className="h-4 w-4 ml-auto" />
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Stage */}

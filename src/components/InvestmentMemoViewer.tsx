@@ -11,6 +11,7 @@ import { AICopilot } from './AICopilot';
 import { SectionCommentSystem } from './SectionCommentSystem';
 import { useToast } from "@/hooks/use-toast";
 import { INVESTMENT_MEMO_FIELDS } from '@/config/investmentMemoFields';
+import { Opportunity } from '@/types/opportunity';
 import { 
   ArrowLeft, 
   Save, 
@@ -26,11 +27,13 @@ import {
   FileText, 
   Globe,
   User,
-  Sparkles
+  Sparkles,
+  Download
 } from 'lucide-react';
 
 interface InvestmentMemoViewerProps {
   initialData?: any;
+  opportunityData?: Opportunity;
   onSave?: (data: any) => void;
   onCancel?: () => void;
   onCreateOpportunity?: (data: any) => void;
@@ -68,6 +71,7 @@ interface FieldSource {
 
 export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
   initialData = {},
+  opportunityData,
   onSave,
   onCancel,
   onCreateOpportunity
@@ -478,6 +482,93 @@ Our investment thesis centers on the company's differentiated technology platfor
     }
   };
 
+  const populateFromOpportunity = () => {
+    if (!opportunityData) {
+      toast({
+        title: "No Opportunity Data",
+        description: "No opportunity data available to populate from",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const mappedData = {
+      // Basic Information
+      title: `${opportunityData.opportunityName} - Investment Memo`,
+      opportunity: opportunityData.opportunityName || opportunityData.fullLegalName,
+      companyName: opportunityData.fullLegalName || opportunityData.opportunityName,
+      
+      // Investment Details
+      investmentAmount: opportunityData.investmentSize ? `€${(opportunityData.investmentSize / 1000000).toFixed(1)}M ${opportunityData.investmentType}` : formData.investmentAmount,
+      investmentType: opportunityData.investmentType,
+      stage: opportunityData.dealStatus,
+      
+      // Financial Data
+      revenue: opportunityData.revenue ? `€${(opportunityData.revenue / 1000000).toFixed(1)}M ARR` : formData.revenue,
+      grossMargin: opportunityData.grossMargin ? `${opportunityData.grossMargin}%` : formData.grossMargin,
+      ebitda: opportunityData.ebitda ? `€${(opportunityData.ebitda / 1000000).toFixed(1)}M` : formData.ebitda,
+      burnRate: opportunityData.burnRate ? `€${(opportunityData.burnRate / 1000).toFixed(0)}K monthly` : formData.burnRate,
+      runway: opportunityData.runway ? `${opportunityData.runway} months` : formData.runway,
+      
+      // Market & Analysis
+      marketSize: opportunityData.marketSize ? `€${(opportunityData.marketSize / 1000000000).toFixed(0)}B market` : formData.marketSize,
+      marketGrowth: opportunityData.marketGrowthRate ? `${opportunityData.marketGrowthRate}% CAGR` : formData.marketGrowth,
+      geography: opportunityData.geography?.map(g => `${g.region} (${g.percentage}%)`).join(', '),
+      sector: opportunityData.sector,
+      subSector: opportunityData.subSector,
+      
+      // Team & Management
+      assetManager: opportunityData.assetManager,
+      managementTeam: opportunityData.managementTeamOverview || formData.managementTeam,
+      trackRecord: opportunityData.trackRecordBrief,
+      teamSize: opportunityData.teamSize ? `${opportunityData.teamSize} employees` : formData.employees,
+      
+      // Opportunity Details
+      opportunityDescription: opportunityData.opportunityDescription,
+      investmentThesis: opportunityData.investmentThesis || formData.investmentThesis,
+      uspDifferentiator: opportunityData.uspDifferentiator,
+      fundStrategy: opportunityData.fundStrategy,
+      
+      // Risk & Analysis
+      riskProfile: opportunityData.riskProfile,
+      esgRating: opportunityData.esgRating,
+      competitiveAdvantage: opportunityData.competitiveAdvantage,
+      marketPosition: opportunityData.marketPosition,
+      
+      // Dates & Timeline
+      foundedYear: opportunityData.managerFoundedYear || opportunityData.vintageYear,
+      receiveDate: opportunityData.receiveDate?.toISOString().split('T')[0],
+      expectedICDate: opportunityData.expectedICDate?.toISOString().split('T')[0],
+      closingDate: opportunityData.closingDate?.toISOString().split('T')[0],
+      
+      // Investment Structure
+      targetIRR: opportunityData.targetIRR ? `${opportunityData.targetIRR.min}-${opportunityData.targetIRR.max}%` : formData.targetIRR,
+      targetReturn: opportunityData.targetReturn ? `${opportunityData.targetReturn}%` : formData.targetReturn,
+      holdingPeriod: opportunityData.targetHoldingPeriod ? `${opportunityData.targetHoldingPeriod.min}-${opportunityData.targetHoldingPeriod.max} years` : formData.exitTimeline,
+      
+      // Fees & Terms
+      managementFee: opportunityData.managementFee ? `${opportunityData.managementFee}%` : formData.managementFee,
+      performanceFee: opportunityData.performanceFee ? `${opportunityData.performanceFee}%` : formData.performanceFee,
+      carriedInterest: opportunityData.carriedInterest ? `${opportunityData.carriedInterest}%` : formData.carriedInterest,
+      
+      // Additional Fields
+      fundSize: opportunityData.fundSize ? `€${(opportunityData.fundSize / 1000000).toFixed(0)}M` : formData.fundSize,
+      source: opportunityData.source,
+      priority: opportunityData.priority,
+      notes: opportunityData.notes,
+      
+      // Keep existing data for fields not mapped
+      ...formData
+    };
+
+    setFormData(mappedData);
+    
+    toast({
+      title: "Data Populated",
+      description: "Investment memo populated with opportunity data",
+    });
+  };
+
   const handleAddNewQuestion = () => {
     if (!newQuestionText.trim()) return;
     
@@ -882,6 +973,16 @@ Our investment thesis centers on the company's differentiated technology platfor
           </div>
           
           <div className="flex items-center space-x-2">
+            {opportunityData && (
+              <Button 
+                variant="outline"
+                onClick={populateFromOpportunity}
+                className="border-green-200 text-green-700 hover:bg-green-50"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Fill from Opportunity
+              </Button>
+            )}
             <Button 
               variant="outline"
               onClick={() => setIsAICopilotOpen(true)}

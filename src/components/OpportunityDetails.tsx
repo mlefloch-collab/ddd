@@ -1357,18 +1357,17 @@ export const OpportunityDetails = () => {
           </div>
         </div>
 
-        {/* Strategic Fit Section - L1 Level */}
-        {(visibilityLevel === 'L1' || visibilityLevel === 'L2') && (
-          <div className="space-y-4">
+        {/* Strategic Fit Section - L0 Level */}
+        <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <div className="flex items-center space-x-2">
                   <h2 className="text-xl font-semibold">Strategic Fit Assessment</h2>
                   <Badge 
                     variant="outline" 
-                    className="text-xs bg-blue-50 text-blue-700 border-blue-200"
+                    className="text-xs bg-green-50 text-green-700 border-green-200"
                   >
-                    L1
+                    L0
                   </Badge>
                 </div>
                 <p className="text-muted-foreground">Alignment with investment target criteria and portfolio strategy</p>
@@ -1428,7 +1427,6 @@ export const OpportunityDetails = () => {
             </Card>
           </div>
         </div>
-        )}
 
         {/* Content Sections */}
         <Form {...form}>

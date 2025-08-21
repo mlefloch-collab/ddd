@@ -5,6 +5,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Checkbox } from '@/components/ui/checkbox';
+import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { 
   CalendarDays,
   Users,
@@ -21,12 +23,14 @@ import {
   Target,
   Search,
   Gavel,
-  ThumbsUp
+  ThumbsUp,
+  AlertTriangle
 } from 'lucide-react';
 
 const OpportunitySummary = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { tasks: allTasks, completeTask } = useTaskManagement();
 
   // Mock data - replace with actual data fetching
   const opportunity = {
@@ -72,12 +76,21 @@ const OpportunitySummary = () => {
     }
   ];
 
-  const tasks = [
-    {
-      title: 'Research market trends',
-      dueDate: 'Apr 30, 2024'
+  // Get tasks related to this opportunity
+  const opportunityTasks = allTasks.filter(task => task.opportunity === opportunity.id);
+  
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case 'urgent': return 'text-destructive';
+      case 'high': return 'text-orange-500';
+      case 'medium': return 'text-yellow-500';
+      default: return 'text-muted-foreground';
     }
-  ];
+  };
+  
+  const isOverdue = (dueDate: string) => {
+    return new Date(dueDate) < new Date();
+  };
 
   const handleTabNavigation = (tab: string) => {
     switch (tab) {
@@ -243,19 +256,49 @@ const OpportunitySummary = () => {
           </CardContent>
         </Card>
 
-        {/* Tasks */}
+        {/* To-Do */}
         <Card>
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Tasks</CardTitle>
+            <CardTitle className="text-lg">To-Do</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {tasks.map((task, index) => (
-                <div key={index} className="space-y-1">
-                  <div className="text-sm font-medium">{task.title}</div>
-                  <div className="text-xs text-muted-foreground">{task.dueDate}</div>
+              {opportunityTasks.length > 0 ? (
+                opportunityTasks.slice(0, 3).map((task) => (
+                  <div 
+                    key={task.id} 
+                    className={`p-3 border rounded-lg space-y-2 ${
+                      isOverdue(task.dueDate) ? 'border-destructive/50 bg-destructive/5' : ''
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <Checkbox 
+                        checked={task.completed}
+                        onCheckedChange={() => completeTask(task.id)}
+                        className="mt-0.5"
+                      />
+                      <div className="flex-1 space-y-1">
+                        <div className={`text-sm font-medium ${task.completed ? 'line-through text-muted-foreground' : ''}`}>
+                          {task.title}
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <Badge variant="outline" className={getPriorityColor(task.priority)}>
+                            {task.priority}
+                          </Badge>
+                          <span className="text-muted-foreground">Due: {task.dueDate}</span>
+                          {isOverdue(task.dueDate) && !task.completed && (
+                            <AlertTriangle className="h-3 w-3 text-destructive" />
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="text-center text-muted-foreground text-sm py-4">
+                  No tasks for this opportunity
                 </div>
-              ))}
+              )}
               <Button className="w-full" variant="outline">
                 <Plus className="h-4 w-4 mr-2" />
                 Create Task

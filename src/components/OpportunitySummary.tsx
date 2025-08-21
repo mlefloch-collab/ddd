@@ -600,7 +600,7 @@ const OpportunitySummary = () => {
                         <div className="flex -space-x-2">
                           {meeting.participants.map((participant, pIndex) => (
                             <Avatar key={pIndex} className="h-6 w-6 border-2 border-background">
-                              <AvatarFallback className="text-xs">{participant.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                              <Calendar className="h-3 w-3" />
                             </Avatar>
                           ))}
                         </div>

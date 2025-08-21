@@ -541,6 +541,136 @@ const OpportunitySummary = () => {
             </CardContent>
           </Card>
 
+          {/* AI Generated Opportunity Summary */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold flex items-center gap-2">
+                <Bot className="h-5 w-5 text-primary" />
+                AI Generated Opportunity Summary
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* API Key Input */}
+              {!perplexityApiKey && (
+                <div className="p-3 border border-yellow-200 bg-yellow-50 rounded-lg">
+                  <p className="text-sm text-yellow-800 mb-2">Enter your Perplexity API key to generate AI insights:</p>
+                  <Input
+                    placeholder="Enter Perplexity API key"
+                    value={perplexityApiKey}
+                    onChange={(e) => setPerplexityApiKey(e.target.value)}
+                    type="password"
+                  />
+                </div>
+              )}
+
+              {/* Generate Summary Button */}
+              <Button 
+                onClick={generateAISummary}
+                disabled={isGeneratingSummary || !perplexityApiKey}
+                className="w-full"
+                variant="default"
+              >
+                {isGeneratingSummary ? (
+                  <>
+                    <Sparkles className="h-4 w-4 mr-2 animate-spin" />
+                    Generating Summary...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Generate AI Summary
+                  </>
+                )}
+              </Button>
+
+              {/* AI Summary Display */}
+              {aiSummary && (
+                <div className="p-4 bg-muted/50 rounded-lg border border-border">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Bot className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-medium">AI Assessment</span>
+                  </div>
+                  <p className="text-sm text-foreground leading-relaxed">{aiSummary}</p>
+                </div>
+              )}
+
+              {/* Opportunity Quick Facts */}
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div className="space-y-1">
+                  <span className="text-muted-foreground">Source:</span>
+                  <p className="font-medium">{opportunity.source}</p>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-muted-foreground">Created:</span>
+                  <p className="font-medium">{opportunity.created}</p>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-muted-foreground">Latest Activity:</span>
+                  <p className="font-medium">Pre-screening started</p>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-muted-foreground">Conversion Likelihood:</span>
+                  <Badge variant="secondary" className="text-xs">To be assessed</Badge>
+                </div>
+              </div>
+
+              <Separator />
+
+              {/* Ask AI Questions */}
+              <div className="space-y-3">
+                <h4 className="text-sm font-semibold flex items-center gap-2">
+                  <MessageCircle className="h-4 w-4" />
+                  Ask AI about this opportunity
+                </h4>
+                
+                {/* Example Questions */}
+                <div className="grid grid-cols-1 gap-2">
+                  {[
+                    "What's the latest market activity in this sector?",
+                    "How likely is this opportunity to convert?",
+                    "Who is the primary contact for this deal?",
+                    "What are the key risk factors?",
+                    "Compare to similar opportunities"
+                  ].map((question, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      size="sm"
+                      className="text-left justify-start h-auto p-2 text-xs"
+                      onClick={() => {
+                        if (perplexityApiKey) {
+                          toast({
+                            title: "AI Query",
+                            description: `Processing: "${question}"`,
+                          });
+                        } else {
+                          toast({
+                            title: "API Key Required",
+                            description: "Please enter your Perplexity API key first.",
+                            variant: "destructive",
+                          });
+                        }
+                      }}
+                    >
+                      {question}
+                    </Button>
+                  ))}
+                </div>
+
+                {/* Custom Question Input */}
+                <div className="flex gap-2">
+                  <Input 
+                    placeholder="Ask a custom question about this opportunity..."
+                    className="flex-1"
+                  />
+                  <Button size="sm" variant="default">
+                    <MessageCircle className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Meetings and Tasks Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Meetings */}

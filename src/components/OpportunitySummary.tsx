@@ -787,7 +787,31 @@ const OpportunitySummary = () => {
           </Card>
         </TabsContent>
         <TabsContent value="deliverables" className="mt-6">
-          <CustomReportGenerator opportunityId={id} />
+          <Card>
+            <CardContent className="pt-6">
+              <div className="space-y-3">
+                {deliverables.map((deliverable, index) => (
+                  <div 
+                    key={index} 
+                    className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" 
+                    onClick={() => {
+                      if (deliverable.name === 'Prescreening Report') {
+                        navigate(`/opportunities/${id}/prescreening`);
+                      } else if (deliverable.name === 'Investment Memo') {
+                        navigate(`/opportunities/${id}/memo`);
+                      }
+                    }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <deliverable.icon className="h-4 w-4 text-muted-foreground" />
+                      <span className="font-medium">{deliverable.name}</span>
+                    </div>
+                    <Badge variant="secondary">{deliverable.status}</Badge>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
         <TabsContent value="todo" className="mt-6">
           <TodoManagement opportunityId={opportunity.id} />

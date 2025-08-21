@@ -662,15 +662,20 @@ const OpportunitySummary = () => {
               {/* Add New Report Button */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    className="w-full border-dashed border-2 hover:border-primary/50 hover:bg-primary/5"
-                  >
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add New Report
-                  </Button>
+                  <div className="flex items-center justify-between p-3 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 hover:border-primary/50 transition-colors">
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10">
+                        <Plus className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <div className="font-medium text-sm">Add New Report</div>
+                        <div className="text-xs text-muted-foreground">Create prescreening, memo, or custom report</div>
+                      </div>
+                    </div>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                  </div>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="center" className="w-56">
+                <DropdownMenuContent align="center" className="w-56 bg-background border shadow-lg z-50">
                   <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/prescreening`)}>
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Prescreening Report

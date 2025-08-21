@@ -747,35 +747,7 @@ const OpportunitySummary = () => {
                         <div className="flex items-center gap-2">
                           <Clock className="h-4 w-4" />
                           <span>{meeting.duration}</span>
-        </div>
-
-          {/* Deliverables */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold">Deliverables</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {deliverables.map((deliverable, index) => (
-                <div 
-                  key={index} 
-                  className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
-                  onClick={() => {
-                    if (deliverable.name === 'Prescreening Report') {
-                      navigate(`/opportunities/${id}/prescreening`);
-                    } else if (deliverable.name === 'Investment Memo') {
-                      navigate(`/opportunities/${id}/memo`);
-                    }
-                  }}
-                >
-                  <div className="flex items-center gap-3">
-                    <deliverable.icon className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm font-medium">{deliverable.name}</span>
-                  </div>
-                  <Badge variant="secondary" className="text-xs">{deliverable.status}</Badge>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+                        </div>
                         <div className="flex items-center gap-2">
                           <Target className="h-4 w-4" />
                           <span>Decision: {meeting.decision}</span>
@@ -964,6 +936,40 @@ const OpportunitySummary = () => {
             <CardContent className="pt-6">
               <div className="text-center text-muted-foreground">
                 Current stage: {opportunity.stage}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="deliverables" className="mt-6">
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg font-semibold">Deliverables</h3>
+                <Button onClick={() => setShowCustomReportModal(true)} size="sm">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Custom Report
+                </Button>
+              </div>
+              <div className="space-y-3">
+                {deliverables.map((deliverable, index) => (
+                  <div 
+                    key={index} 
+                    className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" 
+                    onClick={() => {
+                      if (deliverable.name === 'Prescreening Report') {
+                        navigate(`/opportunities/${id}/prescreening`);
+                      } else if (deliverable.name === 'Investment Memo') {
+                        navigate(`/opportunities/${id}/memo`);
+                      }
+                    }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <deliverable.icon className="h-4 w-4 text-muted-foreground" />
+                      <span className="font-medium">{deliverable.name}</span>
+                    </div>
+                    <Badge variant="secondary">{deliverable.status}</Badge>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>

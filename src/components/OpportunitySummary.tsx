@@ -878,13 +878,13 @@ const OpportunitySummary = () => {
         </TabsContent>
 
         <TabsContent value="deal-properties" className="mt-6">
-          <div className="flex min-h-screen">
-            <div className="w-80 transition-all duration-300 border-r bg-card">
-              <div className="p-4 space-y-4">
-                <div className="pr-8">
-                  <h2 className="text-lg font-semibold mb-4">All Deal Properties</h2>
-                </div>
-                {/* Fund Template Opportunity Information */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Left Column - Basic Information */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold">Basic Information</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
@@ -910,13 +910,29 @@ const OpportunitySummary = () => {
                     <span className="text-sm font-medium text-muted-foreground">Investment Strategy</span>
                     <span className="text-sm font-medium">{opportunity.investmentType}</span>
                   </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Sector</span>
+                    <span className="text-sm font-medium">{opportunity.sector}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Deal Type</span>
+                    <span className="text-sm font-medium">{opportunity.dealType}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Fund Stage</span>
+                    <span className="text-sm font-medium">{opportunity.fundStage}</span>
+                  </div>
                 </div>
+              </CardContent>
+            </Card>
 
-                <Separator />
-
-                {/* Investment Terms */}
+            {/* Middle Column - Investment Terms */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold">Investment Terms</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
                 <div className="space-y-3">
-                  <h4 className="text-sm font-semibold text-foreground">Investment Terms</h4>
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
                     <span className="text-sm font-medium">{opportunity.fundSize}</span>
@@ -941,27 +957,82 @@ const OpportunitySummary = () => {
                     <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
                     <span className="text-sm font-medium">{opportunity.ticketSize}</span>
                   </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Investment Size</span>
+                    <span className="text-sm font-medium">{opportunity.investmentSize}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Target Return</span>
+                    <span className="text-sm font-medium">{opportunity.targetReturn}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Right Column - Timeline & Process */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold">Timeline & Process</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Target Close Date</span>
+                    <span className="text-sm font-medium">{opportunity.targetCloseDate}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Current Stage</span>
+                    <span className="text-sm font-medium">{opportunity.stage}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Priority</span>
+                    <span className="text-sm font-medium">{opportunity.priority}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Source</span>
+                    <span className="text-sm font-medium">{opportunity.source}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Created Date</span>
+                    <span className="text-sm font-medium">{opportunity.created}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Linked Contact</span>
+                    <span className="text-sm font-medium">{opportunity.linkedContact}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Investment Period</span>
+                    <span className="text-sm font-medium">{opportunity.investmentPeriod}</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Full Description Section */}
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">Opportunity Description & Thesis</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div>
+                  <h4 className="text-sm font-semibold text-foreground mb-2">Description</h4>
+                  <p className="text-sm text-muted-foreground">{opportunity.opportunityDescription}</p>
+                </div>
+                <Separator />
+                <div>
+                  <h4 className="text-sm font-semibold text-foreground mb-2">Investment Thesis</h4>
+                  <p className="text-sm text-muted-foreground">{opportunity.investmentThesis}</p>
+                </div>
+                <Separator />
+                <div>
+                  <h4 className="text-sm font-semibold text-foreground mb-2">Geographic Allocation</h4>
+                  <p className="text-sm text-muted-foreground">{opportunity.geoAllocation}</p>
                 </div>
               </div>
-            </div>
-            
-            <div className="flex-1 p-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg font-semibold">Complete Deal Properties</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-center py-8">
-                    <Building className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                    <h3 className="text-lg font-medium mb-2">All Deal Properties</h3>
-                    <p className="text-muted-foreground">
-                      Complete overview of all deal properties and details
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </TabsContent>
       </Tabs>
 

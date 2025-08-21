@@ -17,7 +17,11 @@ import {
   Circle,
   ChevronRight,
   Calendar,
-  User2
+  User2,
+  Target,
+  Search,
+  Gavel,
+  ThumbsUp
 } from 'lucide-react';
 
 const OpportunitySummary = () => {
@@ -47,11 +51,11 @@ const OpportunitySummary = () => {
   };
 
   const stages = [
-    { name: 'New', completed: true },
-    { name: 'Pre-screening', completed: false, current: true },
-    { name: 'Due Diligence', completed: false },
-    { name: 'IC Review', completed: false },
-    { name: 'Approved', completed: false }
+    { name: 'New', completed: true, icon: Target },
+    { name: 'Pre-screening', completed: false, current: true, icon: Search },
+    { name: 'Due Diligence', completed: false, icon: FileText },
+    { name: 'IC Review', completed: false, icon: Gavel },
+    { name: 'Approved', completed: false, icon: ThumbsUp }
   ];
 
   const deliverables = [
@@ -90,44 +94,7 @@ const OpportunitySummary = () => {
 
   return (
     <div className="space-y-6">
-      {/* Stage Progress - Compact Top Section */}
-      <div className="bg-gradient-to-r from-primary/5 to-primary/10 rounded-lg p-4 border border-primary/20">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-semibold text-foreground">Deal Progress</h2>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>Target Close: {opportunity.targetCloseDate}</span>
-          </div>
-        </div>
-        <div className="flex items-center justify-between">
-          {stages.map((stage, index) => (
-            <div key={stage.name} className="flex flex-col items-center relative">
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all ${
-                stage.completed ? 'bg-primary text-primary-foreground shadow-md' : 
-                stage.current ? 'bg-primary text-primary-foreground shadow-md ring-2 ring-primary/30' : 
-                'bg-muted text-muted-foreground border-2 border-muted-foreground/20'
-              }`}>
-                {stage.completed || stage.current ? (
-                  <CheckCircle2 className="h-5 w-5" />
-                ) : (
-                  <span>{index + 1}</span>
-                )}
-              </div>
-              <span className={`text-xs mt-2 text-center font-medium ${
-                stage.completed || stage.current ? 'text-primary' : 'text-muted-foreground'
-              }`}>
-                {stage.name}
-              </span>
-              {index < stages.length - 1 && (
-                <div className={`absolute top-5 left-8 w-16 h-0.5 ${
-                  stage.completed ? 'bg-primary' : 'bg-muted-foreground/30'
-                }`} />
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Header */}
+      {/* Header with Stage Progress */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
@@ -139,6 +106,25 @@ const OpportunitySummary = () => {
             </Avatar>
             <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
           </div>
+        </div>
+        
+        {/* Compact Stage Progress */}
+        <div className="flex items-center gap-1">
+          {stages.map((stage, index) => (
+            <div key={stage.name} className="flex items-center">
+              <div className={`flex items-center gap-1 px-2 py-1 rounded-md transition-all ${
+                stage.completed ? 'bg-primary text-primary-foreground' : 
+                stage.current ? 'bg-primary text-primary-foreground ring-2 ring-primary/30' : 
+                'bg-muted text-muted-foreground'
+              }`}>
+                <stage.icon className="h-3 w-3" />
+                <span className="text-xs font-medium">{stage.name}</span>
+              </div>
+              {index < stages.length - 1 && (
+                <ChevronRight className="h-3 w-3 mx-1 text-muted-foreground" />
+              )}
+            </div>
+          ))}
         </div>
       </div>
 

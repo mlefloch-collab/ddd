@@ -550,18 +550,6 @@ const OpportunitySummary = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* API Key Input */}
-              {!perplexityApiKey && (
-                <div className="p-3 border border-yellow-200 bg-yellow-50 rounded-lg">
-                  <p className="text-sm text-yellow-800 mb-2">Enter your Perplexity API key to generate AI insights:</p>
-                  <Input
-                    placeholder="Enter Perplexity API key"
-                    value={perplexityApiKey}
-                    onChange={(e) => setPerplexityApiKey(e.target.value)}
-                    type="password"
-                  />
-                </div>
-              )}
 
               {/* Generate Summary Button */}
               <Button 

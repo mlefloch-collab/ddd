@@ -195,34 +195,6 @@ export const CommentingSystem = ({
 
   return (
     <Card className="w-full">
-      <CardHeader>
-        <CardTitle className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <MessageSquare className="h-5 w-5" />
-            Comments & Notes
-            <Badge variant="outline">{totalCount}</Badge>
-            {pinnedCount > 0 && (
-              <Badge variant="secondary">
-                <Pin className="h-3 w-3 mr-1" />
-                {pinnedCount} pinned
-              </Badge>
-            )}
-          </div>
-          <Select value={selectedSection} onValueChange={setSelectedSection}>
-            <SelectTrigger className="w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="bg-background border shadow-md z-50">
-              <SelectItem value="all">All Sections</SelectItem>
-              {SECTIONS.map(section => (
-                <SelectItem key={section} value={section}>
-                  {section}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </CardTitle>
-      </CardHeader>
       
       <CardContent className="space-y-4">
         {/* New Comment Input */}

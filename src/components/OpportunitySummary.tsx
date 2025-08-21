@@ -13,7 +13,9 @@ import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
 const OpportunitySummary = () => {
   const [isComposeEmailOpen, setIsComposeEmailOpen] = useState(false);
@@ -21,6 +23,85 @@ const OpportunitySummary = () => {
   const [meetings, setMeetings] = useState<any[]>([]);
   const [showActionsMenu, setShowActionsMenu] = useState(false);
   const [showCustomReportModal, setShowCustomReportModal] = useState(false);
+  const [aiSummary, setAiSummary] = useState<string>('');
+  const [perplexityApiKey, setPerplexityApiKey] = useState<string>('');
+  const [isGeneratingSummary, setIsGeneratingSummary] = useState(false);
+  const { toast } = useToast();
+  
+  // Generate AI summary function
+  const generateAISummary = async () => {
+    if (!perplexityApiKey.trim()) {
+      toast({
+        title: "API Key Required",
+        description: "Please enter your Perplexity API key to generate AI summary.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsGeneratingSummary(true);
+    try {
+      const response = await fetch('https://api.perplexity.ai/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${perplexityApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: 'llama-3.1-sonar-small-128k-online',
+          messages: [
+            {
+              role: 'system',
+              content: 'You are an investment analyst. Provide a concise summary of investment opportunities and their latest activities. Be precise and professional.'
+            },
+            {
+              role: 'user',
+              content: `Analyze this investment opportunity and provide a brief summary including latest market activities:
+              
+              Name: ${opportunity.name}
+              Description: ${opportunity.opportunityDescription}
+              Asset Class: ${opportunity.assetClass}
+              Sector: ${opportunity.sector}
+              Geography: ${opportunity.geography}
+              Investment Size: ${opportunity.investmentSize}
+              Target Return: ${opportunity.targetReturn}
+              Current Stage: ${opportunity.stage}
+              
+              Please provide a 2-3 sentence summary of this opportunity and any relevant market activities or trends in this sector.`
+            }
+          ],
+          temperature: 0.2,
+          top_p: 0.9,
+          max_tokens: 300,
+          return_images: false,
+          return_related_questions: false,
+          search_recency_filter: 'month',
+          frequency_penalty: 1,
+          presence_penalty: 0
+        }),
+      });
+
+      const data = await response.json();
+      if (data.choices && data.choices[0]) {
+        setAiSummary(data.choices[0].message.content);
+        toast({
+          title: "AI Summary Generated",
+          description: "Successfully generated opportunity summary with latest activities.",
+        });
+      } else {
+        throw new Error('Invalid response format');
+      }
+    } catch (error) {
+      console.error('Error generating AI summary:', error);
+      toast({
+        title: "Error",
+        description: "Failed to generate AI summary. Please check your API key and try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGeneratingSummary(false);
+    }
+  };
   const {
     id
   } = useParams<{
@@ -245,7 +326,12 @@ const OpportunitySummary = () => {
             >
               <ArrowLeft className="h-4 w-4" />
             </Button>
-            <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
+            <div className="flex-1">
+              <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
+              <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
+                {opportunity.opportunityDescription}
+              </p>
+            </div>
           </div>
           
           <div className="flex items-center gap-2">
@@ -258,22 +344,53 @@ const OpportunitySummary = () => {
           </div>
         </div>
         
-        {/* Stage Workflow */}
-        <div className="flex items-center justify-center mt-6 gap-4">
-          {stages.map((stage, index) => (
-            <div key={stage.name} className="flex items-center">
-              <div className={`flex items-center gap-2 px-4 py-2 rounded-lg border transition-all ${
-                stage.current ? 'bg-primary text-primary-foreground border-primary' : 
-                stage.completed ? 'bg-muted text-muted-foreground border-border' : 
-                'bg-background text-muted-foreground border-border'
-              }`}>
-                <span className="text-sm font-medium">{stage.name}</span>
-              </div>
-              {index < stages.length - 1 && (
-                <ChevronRight className="h-4 w-4 mx-2 text-muted-foreground" />
-              )}
+        {/* AI Summary Section */}
+        <div className="mt-6">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Bot className="h-4 w-4" />
+              AI Summary & Latest Activities
+            </h3>
+            <div className="flex items-center gap-2">
+              <Input
+                type="password"
+                placeholder="Enter Perplexity API key..."
+                value={perplexityApiKey}
+                onChange={(e) => setPerplexityApiKey(e.target.value)}
+                className="w-48 h-8 text-xs"
+              />
+              <Button 
+                onClick={generateAISummary} 
+                disabled={isGeneratingSummary || !perplexityApiKey.trim()}
+                size="sm"
+                variant="outline"
+              >
+                {isGeneratingSummary ? (
+                  <>
+                    <Sparkles className="h-3 w-3 mr-1 animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-3 w-3 mr-1" />
+                    Generate
+                  </>
+                )}
+              </Button>
             </div>
-          ))}
+          </div>
+          
+          {aiSummary ? (
+            <div className="bg-muted/30 border border-border rounded-lg p-4">
+              <p className="text-sm text-foreground leading-relaxed">{aiSummary}</p>
+            </div>
+          ) : (
+            <div className="bg-muted/30 border border-border rounded-lg p-4">
+              <p className="text-sm text-muted-foreground italic">
+                Enter your Perplexity API key and click "Generate" to get an AI-powered summary of this opportunity and its latest market activities.
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
@@ -311,10 +428,6 @@ const OpportunitySummary = () => {
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-medium text-muted-foreground">Investment Strategy</span>
                   <span className="text-sm font-medium">{opportunity.investmentType}</span>
-                </div>
-                <div className="flex justify-between items-start">
-                  <span className="text-sm font-medium text-muted-foreground">Description</span>
-                  <span className="text-sm font-medium text-right max-w-[60%]">{opportunity.opportunityDescription}</span>
                 </div>
               </div>
 

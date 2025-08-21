@@ -597,13 +597,7 @@ const OpportunitySummary = () => {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="flex -space-x-2">
-                          {meeting.participants.map((participant, pIndex) => (
-                            <Avatar key={pIndex} className="h-6 w-6 border-2 border-background">
-                              <Calendar className="h-3 w-3" />
-                            </Avatar>
-                          ))}
-                        </div>
+                        <Calendar className="h-4 w-4 text-muted-foreground" />
                         <span className="text-sm text-muted-foreground">{meeting.participants.join(', ')}</span>
                         {meeting.additionalCount > 0 && (
                           <span className="text-xs text-muted-foreground">+{meeting.additionalCount} additional</span>

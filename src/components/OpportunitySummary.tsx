@@ -14,11 +14,12 @@ import CommentingSystem from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive, Shield } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive, Shield, MapPin, DollarSign, Building2, Briefcase, Calendar as CalendarIcon, Globe, TrendingDown, Coins } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+
 const OpportunitySummary = () => {
   const [isComposeEmailOpen, setIsComposeEmailOpen] = useState(false);
   const [emails, setEmails] = useState<any[]>([]);
@@ -157,6 +158,7 @@ const OpportunitySummary = () => {
     targetReturn: '18-25%',
     investmentPeriod: 'TBD'
   };
+
   const stages = [{
     name: 'New',
     completed: true,
@@ -341,6 +343,7 @@ const OpportunitySummary = () => {
         break;
     }
   };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -458,141 +461,220 @@ const OpportunitySummary = () => {
 
         <TabsContent value="overview" className="mt-6">
 
-      {/* Collapsible Left Sidebar - Opportunity Information */}
-      <div className="flex min-h-screen">
+      {/* Enhanced Layout with Improved Sidebar */}
+      <div className="flex min-h-screen gap-6">
+        {/* Enhanced Opportunity Information Sidebar */}
         <Collapsible 
           open={!isOpportunityInfoCollapsed} 
           onOpenChange={(open) => setIsOpportunityInfoCollapsed(!open)}
           className="flex"
         >
-          <div className={`${isOpportunityInfoCollapsed ? 'w-12' : 'w-80'} transition-all duration-300 border-r bg-card`}>
+          <div className={`${isOpportunityInfoCollapsed ? 'w-12' : 'w-96'} transition-all duration-300 bg-gradient-to-br from-slate-50/50 to-white border border-border/50 rounded-lg shadow-sm`}>
             <CollapsibleTrigger asChild>
               <Button 
                 variant="ghost" 
                 size="sm" 
-                className="absolute top-4 right-2 z-10 h-8 w-8 p-0"
+                className="absolute top-4 right-2 z-10 h-8 w-8 p-0 bg-background/80 hover:bg-background shadow-sm"
               >
                 {isOpportunityInfoCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
               </Button>
             </CollapsibleTrigger>
             
             <CollapsibleContent className="h-full overflow-y-auto">
-              <div className="p-4 space-y-4">
+              <div className="p-6 space-y-6">
+                {/* Header */}
                 <div className="pr-8">
-                  <h2 className="text-lg font-semibold mb-4">Opportunity Information</h2>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Building2 className="h-5 w-5 text-primary" />
+                    <h2 className="text-xl font-bold text-foreground">Opportunity Details</h2>
+                  </div>
+                  <p className="text-sm text-muted-foreground">Key investment information</p>
                 </div>
-              {/* Fund Template Opportunity Information */}
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
-                  <span className="text-sm font-medium text-right">{opportunity.name}</span>
+
+                {/* Company Overview Section */}
+                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-100">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Building className="h-4 w-4 text-blue-600" />
+                    <h3 className="text-sm font-semibold text-blue-900">Company Overview</h3>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-start">
+                      <span className="text-xs font-medium text-blue-700">Opportunity Name</span>
+                      <span className="text-xs font-semibold text-blue-900 text-right max-w-[60%]">{opportunity.name}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-blue-700">Asset Manager</span>
+                      <span className="text-xs text-blue-800">{opportunity.assetManager}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-blue-700">Legal Name</span>
+                      <span className="text-xs text-blue-800 text-right max-w-[60%]">{opportunity.fullLegalName}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>
-                  <span className="text-sm font-medium">{opportunity.assetManager}</span>
+
+                {/* Investment Classification Section */}
+                <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-100">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Briefcase className="h-4 w-4 text-green-600" />
+                    <h3 className="text-sm font-semibold text-green-900">Investment Classification</h3>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-green-700">Asset Class</span>
+                      <Badge variant="secondary" className="bg-green-100 text-green-800 text-xs">{opportunity.assetClass}</Badge>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-green-700">Sub Asset Class</span>
+                      <span className="text-xs text-green-800">{opportunity.subAssetClass}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-green-700">Investment Strategy</span>
+                      <span className="text-xs text-green-800">{opportunity.investmentType}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-green-700">Sector</span>
+                      <Badge variant="outline" className="border-green-200 text-green-800 text-xs">{opportunity.sector}</Badge>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Asset Class</span>
-                  <span className="text-sm font-medium">{opportunity.assetClass}</span>
+
+                {/* Geography & Market Section */}
+                <div className="bg-gradient-to-r from-purple-50 to-violet-50 rounded-lg p-4 border border-purple-100">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Globe className="h-4 w-4 text-purple-600" />
+                    <h3 className="text-sm font-semibold text-purple-900">Geography & Market</h3>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-purple-700">Primary Geography</span>
+                      <span className="text-xs text-purple-800">{opportunity.geography}</span>
+                    </div>
+                    <div className="flex justify-between items-start">
+                      <span className="text-xs font-medium text-purple-700">Allocation</span>
+                      <span className="text-xs text-purple-800 text-right max-w-[60%]">{opportunity.geoAllocation}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Sub Asset Class</span>
-                  <span className="text-sm font-medium">{opportunity.subAssetClass}</span>
+
+                <Separator className="my-4" />
+
+                {/* Financial Terms Section */}
+                <div className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg p-4 border border-orange-100">
+                  <div className="flex items-center gap-2 mb-3">
+                    <DollarSign className="h-4 w-4 text-orange-600" />
+                    <h3 className="text-sm font-semibold text-orange-900">Financial Terms</h3>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-orange-700">Fund Size</span>
+                      <Badge className="bg-orange-100 text-orange-800 text-xs font-bold">{opportunity.fundSize}</Badge>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-orange-700">Target IRR</span>
+                      <span className="text-xs font-semibold text-orange-800">{opportunity.irrTarget}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-orange-700">Ticket Size</span>
+                      <span className="text-xs font-semibold text-orange-800">{opportunity.ticketSize}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-orange-700">Investment Size</span>
+                      <span className="text-xs font-semibold text-orange-800">{opportunity.investmentSize}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Geography</span>
-                  <span className="text-sm font-medium">{opportunity.geography}</span>
+
+                {/* Performance Targets Section */}
+                <div className="bg-gradient-to-r from-teal-50 to-cyan-50 rounded-lg p-4 border border-teal-100">
+                  <div className="flex items-center gap-2 mb-3">
+                    <TrendingUp className="h-4 w-4 text-teal-600" />
+                    <h3 className="text-sm font-semibold text-teal-900">Performance Targets</h3>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-teal-700">Target Return</span>
+                      <span className="text-xs font-semibold text-teal-800">{opportunity.targetReturn}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-teal-700">Target MOIC</span>
+                      <span className="text-xs text-teal-800">2.5x - 3.5x</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-teal-700">Target Yield</span>
+                      <span className="text-xs text-teal-800">8% - 12%</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-teal-700">Holding Period</span>
+                      <span className="text-xs text-teal-800">5-7 years</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Investment Strategy</span>
-                  <span className="text-sm font-medium">{opportunity.investmentType}</span>
+
+                <Separator className="my-4" />
+
+                {/* Timeline & Process Section */}
+                <div className="bg-gradient-to-r from-rose-50 to-pink-50 rounded-lg p-4 border border-rose-100">
+                  <div className="flex items-center gap-2 mb-3">
+                    <CalendarIcon className="h-4 w-4 text-rose-600" />
+                    <h3 className="text-sm font-semibold text-rose-900">Timeline & Process</h3>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-rose-700">Receive Date</span>
+                      <span className="text-xs text-rose-800">{opportunity.created}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-rose-700">Expected IC Date</span>
+                      <span className="text-xs text-rose-800">TBD</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-rose-700">Closing Date</span>
+                      <span className="text-xs text-rose-800">{opportunity.closingDate}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-rose-700">Current Stage</span>
+                      <Badge variant="secondary" className="bg-rose-100 text-rose-800 text-xs">{opportunity.fundStage}</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contact & Team Section */}
+                <div className="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg p-4 border border-indigo-100">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Users className="h-4 w-4 text-indigo-600" />
+                    <h3 className="text-sm font-semibold text-indigo-900">Contact & Team</h3>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-indigo-700">Deal Type</span>
+                      <span className="text-xs text-indigo-800">{opportunity.dealType}</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs font-medium text-indigo-700">Linked Contact</span>
+                      <span className="text-xs text-indigo-800">{opportunity.linkedContact}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Button */}
+                <div className="pt-4 border-t border-border">
+                  <Button 
+                    variant="default" 
+                    className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md" 
+                    onClick={() => navigate(`/opportunities/${id}/details`)}
+                  >
+                    <Eye className="h-4 w-4 mr-2" />
+                    View Full Details
+                  </Button>
                 </div>
               </div>
-
-              <Separator />
-
-              {/* Investment Terms */}
-              <div className="space-y-3">
-                <h4 className="text-sm font-semibold text-foreground">Investment Terms</h4>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
-                  <span className="text-sm font-medium">{opportunity.fundSize}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target IRR Range</span>
-                  <span className="text-sm font-medium">{opportunity.irrTarget}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target MOIC Range</span>
-                  <span className="text-sm font-medium">2.5x - 3.5x</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target Yield Range</span>
-                  <span className="text-sm font-medium">8% - 12%</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target Holding Period</span>
-                  <span className="text-sm font-medium">5-7 years</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
-                  <span className="text-sm font-medium">{opportunity.ticketSize}</span>
-                </div>
-              </div>
-
-              <Separator />
-
-              {/* Timeline & Process */}
-              <div className="space-y-3">
-                <h4 className="text-sm font-semibold text-foreground">Timeline & Process</h4>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Receive Date</span>
-                  <span className="text-sm font-medium">{opportunity.created}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Expected IC Date</span>
-                  <span className="text-sm font-medium">TBD</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Closing Date</span>
-                  <span className="text-sm font-medium">{opportunity.closingDate}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Current Stage</span>
-                  <span className="text-sm font-medium">{opportunity.fundStage}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Deal Type</span>
-                  <span className="text-sm font-medium">{opportunity.dealType}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Sector</span>
-                  <span className="text-sm font-medium">{opportunity.sector}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Linked Contact</span>
-                  <span className="text-sm font-medium">{opportunity.linkedContact}</span>
-                </div>
-              </div>
-
-              {/* See All Details Link */}
-              <div className="pt-4 border-t border-border">
-                <Button 
-                  variant="outline" 
-                  className="w-full" 
-                  onClick={() => navigate(`/opportunities/${id}/details`)}
-                >
-                  <Eye className="h-4 w-4 mr-2" />
-                  See All Details
-                </Button>
-              </div>
-                </div>
             </CollapsibleContent>
           </div>
         </Collapsible>
 
-        {/* Main Content Area */}
-        <div className="flex-1 p-6 space-y-6">
+        {/* Main Content Area - Adjusted for wider sidebar */}
+        <div className="flex-1 min-w-0 space-y-6">
           {/* Stage & Deliverables */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
@@ -667,7 +749,6 @@ const OpportunitySummary = () => {
               ))}
             </CardContent>
           </Card>
-
 
           {/* Meetings and Tasks Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

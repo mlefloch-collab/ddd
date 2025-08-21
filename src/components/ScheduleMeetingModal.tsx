@@ -14,10 +14,12 @@ import { cn } from '@/lib/utils';
 interface ScheduleMeetingModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  opportunityId?: string;
+  onSave: (meetingData: any) => void;
+  opportunityId: string;
+  opportunityName?: string;
 }
 
-const ScheduleMeetingModal = ({ open, onOpenChange, opportunityId }: ScheduleMeetingModalProps) => {
+const ScheduleMeetingModal = ({ open, onOpenChange, onSave, opportunityId, opportunityName }: ScheduleMeetingModalProps) => {
   const [meetingTitle, setMeetingTitle] = useState('');
   const [meetingType, setMeetingType] = useState('');
   const [date, setDate] = useState<Date>();
@@ -27,17 +29,27 @@ const ScheduleMeetingModal = ({ open, onOpenChange, opportunityId }: ScheduleMee
   const [agendaItems, setAgendaItems] = useState('');
 
   const handleSchedule = () => {
-    // Handle meeting scheduling logic here
-    console.log({
-      meetingTitle,
-      meetingType,
-      date,
+    // Save meeting data
+    const meetingData = {
+      title: meetingTitle,
+      type: meetingType,
+      date: date ? format(date, 'PPP') : '',
       time,
       location,
       attendees,
-      agendaItems,
-      opportunityId
-    });
+      agenda: agendaItems
+    };
+    
+    onSave(meetingData);
+    
+    // Reset form and close modal
+    setMeetingTitle('');
+    setMeetingType('');
+    setDate(undefined);
+    setTime('');
+    setLocation('');
+    setAttendees('');
+    setAgendaItems('');
     onOpenChange(false);
   };
 

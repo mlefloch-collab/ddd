@@ -15,6 +15,7 @@ import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, 
 const OpportunitySummary = () => {
   const [isComposeEmailOpen, setIsComposeEmailOpen] = useState(false);
   const [emails, setEmails] = useState<any[]>([]);
+  const [meetings, setMeetings] = useState<any[]>([]);
   const {
     id
   } = useParams<{
@@ -98,7 +99,7 @@ const OpportunitySummary = () => {
     status: 'Not started',
     icon: FileText
   }];
-  const meetings = [{
+  const staticMeetings = [{
     date: 'Apr 30, 2024',
     time: '10:00 AM',
     participants: ['John Doe', 'Sarah Lee'],
@@ -200,6 +201,16 @@ const OpportunitySummary = () => {
       type: 'sent'
     };
     setEmails(prev => [newEmail, ...prev]);
+  };
+
+  const handleSaveMeeting = (meetingData: any) => {
+    const newMeeting = {
+      id: `meeting-${Date.now()}`,
+      ...meetingData,
+      createdAt: new Date(),
+      status: 'scheduled'
+    };
+    setMeetings(prev => [newMeeting, ...prev]);
   };
 
   const isOverdue = (dueDate: string) => {
@@ -389,7 +400,7 @@ const OpportunitySummary = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {meetings.map((meeting, index) => <div key={index} className="space-y-2">
+              {[...meetings, ...staticMeetings].map((meeting, index) => <div key={index} className="space-y-2">
                   <div className="flex items-center gap-2 text-sm">
                     <Calendar className="h-4 w-4 text-muted-foreground" />
                     <span>{meeting.date} {meeting.time}</span>
@@ -500,6 +511,71 @@ const OpportunitySummary = () => {
             </div>
 
             {/* Meetings List */}
+            {/* Scheduled Meetings */}
+            {meetings.length > 0 && (
+              <div className="space-y-4">
+                <h4 className="text-md font-medium text-muted-foreground">Scheduled Meetings</h4>
+                {meetings.map((meeting) => (
+                  <Card key={meeting.id} className="border-l-4 border-l-green-500">
+                    <CardContent className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Badge variant="default">Scheduled</Badge>
+                            <Badge variant="outline" className={
+                              meeting.type === 'due-diligence' ? 'border-blue-500 text-blue-700' :
+                              meeting.type === 'management-presentation' ? 'border-purple-500 text-purple-700' :
+                              meeting.type === 'ic-meeting' ? 'border-red-500 text-red-700' :
+                              'border-gray-500 text-gray-700'
+                            }>
+                              {meeting.type?.replace('-', ' ') || 'General'}
+                            </Badge>
+                          </div>
+                          <h4 className="font-semibold text-sm">{meeting.title}</h4>
+                          <p className="text-xs text-muted-foreground">
+                            {meeting.date} at {meeting.time}
+                          </p>
+                          {meeting.location && (
+                            <p className="text-xs text-muted-foreground">
+                              Location: {meeting.location}
+                            </p>
+                          )}
+                        </div>
+                        <span className="text-xs text-muted-foreground">
+                          {meeting.createdAt.toLocaleString()}
+                        </span>
+                      </div>
+                      {meeting.attendees && meeting.attendees.length > 0 && (
+                        <div className="flex items-center gap-2 mt-2">
+                          <span className="text-xs text-muted-foreground">Attendees:</span>
+                          <div className="flex flex-wrap gap-1">
+                            {meeting.attendees.split(',').map((attendee: string, idx: number) => (
+                              <Badge key={idx} variant="outline" className="text-xs">
+                                {attendee.trim()}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {meeting.agenda && meeting.agenda.length > 0 && (
+                        <div className="mt-2">
+                          <span className="text-xs text-muted-foreground">Agenda:</span>
+                          <ul className="text-xs text-muted-foreground mt-1 ml-4">
+                            {meeting.agenda.split('\n').filter((item: string) => item.trim()).map((item: string, idx: number) => (
+                              <li key={idx} className="list-disc">{item.trim()}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+
+            {/* IC Meetings */}
+            <div className="space-y-4">
+              <h4 className="text-md font-medium text-muted-foreground">IC Meetings</h4>
             {icMeetings.map((meeting) => (
               <Card 
                 key={meeting.id} 
@@ -715,6 +791,7 @@ const OpportunitySummary = () => {
                 </CardContent>
               </Card>
             ))}
+            </div>
           </div>
         </TabsContent>
         <TabsContent value="stage" className="mt-6">
@@ -833,7 +910,9 @@ const OpportunitySummary = () => {
       <ScheduleMeetingModal 
         open={showScheduleModal}
         onOpenChange={setShowScheduleModal}
+        onSave={handleSaveMeeting}
         opportunityId={opportunity.id}
+        opportunityName={opportunity.name}
       />
 
       {/* Compose Email Modal */}

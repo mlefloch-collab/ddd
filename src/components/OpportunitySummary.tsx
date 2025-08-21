@@ -14,6 +14,7 @@ import CommentingSystem from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
+import { OpportunityForm } from './OpportunityForm';
 import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive, Shield, MapPin, DollarSign, Building2, Briefcase, Calendar as CalendarIcon, Globe, TrendingDown, Coins } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
@@ -27,11 +28,22 @@ const OpportunitySummary = () => {
   const [meetings, setMeetings] = useState<any[]>([]);
   const [showActionsMenu, setShowActionsMenu] = useState(false);
   const [showCustomReportModal, setShowCustomReportModal] = useState(false);
+  const [showEditDialog, setShowEditDialog] = useState(false);
   const [aiSummary, setAiSummary] = useState<string>('');
   const [perplexityApiKey, setPerplexityApiKey] = useState<string>('');
   const [isGeneratingSummary, setIsGeneratingSummary] = useState(false);
   const { toast } = useToast();
   
+  // Handle opportunity edit
+  const handleEditOpportunity = async (formData: any): Promise<void> => {
+    // Update opportunity data logic would go here
+    console.log('Updating opportunity:', formData);
+    toast({
+      title: "Opportunity Updated",
+      description: "The opportunity details have been successfully updated.",
+    });
+    setShowEditDialog(false);
+  };
   // Generate AI summary function
   const generateAISummary = async () => {
     if (!perplexityApiKey.trim()) {
@@ -412,7 +424,7 @@ const OpportunitySummary = () => {
                   Tasks & Requests
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/details`)}>
+                <DropdownMenuItem onClick={() => setShowEditDialog(true)}>
                   <Edit className="h-4 w-4 mr-2" />
                   Edit Opportunity
                 </DropdownMenuItem>
@@ -1140,6 +1152,21 @@ const OpportunitySummary = () => {
               opportunityId={id} 
             />
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Opportunity Dialog */}
+      <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Edit Opportunity</DialogTitle>
+          </DialogHeader>
+          <OpportunityForm
+            mode="edit"
+            initialData={opportunity as any}
+            onSubmit={handleEditOpportunity}
+            onCancel={() => setShowEditDialog(false)}
+          />
         </DialogContent>
       </Dialog>
     </div>

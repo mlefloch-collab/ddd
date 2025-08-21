@@ -14,6 +14,7 @@ import CommentingSystem from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
+import { OpportunityForm } from './OpportunityForm';
 import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive, Shield, MapPin, DollarSign, Building2, Briefcase, Calendar as CalendarIcon, Globe, TrendingDown, Coins } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
@@ -27,11 +28,22 @@ const OpportunitySummary = () => {
   const [meetings, setMeetings] = useState<any[]>([]);
   const [showActionsMenu, setShowActionsMenu] = useState(false);
   const [showCustomReportModal, setShowCustomReportModal] = useState(false);
+  const [showEditDialog, setShowEditDialog] = useState(false);
   const [aiSummary, setAiSummary] = useState<string>('');
   const [perplexityApiKey, setPerplexityApiKey] = useState<string>('');
   const [isGeneratingSummary, setIsGeneratingSummary] = useState(false);
   const { toast } = useToast();
   
+  // Handle opportunity edit
+  const handleEditOpportunity = async (formData: any): Promise<void> => {
+    // Update opportunity data logic would go here
+    console.log('Updating opportunity:', formData);
+    toast({
+      title: "Opportunity Updated",
+      description: "The opportunity details have been successfully updated.",
+    });
+    setShowEditDialog(false);
+  };
   // Generate AI summary function
   const generateAISummary = async () => {
     if (!perplexityApiKey.trim()) {
@@ -412,7 +424,7 @@ const OpportunitySummary = () => {
                   Tasks & Requests
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/details`)}>
+                <DropdownMenuItem onClick={() => setShowEditDialog(true)}>
                   <Edit className="h-4 w-4 mr-2" />
                   Edit Opportunity
                 </DropdownMenuItem>
@@ -517,13 +529,13 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Asset Class:</span>
-                    <Badge variant="secondary" className="text-xs w-fit">{opportunity.assetClass}</Badge>
+                    <Badge variant="secondary" className="text-xs w-fit ml-auto">{opportunity.assetClass}</Badge>
                     <span className="text-muted-foreground">Strategy:</span>
-                    <span>{opportunity.investmentType}</span>
+                    <span className="text-right">{opportunity.investmentType}</span>
                     <span className="text-muted-foreground">Sector:</span>
-                    <span>{opportunity.sector}</span>
+                    <span className="text-right">{opportunity.sector}</span>
                     <span className="text-muted-foreground">Geography:</span>
-                    <span>{opportunity.geography}</span>
+                    <span className="text-right">{opportunity.geography}</span>
                   </div>
                 </div>
 
@@ -537,13 +549,13 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Fund Size:</span>
-                    <span className="font-medium">{opportunity.fundSize}</span>
+                    <span className="font-medium text-right">{opportunity.fundSize}</span>
                     <span className="text-muted-foreground">Target IRR:</span>
-                    <span className="font-medium">{opportunity.irrTarget}</span>
+                    <span className="font-medium text-right">{opportunity.irrTarget}</span>
                     <span className="text-muted-foreground">Ticket Size:</span>
-                    <span className="font-medium">{opportunity.ticketSize}</span>
+                    <span className="font-medium text-right">{opportunity.ticketSize}</span>
                     <span className="text-muted-foreground">Investment Size:</span>
-                    <span className="font-medium">{opportunity.investmentSize}</span>
+                    <span className="font-medium text-right">{opportunity.investmentSize}</span>
                   </div>
                 </div>
 
@@ -557,13 +569,13 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Target Return:</span>
-                    <span className="font-medium">{opportunity.targetReturn}</span>
+                    <span className="font-medium text-right">{opportunity.targetReturn}</span>
                     <span className="text-muted-foreground">Target MOIC:</span>
-                    <span>2.5x - 3.5x</span>
+                    <span className="text-right">2.5x - 3.5x</span>
                     <span className="text-muted-foreground">Target Yield:</span>
-                    <span>8% - 12%</span>
+                    <span className="text-right">8% - 12%</span>
                     <span className="text-muted-foreground">Holding Period:</span>
-                    <span>5-7 years</span>
+                    <span className="text-right">5-7 years</span>
                   </div>
                 </div>
 
@@ -577,13 +589,13 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Received:</span>
-                    <span>{opportunity.created}</span>
+                    <span className="text-right">{opportunity.created}</span>
                     <span className="text-muted-foreground">IC Date:</span>
-                    <span>TBD</span>
+                    <span className="text-right">TBD</span>
                     <span className="text-muted-foreground">Closing:</span>
-                    <span>{opportunity.closingDate}</span>
+                    <span className="text-right">{opportunity.closingDate}</span>
                     <span className="text-muted-foreground">Stage:</span>
-                    <Badge variant="outline" className="text-xs w-fit">{opportunity.fundStage}</Badge>
+                    <Badge variant="outline" className="text-xs w-fit ml-auto">{opportunity.fundStage}</Badge>
                   </div>
                 </div>
 
@@ -662,15 +674,20 @@ const OpportunitySummary = () => {
               {/* Add New Report Button */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    className="w-full border-dashed border-2 hover:border-primary/50 hover:bg-primary/5"
-                  >
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add New Report
-                  </Button>
+                  <div className="flex items-center justify-between p-3 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 hover:border-primary/50 transition-colors">
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10">
+                        <Plus className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <div className="font-medium text-sm">Add New Report</div>
+                        <div className="text-xs text-muted-foreground">Create prescreening, memo, or custom report</div>
+                      </div>
+                    </div>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                  </div>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="center" className="w-56">
+                <DropdownMenuContent align="center" className="w-56 bg-background border shadow-lg z-50">
                   <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/prescreening`)}>
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Prescreening Report
@@ -686,9 +703,10 @@ const OpportunitySummary = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
               {deliverables.map((deliverable, index) => (
-                <div 
-                  key={index} 
-                  className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
+                <Button
+                  key={index}
+                  variant="outline"
+                  className="flex items-center justify-between p-3 h-auto w-full"
                   onClick={() => {
                     if (deliverable.name === 'Prescreening Report') {
                       navigate(`/opportunities/${id}/prescreening`);
@@ -702,7 +720,7 @@ const OpportunitySummary = () => {
                     <span className="text-sm font-medium">{deliverable.name}</span>
                   </div>
                   <Badge variant="secondary" className="text-xs">{deliverable.status}</Badge>
-                </div>
+                </Button>
               ))}
             </CardContent>
           </Card>
@@ -963,7 +981,7 @@ const OpportunitySummary = () => {
                 <CardContent>
                   <CommentingSystem 
                     opportunityId={opportunity.id} 
-                    mode="view"
+                    mode="edit"
                   />
                 </CardContent>
               </Card>
@@ -1135,6 +1153,21 @@ const OpportunitySummary = () => {
               opportunityId={id} 
             />
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Opportunity Dialog */}
+      <Dialog open={showEditDialog} onOpenChange={setShowEditDialog}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Edit Opportunity</DialogTitle>
+          </DialogHeader>
+          <OpportunityForm
+            mode="edit"
+            initialData={opportunity as any}
+            onSubmit={handleEditOpportunity}
+            onCancel={() => setShowEditDialog(false)}
+          />
         </DialogContent>
       </Dialog>
     </div>

@@ -1018,7 +1018,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 </Badge>
               </div>
               <div className="flex items-center gap-4">
-                <p className="text-xl opacity-90">Pre-Screening Analysis Report</p>
+                <p className="text-xl opacity-90">Investment Memo</p>
                 <p className="text-sm opacity-75">Generated: {new Date().toLocaleDateString()}</p>
               </div>
             </div>

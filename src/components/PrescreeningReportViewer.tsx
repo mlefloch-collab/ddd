@@ -398,6 +398,28 @@ Recommendations: ${recs.join(' ')}`;
         )}
 
         <div className="space-y-4">
+          {/* Investment Target Editor for specific fields */}
+          {(field.name === 'investmentTargets' || field.name.includes('target') || field.name.includes('Target') || field.label.toLowerCase().includes('investment target')) && (
+            <div className="space-y-3">
+              <label className="text-sm font-medium text-foreground">
+                Investment Targets
+              </label>
+              <InvestmentTargetSelector
+                value={(() => {
+                  const fieldValue = formData[field.name];
+                  if (Array.isArray(fieldValue)) return fieldValue;
+                  if (typeof fieldValue === 'string') return fieldValue.split(',').filter(Boolean);
+                  return [];
+                })()}
+                onChange={(value) => handleFieldChange(field.name, value)}
+                placeholder="Select investment targets for this opportunity..."
+                className="w-full"
+              />
+              <p className="text-xs text-muted-foreground">
+                Select relevant investment targets to assess strategic alignment and fit with this opportunity.
+              </p>
+            </div>
+          )}
           {/* Field Type Indicator */}
           <div className="flex items-center space-x-2">
             <Badge variant="outline" className="text-xs">
@@ -415,7 +437,14 @@ Recommendations: ${recs.join(' ')}`;
           </div>
 
           {/* Dynamic field rendering based on type */}
-          {field.name === 'performanceScenario' || field.name.includes('chart') || field.name.includes('Chart') || field.name.includes('scenario') ? (
+          {(field.name === 'investmentTargets' || field.name.includes('target') || field.name.includes('Target') || field.label.toLowerCase().includes('investment target')) ? (
+            // Investment target fields are already handled above, so show a message or additional content
+            <div className="p-4 bg-muted/50 rounded-lg">
+              <p className="text-sm text-muted-foreground">
+                Use the investment target selector above to manage targets for this field.
+              </p>
+            </div>
+          ) : field.name === 'performanceScenario' || field.name.includes('chart') || field.name.includes('Chart') || field.name.includes('scenario') ? (
             <ChartEditor
               value={formData[field.name] || {
                 type: 'bar',

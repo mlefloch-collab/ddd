@@ -534,7 +534,7 @@ const OpportunitySummary = () => {
             {/* Meetings */}
             <Card className="flex flex-col h-full">
               <CardHeader>
-                <CardTitle className="text-lg font-semibold">Meetings</CardTitle>
+                <CardTitle className="text-lg font-semibold">Upcoming Meetings</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">
                 <div className="flex-1">

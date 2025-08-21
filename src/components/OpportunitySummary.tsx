@@ -264,150 +264,121 @@ const OpportunitySummary = () => {
         </div>
       </div>
 
-      {/* Modern Opportunity Summary */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-accent/5 rounded-2xl border border-border/50 shadow-lg">
-        {/* Glass effect header */}
-        <div className="bg-gradient-to-r from-primary/10 to-accent/10 backdrop-blur-sm border-b border-border/20 p-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                {opportunity.name}
-              </h1>
-              <p className="text-muted-foreground mt-2 text-lg">{opportunity.opportunityDescription}</p>
-            </div>
-            <div className="flex items-center gap-4">
-              <Badge variant={opportunity.priority === 'High' ? 'destructive' : 'secondary'} className="text-lg px-4 py-2">
-                {opportunity.priority} Priority
-              </Badge>
-              <Badge variant="outline" className="text-lg px-4 py-2 bg-background/50">
-                {opportunity.stage}
-              </Badge>
-            </div>
-          </div>
-        </div>
-
-        {/* Key Metrics Grid */}
-        <div className="p-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            {/* Investment Size Card */}
-            <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-                <div className="text-xs font-medium text-green-600 mb-2 uppercase tracking-wide">Investment Size</div>
-                <div className="text-3xl font-bold text-green-600">{opportunity.investmentSize}</div>
-                <div className="text-xs text-muted-foreground mt-1">Total Investment</div>
-              </div>
-            </div>
-
-            {/* Target Return Card */}
-            <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-                <div className="text-xs font-medium text-blue-600 mb-2 uppercase tracking-wide">Target Return</div>
-                <div className="text-3xl font-bold text-blue-600">{opportunity.targetReturn}</div>
-                <div className="text-xs text-muted-foreground mt-1">Expected IRR</div>
-              </div>
-            </div>
-
-            {/* Investment Type Card */}
-            <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-                <div className="text-xs font-medium text-purple-600 mb-2 uppercase tracking-wide">Investment Type</div>
-                <div className="text-2xl font-bold text-purple-600">{opportunity.investmentType}</div>
-                <div className="text-xs text-muted-foreground mt-1">{opportunity.assetClass}</div>
-              </div>
-            </div>
-
-            {/* Sector Card */}
-            <div className="relative group">
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-xl blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-                <div className="text-xs font-medium text-orange-600 mb-2 uppercase tracking-wide">Sector Focus</div>
-                <div className="text-2xl font-bold text-orange-600">{opportunity.sectorFocus}</div>
-                <div className="text-xs text-muted-foreground mt-1">{opportunity.assetManager}</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Investment Thesis Section */}
-          <div className="bg-gradient-to-r from-muted/30 to-accent/10 backdrop-blur-sm rounded-xl p-6 border border-border/30 mb-8">
-            <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-              <Target className="h-5 w-5 text-primary" />
-              Investment Thesis
-            </h3>
-            <p className="text-foreground/90 leading-relaxed text-lg">{opportunity.investmentThesis}</p>
-          </div>
-
-          {/* Additional Details Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Market & Geography */}
-            <div className="space-y-6">
-              <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
-                <Building className="h-5 w-5 text-primary" />
-                Market & Geography
-              </h3>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-                  <span className="text-muted-foreground">Geography</span>
-                  <span className="font-semibold text-right">{opportunity.geoAllocation}</span>
+      {/* Opportunity Summary - First Priority Section */}
+      <Card className="border-2 border-primary/20">
+        <CardHeader className="pb-4 bg-gradient-to-r from-primary/5 to-primary/10">
+          <CardTitle className="text-2xl font-bold tracking-tight">OPPORTUNITY SUMMARY</CardTitle>
+          <p className="text-sm text-muted-foreground">Key investment metrics and critical information</p>
+        </CardHeader>
+        <CardContent className="space-y-6 pt-6">
+          {/* Top Priority Information - Grid Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            {/* Investment Metrics */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Investment Metrics</h3>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Investment Size</span>
+                  <span className="font-bold text-lg text-primary">{opportunity.investmentSize}</span>
                 </div>
-                <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-                  <span className="text-muted-foreground">Asset Manager</span>
-                  <span className="font-semibold">{opportunity.assetManager}</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Target Return</span>
+                  <span className="font-bold text-lg text-green-600">{opportunity.targetReturn}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Investment Type</span>
+                  <Badge variant="outline" className="font-medium">{opportunity.investmentType}</Badge>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Priority</span>
+                  <Badge variant={opportunity.priority === 'High' ? 'destructive' : 'secondary'} className="font-medium">
+                    {opportunity.priority}
+                  </Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* Market & Geography */}
+            <div className="space-y-4">
+              <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Market & Geography</h3>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Sector Focus</span>
+                  <span className="font-medium">{opportunity.sectorFocus}</span>
+                </div>
+                <div className="flex justify-between items-start">
+                  <span className="text-sm text-muted-foreground">Geography</span>
+                  <span className="font-medium text-right text-sm">{opportunity.geoAllocation}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Asset Manager</span>
+                  <span className="font-medium">{opportunity.assetManager}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Asset Class</span>
+                  <Badge variant="outline" className="font-medium">{opportunity.assetClass}</Badge>
                 </div>
               </div>
             </div>
 
             {/* Timeline & Status */}
-            <div className="space-y-6">
-              <h3 className="text-xl font-semibold flex items-center gap-2 mb-4">
-                <Clock className="h-5 w-5 text-primary" />
-                Timeline & Status
-              </h3>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-                  <span className="text-muted-foreground">Closing Date</span>
-                  <span className="font-semibold">{opportunity.closingDate}</span>
+            <div className="space-y-4">
+              <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Timeline & Status</h3>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Current Stage</span>
+                  <Badge variant="default" className="font-medium">{opportunity.stage}</Badge>
                 </div>
-                <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-                  <span className="text-muted-foreground">Source</span>
-                  <Badge variant="outline">{opportunity.source}</Badge>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Closing Date</span>
+                  <span className="font-medium">{opportunity.closingDate}</span>
                 </div>
-                <div className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
-                  <span className="text-muted-foreground">Created</span>
-                  <span className="font-semibold">{opportunity.created}</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Created</span>
+                  <span className="font-medium">{opportunity.created}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Source</span>
+                  <Badge variant="outline" className="font-medium">{opportunity.source}</Badge>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="pt-8 border-t border-border/20">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Investment Thesis - Full Width */}
+          <div className="space-y-3">
+            <h3 className="font-semibold text-primary border-b border-primary/20 pb-1">Investment Thesis</h3>
+            <div className="bg-gradient-to-r from-muted/50 to-muted/30 p-4 rounded-lg border-l-4 border-primary">
+              <p className="text-sm leading-relaxed">{opportunity.investmentThesis}</p>
+            </div>
+          </div>
+
+          {/* Navigation Actions */}
+          <div className="pt-6 border-t">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <Button 
-                size="lg"
-                className="group hover:shadow-lg transition-all duration-300" 
+                className="w-full" 
+                variant="default" 
                 onClick={() => navigate(`/opportunities/${id}/details`)}
               >
-                <FileText className="h-5 w-5 mr-3" />
+                <FileText className="h-4 w-4 mr-2" />
                 View Full Details
-                <ChevronRight className="h-5 w-5 ml-auto group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="h-4 w-4 ml-auto" />
               </Button>
               <Button 
-                size="lg"
+                className="w-full" 
                 variant="outline" 
-                className="group hover:shadow-lg transition-all duration-300 bg-background/50 backdrop-blur-sm"
                 onClick={() => navigate(`/opportunities/${id}/activity`)}
               >
-                <TrendingUp className="h-5 w-5 mr-3" />
+                <TrendingUp className="h-4 w-4 mr-2" />
                 View Activity Timeline
-                <ChevronRight className="h-5 w-5 ml-auto group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="h-4 w-4 ml-auto" />
               </Button>
             </div>
           </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Stage */}

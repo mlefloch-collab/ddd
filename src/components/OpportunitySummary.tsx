@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Separator } from '@/components/ui/separator';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
@@ -285,7 +286,90 @@ const OpportunitySummary = () => {
               <CardTitle className="text-lg font-semibold">Opportunity Information</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
+              {/* Fund Template Opportunity Information */}
               <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
+                  <span className="text-sm font-medium">{opportunity.name}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>
+                  <span className="text-sm font-medium">{opportunity.assetManager}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Asset Class</span>
+                  <span className="text-sm font-medium">{opportunity.assetClass}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Sub Asset Class</span>
+                  <span className="text-sm font-medium">{opportunity.subAssetClass}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Geography</span>
+                  <span className="text-sm font-medium">{opportunity.geography}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Investment Strategy</span>
+                  <span className="text-sm font-medium">{opportunity.investmentType}</span>
+                </div>
+                <div className="flex justify-between items-start">
+                  <span className="text-sm font-medium text-muted-foreground">Description</span>
+                  <span className="text-sm font-medium text-right max-w-[60%]">{opportunity.opportunityDescription}</span>
+                </div>
+              </div>
+
+              <Separator />
+
+              {/* Investment Terms */}
+              <div className="space-y-3">
+                <h4 className="text-sm font-semibold text-foreground">Investment Terms</h4>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
+                  <span className="text-sm font-medium">{opportunity.fundSize}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Target IRR Range</span>
+                  <span className="text-sm font-medium">{opportunity.irrTarget}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Target MOIC Range</span>
+                  <span className="text-sm font-medium">2.5x - 3.5x</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Target Yield Range</span>
+                  <span className="text-sm font-medium">8% - 12%</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Target Holding Period</span>
+                  <span className="text-sm font-medium">5-7 years</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
+                  <span className="text-sm font-medium">{opportunity.ticketSize}</span>
+                </div>
+              </div>
+
+              <Separator />
+
+              {/* Timeline & Process */}
+              <div className="space-y-3">
+                <h4 className="text-sm font-semibold text-foreground">Timeline & Process</h4>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Receive Date</span>
+                  <span className="text-sm font-medium">{opportunity.created}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Expected IC Date</span>
+                  <span className="text-sm font-medium">TBD</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Closing Date</span>
+                  <span className="text-sm font-medium">{opportunity.closingDate}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Current Stage</span>
+                  <span className="text-sm font-medium">{opportunity.fundStage}</span>
+                </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-medium text-muted-foreground">Deal Type</span>
                   <span className="text-sm font-medium">{opportunity.dealType}</span>
@@ -295,27 +379,7 @@ const OpportunitySummary = () => {
                   <span className="text-sm font-medium">{opportunity.sector}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Geography</span>
-                  <span className="text-sm font-medium">{opportunity.geography}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Stage</span>
-                  <span className="text-sm font-medium">{opportunity.fundStage}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
-                  <span className="text-sm font-medium">{opportunity.fundSize}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
-                  <span className="text-sm font-medium">{opportunity.ticketSize}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">IRR Target</span>
-                  <span className="text-sm font-medium">{opportunity.irrTarget}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Linked</span>
+                  <span className="text-sm font-medium text-muted-foreground">Linked Contact</span>
                   <span className="text-sm font-medium">{opportunity.linkedContact}</span>
                 </div>
               </div>

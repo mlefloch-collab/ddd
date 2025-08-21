@@ -23,7 +23,10 @@ const OpportunitySummary = () => {
   // Mock data - replace with actual data fetching
   const opportunity = {
     id: id || 'OP-2025-001',
-    name: 'GreenTech Innovations',
+    name: 'Nordic Healthcare Platform',
+    assetClass: 'Private Equity',
+    source: 'Manual Entry',
+    created: '10/12/2024, 04:00',
     assignedOwner: {
       name: 'Sarah Lee',
       avatar: '/placeholder.svg',
@@ -39,7 +42,24 @@ const OpportunitySummary = () => {
     ticketSize: '$15M',
     irrTarget: '25%',
     linkedContact: 'John Doe',
-    targetCloseDate: '2024-12-31'
+    targetCloseDate: '2024-12-31',
+    // Extended opportunity data
+    assetManager: 'Nordic Ventures',
+    geoAllocation: 'Nordic Region (60%), DACH (40%)',
+    sectorFocus: 'Healthcare',
+    investmentType: 'Growth Equity',
+    closingDate: 'TBD',
+    minMaxCommitment: 'TBD',
+    investmentThesis: 'Leading digital health platform with strong market position.',
+    priority: 'High',
+    fullLegalName: 'Nordic Healthcare Digital Solutions AB',
+    opportunityOwner: '',
+    subAssetClass: 'Select sub-asset class...',
+    subSector: '',
+    opportunityDescription: 'Nordic Healthcare Platform is a leading digital healthcare ecosystem serving over 2M+ patients across Scandinavia with integrated telemedicine, electronic health records (EHR), and patient management solutions.',
+    investmentSize: '$45,000,000',
+    targetReturn: '18-25%',
+    investmentPeriod: 'TBD'
   };
   const stages = [{
     name: 'New',
@@ -135,76 +155,25 @@ const OpportunitySummary = () => {
         </div>
       </div>
 
-      {/* Stage & Deliverables */}
-      <Card>
-        <CardHeader className="pb-4">
-          <CardTitle className="text-lg">Stage & Deliverables</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {deliverables.map((deliverable, index) => <div key={index} className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => {
-            if (deliverable.name === 'Prescreening Report') {
-              navigate(`/opportunities/${id}/prescreening`);
-            }
-          }}>
-                <div className="flex items-center gap-3">
-                  <deliverable.icon className="h-4 w-4 text-muted-foreground" />
-                  <span className="font-medium">{deliverable.name}</span>
-                </div>
-                <Badge variant="secondary">{deliverable.status}</Badge>
-              </div>)}
-          </div>
-        </CardContent>
-      </Card>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Opportunity Information */}
+        {/* Stage & Deliverables */}
         <Card>
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Opportunity Information</CardTitle>
+            <CardTitle className="text-lg">Stage & Deliverables</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent>
             <div className="space-y-3">
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Deal Type</span>
-                <span className="text-sm font-medium">{opportunity.dealType}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Sector</span>
-                <span className="text-sm font-medium">{opportunity.sector}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Geography</span>
-                <span className="text-sm font-medium">{opportunity.geography}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Stage</span>
-                <span className="text-sm font-medium">{opportunity.fundStage}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Fund Size</span>
-                <span className="text-sm font-medium">{opportunity.fundSize}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Ticket Size</span>
-                <span className="text-sm font-medium">{opportunity.ticketSize}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">IRR Target</span>
-                <span className="text-sm font-medium">{opportunity.irrTarget}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-sm text-muted-foreground">Linked</span>
-                <span className="text-sm font-medium">{opportunity.linkedContact}</span>
-              </div>
-            </div>
-            
-            <div className="pt-4 border-t">
-              <Button className="w-full" variant="outline" onClick={() => navigate(`/opportunities/${id}/details`)}>
-                <FileText className="h-4 w-4 mr-2" />
-                View All Opportunity Details
-                <ChevronRight className="h-4 w-4 ml-auto" />
-              </Button>
+              {deliverables.map((deliverable, index) => <div key={index} className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => {
+              if (deliverable.name === 'Prescreening Report') {
+                navigate(`/opportunities/${id}/prescreening`);
+              }
+            }}>
+                  <div className="flex items-center gap-3">
+                    <deliverable.icon className="h-4 w-4 text-muted-foreground" />
+                    <span className="font-medium">{deliverable.name}</span>
+                  </div>
+                  <Badge variant="secondary">{deliverable.status}</Badge>
+                </div>)}
             </div>
           </CardContent>
         </Card>
@@ -297,6 +266,148 @@ const OpportunitySummary = () => {
           </CardContent>
         </Card>
       </div>
+
+      {/* Comprehensive Opportunity Information */}
+      <Card>
+        <CardHeader className="pb-4">
+          <CardTitle className="text-xl">Opportunity Information</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          {/* Basic Information */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-muted/30 rounded-lg">
+            <div>
+              <h3 className="font-semibold text-lg mb-2">{opportunity.name}</h3>
+              <div className="space-y-1 text-sm">
+                <div><span className="text-muted-foreground">Asset Class:</span> <span className="font-medium">{opportunity.assetClass}</span></div>
+                <div><span className="text-muted-foreground">Source:</span> <span className="font-medium">{opportunity.source}</span></div>
+                <div><span className="text-muted-foreground">Created:</span> <span className="font-medium">{opportunity.created}</span></div>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="font-medium mb-2">Priority</h4>
+              <Badge variant={opportunity.priority === 'High' ? 'destructive' : 'secondary'} className="text-sm">
+                {opportunity.priority}
+              </Badge>
+            </div>
+          </div>
+
+          {/* Opportunity Overview */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Opportunity Overview</h3>
+            <p className="text-sm text-muted-foreground mb-4">Core investment details and thesis</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Asset Manager</label>
+                <div className="text-sm">{opportunity.assetManager}</div>
+                <Badge variant="outline" className="text-xs">L0</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Geography</label>
+                <div className="text-sm">{opportunity.geoAllocation}</div>
+                <Badge variant="outline" className="text-xs">L0</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Sector Focus</label>
+                <div className="text-sm">{opportunity.sectorFocus}</div>
+                <Badge variant="outline" className="text-xs">L0</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Investment Type</label>
+                <div className="text-sm">{opportunity.investmentType}</div>
+                <Badge variant="outline" className="text-xs">L0</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Closing Date</label>
+                <div className="text-sm">{opportunity.closingDate}</div>
+                <Badge variant="outline" className="text-xs">L1</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Min/Max Commitment</label>
+                <div className="text-sm">{opportunity.minMaxCommitment}</div>
+                <Badge variant="outline" className="text-xs">L1</Badge>
+              </div>
+            </div>
+          </div>
+
+          {/* Investment Thesis */}
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <label className="text-sm font-medium">Investment Thesis</label>
+              <Badge variant="outline" className="text-xs">AI Enhance</Badge>
+            </div>
+            <p className="text-sm bg-muted/50 p-3 rounded-lg">{opportunity.investmentThesis}</p>
+          </div>
+
+          {/* Additional Details */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Additional Details</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Full Legal Name*</label>
+                <div className="text-sm">{opportunity.fullLegalName}</div>
+                <Badge variant="outline" className="text-xs">L1</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Opportunity Owner*</label>
+                <div className="text-sm text-muted-foreground">Assignable to user groups</div>
+                <Badge variant="outline" className="text-xs">L1</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Sub-Asset Class</label>
+                <div className="text-sm text-muted-foreground">{opportunity.subAssetClass}</div>
+                <Badge variant="outline" className="text-xs">L1</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Sub Sector / Sub Industry</label>
+                <div className="text-sm text-muted-foreground">Deeper classification</div>
+                <Badge variant="outline" className="text-xs">L2</Badge>
+              </div>
+            </div>
+          </div>
+
+          {/* Company Overview */}
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <label className="text-sm font-medium">Opportunity Description</label>
+              <Badge variant="outline" className="text-xs">L1</Badge>
+            </div>
+            <p className="text-sm text-muted-foreground mb-2">Expanded view on details page</p>
+            <h4 className="font-medium mb-2">Company Overview</h4>
+            <p className="text-sm bg-muted/50 p-3 rounded-lg">{opportunity.opportunityDescription}</p>
+          </div>
+
+          {/* Investment Details */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Investment Details</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Investment Size</label>
+                <div className="text-xl font-bold text-primary">{opportunity.investmentSize}</div>
+                <div className="text-xs text-muted-foreground">Available allocation</div>
+                <Badge variant="outline" className="text-xs">L0</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Target Return</label>
+                <div className="text-xl font-bold text-primary">{opportunity.targetReturn}</div>
+                <div className="text-xs text-muted-foreground">IRR projection</div>
+                <Badge variant="outline" className="text-xs">L0</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Investment Type</label>
+                <div className="text-sm">{opportunity.investmentType}</div>
+                <div className="text-xs text-muted-foreground">Deal structure</div>
+                <Badge variant="outline" className="text-xs">L0</Badge>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Investment Period</label>
+                <div className="text-sm">{opportunity.investmentPeriod}</div>
+                <div className="text-xs text-muted-foreground">Investment period</div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Navigation Tabs */}
       <Tabs defaultValue="stage" className="w-full">

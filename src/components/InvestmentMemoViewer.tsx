@@ -74,7 +74,205 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
   onCreateOpportunity
 }) => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState<any>(initialData);
+  const [formData, setFormData] = useState<any>(() => ({
+    // Comprehensive investment memo data
+    opportunityName: 'TechCorp Solutions',
+    sector: 'Technology',
+    geography: 'North America',
+    investmentAmount: '$45M',
+    assetClass: 'Private Equity',
+    
+    // Executive Summary
+    executiveSummary: `TechCorp Solutions represents a compelling investment opportunity in the rapidly growing enterprise software sector. The company has established itself as a market leader with a comprehensive SaaS platform serving Fortune 500 enterprises.
+
+Key Investment Highlights:
+• Market-leading position with 35% market share in core segment
+• Strong financial performance with 40% EBITDA margins
+• Experienced management team with proven track record
+• Clear expansion opportunities in adjacent markets
+• Attractive valuation at 8.5x EBITDA
+
+Investment Recommendation: We recommend proceeding with the $45M investment at the proposed valuation, subject to satisfactory completion of due diligence.`,
+
+    // Investment Thesis  
+    investmentThesis: `Core Investment Thesis:
+
+1. Market Leadership: TechCorp has achieved dominant market position through superior technology platform and strong customer relationships. The company's solutions are mission-critical for enterprise customers, resulting in high switching costs and customer loyalty.
+
+2. Scalable Business Model: SaaS-based model provides predictable recurring revenue with strong unit economics. 85% of revenue is recurring with industry-leading retention rates above 95%.
+
+3. Growth Opportunities: Multiple expansion vectors including international markets, adjacent product categories, and strategic acquisitions. Total addressable market expected to grow at 15% CAGR.
+
+4. Strong Management: Proven leadership team with relevant industry experience and successful track record of value creation.
+
+5. Exit Pathway: Multiple exit options including strategic sale to larger technology companies or IPO in 3-5 year timeframe.`,
+
+    // Market Analysis
+    marketSizeOverview: `Market Size & Growth Analysis:
+
+Total Addressable Market (TAM): $25B globally
+Serviceable Addressable Market (SAM): $8.5B in target regions
+Serviceable Obtainable Market (SOM): $1.2B based on current capabilities
+
+Market Growth Drivers:
+• Digital transformation initiatives across enterprises
+• Increasing regulatory compliance requirements
+• Growing demand for data analytics and insights
+• Shift from on-premise to cloud-based solutions
+
+The market is expected to grow at 15% CAGR over the next 5 years, driven by increasing enterprise adoption of cloud technologies and data-driven decision making.`,
+
+    competitiveLandscape: `Competitive Landscape:
+
+Market Structure:
+• Fragmented market with no single dominant player controlling >40% share
+• Mix of established enterprise software companies and emerging technology startups
+• Barriers to entry include significant R&D investment, customer acquisition costs, and regulatory compliance
+
+Key Competitors:
+1. Enterprise Software Inc. - 25% market share, legacy technology platform
+2. CloudTech Solutions - 20% market share, strong in SMB segment  
+3. DataAnalytics Corp - 15% market share, focused on analytics vertical
+
+Competitive Advantages:
+• Superior technology platform with advanced AI/ML capabilities
+• Comprehensive product suite vs. point solutions
+• Strong customer relationships and high Net Promoter Score (72)
+• Cost leadership through operational efficiency`,
+
+    // Financial Analysis
+    financialSummary: `Financial Performance Summary:
+
+Revenue Growth:
+• 2021: $85M (+28% YoY)
+• 2022: $110M (+29% YoY) 
+• 2023: $145M (+32% YoY)
+• 2024E: $185M (+28% YoY)
+
+Profitability:
+• Gross Margin: 82% (industry-leading)
+• EBITDA Margin: 40% (best-in-class)
+• Free Cash Flow Margin: 35%
+
+Key Metrics:
+• Annual Recurring Revenue: $125M (85% of total revenue)
+• Customer Acquisition Cost: $8,500
+• Customer Lifetime Value: $85,000
+• Payback Period: 11 months
+• Net Revenue Retention: 115%`,
+
+    riskAssessment: `Risk Assessment & Mitigation:
+
+High Risk Factors:
+• Technology Disruption: Rapid evolution of AI/ML could impact competitive position
+• Key Customer Concentration: Top 10 customers represent 45% of revenue
+• Regulatory Changes: Evolving data privacy regulations could impact operations
+
+Medium Risk Factors:
+• Competition: Well-funded competitors entering market
+• Talent Retention: High demand for technical talent in market
+• Economic Sensitivity: Enterprise spending could decline in recession
+
+Mitigation Strategies:
+• Continuous R&D investment (15% of revenue)
+• Customer diversification strategy to reduce concentration
+• Strong compliance framework and legal oversight
+• Competitive compensation and equity programs
+• Focus on mission-critical use cases with high switching costs`,
+
+    managementTeam: `Management Team Assessment:
+
+CEO - John Smith (8 years tenure):
+• Former VP of Product at major enterprise software company
+• 15+ years experience in enterprise software industry  
+• Successfully scaled previous company from $10M to $500M revenue
+• Strong track record of product innovation and team building
+
+CFO - Sarah Johnson (3 years tenure):
+• Former Finance Director at public SaaS company
+• CPA with investment banking background
+• Led successful Series B fundraising and profitability initiatives
+
+CTO - Mike Chen (10 years tenure):
+• Co-founder and technical architect of core platform
+• PhD in Computer Science from Stanford
+• 20+ patents in data analytics and machine learning
+
+Overall Assessment: Exceptional management team with complementary skills, relevant experience, and strong execution track record. Team is well-positioned to execute growth strategy and drive value creation.`,
+
+    investmentStructure: `Investment Structure:
+
+Investment Amount: $45M
+Valuation: $225M pre-money, $270M post-money
+Ownership: 16.7% fully diluted
+Security Type: Series C Preferred Stock
+
+Terms:
+• 8% non-cumulative dividend preference
+• 1x liquidation preference, non-participating
+• Anti-dilution protection (weighted average narrow-based)
+• Standard drag-along and tag-along rights
+• Board representation: 2 of 7 seats
+
+Use of Proceeds:
+• Sales & Marketing (50%): $22.5M - Geographic expansion and customer acquisition
+• Product Development (30%): $13.5M - R&D and platform enhancements  
+• Working Capital (15%): $6.75M - General corporate purposes
+• Strategic Acquisitions (5%): $2.25M - Opportunistic acquisitions`,
+
+    exitStrategy: `Exit Strategy & Valuation:
+
+Exit Timeline: 3-5 years
+Target Returns: 3-5x multiple, 25-35% IRR
+
+Strategic Exit Options:
+1. Strategic Acquisition by Large Technology Company
+   • Potential acquirers: Microsoft, Oracle, Salesforce, SAP
+   • Valuation multiple: 12-15x revenue
+   • Strategic value for platform integration
+
+2. Financial Sponsor Exit  
+   • Sale to larger private equity firm
+   • Valuation multiple: 10-12x EBITDA
+   • Continued growth trajectory under new ownership
+
+3. Initial Public Offering
+   • Public market comparable trading at 8-12x revenue
+   • Requires scale of $200M+ annual revenue
+   • Strong public market appetite for profitable SaaS companies
+
+Base Case Projection: $300M revenue in Year 5, 10x revenue multiple = $3B valuation
+Projected Exit Value: $500M (16.7% ownership)
+Projected Returns: 11x multiple, 62% IRR`,
+
+    recommendations: `Investment Committee Recommendations:
+
+RECOMMEND TO PROCEED with $45M investment subject to:
+
+Conditions Precedent:
+1. Satisfactory completion of financial, legal, and technical due diligence
+2. Management reference checks and background verification
+3. Customer reference calls and market validation
+4. Technology architecture review and security assessment
+5. Negotiation of definitive investment agreements
+
+Key Focus Areas for Due Diligence:
+• Customer concentration and churn analysis
+• Technology scalability and security framework  
+• Competitive positioning and differentiation
+• Management team depth and succession planning
+• Financial projections validation and scenario analysis
+
+Investment Rationale: TechCorp represents an exceptional opportunity to invest in a market-leading technology company with strong fundamentals, experienced management, and clear growth trajectory. The investment aligns with our portfolio strategy and provides attractive risk-adjusted returns.
+
+Next Steps:
+1. Execute Letter of Intent (LOI) - Target: 1 week
+2. Commence due diligence process - Duration: 6-8 weeks  
+3. Investment Committee final approval - Target: 10 weeks
+4. Closing and funding - Target: 12 weeks`,
+
+    ...initialData
+  }));
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<'edit' | 'questions' | 'comments'>('edit');
   const [selectedField, setSelectedField] = useState<string | null>(null);
@@ -190,6 +388,7 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
     return (
       <EnhancedReportPreview 
         formData={formData}
+        reportType="investment-memo"
         onFieldClick={(fieldName) => {
           setSelectedField(fieldName);
           setOriginalFieldValue(formData[fieldName] || '');

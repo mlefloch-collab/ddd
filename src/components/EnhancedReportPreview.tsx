@@ -38,6 +38,7 @@ interface CustomSection {
 
 interface EnhancedReportPreviewProps {
   formData: any;
+  reportType?: 'prescreening' | 'investment-memo';
   onFieldClick: (fieldName: string) => void;
   onCommentClick?: (section: string, fieldName?: string) => void;
   comments?: Record<string, Array<{
@@ -54,6 +55,7 @@ interface EnhancedReportPreviewProps {
 }
 export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
+  reportType = 'prescreening',
   onFieldClick,
   onCommentClick,
   comments = {}
@@ -1018,7 +1020,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                 </Badge>
               </div>
               <div className="flex items-center gap-4">
-                <p className="text-xl opacity-90">Investment Memo</p>
+                <p className="text-xl opacity-90">{reportType === 'investment-memo' ? 'Investment Memo' : 'Pre-Screening Analysis Report'}</p>
                 <p className="text-sm opacity-75">Generated: {new Date().toLocaleDateString()}</p>
               </div>
             </div>

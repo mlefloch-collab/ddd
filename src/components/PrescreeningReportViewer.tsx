@@ -68,7 +68,29 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   const { toast } = useToast();
   
   // State management
-  const [formData, setFormData] = React.useState<any>(initialData);
+  const [formData, setFormData] = React.useState<any>(() => ({
+    // Basic prescreening data
+    opportunityName: 'TechCorp Solutions',
+    sector: 'Technology',
+    geography: 'North America',
+    investmentSize: '$45M',
+    assetClass: 'Private Equity',
+    opportunityDescription: 'TechCorp is a leading provider of enterprise software solutions with strong market position and growth potential.',
+    businessModel: 'SaaS-based enterprise software with recurring revenue model',
+    keyHighlights: [
+      'Market-leading position in enterprise software',
+      'Strong recurring revenue model (85% ARR)',
+      'Experienced management team',
+      'Clear growth strategy and expansion opportunities'
+    ],
+    investmentRationale: 'Strong fundamentals with significant growth potential in expanding market',
+    riskFactors: [
+      'Competitive market environment',
+      'Technology disruption risks',
+      'Key customer concentration'
+    ],
+    ...initialData
+  }));
   const [activeSection, setActiveSection] = React.useState<'edit' | 'questions' | 'comments'>('edit');
   const [selectedField, setSelectedField] = React.useState<string | null>(null);
   const [originalFieldValue, setOriginalFieldValue] = React.useState<string>('');
@@ -183,6 +205,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
     return (
       <EnhancedReportPreview 
         formData={formData}
+        reportType="prescreening"
         onFieldClick={(fieldName) => {
           setSelectedField(fieldName);
           setOriginalFieldValue(formData[fieldName] || '');

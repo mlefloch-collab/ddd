@@ -255,23 +255,170 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
 - Active risk monitoring and portfolio management to address market cycle concerns`,
     
     // Executive Summary
-    executiveSummary: `Nordic Healthcare Platform AB represents a compelling Series B investment opportunity in the rapidly growing Nordic digital health market. The company has established itself as a market leader in integrated telehealth services with over 500,000 registered users and €12M ARR growing at 150% YoY.
+    executiveSummary: `**Investment Opportunity Overview**
 
-**Investment Highlights:**
-• **Market Leadership**: 12% market share in €45B Nordic digital health market with path to 25% by 2027
-• **Proven Growth**: 150% YoY revenue growth with strong unit economics (LTV/CAC 8:1)
-• **Technology Advantage**: Proprietary platform with AI-powered patient matching and regulatory compliance
-• **Experienced Team**: Management team with deep healthcare and technology expertise
-• **Clear Path to Profitability**: Expected profitability Q4 2025 with strong cash flow generation
+Nordic Healthcare Platform AB represents a compelling Series B investment opportunity in the rapidly expanding Nordic digital health market. Founded in 2019 and headquartered in Stockholm, the company has established itself as the market leader in integrated telehealth services across the Nordic region, serving over 500,000 registered users through its comprehensive B2B2C platform.
 
-**Investment Terms:**
-€25M Series B investment at €100M pre-money valuation (€125M post-money) for 20% equity stake with 2 board seats.
+**Company Profile & Market Position**
+Nordic Healthcare Platform operates the most advanced integrated telehealth platform in the Nordic region, offering seamless digital healthcare delivery including video consultations, digital prescriptions, AI-powered symptom assessment, health monitoring, and care coordination services. The company has achieved a dominant 12% market share in the €45B Nordic digital health market and is positioned to capture 25% market share by 2027.
 
-**Financial Projections:**
-Revenue projected to grow from €12M (2024) to €60M (2027) with path to profitability and strong free cash flow generation.
+**Financial Performance & Growth Trajectory**
+The company demonstrates exceptional financial performance with €12M in annual recurring revenue (ARR) and 150% year-over-year growth. Key financial highlights include:
+• 85% gross margins indicating strong business model efficiency
+• Best-in-class unit economics with 8:1 LTV/CAC ratio and 6-month payback period
+• 92% customer retention rate demonstrating strong product-market fit
+• Clear path to profitability expected in Q4 2025
+• Strong cash position with 18-month runway providing financial stability
 
-**Exit Strategy:**
-Multiple exit paths including strategic acquisition (60% probability, 4-6 years) or IPO (25% probability, 5-7 years) with target returns of 2.0-3.2x net MOIC and 15-20% net IRR.`,
+**Investment Highlights & Strategic Rationale**
+This investment aligns with our healthcare transformation thesis and offers multiple compelling attributes:
+
+• **Market Leadership**: Dominant position in high-growth, government-supported Nordic digital health market
+• **Technology Differentiation**: Proprietary AI-powered platform with full regulatory compliance across Nordic countries
+• **Experienced Management**: Proven leadership team with deep healthcare, technology, and regulatory expertise
+• **Sustainable Competitive Advantages**: Strong network effects, established payer relationships, and high switching costs
+• **Geographic Expansion Opportunity**: Platform architecture enables expansion to broader European markets
+• **Multiple Revenue Streams**: Diversified model with subscriptions (60%), transactions (25%), and premium services (15%)
+
+**Investment Terms & Structure**
+Proposed €25M Series B investment at €100M pre-money valuation (€125M post-money) for 20% equity stake with 2 of 7 board seats. Investment includes standard Series B terms with 1x non-participating preferred liquidation preference and weighted average anti-dilution protection.
+
+**Use of Proceeds & Value Creation Plan**
+Funding will accelerate growth through market expansion (40%), product development (30%), team scaling (20%), and working capital (10%). Our value creation plan focuses on geographic expansion, strategic partnerships, operational optimization, and potential acquisition opportunities.
+
+**Exit Strategy & Return Projections**
+Multiple viable exit paths with 4-6 year timeline targeting 2.0-3.2x net MOIC and 15-20% net IRR:
+• Strategic acquisition (60% probability) - potential acquirers include Teladoc, Amwell, European healthcare systems
+• IPO pathway (25% probability) - comparable to public telehealth companies trading at 10-15x revenue
+• Secondary sale to growth equity (15% probability) - continued growth and expansion focus
+
+**Risk Assessment & Mitigation**
+While the opportunity presents moderate risk factors including competitive pressure, regulatory changes, and key person dependency, comprehensive mitigation strategies are in place including diversification plans, succession planning, regulatory monitoring, and robust cybersecurity frameworks.
+
+**Investment Committee Recommendation**
+Based on thorough due diligence across legal, financial, technical, and commercial workstreams, we recommend unanimous approval of this investment as a core thesis investment with exceptional growth potential, strong management team, and attractive risk-adjusted returns.`,
+
+    // Investment Targets & Strategic Fit
+    investmentTargets: ['IT-2025-005', 'IT-2025-001', 'IT-2025-004'],
+    
+    strategicFit: `**Strategic Alignment Assessment - Healthcare Innovation Fund (IT-2025-005)**
+
+Nordic Healthcare Platform represents an exemplary strategic fit with our Healthcare Innovation Fund mandate, scoring "Excellent" across all key evaluation criteria.
+
+**Core Thesis Alignment (10/10)**
+This investment perfectly embodies our healthcare transformation thesis by targeting a market-leading digital health platform that is fundamentally reshaping healthcare delivery across the Nordic region. The company's focus on integrated telehealth services, AI-powered patient matching, and comprehensive care coordination directly aligns with our conviction that digital transformation will drive significant value creation in healthcare.
+
+**Market Opportunity & Positioning (9/10)**
+• Operating in €45B Nordic digital health market growing at 25% CAGR with strong regulatory tailwinds
+• Achieved 12% market share with clear path to 25% by 2027 through organic growth and expansion
+• First-mover advantage in integrated approach vs. fragmented point solutions
+• Government support and reimbursement programs accelerating adoption post-COVID
+
+**Technology & Innovation Excellence (10/10)**
+• Proprietary AI-powered platform providing competitive differentiation
+• Full regulatory compliance across all Nordic countries (significant barrier to entry)
+• Proven scalability serving 500K+ users with 2M+ consultations delivered
+• Strong network effects and switching costs creating sustainable moats
+• Technology platform applicable to broader European market expansion
+
+**Financial Profile & Unit Economics (9/10)**
+• Exceptional growth profile: €12M ARR with 150% YoY growth trajectory
+• Best-in-class unit economics: 8:1 LTV/CAC, 6-month payback, 92% retention
+• Strong gross margins (85%) indicating efficient, scalable business model
+• Clear path to profitability Q4 2025 with strong free cash flow generation
+• Conservative cash management with 18-month runway providing stability
+
+**Management Team Quality (10/10)**
+• CEO Anna Lindström: Former McKinsey healthcare practice, previous startup exit
+• CTO Erik Johansson: Former Epic Systems, 15+ years healthcare technology
+• CFO Maria Hansen: Former Goldman Sachs healthcare investment banking
+• Proven execution capability evidenced by consistent operational improvements
+• Deep regulatory expertise across Nordic healthcare systems
+
+**ESG & Impact Alignment (10/10)**
+• Strong ESG profile with 8.5/10 rating across environmental, social, governance factors
+• Significant positive social impact: improved healthcare access, reduced costs, better outcomes
+• Carbon-neutral operations through digital-first approach reducing healthcare travel
+• Diverse and inclusive workforce with transparent governance practices
+
+**Portfolio Synergies & Value Creation (8/10)**
+• Potential synergies with existing healthcare technology investments
+• Geographic diversification adding Nordic market expertise to portfolio
+• Technology platform licensing opportunities for other portfolio companies
+• Board expertise in healthcare regulations and digital transformation
+• Cross-portfolio collaboration opportunities in data analytics and AI
+
+**Risk Assessment & Mitigation (8/10)**
+• Moderate overall risk profile with comprehensive mitigation strategies
+• Regulatory compliance expertise reducing regulatory risk
+• Customer diversification plan addressing concentration concerns
+• Strong cybersecurity framework and insurance coverage
+• Experienced team capable of navigating competitive challenges
+
+**Secondary Strategic Alignment - European Growth Equity (IT-2025-001)**
+
+"Strong" strategic fit as a growth equity investment in European healthcare technology:
+• Aligns with European growth equity strategy targeting market-leading digital transformation companies
+• High growth potential (150% revenue growth) with strong market position
+• Expansion opportunities beyond Nordics into broader European markets
+• Management team track record and operational expertise ideal for growth stage
+• Clear value creation opportunities through geographic and product expansion
+
+**Tertiary Strategic Alignment - Infrastructure Transformation (IT-2025-004)**
+
+"Very Good" fit for infrastructure transformation theme:
+• Digital healthcare infrastructure serving critical healthcare delivery needs
+• High switching costs and network effects characteristic of infrastructure investments
+• Predictable subscription revenue streams with strong renewal rates
+• Essential service nature providing defensive characteristics
+• Platform scalability supporting infrastructure-like growth characteristics
+
+**Overall Strategic Fit Rating: EXCELLENT (9.2/10)**
+
+Nordic Healthcare Platform represents one of the highest strategic fit scores in our current pipeline, demonstrating exceptional alignment across all key investment criteria. The opportunity provides core thesis exposure to healthcare digital transformation with a market-leading company, experienced management team, and multiple value creation levers. Strong recommendation for immediate IC approval and term sheet negotiation.`,
+
+    opportunityDescription: `**Company Overview**
+Nordic Healthcare Platform AB is the leading integrated telehealth platform serving the Nordic region, providing comprehensive digital healthcare services to over 500,000 registered users across Sweden, Norway, Denmark, and Finland. Founded in 2019 and headquartered in Stockholm, the company has built the most advanced B2B2C telehealth platform in the region.
+
+**Business Model & Value Proposition**
+The platform operates a diversified revenue model combining monthly subscriptions from healthcare providers (60%), transaction fees on consultations and prescriptions (25%), and premium analytics and integration services (15%). This integrated approach differentiates Nordic Healthcare Platform from fragmented point solutions, providing seamless healthcare delivery with full regulatory compliance.
+
+**Key Services & Technology Platform**
+• Video consultation platform with multi-language support and real-time translation
+• Digital prescription system integrated with Nordic pharmacy networks
+• AI-powered symptom assessment and intelligent patient triage
+• Chronic care management and health monitoring solutions
+• Provider scheduling optimization and resource management
+• Insurance claims processing and automated reimbursement
+• Advanced analytics and population health insights
+
+**Market Position & Competitive Advantages**
+Nordic Healthcare Platform has achieved market leadership through several sustainable competitive advantages:
+- First-mover advantage in integrated Nordic telehealth approach
+- Comprehensive regulatory compliance across all Nordic healthcare systems
+- Established relationships with major healthcare providers and insurance companies
+- Proprietary AI technology providing superior patient matching and outcomes
+- Strong network effects with increasing value as user base grows
+- High switching costs due to deep EHR integration and workflow optimization
+
+**Growth Strategy & Market Opportunity**
+The company is positioned to capitalize on the €45B Nordic digital health market growing at 25% CAGR, with expansion opportunities including:
+- Geographic expansion to broader European markets leveraging GDPR compliance
+- Product expansion into mental health, chronic care, and specialty services
+- Enterprise partnerships with large healthcare systems and insurance companies
+- Technology platform licensing to healthcare providers in adjacent markets
+- Strategic acquisitions of complementary healthcare technology solutions
+
+**Financial Performance & Metrics**
+Demonstrating exceptional financial performance with strong unit economics and clear path to profitability:
+- €12M annual recurring revenue with 150% year-over-year growth
+- 85% gross margins indicating highly efficient and scalable business model
+- 8:1 lifetime value to customer acquisition cost ratio with 6-month payback
+- 92% annual customer retention rate and 8% churn rate
+- €24 monthly average revenue per user with expansion opportunities
+- Current burn rate of €1.2M monthly with 18-month runway
+
+This represents a compelling investment opportunity in a market-leading healthcare technology company with proven growth, strong competitive positioning, and significant expansion potential.`,
 
     // Investment Thesis
     investmentThesis: `**Core Investment Thesis: Digital Health Transformation Leader**

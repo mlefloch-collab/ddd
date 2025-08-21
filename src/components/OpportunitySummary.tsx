@@ -495,7 +495,7 @@ const OpportunitySummary = () => {
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
                     <Building className="h-4 w-4 text-muted-foreground" />
-                    <h3 className="text-sm font-medium">Company Overview</h3>
+                    <h3 className="text-sm font-medium">OPPORTUNITY OVERVIEW</h3>
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Name:</span>

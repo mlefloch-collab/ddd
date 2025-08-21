@@ -636,7 +636,10 @@ const OpportunitySummary = () => {
                       <div className="space-y-3">
                         {opportunityTasks.slice(0, 2).map((task) => (
                           <div key={task.id} className="border-l-2 border-gray-200 pl-3 space-y-2">
-                            <div className="text-sm font-medium">{task.title}</div>
+                            <div className="flex items-center gap-2">
+                              <CheckSquare className="h-4 w-4 text-muted-foreground" />
+                              <div className="text-sm font-medium">{task.title}</div>
+                            </div>
                             <div className="flex items-center justify-between">
                               <div className="text-xs text-muted-foreground">{task.dueDate}</div>
                               <div className="text-xs text-muted-foreground">Assigned: {task.assignee || 'Unassigned'}</div>
@@ -648,42 +651,60 @@ const OpportunitySummary = () => {
                     
                     {/* Always show static tasks */}
                     <div className="border-l-2 border-orange-200 pl-3 space-y-2">
-                      <div className="text-sm font-medium">Research market trends</div>
+                      <div className="flex items-center gap-2">
+                        <CheckSquare className="h-4 w-4 text-orange-500" />
+                        <div className="text-sm font-medium">Research market trends</div>
+                      </div>
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
                         <div className="text-xs text-muted-foreground">Assigned: Sarah Lee</div>
                       </div>
                     </div>
                     <div className="border-l-2 border-blue-200 pl-3 space-y-2">
-                      <div className="text-sm font-medium">Complete financial analysis</div>
+                      <div className="flex items-center gap-2">
+                        <CheckSquare className="h-4 w-4 text-blue-500" />
+                        <div className="text-sm font-medium">Complete financial analysis</div>
+                      </div>
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-muted-foreground">May 3, 2024</div>
                         <div className="text-xs text-muted-foreground">Assigned: Michael Rodriguez</div>
                       </div>
                     </div>
                     <div className="border-l-2 border-purple-200 pl-3 space-y-2">
-                      <div className="text-sm font-medium">Prepare management presentation</div>
+                      <div className="flex items-center gap-2">
+                        <CheckSquare className="h-4 w-4 text-purple-500" />
+                        <div className="text-sm font-medium">Prepare management presentation</div>
+                      </div>
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-muted-foreground">May 7, 2024</div>
                         <div className="text-xs text-muted-foreground">Assigned: Anna Larsson</div>
                       </div>
                     </div>
                     <div className="border-l-2 border-green-200 pl-3 space-y-2">
-                      <div className="text-sm font-medium">Update investment memo</div>
+                      <div className="flex items-center gap-2">
+                        <CheckSquare className="h-4 w-4 text-green-500" />
+                        <div className="text-sm font-medium">Update investment memo</div>
+                      </div>
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-muted-foreground">May 10, 2024</div>
                         <div className="text-xs text-muted-foreground">Assigned: David Kim</div>
                       </div>
                     </div>
                     <div className="border-l-2 border-red-200 pl-3 space-y-2">
-                      <div className="text-sm font-medium">Legal document review</div>
+                      <div className="flex items-center gap-2">
+                        <CheckSquare className="h-4 w-4 text-red-500" />
+                        <div className="text-sm font-medium">Legal document review</div>
+                      </div>
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-muted-foreground">May 12, 2024</div>
                         <div className="text-xs text-muted-foreground">Assigned: Emily Chen</div>
                       </div>
                     </div>
                     <div className="border-l-2 border-yellow-200 pl-3 space-y-2">
-                      <div className="text-sm font-medium">Schedule stakeholder calls</div>
+                      <div className="flex items-center gap-2">
+                        <CheckSquare className="h-4 w-4 text-yellow-500" />
+                        <div className="text-sm font-medium">Schedule stakeholder calls</div>
+                      </div>
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-muted-foreground">May 15, 2024</div>
                         <div className="text-xs text-muted-foreground">Assigned: John Doe</div>

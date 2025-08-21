@@ -210,7 +210,7 @@ export const SectionBuilder: React.FC<SectionBuilderProps> = ({
 
   return (
     <Card className="border-dashed border-2 border-gray-300 hover:border-primary transition-colors">
-      <CardHeader className="text-center py-8">
+      <CardHeader className="text-center py-8 mt-auto">
         <CardTitle className="text-gray-600 flex items-center justify-center gap-2">
           <Plus className="h-5 w-5" />
           Add New Section

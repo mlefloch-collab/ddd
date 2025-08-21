@@ -249,28 +249,30 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
   return (
     <div className="space-y-6">
       {/* Header */}
-        <div className="space-y-4">
-          <p className="text-muted-foreground">Manage tasks and client requests for opportunity activities</p>
-          
-          <div className="flex items-center justify-between">
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={() => setIsTaskModalOpen(true)}>
-                <Plus className="h-4 w-4 mr-2" />
-                New Task
-              </Button>
-              <Button size="sm" onClick={() => {
-                if (activeTab === 'client-requests') {
-                  setIsClientRequestModalOpen(true);
-                } else {
-                  setIsTeamRequestModalOpen(true);
-                }
-              }}>
-                <Plus className="h-4 w-4 mr-2" />
-                New Request
-              </Button>
-            </div>
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <div>
+            
+            <p className="text-muted-foreground">Manage tasks and client requests for opportunity activities</p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={() => setIsTaskModalOpen(true)}>
+              <Plus className="h-4 w-4 mr-2" />
+              New Task
+            </Button>
+            <Button size="sm" onClick={() => {
+              if (activeTab === 'client-requests') {
+                setIsClientRequestModalOpen(true);
+              } else {
+                setIsTeamRequestModalOpen(true);
+              }
+            }}>
+              <Plus className="h-4 w-4 mr-2" />
+              New Request
+            </Button>
           </div>
         </div>
+      </div>
 
 
       {/* Type Filter Pills */}

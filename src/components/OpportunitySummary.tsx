@@ -881,6 +881,8 @@ const OpportunitySummary = () => {
                 {deliverables.map((deliverable, index) => <div key={index} className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => {
                 if (deliverable.name === 'Prescreening Report') {
                   navigate(`/opportunities/${id}/prescreening`);
+                } else if (deliverable.name === 'Investment Memo') {
+                  navigate(`/opportunities/${id}/memo`);
                 }
               }}>
                     <div className="flex items-center gap-3">

@@ -199,7 +199,7 @@ export type VisibilityLevel = 'L0' | 'L1' | 'L2';
 export interface FieldConfig {
   name: keyof Opportunity;
   label: string;
-  type: 'text' | 'number' | 'currency' | 'date' | 'select' | 'multiselect' | 'textarea' | 'richtext' | 'boolean' | 'range' | 'upload' | 'file' | 'geography' | 'liquidityTerms' | 'lockupPeriods' | 'tags' | 'assetManagerSelect' | 'investmentTargetSelect' | 'list';
+  type: 'text' | 'number' | 'currency' | 'date' | 'select' | 'multiselect' | 'textarea' | 'richtext' | 'boolean' | 'range' | 'upload' | 'file' | 'geography' | 'liquidityTerms' | 'lockupPeriods' | 'tags' | 'assetManagerSelect' | 'investmentTargetSelect' | 'list' | 'table' | 'chart';
   visibilityLevel: VisibilityLevel;
   required: boolean;
   stage: 'New' | 'Screening' | 'DD' | 'IC' | 'All';

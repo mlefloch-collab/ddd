@@ -202,28 +202,15 @@ const OpportunitySummary = () => {
             </div>
             
             <div className="pt-4 border-t">
-              <h4 className="font-medium mb-3">Deliverables</h4>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <FileText className="h-4 w-4" />
-                  <span>Prescreening Report</span>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
-                    className="h-6 w-6 p-0 ml-auto"
-                    onClick={() => navigate(`/opportunities/${id}/prescreening`)}
-                  >
-                    <ChevronRight className="h-3 w-3" />
-                  </Button>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <TrendingUp className="h-4 w-4" />
-                  <span>Investment Memo</span>
-                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-auto">
-                    <ChevronRight className="h-3 w-3" />
-                  </Button>
-                </div>
-              </div>
+              <Button 
+                className="w-full" 
+                variant="outline"
+                onClick={() => navigate(`/opportunities/${id}/details`)}
+              >
+                <FileText className="h-4 w-4 mr-2" />
+                View All Opportunity Details
+                <ChevronRight className="h-4 w-4 ml-auto" />
+              </Button>
             </div>
           </CardContent>
         </Card>

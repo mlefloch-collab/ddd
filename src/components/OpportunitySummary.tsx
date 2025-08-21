@@ -659,6 +659,32 @@ const OpportunitySummary = () => {
               <CardTitle className="text-lg font-semibold">Deliverables</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
+              {/* Add New Report Button */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    className="w-full border-dashed border-2 hover:border-primary/50 hover:bg-primary/5"
+                  >
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add New Report
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="center" className="w-56">
+                  <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/prescreening`)}>
+                    <BarChart3 className="h-4 w-4 mr-2" />
+                    Prescreening Report
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/memo`)}>
+                    <FileText className="h-4 w-4 mr-2" />
+                    Investment Memo
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setShowCustomReportModal(true)}>
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Custom Report
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               {deliverables.map((deliverable, index) => (
                 <div 
                   key={index} 

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Separator } from '@/components/ui/separator';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
@@ -13,7 +14,7 @@ import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
@@ -378,13 +379,57 @@ const OpportunitySummary = () => {
             </div>
           </div>
           
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">Assigned Owner</span>
-            <Avatar className="h-8 w-8">
-              <AvatarImage src={opportunity.assignedOwner.avatar} />
-              <AvatarFallback className="text-xs">{opportunity.assignedOwner.initials}</AvatarFallback>
-            </Avatar>
-            <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
+          <div className="flex items-center gap-4">
+            {/* Actions Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Actions
+                  <ChevronDown className="h-4 w-4 ml-2" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/memo`)}>
+                  <FileText className="h-4 w-4 mr-2" />
+                  Generate Investment Memo
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/prescreening`)}>
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  View Sniff Test Report
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <FileText className="h-4 w-4 mr-2" />
+                  Due Diligence Questionnaire
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <CheckSquare className="h-4 w-4 mr-2" />
+                  Tasks & Requests
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => navigate(`/opportunities/${id}/details`)}>
+                  <Edit className="h-4 w-4 mr-2" />
+                  Edit Opportunity
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Settings className="h-4 w-4 mr-2" />
+                  Quick Edit
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Archive className="h-4 w-4 mr-2" />
+                  Archive Opportunity
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground">Assigned Owner</span>
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={opportunity.assignedOwner.avatar} />
+                <AvatarFallback className="text-xs">{opportunity.assignedOwner.initials}</AvatarFallback>
+              </Avatar>
+              <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
+            </div>
           </div>
         </div>
       </div>

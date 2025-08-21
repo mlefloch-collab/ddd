@@ -380,17 +380,6 @@ const OpportunitySummary = () => {
               </div>
 
               {/* Deliverables List */}
-              <div className="space-y-3">
-                {deliverables.map((deliverable, index) => (
-                  <div key={index} className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Circle className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm font-medium">{deliverable.name}</span>
-                    </div>
-                    <Badge variant="secondary" className="text-xs">{deliverable.status}</Badge>
-                  </div>
-                ))}
-              </div>
             </CardContent>
           </Card>
 

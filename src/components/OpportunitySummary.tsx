@@ -520,9 +520,6 @@ const OpportunitySummary = () => {
                     }`}>
                       {stage.name}
                     </span>
-                    {stage.completed && (
-                      <CheckCircle2 className="h-3 w-3 text-green-500 mt-1 animate-scale-in" />
-                    )}
                   </div>
                 ))}
               </div>

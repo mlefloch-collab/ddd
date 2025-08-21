@@ -9,6 +9,7 @@ import { ReportSectionCard } from '@/components/ui/report-section-card';
 import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
+import { INVESTMENT_MEMO_FIELDS, INVESTMENT_MEMO_SECTIONS } from '@/config/investmentMemoFields';
 import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical } from 'lucide-react';
 import {
   DndContext,
@@ -82,15 +83,30 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const [customSections, setCustomSections] = React.useState<CustomSection[]>([]);
 
   // Section order state for drag and drop
-  const [sectionOrder, setSectionOrder] = React.useState([
-    'executive-summary',
-    'financial-overview', 
-    'fund-strategy-structure',
-    'track-record',
-    'team-portfolio',
-    'risk-merits',
-    'additional-considerations'
-  ]);
+  const [sectionOrder, setSectionOrder] = React.useState(() => {
+    if (reportType === 'investment-memo') {
+      return [
+        'executive-summary',
+        'investment-thesis',
+        'market-analysis',
+        'financial-analysis',
+        'risk-assessment',
+        'management-team',
+        'investment-structure',
+        'exit-strategy',
+        'recommendations'
+      ];
+    }
+    return [
+      'executive-summary',
+      'financial-overview', 
+      'fund-strategy-structure',
+      'track-record',
+      'team-portfolio',
+      'risk-merits',
+      'additional-considerations'
+    ];
+  });
 
   // DnD sensors
   const sensors = useSensors(
@@ -956,8 +972,218 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     </ReportSectionCard>
   );
 
+  // Investment Memo Sections
+  const renderInvestmentThesis = () => (
+    <ReportSectionCard 
+      title="Investment Thesis & Strategy" 
+      badge="Core Investment Rationale" 
+      onEdit={() => onFieldClick('investmentThesis')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Investment Thesis')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Investment Thesis')}
+      sectionName="Investment Thesis"
+      fieldName="investmentThesis"
+    >
+      <div className="space-y-4">
+        <div className="prose prose-sm max-w-none">
+          <div 
+            className="text-gray-700 leading-relaxed cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+            onClick={() => onFieldClick('investmentThesis')}
+            dangerouslySetInnerHTML={{
+              __html: formData.investmentThesis || '<span class="text-gray-400">Click to add investment thesis...</span>'
+            }}
+          />
+        </div>
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderMarketAnalysis = () => (
+    <ReportSectionCard 
+      title="Market Analysis" 
+      badge="Market Size & Competition" 
+      onEdit={() => onFieldClick('marketSizeOverview')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Market Analysis')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Market Analysis')}
+      sectionName="Market Analysis"
+      fieldName="marketSizeOverview"
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h4 className="font-medium text-gray-900 mb-3">Market Size & Growth</h4>
+          <div 
+            className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+            onClick={() => onFieldClick('marketSizeOverview')}
+            dangerouslySetInnerHTML={{
+              __html: formData.marketSizeOverview || '<span class="text-gray-400">Click to add market analysis...</span>'
+            }}
+          />
+        </div>
+        <div>
+          <h4 className="font-medium text-gray-900 mb-3">Competitive Landscape</h4>
+          <div 
+            className="text-sm text-gray-600 cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+            onClick={() => onFieldClick('competitiveLandscape')}
+            dangerouslySetInnerHTML={{
+              __html: formData.competitiveLandscape || '<span class="text-gray-400">Click to add competitive analysis...</span>'
+            }}
+          />
+        </div>
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderFinancialAnalysis = () => (
+    <ReportSectionCard 
+      title="Financial Analysis" 
+      badge="Performance & Projections" 
+      onEdit={() => onFieldClick('financialSummary')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Financial Analysis')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Financial Analysis')}
+      sectionName="Financial Analysis"
+      fieldName="financialSummary"
+    >
+      <div className="space-y-4">
+        <div 
+          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+          onClick={() => onFieldClick('financialSummary')}
+          dangerouslySetInnerHTML={{
+            __html: formData.financialSummary || '<span class="text-gray-400">Click to add financial analysis...</span>'
+          }}
+        />
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderRiskAssessment = () => (
+    <ReportSectionCard 
+      title="Risk Assessment" 
+      badge="Risk Mitigation" 
+      onEdit={() => onFieldClick('riskAssessment')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Risk Assessment')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Risk Assessment')}
+      sectionName="Risk Assessment"
+      fieldName="riskAssessment"
+    >
+      <div className="space-y-4">
+        <div 
+          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+          onClick={() => onFieldClick('riskAssessment')}
+          dangerouslySetInnerHTML={{
+            __html: formData.riskAssessment || '<span class="text-gray-400">Click to add risk assessment...</span>'
+          }}
+        />
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderManagementTeam = () => (
+    <ReportSectionCard 
+      title="Management Team" 
+      badge="Team Assessment" 
+      onEdit={() => onFieldClick('managementTeam')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Management Team')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Management Team')}
+      sectionName="Management Team"
+      fieldName="managementTeam"
+    >
+      <div className="space-y-4">
+        <div 
+          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+          onClick={() => onFieldClick('managementTeam')}
+          dangerouslySetInnerHTML={{
+            __html: formData.managementTeam || '<span class="text-gray-400">Click to add management team analysis...</span>'
+          }}
+        />
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderInvestmentStructure = () => (
+    <ReportSectionCard 
+      title="Investment Structure" 
+      badge="Terms & Structure" 
+      onEdit={() => onFieldClick('investmentStructure')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Investment Structure')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Investment Structure')}
+      sectionName="Investment Structure"
+      fieldName="investmentStructure"
+    >
+      <div className="space-y-4">
+        <div 
+          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+          onClick={() => onFieldClick('investmentStructure')}
+          dangerouslySetInnerHTML={{
+            __html: formData.investmentStructure || '<span class="text-gray-400">Click to add investment structure details...</span>'
+          }}
+        />
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderExitStrategy = () => (
+    <ReportSectionCard 
+      title="Exit Strategy" 
+      badge="Exit Planning" 
+      onEdit={() => onFieldClick('exitStrategy')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Exit Strategy')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Exit Strategy')}
+      sectionName="Exit Strategy"
+      fieldName="exitStrategy"
+    >
+      <div className="space-y-4">
+        <div 
+          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+          onClick={() => onFieldClick('exitStrategy')}
+          dangerouslySetInnerHTML={{
+            __html: formData.exitStrategy || '<span class="text-gray-400">Click to add exit strategy...</span>'
+          }}
+        />
+      </div>
+    </ReportSectionCard>
+  );
+
+  const renderRecommendations = () => (
+    <ReportSectionCard 
+      title="Investment Committee Recommendations" 
+      badge="Final Recommendation" 
+      onEdit={() => onFieldClick('recommendations')}
+      onCommentClick={onCommentClick}
+      commentCount={getCommentCount('Recommendations')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Recommendations')}
+      sectionName="Recommendations"
+      fieldName="recommendations"
+    >
+      <div className="space-y-4">
+        <div 
+          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
+          onClick={() => onFieldClick('recommendations')}
+          dangerouslySetInnerHTML={{
+            __html: formData.recommendations || '<span class="text-gray-400">Click to add recommendations...</span>'
+          }}
+        />
+      </div>
+    </ReportSectionCard>
+  );
+
   // Section mapping
-  const sectionComponents = {
+  const sectionComponents = reportType === 'investment-memo' ? {
+    'executive-summary': renderExecutiveSummary,
+    'investment-thesis': renderInvestmentThesis,
+    'market-analysis': renderMarketAnalysis,
+    'financial-analysis': renderFinancialAnalysis,
+    'risk-assessment': renderRiskAssessment,
+    'management-team': renderManagementTeam,
+    'investment-structure': renderInvestmentStructure,
+    'exit-strategy': renderExitStrategy,
+    'recommendations': renderRecommendations,
+  } : {
     'executive-summary': renderExecutiveSummary,
     'financial-overview': renderFinancialOverview,
     'fund-strategy-structure': renderFundStrategyStructure,

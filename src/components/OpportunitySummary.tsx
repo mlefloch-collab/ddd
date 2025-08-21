@@ -281,7 +281,7 @@ const OpportunitySummary = () => {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Stage & Deliverables */}
         <Card>
           <CardHeader className="pb-4">
@@ -392,18 +392,6 @@ const OpportunitySummary = () => {
           </CardContent>
         </Card>
 
-        {/* Comments & Notes */}
-        <Card>
-          <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Comments & Notes</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <CommentingSystem 
-              opportunityId={opportunity.id} 
-              mode="view"
-            />
-          </CardContent>
-        </Card>
       </div>
 
 
@@ -459,9 +447,10 @@ const OpportunitySummary = () => {
         <TabsContent value="comments" className="mt-6">
           <Card>
             <CardContent className="pt-6">
-              <div className="text-center text-muted-foreground">
-                Comments and discussions will be displayed here
-              </div>
+             <CommentingSystem 
+               opportunityId={opportunity.id} 
+               mode="view"
+             />
             </CardContent>
           </Card>
         </TabsContent>

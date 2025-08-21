@@ -13,7 +13,7 @@ import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
@@ -494,16 +494,35 @@ const OpportunitySummary = () => {
             <CardContent>
               {/* Progress Steps */}
               <div className="flex items-center justify-between mb-6">
-                {['Sourcing', 'Pre-screening', 'IC Review', 'Due Diligence', 'Execution'].map((stage, index) => (
-                  <div key={stage} className="flex flex-col items-center">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${
-                      index === 1 ? 'bg-primary border-primary text-primary-foreground' : 
-                      index === 0 ? 'bg-muted border-border text-muted-foreground' : 
-                      'bg-background border-border text-muted-foreground'
+                {[
+                  { name: 'New', icon: Star, completed: true },
+                  { name: 'Pre-screening', icon: Search, completed: false, current: true },
+                  { name: 'Due Diligence', icon: FileText, completed: false },
+                  { name: 'IC Review', icon: Gavel, completed: false },
+                  { name: 'Approved', icon: Award, completed: false }
+                ].map((stage, index) => (
+                  <div key={stage.name} className="flex flex-col items-center animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 hover-scale ${
+                      stage.completed 
+                        ? 'bg-green-500 border-green-500 text-white shadow-lg' 
+                        : stage.current 
+                          ? 'bg-primary border-primary text-primary-foreground shadow-md ring-2 ring-primary/30' 
+                          : 'bg-background border-border text-muted-foreground hover:border-primary/50'
                     }`}>
-                      {index === 1 ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
+                      <stage.icon className={`h-5 w-5 ${stage.completed ? 'animate-scale-in' : ''}`} />
                     </div>
-                    <span className="text-xs font-medium mt-2">{stage}</span>
+                    <span className={`text-xs font-medium mt-2 transition-colors ${
+                      stage.completed 
+                        ? 'text-green-600' 
+                        : stage.current 
+                          ? 'text-primary font-semibold' 
+                          : 'text-muted-foreground'
+                    }`}>
+                      {stage.name}
+                    </span>
+                    {stage.completed && (
+                      <CheckCircle2 className="h-3 w-3 text-green-500 mt-1 animate-scale-in" />
+                    )}
                   </div>
                 ))}
               </div>

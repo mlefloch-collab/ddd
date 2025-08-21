@@ -577,13 +577,13 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Received:</span>
-                    <span>{opportunity.created}</span>
+                    <span className="text-right">{opportunity.created}</span>
                     <span className="text-muted-foreground">IC Date:</span>
-                    <span>TBD</span>
+                    <span className="text-right">TBD</span>
                     <span className="text-muted-foreground">Closing:</span>
-                    <span>{opportunity.closingDate}</span>
+                    <span className="text-right">{opportunity.closingDate}</span>
                     <span className="text-muted-foreground">Stage:</span>
-                    <Badge variant="outline" className="text-xs w-fit">{opportunity.fundStage}</Badge>
+                    <Badge variant="outline" className="text-xs w-fit ml-auto">{opportunity.fundStage}</Badge>
                   </div>
                 </div>
 

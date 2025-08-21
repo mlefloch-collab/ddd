@@ -643,21 +643,47 @@ const OpportunitySummary = () => {
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      <div className="space-y-2">
+                      <div className="border-l-2 border-orange-200 pl-3 space-y-2">
                         <div className="text-sm font-medium">Research market trends</div>
-                        <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
+                          <div className="text-xs text-muted-foreground">Assigned: Sarah Lee</div>
+                        </div>
                       </div>
-                      <div className="space-y-2">
+                      <div className="border-l-2 border-blue-200 pl-3 space-y-2">
                         <div className="text-sm font-medium">Complete financial analysis</div>
-                        <div className="text-xs text-muted-foreground">May 3, 2024</div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs text-muted-foreground">May 3, 2024</div>
+                          <div className="text-xs text-muted-foreground">Assigned: Michael Rodriguez</div>
+                        </div>
                       </div>
-                      <div className="space-y-2">
+                      <div className="border-l-2 border-purple-200 pl-3 space-y-2">
                         <div className="text-sm font-medium">Prepare management presentation</div>
-                        <div className="text-xs text-muted-foreground">May 7, 2024</div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs text-muted-foreground">May 7, 2024</div>
+                          <div className="text-xs text-muted-foreground">Assigned: Anna Larsson</div>
+                        </div>
                       </div>
-                      <div className="space-y-2">
+                      <div className="border-l-2 border-green-200 pl-3 space-y-2">
                         <div className="text-sm font-medium">Update investment memo</div>
-                        <div className="text-xs text-muted-foreground">May 10, 2024</div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs text-muted-foreground">May 10, 2024</div>
+                          <div className="text-xs text-muted-foreground">Assigned: David Kim</div>
+                        </div>
+                      </div>
+                      <div className="border-l-2 border-red-200 pl-3 space-y-2">
+                        <div className="text-sm font-medium">Legal document review</div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs text-muted-foreground">May 12, 2024</div>
+                          <div className="text-xs text-muted-foreground">Assigned: Emily Chen</div>
+                        </div>
+                      </div>
+                      <div className="border-l-2 border-yellow-200 pl-3 space-y-2">
+                        <div className="text-sm font-medium">Schedule stakeholder calls</div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-xs text-muted-foreground">May 15, 2024</div>
+                          <div className="text-xs text-muted-foreground">Assigned: John Doe</div>
+                        </div>
                       </div>
                     </div>
                   )}

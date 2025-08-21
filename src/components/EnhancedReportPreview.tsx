@@ -351,8 +351,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       badge="Key Highlights & Strategic Fit" 
       onEdit={() => onFieldClick('opportunityDescription')}
       onCommentClick={() => console.log('Comments for Executive Summary')}
-      commentCount={3}
-      unresolvedCommentCount={1}
+      commentCount={0}
+      unresolvedCommentCount={0}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
@@ -446,7 +446,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       badge="Performance Targets" 
       onEdit={() => onFieldClick('targetIrrGrossFrom')}
       onCommentClick={() => console.log('Comments for Financial Overview')}
-      commentCount={2}
+      commentCount={0}
       unresolvedCommentCount={0}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -517,8 +517,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         title="Fund Strategy" 
         onEdit={() => onFieldClick('fundStrategy')}
         onCommentClick={() => console.log('Comments for Fund Strategy')}
-        commentCount={1}
-        unresolvedCommentCount={1}
+        commentCount={0}
+        unresolvedCommentCount={0}
       >
         <div className="space-y-4">
           <div className="text-gray-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
@@ -602,8 +602,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       badge="Historical Performance" 
       onEdit={() => onFieldClick('trackRecordBrief')}
       onCommentClick={() => console.log('Comments for Track Record')}
-      commentCount={4}
-      unresolvedCommentCount={2}
+      commentCount={0}
+      unresolvedCommentCount={0}
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
@@ -647,7 +647,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         title="Team Overview" 
         onEdit={() => onFieldClick('managementTeamOverview')}
         onCommentClick={() => console.log('Comments for Team Overview')}
-        commentCount={1}
+        commentCount={0}
         unresolvedCommentCount={0}
       >
         <div className="space-y-4">
@@ -694,8 +694,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         title="Current Portfolio" 
         onEdit={() => onFieldClick('currentPortfolioBrief')}
         onCommentClick={() => console.log('Comments for Current Portfolio')}
-        commentCount={2}
-        unresolvedCommentCount={1}
+        commentCount={0}
+        unresolvedCommentCount={0}
       >
         <div className="space-y-4">
           <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
@@ -761,8 +761,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       onFieldClick('keyMerits');
     }}
         onCommentClick={() => console.log('Comments for Key Merits')}
-        commentCount={3}
-        unresolvedCommentCount={1}
+        commentCount={0}
+        unresolvedCommentCount={0}
       >
         <div className="space-y-3">
           {toList(formData.keyMerits).map((merit: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors" onClick={() => {
@@ -823,8 +823,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       onFieldClick('keyRisks');
     }}
         onCommentClick={() => console.log('Comments for Key Risks')}
-        commentCount={5}
-        unresolvedCommentCount={3}
+        commentCount={0}
+        unresolvedCommentCount={0}
       >
         <div className="space-y-3">
           {toList(formData.keyRisks).map((risk: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg cursor-pointer hover:bg-red-100 transition-colors" onClick={() => {
@@ -873,7 +873,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Additional Considerations" 
       onEdit={() => onFieldClick('specialConditions')}
       onCommentClick={() => console.log('Comments for Additional Considerations')}
-      commentCount={1}
+      commentCount={0}
       unresolvedCommentCount={0}
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

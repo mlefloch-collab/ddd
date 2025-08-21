@@ -83,6 +83,20 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
       'Experienced management team',
       'Clear growth strategy and expansion opportunities'
     ],
+    keyMerits: [
+      'Strong track record with consistent outperformance',
+      'Experienced team with operational backgrounds',
+      'Differentiated sourcing through network',
+      'Focus on high-growth B2B software sector',
+      'Conservative leverage approach'
+    ],
+    keyRisks: [
+      'Competitive market for quality deals',
+      'Valuation environment concerns',
+      'Key person risk around lead partners',
+      'Market cycle timing risk',
+      'Integration complexity for add-on acquisitions'
+    ],
     investmentRationale: 'Strong fundamentals with significant growth potential in expanding market',
     riskFactors: [
       'Competitive market environment',

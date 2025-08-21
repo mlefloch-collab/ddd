@@ -216,6 +216,44 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
     boardSeats: '2 of 7 board seats',
     useOfFunds: 'Market expansion (40%), Product development (30%), Team scaling (20%), Working capital (10%)',
     
+    // Key Merits and Risks
+    keyMerits: [
+      'Strong track record with consistent outperformance across flagship funds (2.8x gross MOIC)',
+      'Experienced management team with deep operational and healthcare backgrounds', 
+      'Differentiated sourcing strategy through extensive Nordic network and partnerships',
+      'Focus on high-growth B2B software and healthcare technology sectors with proven demand',
+      'Conservative leverage approach minimizing downside risk while maximizing returns',
+      'Proven value creation capabilities through operational improvements and strategic guidance',
+      'Excellent investor alignment with significant GP commitment (3% of fund size)',
+      'Strong regulatory compliance and ESG framework across Nordic markets'
+    ],
+
+    keyRisks: [
+      'Highly competitive market environment for quality investment opportunities',
+      'Macroeconomic uncertainty and potential valuation environment concerns',
+      'Key person risk concentration around lead investment partners',
+      'Market cycle timing risk affecting exit valuations and liquidity',
+      'Integration complexity and execution risk for add-on acquisitions',
+      'Regulatory changes affecting healthcare and technology sectors',
+      'Currency fluctuation risk across Nordic markets and EUR/USD exposure',
+      'Limited geographic diversification with Nordic market concentration'
+    ],
+
+    // Key insights
+    keyMeritsInsights: `**Investment Strengths Assessment:**
+- Track record demonstrates consistent alpha generation with 2.8x gross MOIC significantly outperforming market benchmarks
+- Management team combines deep sector expertise with proven operational value creation capabilities
+- Sourcing advantage through established Nordic network provides access to proprietary deal flow
+- Conservative approach and strong risk management evidenced by low loss ratios (8%)
+- ESG integration and regulatory compliance provide competitive advantages in Nordic markets`,
+
+    keyRisksInsights: `**Risk Mitigation Strategies:**
+- Competitive pressures addressed through differentiated sourcing and value creation capabilities
+- Diversified investment approach across multiple sectors and stages reduces concentration risk
+- Comprehensive key person insurance and succession planning in place
+- Geographic expansion strategy to reduce Nordic market concentration over time
+- Active risk monitoring and portfolio management to address market cycle concerns`,
+    
     // Executive Summary
     executiveSummary: `Nordic Healthcare Platform AB represents a compelling Series B investment opportunity in the rapidly growing Nordic digital health market. The company has established itself as a market leader in integrated telehealth services with over 500,000 registered users and €12M ARR growing at 150% YoY.
 

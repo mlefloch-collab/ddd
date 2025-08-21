@@ -25,7 +25,9 @@ import {
   Filter,
   Sparkles,
   User,
-  Building
+  Building,
+  CheckSquare,
+  Gavel
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -447,7 +449,13 @@ export const MoMManagement = () => {
           {/* Meetings List */}
           <div className="space-y-4">
             {icMeetings.map((meeting) => (
-              <Card key={meeting.id} className="hover:shadow-md transition-shadow">
+              <Card 
+                key={meeting.id} 
+                className={`hover:shadow-md transition-shadow cursor-pointer ${
+                  selectedMeeting === meeting.id ? 'ring-2 ring-primary' : ''
+                }`}
+                onClick={() => setSelectedMeeting(selectedMeeting === meeting.id ? null : meeting.id)}
+              >
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
@@ -487,23 +495,167 @@ export const MoMManagement = () => {
 
                     <div className="flex items-center gap-2">
                       {meeting.minutes && (
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="outline" onClick={(e) => e.stopPropagation()}>
                           <FileText className="h-4 w-4 mr-1" />
                           View Minutes
                         </Button>
                       )}
-                      <Button size="sm" variant="outline">
+                      <Button size="sm" variant="outline" onClick={(e) => e.stopPropagation()}>
                         <Edit className="h-4 w-4 mr-1" />
                         Edit
                       </Button>
                       {meeting.status === 'Completed' && (
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" variant="outline" onClick={(e) => e.stopPropagation()}>
                           <Share className="h-4 w-4 mr-1" />
                           Share
                         </Button>
                       )}
                     </div>
                   </div>
+
+                  {/* Expanded Meeting Details */}
+                  {selectedMeeting === meeting.id && (
+                    <div className="mt-6 pt-6 border-t">
+                      <Tabs defaultValue="minutes" className="w-full">
+                        <TabsList className="grid w-full grid-cols-3">
+                          <TabsTrigger value="minutes">Minutes</TabsTrigger>
+                          <TabsTrigger value="actions">Action Items</TabsTrigger>
+                          <TabsTrigger value="decisions">Decisions</TabsTrigger>
+                        </TabsList>
+                        
+                        <TabsContent value="minutes" className="mt-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <div className="space-y-4">
+                                <h4 className="font-semibold">Meeting Minutes</h4>
+                                {meeting.minutes ? (
+                                  <div className="prose prose-sm max-w-none">
+                                    <p className="text-sm text-muted-foreground mb-3">
+                                      Meeting held on {meeting.date} at {meeting.time}
+                                    </p>
+                                    <div className="whitespace-pre-wrap text-sm">
+                                      {JSON.stringify(meeting.minutes, null, 2)}
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div className="text-center py-8 text-muted-foreground">
+                                    <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                                    <p>No minutes recorded for this meeting</p>
+                                    <Button variant="outline" className="mt-2">
+                                      Add Minutes
+                                    </Button>
+                                  </div>
+                                )}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                        
+                        <TabsContent value="actions" className="mt-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <div className="space-y-4">
+                                <div className="flex items-center justify-between">
+                                  <h4 className="font-semibold">Action Items</h4>
+                                  <Button size="sm" variant="outline">
+                                    <Plus className="h-4 w-4 mr-1" />
+                                    Add Action
+                                  </Button>
+                                </div>
+                                {meeting.minutes && meeting.minutes.actions && meeting.minutes.actions.length > 0 ? (
+                                  <div className="space-y-3">
+                                    {meeting.minutes.actions.map((action, index) => (
+                                      <div key={index} className="flex items-start gap-3 p-3 border rounded-lg">
+                                        <CheckCircle className={`h-4 w-4 mt-0.5 ${
+                                          action.status === 'Completed' ? 'text-green-500' : 'text-muted-foreground'
+                                        }`} />
+                                        <div className="flex-1">
+                                          <p className="text-sm font-medium">{action.title}</p>
+                                          <p className="text-xs text-muted-foreground mt-1">{action.description}</p>
+                                          <div className="flex items-center gap-4 mt-2">
+                                            <Badge variant="outline" className="text-xs">
+                                              {action.assignee}
+                                            </Badge>
+                                            <span className="text-xs text-muted-foreground">
+                                              Due: {action.dueDate}
+                                            </span>
+                                            <Badge variant={action.priority === 'High' ? 'destructive' : 'secondary'} className="text-xs">
+                                              {action.priority}
+                                            </Badge>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <div className="text-center py-8 text-muted-foreground">
+                                    <CheckSquare className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                                    <p>No action items recorded for this meeting</p>
+                                    <Button variant="outline" className="mt-2">
+                                      Add Action Item
+                                    </Button>
+                                  </div>
+                                )}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                        
+                        <TabsContent value="decisions" className="mt-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <div className="space-y-4">
+                                <div className="flex items-center justify-between">
+                                  <h4 className="font-semibold">Decisions Made</h4>
+                                  <Button size="sm" variant="outline">
+                                    <Plus className="h-4 w-4 mr-1" />
+                                    Add Decision
+                                  </Button>
+                                </div>
+                                {meeting.minutes && meeting.minutes.decisions && meeting.minutes.decisions.length > 0 ? (
+                                  <div className="space-y-3">
+                                    {meeting.minutes.decisions.map((decision, index) => (
+                                      <div key={index} className="p-4 border rounded-lg">
+                                        <div className="flex items-start justify-between mb-2">
+                                          <h5 className="font-medium text-sm">{decision.title}</h5>
+                                           <Badge variant="default" className="text-xs">
+                                             {decision.decision}
+                                           </Badge>
+                                         </div>
+                                         <p className="text-sm text-muted-foreground mb-3">{decision.description}</p>
+                                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                                           <span>Decision: {decision.decision}</span>
+                                           {decision.conditions && decision.conditions.length > 0 && (
+                                             <span>Conditions: {decision.conditions.length}</span>
+                                           )}
+                                         </div>
+                                         {decision.opportunityId && (
+                                           <div className="flex items-center gap-2 mt-2">
+                                             <span className="text-xs text-muted-foreground">Related:</span>
+                                             <Badge variant="outline" className="text-xs">
+                                               {decision.opportunityId}
+                                             </Badge>
+                                           </div>
+                                         )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <div className="text-center py-8 text-muted-foreground">
+                                    <Gavel className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                                    <p>No decisions recorded for this meeting</p>
+                                    <Button variant="outline" className="mt-2">
+                                      Add Decision
+                                    </Button>
+                                  </div>
+                                )}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                      </Tabs>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}

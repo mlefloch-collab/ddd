@@ -589,23 +589,6 @@ const OpportunitySummary = () => {
 
                 <Separator />
 
-                {/* Contact Info */}
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                    <h3 className="text-sm font-medium">Contact & Team</h3>
-                  </div>
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs font-medium text-indigo-700">Deal Type</span>
-                      <span className="text-xs text-indigo-800">{opportunity.dealType}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs font-medium text-indigo-700">Linked Contact</span>
-                      <span className="text-xs text-indigo-800">{opportunity.linkedContact}</span>
-                    </div>
-                  </div>
-                </div>
 
                 {/* Action Button */}
                 <div className="pt-4 border-t border-border">

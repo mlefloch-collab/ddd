@@ -499,9 +499,9 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Name:</span>
-                    <span className="font-medium">{opportunity.name}</span>
+                    <span className="font-medium text-right">{opportunity.name}</span>
                     <span className="text-muted-foreground">Asset Manager:</span>
-                    <span>{opportunity.assetManager}</span>
+                    <span className="text-right">{opportunity.assetManager}</span>
                     <span className="text-muted-foreground">Legal Name:</span>
                     <span className="text-right">{opportunity.fullLegalName}</span>
                   </div>

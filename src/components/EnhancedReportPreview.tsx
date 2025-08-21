@@ -434,11 +434,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
       </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-4">
-          <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
-          __html: formData.opportunityDescription || 'No description available'
-        }} />
+      <div className="space-y-6">
+        <div className="w-full">
+          <div className="text-gray-700 leading-relaxed prose prose-lg max-w-none w-full" dangerouslySetInnerHTML={{
+            __html: formData.opportunityDescription || 'No description available'
+          }} />
           
           {/* Strategic Fit Assessment integrated */}
           <div className="space-y-4">

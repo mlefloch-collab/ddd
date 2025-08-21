@@ -487,10 +487,9 @@ const OpportunitySummary = () => {
             {icMeetings.map((meeting) => (
               <Card 
                 key={meeting.id} 
-                className={`hover:shadow-md transition-shadow cursor-pointer ${
+                className={`hover:shadow-md transition-shadow ${
                   selectedMeeting === meeting.id ? 'ring-2 ring-primary' : ''
                 }`}
-                onClick={() => setSelectedMeeting(selectedMeeting === meeting.id ? null : meeting.id)}
               >
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
@@ -540,9 +539,21 @@ const OpportunitySummary = () => {
                         Edit
                       </Button>
                       {selectedMeeting === meeting.id ? (
-                        <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                        <ChevronDown 
+                          className="h-5 w-5 text-muted-foreground cursor-pointer" 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedMeeting(null);
+                          }}
+                        />
                       ) : (
-                        <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                        <ChevronRight 
+                          className="h-5 w-5 text-muted-foreground cursor-pointer" 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedMeeting(meeting.id);
+                          }}
+                        />
                       )}
                     </div>
                   </div>

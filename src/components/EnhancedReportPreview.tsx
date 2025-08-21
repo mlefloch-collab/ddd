@@ -350,9 +350,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Executive Summary" 
       badge="Key Highlights & Strategic Fit" 
       onEdit={() => onFieldClick('opportunityDescription')}
-      onCommentClick={() => console.log('Comments for Executive Summary')}
+      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
       commentCount={0}
       unresolvedCommentCount={0}
+      sectionName="Executive Summary"
+      fieldName="opportunityDescription"
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
@@ -445,9 +447,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Financial Overview" 
       badge="Performance Targets" 
       onEdit={() => onFieldClick('targetIrrGrossFrom')}
-      onCommentClick={() => console.log('Comments for Financial Overview')}
+      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
       commentCount={0}
       unresolvedCommentCount={0}
+      sectionName="Financial Overview"
+      fieldName="targetIrrGrossFrom"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
@@ -516,9 +520,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Fund Strategy" 
         onEdit={() => onFieldClick('fundStrategy')}
-        onCommentClick={() => console.log('Comments for Fund Strategy')}
+        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
         commentCount={0}
         unresolvedCommentCount={0}
+        sectionName="Fund Strategy"
+        fieldName="fundStrategy"
       >
         <div className="space-y-4">
           <div className="text-gray-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
@@ -555,9 +561,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Fee Structure" 
         onEdit={() => onFieldClick('managementFee')}
-        onCommentClick={() => console.log('Comments for Fee Structure')}
+        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
         commentCount={0}
         unresolvedCommentCount={0}
+        sectionName="Fee Structure"
+        fieldName="managementFee"
       >
         <div className="space-y-4">
           <div className="space-y-3">
@@ -601,9 +609,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Track Record & Performance" 
       badge="Historical Performance" 
       onEdit={() => onFieldClick('trackRecordBrief')}
-      onCommentClick={() => console.log('Comments for Track Record')}
+      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
       commentCount={0}
       unresolvedCommentCount={0}
+      sectionName="Track Record"
+      fieldName="trackRecordBrief"
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
@@ -646,9 +656,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Team Overview" 
         onEdit={() => onFieldClick('managementTeamOverview')}
-        onCommentClick={() => console.log('Comments for Team Overview')}
+        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
         commentCount={0}
         unresolvedCommentCount={0}
+        sectionName="Team Overview"
+        fieldName="managementTeamOverview"
       >
         <div className="space-y-4">
           <div className="text-gray-700 text-sm prose prose-sm max-w-none" dangerouslySetInnerHTML={{
@@ -693,9 +705,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Current Portfolio" 
         onEdit={() => onFieldClick('currentPortfolioBrief')}
-        onCommentClick={() => console.log('Comments for Current Portfolio')}
+        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
         commentCount={0}
         unresolvedCommentCount={0}
+        sectionName="Current Portfolio"
+        fieldName="currentPortfolioBrief"
       >
         <div className="space-y-4">
           <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
@@ -760,9 +774,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       }
       onFieldClick('keyMerits');
     }}
-        onCommentClick={() => console.log('Comments for Key Merits')}
+        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
         commentCount={0}
         unresolvedCommentCount={0}
+        sectionName="Key Merits"
+        fieldName="keyMerits"
       >
         <div className="space-y-3">
           {toList(formData.keyMerits).map((merit: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors" onClick={() => {
@@ -822,9 +838,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       }
       onFieldClick('keyRisks');
     }}
-        onCommentClick={() => console.log('Comments for Key Risks')}
+        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
         commentCount={0}
         unresolvedCommentCount={0}
+        sectionName="Key Risks"
+        fieldName="keyRisks"
       >
         <div className="space-y-3">
           {toList(formData.keyRisks).map((risk: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg cursor-pointer hover:bg-red-100 transition-colors" onClick={() => {
@@ -872,9 +890,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     <ReportSectionCard 
       title="Additional Considerations" 
       onEdit={() => onFieldClick('specialConditions')}
-      onCommentClick={() => console.log('Comments for Additional Considerations')}
+      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
       commentCount={0}
       unresolvedCommentCount={0}
+      sectionName="Additional Considerations"
+      fieldName="specialConditions"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>

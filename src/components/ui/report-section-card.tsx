@@ -19,9 +19,11 @@ interface ReportSectionCardProps {
   onInsightsEdit?: () => void;
   sentiment?: 'positive' | 'neutral' | 'negative';
   editableSections?: EditableSection[];
-  onCommentClick?: () => void;
+  onCommentClick?: (section: string, fieldName?: string) => void;
   commentCount?: number;
   unresolvedCommentCount?: number;
+  sectionName?: string;
+  fieldName?: string;
 }
 
 export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
@@ -36,7 +38,9 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
   editableSections,
   onCommentClick,
   commentCount = 0,
-  unresolvedCommentCount = 0
+  unresolvedCommentCount = 0,
+  sectionName,
+  fieldName
 }) => {
   const SentimentBadge: React.FC<{ sentiment: 'positive' | 'neutral' | 'negative' }> = ({ sentiment }) => {
     const map = {
@@ -63,7 +67,7 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
             {/* Comments Icon with Indicator */}
             {onCommentClick && (
               <button
-                onClick={onCommentClick}
+                onClick={() => onCommentClick(sectionName || title, fieldName)}
                 className="relative opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
                 aria-label={`View comments for ${title}`}
                 title={`${commentCount} comments${unresolvedCommentCount > 0 ? `, ${unresolvedCommentCount} unresolved` : ''}`}

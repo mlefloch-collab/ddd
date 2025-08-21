@@ -10,7 +10,7 @@ import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { INVESTMENT_MEMO_FIELDS, INVESTMENT_MEMO_SECTIONS } from '@/config/investmentMemoFields';
-import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical, FileText, Clock } from 'lucide-react';
+import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical, FileText, Clock, User, Crown, Briefcase } from 'lucide-react';
 import {
   DndContext,
   closestCenter,
@@ -1205,14 +1205,148 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       sectionName="Management Team"
       fieldName="managementTeam"
     >
-      <div className="space-y-4">
-        <div 
-          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
-          onClick={() => onFieldClick('managementTeam')}
-          dangerouslySetInnerHTML={{
-            __html: formData.managementTeam || '<span class="text-gray-400">Click to add management team analysis...</span>'
-          }}
-        />
+      <div className="space-y-6">
+        {/* Management Team Overview */}
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-2">
+              <Users className="h-5 w-5 text-blue-600" />
+              <h3 className="font-semibold text-blue-800">Leadership Structure</h3>
+            </div>
+            <Badge className="bg-blue-100 text-blue-800 border-blue-300">
+              8 Key Leaders
+            </Badge>
+          </div>
+
+          {/* Organizational Chart */}
+          <div className="bg-white rounded-lg p-6 border border-blue-100">
+            <div className="flex flex-col items-center space-y-6">
+              {/* CEO Level */}
+              <div className="relative">
+                <div className="bg-gradient-to-r from-purple-100 to-blue-100 border-2 border-purple-300 rounded-lg p-4 text-center cursor-pointer hover:shadow-lg transition-all hover-scale" onClick={() => onFieldClick("ceoProfile")}>
+                  <Crown className="h-6 w-6 mx-auto mb-2 text-purple-600" />
+                  <div className="font-semibold text-purple-800">John Smith</div>
+                  <div className="text-sm text-purple-600">Chief Executive Officer</div>
+                  <div className="text-xs text-purple-500 mt-1">15+ years experience</div>
+                </div>
+              </div>
+
+              {/* Connection Lines */}
+              <div className="w-px h-8 bg-gray-300"></div>
+
+              {/* Executive Level */}
+              <div className="flex flex-wrap justify-center gap-6 max-w-4xl">
+                {/* CFO */}
+                <div className="relative flex flex-col items-center">
+                  <div className="bg-gradient-to-r from-green-100 to-emerald-100 border-2 border-green-300 rounded-lg p-3 text-center cursor-pointer hover:shadow-lg transition-all hover-scale animate-fade-in" onClick={() => onFieldClick("cfoProfile")}>
+                    <DollarSign className="h-5 w-5 mx-auto mb-2 text-green-600" />
+                    <div className="font-medium text-green-800 text-sm">Sarah Johnson</div>
+                    <div className="text-xs text-green-600">CFO</div>
+                    <div className="text-xs text-green-500">CPA, 12 years</div>
+                  </div>
+                  <div className="absolute -top-6 w-px h-6 bg-gray-300"></div>
+                </div>
+
+                {/* CTO */}
+                <div className="relative flex flex-col items-center">
+                  <div className="bg-gradient-to-r from-orange-100 to-red-100 border-2 border-orange-300 rounded-lg p-3 text-center cursor-pointer hover:shadow-lg transition-all hover-scale animate-fade-in" onClick={() => onFieldClick("ctoProfile")}>
+                    <Briefcase className="h-5 w-5 mx-auto mb-2 text-orange-600" />
+                    <div className="font-medium text-orange-800 text-sm">Mike Chen</div>
+                    <div className="text-xs text-orange-600">CTO</div>
+                    <div className="text-xs text-orange-500">PhD, 20 patents</div>
+                  </div>
+                  <div className="absolute -top-6 w-px h-6 bg-gray-300"></div>
+                </div>
+
+                {/* COO */}
+                <div className="relative flex flex-col items-center">
+                  <div className="bg-gradient-to-r from-blue-100 to-cyan-100 border-2 border-blue-300 rounded-lg p-3 text-center cursor-pointer hover:shadow-lg transition-all hover-scale animate-fade-in" onClick={() => onFieldClick("cooProfile")}>
+                    <Target className="h-5 w-5 mx-auto mb-2 text-blue-600" />
+                    <div className="font-medium text-blue-800 text-sm">Lisa Wang</div>
+                    <div className="text-xs text-blue-600">COO</div>
+                    <div className="text-xs text-blue-500">MBA, 14 years</div>
+                  </div>
+                  <div className="absolute -top-6 w-px h-6 bg-gray-300"></div>
+                </div>
+              </div>
+
+              {/* Horizontal connecting line */}
+              <div className="relative w-80 h-px bg-gray-300 -mt-3">
+                <div className="absolute top-0 left-1/4 w-px h-6 bg-gray-300 -translate-y-6"></div>
+                <div className="absolute top-0 right-1/4 w-px h-6 bg-gray-300 -translate-y-6"></div>
+              </div>
+
+              {/* Department Heads Level */}
+              <div className="flex flex-wrap justify-center gap-4 max-w-5xl -mt-3">
+                <div className="bg-gray-100 border border-gray-300 rounded-lg p-2 text-center cursor-pointer hover:bg-gray-200 transition-colors" onClick={() => onFieldClick("departmentHeads")}>
+                  <User className="h-4 w-4 mx-auto mb-1 text-gray-600" />
+                  <div className="text-xs font-medium text-gray-700">VP Sales</div>
+                  <div className="text-xs text-gray-500">Tom Brown</div>
+                </div>
+                <div className="bg-gray-100 border border-gray-300 rounded-lg p-2 text-center cursor-pointer hover:bg-gray-200 transition-colors" onClick={() => onFieldClick("departmentHeads")}>
+                  <User className="h-4 w-4 mx-auto mb-1 text-gray-600" />
+                  <div className="text-xs font-medium text-gray-700">VP Marketing</div>
+                  <div className="text-xs text-gray-500">Jane Davis</div>
+                </div>
+                <div className="bg-gray-100 border border-gray-300 rounded-lg p-2 text-center cursor-pointer hover:bg-gray-200 transition-colors" onClick={() => onFieldClick("departmentHeads")}>
+                  <User className="h-4 w-4 mx-auto mb-1 text-gray-600" />
+                  <div className="text-xs font-medium text-gray-700">VP Product</div>
+                  <div className="text-xs text-gray-500">Alex Kim</div>
+                </div>
+                <div className="bg-gray-100 border border-gray-300 rounded-lg p-2 text-center cursor-pointer hover:bg-gray-200 transition-colors" onClick={() => onFieldClick("departmentHeads")}>
+                  <User className="h-4 w-4 mx-auto mb-1 text-gray-600" />
+                  <div className="text-xs font-medium text-gray-700">VP HR</div>
+                  <div className="text-xs text-gray-500">Sam Lee</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Team Metrics */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="bg-white border border-gray-200 rounded-lg p-4 text-center hover-scale">
+            <div className="text-2xl font-bold text-blue-600">15+</div>
+            <div className="text-sm text-gray-600">Avg Years Experience</div>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-lg p-4 text-center hover-scale">
+            <div className="text-2xl font-bold text-green-600">95%</div>
+            <div className="text-sm text-gray-600">Retention Rate</div>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-lg p-4 text-center hover-scale">
+            <div className="text-2xl font-bold text-purple-600">8</div>
+            <div className="text-sm text-gray-600">C-Suite Leaders</div>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-lg p-4 text-center hover-scale">
+            <div className="text-2xl font-bold text-orange-600">100+</div>
+            <div className="text-sm text-gray-600">Total Employees</div>
+          </div>
+        </div>
+
+        {/* Detailed Team Analysis */}
+        <div className="bg-white border border-gray-200 rounded-lg">
+          <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 rounded-t-lg">
+            <h4 className="font-medium text-gray-900 flex items-center">
+              <FileText className="h-4 w-4 mr-2 text-blue-600" />
+              Management Team Assessment
+            </h4>
+          </div>
+          <div 
+            className="p-6 prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 transition-colors min-h-[120px] relative group animate-fade-in"
+            onClick={() => onFieldClick("managementTeam")}
+          >
+            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <Edit3 className="h-4 w-4 text-blue-600" />
+            </div>
+            <div 
+              className="text-gray-700 leading-relaxed"
+              dangerouslySetInnerHTML={{
+                __html: formData.managementTeam || 
+                  '<div class="text-gray-400 italic text-center py-8 border-2 border-dashed border-gray-200 rounded-lg"><p>Click to add detailed management team assessment...</p><p class="text-sm mt-2">Include leadership capabilities, track record, and team dynamics</p></div>'
+              }}
+            />
+          </div>
+        </div>
       </div>
     </ReportSectionCard>
   );

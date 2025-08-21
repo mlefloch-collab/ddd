@@ -14,6 +14,7 @@ import TodoManagement from './TodoManagement';
 import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
 const OpportunitySummary = () => {
   const [isComposeEmailOpen, setIsComposeEmailOpen] = useState(false);
+  const [emails, setEmails] = useState<any[]>([]);
   const {
     id
   } = useParams<{
@@ -189,6 +190,18 @@ const OpportunitySummary = () => {
         return 'text-muted-foreground';
     }
   };
+  
+  const handleSaveEmail = (emailData: any) => {
+    const newEmail = {
+      id: `email-${Date.now()}`,
+      ...emailData,
+      timestamp: new Date(),
+      isRead: true,
+      type: 'sent'
+    };
+    setEmails(prev => [newEmail, ...prev]);
+  };
+
   const isOverdue = (dueDate: string) => {
     return new Date(dueDate) < new Date();
   };
@@ -747,20 +760,59 @@ const OpportunitySummary = () => {
               </div>
               
               <div className="space-y-4">
-                {/* Email threads - placeholder for now */}
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="font-medium">Recent Communications</h4>
-                        <p className="text-sm text-muted-foreground">
-                          All emails related to this opportunity will appear here
+                {emails.length > 0 ? (
+                  emails.map((email) => (
+                    <Card key={email.id} className="border-l-4 border-l-blue-500">
+                      <CardContent className="p-4">
+                        <div className="flex items-start justify-between mb-2">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <Badge variant={email.type === 'sent' ? 'default' : 'secondary'}>
+                                {email.type === 'sent' ? 'Sent' : 'Received'}
+                              </Badge>
+                              <Badge variant="outline" className={
+                                email.priority === 'high' ? 'border-red-500 text-red-700' :
+                                email.priority === 'medium' ? 'border-yellow-500 text-yellow-700' :
+                                'border-green-500 text-green-700'
+                              }>
+                                {email.priority} priority
+                              </Badge>
+                            </div>
+                            <h4 className="font-semibold text-sm">{email.subject}</h4>
+                            <p className="text-xs text-muted-foreground">
+                              {email.type === 'sent' ? `To: ${email.to}` : `From: ${email.from}`}
+                            </p>
+                          </div>
+                          <span className="text-xs text-muted-foreground">
+                            {email.timestamp.toLocaleString()}
+                          </span>
+                        </div>
+                        <p className="text-sm text-muted-foreground line-clamp-2">
+                          {email.message}
                         </p>
+                        <div className="flex items-center gap-2 mt-2">
+                          <Badge variant="outline" className="text-xs">
+                            {email.category}
+                          </Badge>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))
+                ) : (
+                  <Card>
+                    <CardContent className="p-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <h4 className="font-medium">Recent Communications</h4>
+                          <p className="text-sm text-muted-foreground">
+                            All emails related to this opportunity will appear here
+                          </p>
+                        </div>
+                        <Badge variant="outline">0 emails</Badge>
                       </div>
-                      <Badge variant="outline">0 emails</Badge>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -788,6 +840,7 @@ const OpportunitySummary = () => {
       <ComposeEmailModal 
         isOpen={isComposeEmailOpen}
         onClose={() => setIsComposeEmailOpen(false)}
+        onSave={handleSaveEmail}
         opportunityId={opportunity.id}
         opportunityName={opportunity.name}
       />

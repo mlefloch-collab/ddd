@@ -12,11 +12,12 @@ import { useToast } from '@/hooks/use-toast';
 interface ComposeEmailModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onSave: (emailData: any) => void;
   opportunityId: string;
   opportunityName?: string;
 }
 
-const ComposeEmailModal = ({ isOpen, onClose, opportunityId, opportunityName }: ComposeEmailModalProps) => {
+const ComposeEmailModal = ({ isOpen, onClose, onSave, opportunityId, opportunityName }: ComposeEmailModalProps) => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     to: '',
@@ -34,7 +35,10 @@ const ComposeEmailModal = ({ isOpen, onClose, opportunityId, opportunityName }: 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Simulate sending email
+    // Save email to parent component
+    onSave(formData);
+    
+    // Show success toast
     toast({
       title: "Email Sent",
       description: `Email sent successfully to ${formData.to}`,

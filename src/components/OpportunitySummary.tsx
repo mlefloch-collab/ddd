@@ -399,7 +399,7 @@ const OpportunitySummary = () => {
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
-                  <span className="text-sm font-medium">{opportunity.name}</span>
+                  <span className="text-sm font-medium text-right">{opportunity.name}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>

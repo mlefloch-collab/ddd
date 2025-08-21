@@ -343,55 +343,6 @@ const OpportunitySummary = () => {
             <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
           </div>
         </div>
-        
-        {/* AI Summary Section */}
-        <div className="mt-6">
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-              <Bot className="h-4 w-4" />
-              AI Summary & Latest Activities
-            </h3>
-            <div className="flex items-center gap-2">
-              <Input
-                type="password"
-                placeholder="Enter Perplexity API key..."
-                value={perplexityApiKey}
-                onChange={(e) => setPerplexityApiKey(e.target.value)}
-                className="w-48 h-8 text-xs"
-              />
-              <Button 
-                onClick={generateAISummary} 
-                disabled={isGeneratingSummary || !perplexityApiKey.trim()}
-                size="sm"
-                variant="outline"
-              >
-                {isGeneratingSummary ? (
-                  <>
-                    <Sparkles className="h-3 w-3 mr-1 animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="h-3 w-3 mr-1" />
-                    Generate
-                  </>
-                )}
-              </Button>
-            </div>
-          </div>
-          
-          {aiSummary ? (
-            <div className="bg-muted/30 border border-border rounded-lg p-4">
-              <p className="text-sm text-foreground leading-relaxed">{aiSummary}</p>
-            </div>
-          ) : (
-            <div className="bg-muted/30 border border-border rounded-lg p-4">
-              <p className="text-sm text-muted-foreground italic">
-                Enter your Perplexity API key and click "Generate" to get an AI-powered summary of this opportunity and its latest market activities.
-              </p>
-            </div>
-          )}
-        </div>
       </div>
 
       {/* Main Content Layout */}

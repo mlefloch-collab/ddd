@@ -408,6 +408,32 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       sectionName="Executive Summary"
       fieldName="opportunityDescription"
     >
+      {/* Header with Investment Stage and Sector Focus */}
+      <div className="mb-6 pb-4 border-b border-gray-100">
+        <div className="flex flex-wrap items-center gap-4 mb-3">
+          <div className="flex items-center space-x-2">
+            <span className="text-sm font-medium text-gray-600">Investment Stage:</span>
+            <span 
+              className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium cursor-pointer hover:bg-blue-200 transition-colors"
+              onClick={() => onFieldClick('stageOfInvestment')}
+              title="Click to edit investment stage"
+            >
+              {formData.stageOfInvestment || 'Series B'}
+            </span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <span className="text-sm font-medium text-gray-600">Sector Focus:</span>
+            <span 
+              className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium cursor-pointer hover:bg-green-200 transition-colors"
+              onClick={() => onFieldClick('sector')}
+              title="Click to edit sector focus"
+            >
+              {formData.sector || 'Healthcare Technology'}
+            </span>
+          </div>
+        </div>
+      </div>
+      
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
@@ -485,10 +511,6 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
                   </div>)}
               </div>}
           </div>
-        </div>
-        <div className="space-y-4">
-          <ReportMetricCard title="Investment Stage" value={formData.stageOfInvestment || 'TBD'} onClick={() => onFieldClick('stageOfInvestment')} />
-          <ReportMetricCard title="Sector Focus" value={formData.sector || 'Multi-Sector'} onClick={() => onFieldClick('sector')} />
         </div>
       </div>
     </ReportSectionCard>

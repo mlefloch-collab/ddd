@@ -40,11 +40,25 @@ interface EnhancedReportPreviewProps {
   formData: any;
   onFieldClick: (fieldName: string) => void;
   onCommentClick?: (section: string, fieldName?: string) => void;
+  comments?: Record<string, Array<{
+    id: string;
+    text: string;
+    author: string;
+    timestamp: Date;
+    resolved: boolean;
+    sectionName: string;
+    fieldName?: string;
+  }>>;
+  getCommentCount?: (sectionName: string) => number;
+  getUnresolvedCommentCount?: (sectionName: string) => number;
 }
 export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
   onFieldClick,
-  onCommentClick
+  onCommentClick,
+  comments = {},
+  getCommentCount = () => 0,
+  getUnresolvedCommentCount = () => 0
 }) => {
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
@@ -353,8 +367,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       badge="Key Highlights & Strategic Fit" 
       onEdit={() => onFieldClick('opportunityDescription')}
       onCommentClick={onCommentClick}
-      commentCount={0}
-      unresolvedCommentCount={0}
+      commentCount={getCommentCount('Executive Summary')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Executive Summary')}
       sectionName="Executive Summary"
       fieldName="opportunityDescription"
     >
@@ -450,8 +464,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       badge="Performance Targets" 
       onEdit={() => onFieldClick('targetIrrGrossFrom')}
       onCommentClick={onCommentClick}
-      commentCount={0}
-      unresolvedCommentCount={0}
+      commentCount={getCommentCount('Financial Overview')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Financial Overview')}
       sectionName="Financial Overview"
       fieldName="targetIrrGrossFrom"
     >
@@ -523,8 +537,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         title="Fund Strategy" 
         onEdit={() => onFieldClick('fundStrategy')}
         onCommentClick={onCommentClick}
-        commentCount={0}
-        unresolvedCommentCount={0}
+        commentCount={getCommentCount('Fund Strategy')}
+        unresolvedCommentCount={getUnresolvedCommentCount('Fund Strategy')}
         sectionName="Fund Strategy"
         fieldName="fundStrategy"
       >
@@ -564,8 +578,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         title="Fee Structure" 
         onEdit={() => onFieldClick('managementFee')}
         onCommentClick={onCommentClick}
-        commentCount={0}
-        unresolvedCommentCount={0}
+        commentCount={getCommentCount('Fee Structure')}
+        unresolvedCommentCount={getUnresolvedCommentCount('Fee Structure')}
         sectionName="Fee Structure"
         fieldName="managementFee"
       >
@@ -612,8 +626,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       badge="Historical Performance" 
       onEdit={() => onFieldClick('trackRecordBrief')}
       onCommentClick={onCommentClick}
-      commentCount={0}
-      unresolvedCommentCount={0}
+      commentCount={getCommentCount('Track Record')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Track Record')}
       sectionName="Track Record"
       fieldName="trackRecordBrief"
     >
@@ -659,8 +673,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         title="Team Overview" 
         onEdit={() => onFieldClick('managementTeamOverview')}
         onCommentClick={onCommentClick}
-        commentCount={0}
-        unresolvedCommentCount={0}
+        commentCount={getCommentCount('Team Overview')}
+        unresolvedCommentCount={getUnresolvedCommentCount('Team Overview')}
         sectionName="Team Overview"
         fieldName="managementTeamOverview"
       >
@@ -708,8 +722,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         title="Current Portfolio" 
         onEdit={() => onFieldClick('currentPortfolioBrief')}
         onCommentClick={onCommentClick}
-        commentCount={0}
-        unresolvedCommentCount={0}
+        commentCount={getCommentCount('Current Portfolio')}
+        unresolvedCommentCount={getUnresolvedCommentCount('Current Portfolio')}
         sectionName="Current Portfolio"
         fieldName="currentPortfolioBrief"
       >
@@ -777,8 +791,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       onFieldClick('keyMerits');
     }}
         onCommentClick={onCommentClick}
-        commentCount={0}
-        unresolvedCommentCount={0}
+        commentCount={getCommentCount('Key Merits')}
+        unresolvedCommentCount={getUnresolvedCommentCount('Key Merits')}
         sectionName="Key Merits"
         fieldName="keyMerits"
       >
@@ -841,8 +855,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       onFieldClick('keyRisks');
     }}
         onCommentClick={onCommentClick}
-        commentCount={0}
-        unresolvedCommentCount={0}
+        commentCount={getCommentCount('Key Risks')}
+        unresolvedCommentCount={getUnresolvedCommentCount('Key Risks')}
         sectionName="Key Risks"
         fieldName="keyRisks"
       >
@@ -893,8 +907,8 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Additional Considerations" 
       onEdit={() => onFieldClick('specialConditions')}
       onCommentClick={onCommentClick}
-      commentCount={0}
-      unresolvedCommentCount={0}
+      commentCount={getCommentCount('Additional Considerations')}
+      unresolvedCommentCount={getUnresolvedCommentCount('Additional Considerations')}
       sectionName="Additional Considerations"
       fieldName="specialConditions"
     >

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
@@ -18,6 +19,7 @@ const OpportunitySummary = () => {
   const [emails, setEmails] = useState<any[]>([]);
   const [meetings, setMeetings] = useState<any[]>([]);
   const [showActionsMenu, setShowActionsMenu] = useState(false);
+  const [showCustomReportModal, setShowCustomReportModal] = useState(false);
   const {
     id
   } = useParams<{
@@ -789,6 +791,13 @@ const OpportunitySummary = () => {
         <TabsContent value="deliverables" className="mt-6">
           <Card>
             <CardContent className="pt-6">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg font-semibold">Deliverables</h3>
+                <Button onClick={() => setShowCustomReportModal(true)} size="sm">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Custom Report
+                </Button>
+              </div>
               <div className="space-y-3">
                 {deliverables.map((deliverable, index) => (
                   <div 
@@ -914,6 +923,20 @@ const OpportunitySummary = () => {
         opportunityId={opportunity.id}
         opportunityName={opportunity.name}
       />
+
+      {/* Custom Report Generator Modal */}
+      <Dialog open={showCustomReportModal} onOpenChange={setShowCustomReportModal}>
+        <DialogContent className="max-w-7xl h-[90vh] overflow-hidden">
+          <DialogHeader>
+            <DialogTitle>Create Custom Report</DialogTitle>
+          </DialogHeader>
+          <div className="flex-1 overflow-auto">
+            <CustomReportGenerator 
+              opportunityId={id} 
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>;
 };
 export default OpportunitySummary;

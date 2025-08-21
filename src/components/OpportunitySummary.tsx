@@ -543,7 +543,7 @@ const OpportunitySummary = () => {
                   {/* Expanded Meeting Details */}
                   {selectedMeeting === meeting.id && (
                     <div className="mt-6 pt-6 border-t">
-                      <Tabs defaultValue="discussions" className="w-full">
+                      <Tabs defaultValue="discussions" className="w-full" onClick={(e) => e.stopPropagation()}>
                         <TabsList className="grid w-full grid-cols-4">
                           <TabsTrigger value="discussions">Discussions</TabsTrigger>
                           <TabsTrigger value="decisions">Decisions</TabsTrigger>

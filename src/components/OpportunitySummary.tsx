@@ -406,6 +406,30 @@ const OpportunitySummary = () => {
               </div>
             </div>
           </div>
+
+          {/* Navigation Actions */}
+          <div className="pt-6 border-t">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <Button 
+                className="w-full" 
+                variant="default" 
+                onClick={() => navigate(`/opportunities/${id}/details`)}
+              >
+                <FileText className="h-4 w-4 mr-2" />
+                View Opportunity Details
+                <ChevronRight className="h-4 w-4 ml-auto" />
+              </Button>
+              <Button 
+                className="w-full" 
+                variant="outline" 
+                onClick={() => navigate(`/opportunities/${id}/activity`)}
+              >
+                <TrendingUp className="h-4 w-4 mr-2" />
+                View Activity
+                <ChevronRight className="h-4 w-4 ml-auto" />
+              </Button>
+            </div>
+          </div>
         </CardContent>
       </Card>
 

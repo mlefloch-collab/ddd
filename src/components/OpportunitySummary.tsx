@@ -355,7 +355,24 @@ const OpportunitySummary = () => {
             </Button>
             <div className="flex-1">
               <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
-              <p className="text-sm text-muted-foreground mt-1 max-w-3xl">
+              
+              {/* Tags/Badges Section */}
+              <div className="flex items-center gap-2 mt-2 mb-3">
+                <Badge variant="default" className="bg-blue-100 text-blue-800 hover:bg-blue-200">
+                  {opportunity.stage}
+                </Badge>
+                <Badge variant="outline">
+                  {opportunity.assetClass}
+                </Badge>
+                <Badge variant="outline">
+                  {opportunity.source}
+                </Badge>
+                <Badge variant="outline" className="text-muted-foreground">
+                  Created: {opportunity.created}
+                </Badge>
+              </div>
+              
+              <p className="text-sm text-muted-foreground max-w-3xl">
                 {opportunity.opportunityDescription}
               </p>
             </div>

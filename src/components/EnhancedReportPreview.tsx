@@ -87,10 +87,15 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     if (reportType === 'investment-memo') {
       return [
         'executive-summary',
-        'investment-thesis',
+        'financial-overview',
+        'investment-thesis', 
         'market-analysis',
         'financial-analysis',
+        'fund-strategy-structure',
+        'track-record',
+        'team-portfolio',
         'risk-assessment',
+        'risk-merits',
         'management-team',
         'investment-structure',
         'exit-strategy',
@@ -1175,10 +1180,15 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   // Section mapping
   const sectionComponents = reportType === 'investment-memo' ? {
     'executive-summary': renderExecutiveSummary,
+    'financial-overview': renderFinancialOverview,
     'investment-thesis': renderInvestmentThesis,
     'market-analysis': renderMarketAnalysis,
     'financial-analysis': renderFinancialAnalysis,
+    'fund-strategy-structure': renderFundStrategyStructure,
+    'track-record': renderTrackRecord,
+    'team-portfolio': renderTeamPortfolio,
     'risk-assessment': renderRiskAssessment,
+    'risk-merits': renderRiskMerits,
     'management-team': renderManagementTeam,
     'investment-structure': renderInvestmentStructure,
     'exit-strategy': renderExitStrategy,

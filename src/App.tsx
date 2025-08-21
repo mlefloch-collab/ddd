@@ -15,6 +15,7 @@ import OpportunitySummary from "@/components/OpportunitySummary";
 import { InvestmentTargets } from "@/components/InvestmentTargets";
 import { SniffTestReview } from "@/components/SniffTestReview";
 import { ApprovalInterface } from "@/components/ApprovalInterface";
+import OpportunityPrescreeningEditor from "@/components/OpportunityPrescreeningEditor";
 import { DocumentManagement } from "@/components/DocumentManagement";
 import { DocumentManagementEnhanced } from "@/components/DocumentManagementEnhanced";
 import { MoMManagement } from "@/components/MoMManagement";
@@ -56,6 +57,7 @@ const App = () => (
             <Route path="opportunities/:id" element={<OpportunitySummary />} />
             <Route path="opportunities/:id/details" element={<OpportunityDetails />} />
             <Route path="opportunities/:id/activity" element={<OpportunityDetails />} />
+            <Route path="opportunities/:id/prescreening" element={<OpportunityPrescreeningEditor />} />
             <Route path="investment-targets" element={<InvestmentTargets />} />
             <Route path="sniff-test/:id" element={<SniffTestReview />} />
             <Route path="approval/:id" element={<ApprovalInterface />} />

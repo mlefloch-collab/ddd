@@ -139,7 +139,15 @@ const OpportunitySummary = () => {
           
           <div className="space-y-3">
             {deliverables.map((deliverable, index) => (
-              <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
+              <div 
+                key={index} 
+                className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
+                onClick={() => {
+                  if (deliverable.name === 'Prescreening Report') {
+                    navigate(`/opportunities/${id}/prescreening`);
+                  }
+                }}
+              >
                 <div className="flex items-center gap-3">
                   <deliverable.icon className="h-4 w-4 text-muted-foreground" />
                   <span className="font-medium">{deliverable.name}</span>
@@ -199,7 +207,12 @@ const OpportunitySummary = () => {
                 <div className="flex items-center gap-2 text-sm">
                   <FileText className="h-4 w-4" />
                   <span>Prescreening Report</span>
-                  <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-auto">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="h-6 w-6 p-0 ml-auto"
+                    onClick={() => navigate(`/opportunities/${id}/prescreening`)}
+                  >
                     <ChevronRight className="h-3 w-3" />
                   </Button>
                 </div>

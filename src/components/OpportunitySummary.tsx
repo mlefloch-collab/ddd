@@ -372,6 +372,17 @@ const OpportunitySummary = () => {
         </div>
       </div>
 
+      {/* Main Tabs */}
+      <Tabs defaultValue="overview" className="w-full">
+        <TabsList className="w-full justify-start">
+          <TabsTrigger value="overview">OVERVIEW</TabsTrigger>
+          <TabsTrigger value="activities">ACTIVITIES</TabsTrigger>
+          <TabsTrigger value="activity-stream">ACTIVITY STREAM</TabsTrigger>
+          <TabsTrigger value="deal-properties">ALL DEAL PROPERTIES</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" className="mt-6">
+
       {/* Collapsible Left Sidebar - Opportunity Information */}
       <div className="flex min-h-screen">
         <Collapsible 
@@ -707,140 +718,250 @@ const OpportunitySummary = () => {
           </div>
         </div>
       </div>
-
-      {/* Navigation Tabs */}
-      <Tabs defaultValue="deliverables" className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
-          <TabsTrigger value="todo">To-do</TabsTrigger>
-          <TabsTrigger value="communication">Communication</TabsTrigger>
-          <TabsTrigger value="comments">Comments</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="deliverables" className="mt-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg font-semibold">Deliverables</CardTitle>
-              <Button onClick={() => setShowCustomReportModal(true)} size="sm" variant="outline">
-                <Plus className="h-4 w-4 mr-2" />
-                Create Custom Report
-              </Button>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {deliverables.map((deliverable, index) => (
-                  <div 
-                    key={index} 
-                    className="flex items-center justify-between p-4 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" 
-                    onClick={() => {
-                      if (deliverable.name === 'Prescreening Report') {
-                        navigate(`/opportunities/${id}/prescreening`);
-                      } else if (deliverable.name === 'Investment Memo') {
-                        navigate(`/opportunities/${id}/memo`);
-                      }
-                    }}
-                  >
-                    <div className="flex items-center gap-3">
-                      <deliverable.icon className="h-5 w-5 text-muted-foreground" />
-                      <span className="font-medium">{deliverable.name}</span>
-                    </div>
-                    <Badge variant="secondary">{deliverable.status}</Badge>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
         </TabsContent>
 
-        <TabsContent value="todo" className="mt-6">
+        <TabsContent value="activities" className="mt-6">
+          {/* Navigation Tabs */}
+          <Tabs defaultValue="deliverables" className="w-full">
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
+              <TabsTrigger value="todo">To-do</TabsTrigger>
+              <TabsTrigger value="communication">Communication</TabsTrigger>
+              <TabsTrigger value="comments">Comments</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="deliverables" className="mt-6">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <CardTitle className="text-lg font-semibold">Deliverables</CardTitle>
+                  <Button onClick={() => setShowCustomReportModal(true)} size="sm" variant="outline">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Create Custom Report
+                  </Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {deliverables.map((deliverable, index) => (
+                      <div 
+                        key={index} 
+                        className="flex items-center justify-between p-4 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" 
+                        onClick={() => {
+                          if (deliverable.name === 'Prescreening Report') {
+                            navigate(`/opportunities/${id}/prescreening`);
+                          } else if (deliverable.name === 'Investment Memo') {
+                            navigate(`/opportunities/${id}/memo`);
+                          }
+                        }}
+                      >
+                        <div className="flex items-center gap-3">
+                          <deliverable.icon className="h-5 w-5 text-muted-foreground" />
+                          <span className="font-medium">{deliverable.name}</span>
+                        </div>
+                        <Badge variant="secondary">{deliverable.status}</Badge>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="todo" className="mt-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold">To-do Tasks</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <TodoManagement opportunityId={opportunity.id} />
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="communication" className="mt-6">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <CardTitle className="text-lg font-semibold">Communications</CardTitle>
+                  <Button onClick={() => setIsComposeEmailOpen(true)} size="sm" variant="outline">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Compose Email
+                  </Button>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {emails.length > 0 ? (
+                      emails.map((email) => (
+                        <div key={email.id} className="border rounded-lg p-4 border-l-4 border-l-primary">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge variant={email.type === 'sent' ? 'default' : 'secondary'}>
+                                  {email.type === 'sent' ? 'Sent' : 'Received'}
+                                </Badge>
+                                <Badge variant="outline" className={
+                                  email.priority === 'high' ? 'border-red-500 text-red-700' :
+                                  email.priority === 'medium' ? 'border-yellow-500 text-yellow-700' :
+                                  'border-green-500 text-green-700'
+                                }>
+                                  {email.priority} priority
+                                </Badge>
+                              </div>
+                              <h4 className="font-semibold text-sm mb-1">{email.subject}</h4>
+                              <p className="text-xs text-muted-foreground">
+                                {email.type === 'sent' ? `To: ${email.to}` : `From: ${email.from}`}
+                              </p>
+                            </div>
+                            <span className="text-xs text-muted-foreground">
+                              {email.timestamp.toLocaleString()}
+                            </span>
+                          </div>
+                          <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
+                            {email.message}
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <Badge variant="outline" className="text-xs">
+                              {email.category}
+                            </Badge>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="border rounded-lg p-4 text-center">
+                        <div className="flex flex-col items-center gap-2">
+                          <MessageCircle className="h-8 w-8 text-muted-foreground" />
+                          <div>
+                            <h4 className="font-medium">No Communications Yet</h4>
+                            <p className="text-sm text-muted-foreground">
+                              All emails related to this opportunity will appear here
+                            </p>
+                          </div>
+                          <Badge variant="outline">0 emails</Badge>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="comments" className="mt-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold">Comments & Notes</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <CommentingSystem 
+                    opportunityId={opportunity.id} 
+                    mode="view"
+                  />
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </TabsContent>
+
+        <TabsContent value="activity-stream" className="mt-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg font-semibold">To-do Tasks</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <TodoManagement opportunityId={opportunity.id} />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="communication" className="mt-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg font-semibold">Communications</CardTitle>
-              <Button onClick={() => setIsComposeEmailOpen(true)} size="sm" variant="outline">
-                <Plus className="h-4 w-4 mr-2" />
-                Compose Email
-              </Button>
+              <CardTitle className="text-lg font-semibold">Activity Stream</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {emails.length > 0 ? (
-                  emails.map((email) => (
-                    <div key={email.id} className="border rounded-lg p-4 border-l-4 border-l-primary">
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-2">
-                            <Badge variant={email.type === 'sent' ? 'default' : 'secondary'}>
-                              {email.type === 'sent' ? 'Sent' : 'Received'}
-                            </Badge>
-                            <Badge variant="outline" className={
-                              email.priority === 'high' ? 'border-red-500 text-red-700' :
-                              email.priority === 'medium' ? 'border-yellow-500 text-yellow-700' :
-                              'border-green-500 text-green-700'
-                            }>
-                              {email.priority} priority
-                            </Badge>
-                          </div>
-                          <h4 className="font-semibold text-sm mb-1">{email.subject}</h4>
-                          <p className="text-xs text-muted-foreground">
-                            {email.type === 'sent' ? `To: ${email.to}` : `From: ${email.from}`}
-                          </p>
-                        </div>
-                        <span className="text-xs text-muted-foreground">
-                          {email.timestamp.toLocaleString()}
-                        </span>
-                      </div>
-                      <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
-                        {email.message}
-                      </p>
-                      <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="text-xs">
-                          {email.category}
-                        </Badge>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="border rounded-lg p-4 text-center">
-                    <div className="flex flex-col items-center gap-2">
-                      <MessageCircle className="h-8 w-8 text-muted-foreground" />
-                      <div>
-                        <h4 className="font-medium">No Communications Yet</h4>
-                        <p className="text-sm text-muted-foreground">
-                          All emails related to this opportunity will appear here
-                        </p>
-                      </div>
-                      <Badge variant="outline">0 emails</Badge>
-                    </div>
-                  </div>
-                )}
+                <div className="text-center py-8">
+                  <TrendingUp className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <h3 className="text-lg font-medium mb-2">Activity Stream</h3>
+                  <p className="text-muted-foreground">
+                    All activities and updates for this opportunity will be displayed here
+                  </p>
+                </div>
               </div>
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="comments" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold">Comments & Notes</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CommentingSystem 
-                opportunityId={opportunity.id} 
-                mode="view"
-              />
-            </CardContent>
-          </Card>
+        <TabsContent value="deal-properties" className="mt-6">
+          <div className="flex min-h-screen">
+            <div className="w-80 transition-all duration-300 border-r bg-card">
+              <div className="p-4 space-y-4">
+                <div className="pr-8">
+                  <h2 className="text-lg font-semibold mb-4">All Deal Properties</h2>
+                </div>
+                {/* Fund Template Opportunity Information */}
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
+                    <span className="text-sm font-medium text-right">{opportunity.name}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>
+                    <span className="text-sm font-medium">{opportunity.assetManager}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Asset Class</span>
+                    <span className="text-sm font-medium">{opportunity.assetClass}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Sub Asset Class</span>
+                    <span className="text-sm font-medium">{opportunity.subAssetClass}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Geography</span>
+                    <span className="text-sm font-medium">{opportunity.geography}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Investment Strategy</span>
+                    <span className="text-sm font-medium">{opportunity.investmentType}</span>
+                  </div>
+                </div>
+
+                <Separator />
+
+                {/* Investment Terms */}
+                <div className="space-y-3">
+                  <h4 className="text-sm font-semibold text-foreground">Investment Terms</h4>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
+                    <span className="text-sm font-medium">{opportunity.fundSize}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Target IRR Range</span>
+                    <span className="text-sm font-medium">{opportunity.irrTarget}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Target MOIC Range</span>
+                    <span className="text-sm font-medium">2.5x - 3.5x</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Target Yield Range</span>
+                    <span className="text-sm font-medium">8% - 12%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Target Holding Period</span>
+                    <span className="text-sm font-medium">5-7 years</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
+                    <span className="text-sm font-medium">{opportunity.ticketSize}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="flex-1 p-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg font-semibold">Complete Deal Properties</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center py-8">
+                    <Building className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                    <h3 className="text-lg font-medium mb-2">All Deal Properties</h3>
+                    <p className="text-muted-foreground">
+                      Complete overview of all deal properties and details
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </TabsContent>
       </Tabs>
 

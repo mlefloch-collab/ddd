@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
 const OpportunitySummary = () => {
   const {
     id
@@ -537,6 +537,11 @@ const OpportunitySummary = () => {
                         <Edit className="h-4 w-4 mr-1" />
                         Edit
                       </Button>
+                      {selectedMeeting === meeting.id ? (
+                        <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                      ) : (
+                        <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                      )}
                     </div>
                   </div>
 

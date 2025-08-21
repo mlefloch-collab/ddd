@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
 const OpportunitySummary = () => {
   const {
     id
@@ -99,6 +99,76 @@ const OpportunitySummary = () => {
     participants: ['John Doe', 'Sarah Lee'],
     additionalCount: 1
   }];
+
+  // IC Meetings data for this opportunity
+  const [selectedMeeting, setSelectedMeeting] = useState<string | null>(null);
+  const icMeetings = [
+    {
+      id: 'ic-2025-001',
+      title: 'Weekly IC Meeting - Q1 Review',
+      date: '2024-01-22',
+      time: '10:00 AM',
+      status: 'Completed',
+      attendees: ['Sarah Chen', 'Michael Rodriguez', 'Anna Larsson', 'David Kim'],
+      opportunities: [opportunity.id],
+      presenter: 'Sarah Chen',
+      duration: '45 mins',
+      decision: 'Proceed',
+      minutes: {
+        summary: 'Weekly IC meeting focusing on Q1 portfolio review and new opportunities assessment.',
+        keyPoints: [
+          'Strong revenue growth of 150% YoY',
+          'Expanding into European markets',
+          'Solid management team with proven track record'
+        ],
+        concerns: [
+          'Increasing customer acquisition costs',
+          'Competitive market pressures',
+          'Dependency on key customers'
+        ],
+        votingResults: {
+          proceed: 4,
+          pass: 1,
+          abstain: 0
+        },
+        actions: [
+          {
+            id: 'action-1',
+            title: 'Complete financial due diligence',
+            description: 'Conduct comprehensive financial analysis',
+            assignee: 'Michael Rodriguez',
+            dueDate: '2024-02-15',
+            priority: 'High',
+            status: 'In Progress',
+            category: 'Financial'
+          }
+        ],
+        decisions: [
+          {
+            id: 'decision-1',
+            title: 'Investment Approval',
+            description: 'Approve investment in Nordic Healthcare Platform',
+            decision: 'Approved',
+            conditions: ['Complete due diligence', 'Legal review'],
+            opportunityId: opportunity.id
+          }
+        ]
+      }
+    }
+  ];
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'Completed':
+        return 'bg-green-100 text-green-800';
+      case 'Scheduled':
+        return 'bg-blue-100 text-blue-800';
+      case 'In Progress':
+        return 'bg-yellow-100 text-yellow-800';
+      default:
+        return 'bg-gray-100 text-gray-800';
+    }
+  };
 
   // Get tasks related to this opportunity
   const opportunityTasks = allTasks.filter(task => task.opportunity === opportunity.id);
@@ -388,12 +458,232 @@ const OpportunitySummary = () => {
       {/* Navigation Tabs */}
       <Tabs defaultValue="stage" className="w-full">
         <TabsList className="grid w-full grid-cols-5">
+          <TabsTrigger value="meetings">Meetings</TabsTrigger>
           
           <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
           <TabsTrigger value="todo">To-do</TabsTrigger>
           <TabsTrigger value="communication">Communication</TabsTrigger>
           <TabsTrigger value="comments">Comments</TabsTrigger>
         </TabsList>
+        <TabsContent value="meetings" className="mt-6">
+          <div className="space-y-4">
+            {/* Meeting Management Actions */}
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-semibold">IC Meetings</h3>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm">
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Schedule Meeting
+                </Button>
+                <Button variant="outline" size="sm">
+                  <Download className="h-4 w-4 mr-2" />
+                  Export
+                </Button>
+              </div>
+            </div>
+
+            {/* Meetings List */}
+            {icMeetings.map((meeting) => (
+              <Card 
+                key={meeting.id} 
+                className={`hover:shadow-md transition-shadow cursor-pointer ${
+                  selectedMeeting === meeting.id ? 'ring-2 ring-primary' : ''
+                }`}
+                onClick={() => setSelectedMeeting(selectedMeeting === meeting.id ? null : meeting.id)}
+              >
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-4 mb-2">
+                        <h4 className="text-lg font-semibold">{meeting.title}</h4>
+                        <Badge className={getStatusColor(meeting.status)}>
+                          {meeting.status}
+                        </Badge>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <span>{meeting.date}</span>
+                          <span>•</span>
+                          <span>Created by {meeting.presenter}</span>
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <Calendar className="h-4 w-4" />
+                          <span>{meeting.date} at {meeting.time}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <User2 className="h-4 w-4" />
+                          <span>Presenter: {meeting.presenter}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          <span>{meeting.duration}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Target className="h-4 w-4" />
+                          <span>Decision: {meeting.decision}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Badge variant="outline" className="bg-green-50 text-green-700">
+                        Final
+                      </Badge>
+                      <Button size="sm" variant="outline" onClick={(e) => e.stopPropagation()}>
+                        <Download className="h-4 w-4 mr-1" />
+                        Export
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={(e) => e.stopPropagation()}>
+                        <Edit className="h-4 w-4 mr-1" />
+                        Edit
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Expanded Meeting Details */}
+                  {selectedMeeting === meeting.id && (
+                    <div className="mt-6 pt-6 border-t">
+                      <Tabs defaultValue="discussions" className="w-full">
+                        <TabsList className="grid w-full grid-cols-4">
+                          <TabsTrigger value="discussions">Discussions</TabsTrigger>
+                          <TabsTrigger value="decisions">Decisions</TabsTrigger>
+                          <TabsTrigger value="actions">Actions</TabsTrigger>
+                          <TabsTrigger value="agenda">Agenda</TabsTrigger>
+                        </TabsList>
+                        
+                        <TabsContent value="discussions" className="mt-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <div className="space-y-6">
+                                {/* Key Points */}
+                                <div>
+                                  <h5 className="font-semibold mb-3">Key Points:</h5>
+                                  <div className="space-y-2">
+                                    {meeting.minutes.keyPoints.map((point, index) => (
+                                      <div key={index} className="flex items-start gap-2">
+                                        <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5" />
+                                        <span className="text-sm">{point}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                {/* Concerns */}
+                                <div>
+                                  <h5 className="font-semibold mb-3">Concerns:</h5>
+                                  <div className="space-y-2">
+                                    {meeting.minutes.concerns.map((concern, index) => (
+                                      <div key={index} className="flex items-start gap-2">
+                                        <AlertTriangle className="h-4 w-4 text-yellow-500 mt-0.5" />
+                                        <span className="text-sm">{concern}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                {/* Voting Results */}
+                                <div>
+                                  <h5 className="font-semibold mb-3">Voting Results:</h5>
+                                  <div className="flex items-center gap-6 text-sm">
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-green-600 font-medium">Proceed: {meeting.minutes.votingResults.proceed}</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-red-600 font-medium">Pass: {meeting.minutes.votingResults.pass}</span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-gray-600 font-medium">Abstain: {meeting.minutes.votingResults.abstain}</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                        
+                        <TabsContent value="decisions" className="mt-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <div className="space-y-4">
+                                {meeting.minutes.decisions.map((decision, index) => (
+                                  <div key={index} className="p-4 border rounded-lg">
+                                    <div className="flex items-start justify-between mb-2">
+                                      <h5 className="font-medium text-sm">{decision.title}</h5>
+                                      <Badge variant="default" className="text-xs bg-green-100 text-green-800">
+                                        {decision.decision}
+                                      </Badge>
+                                    </div>
+                                    <p className="text-sm text-muted-foreground mb-3">{decision.description}</p>
+                                    {decision.conditions && decision.conditions.length > 0 && (
+                                      <div className="space-y-1">
+                                        <span className="text-xs font-medium text-muted-foreground">Conditions:</span>
+                                        {decision.conditions.map((condition, idx) => (
+                                          <div key={idx} className="text-xs text-muted-foreground ml-2">
+                                            • {condition}
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                        
+                        <TabsContent value="actions" className="mt-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <div className="space-y-3">
+                                {meeting.minutes.actions.map((action, index) => (
+                                  <div key={index} className="flex items-start gap-3 p-3 border rounded-lg">
+                                    <CheckCircle2 className={`h-4 w-4 mt-0.5 ${
+                                      action.status === 'Completed' ? 'text-green-500' : 'text-muted-foreground'
+                                    }`} />
+                                    <div className="flex-1">
+                                      <p className="text-sm font-medium">{action.title}</p>
+                                      <p className="text-xs text-muted-foreground mt-1">{action.description}</p>
+                                      <div className="flex items-center gap-4 mt-2">
+                                        <Badge variant="outline" className="text-xs">
+                                          {action.assignee}
+                                        </Badge>
+                                        <span className="text-xs text-muted-foreground">
+                                          Due: {action.dueDate}
+                                        </span>
+                                        <Badge variant={action.priority === 'High' ? 'destructive' : 'secondary'} className="text-xs">
+                                          {action.priority}
+                                        </Badge>
+                                        <Badge variant="outline" className="text-xs">
+                                          {action.status}
+                                        </Badge>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                        
+                        <TabsContent value="agenda" className="mt-4">
+                          <Card>
+                            <CardContent className="pt-6">
+                              <div className="text-center py-8 text-muted-foreground">
+                                <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                                <p>Meeting agenda details would be displayed here</p>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </TabsContent>
+                      </Tabs>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
         <TabsContent value="stage" className="mt-6">
           <Card>
             <CardContent className="pt-6">

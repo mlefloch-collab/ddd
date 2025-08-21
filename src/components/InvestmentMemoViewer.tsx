@@ -461,6 +461,127 @@ Nordic Healthcare Platform operates in a competitive but fragmented market with 
 - Proven technology architecture with successful scale testing
 - Robust cybersecurity framework and insurance coverage`,
 
+    riskAssessment: `<div class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h5 class="font-semibold text-red-800 mb-3 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+            High Risk Factors
+          </h5>
+          <ul class="text-red-700 text-sm space-y-2">
+            <li><strong>Regulatory Changes:</strong> Healthcare digitization policy shifts could impact platform operations</li>
+            <li><strong>Data Privacy:</strong> Enhanced GDPR or new data localization requirements</li>
+            <li><strong>Competitive Pressure:</strong> Entry of well-funded global players (Teladoc, Amazon Health)</li>
+            <li><strong>Cybersecurity:</strong> Data breach risks and platform security vulnerabilities</li>
+          </ul>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+          <h5 class="font-semibold text-yellow-800 mb-3 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+            Medium Risk Factors
+          </h5>
+          <ul class="text-yellow-700 text-sm space-y-2">
+            <li><strong>Customer Concentration:</strong> Top 5 clients represent 45% of revenue</li>
+            <li><strong>Key Person Risk:</strong> Heavy dependency on founder/CEO Anna Lindström</li>
+            <li><strong>Platform Scalability:</strong> Technical challenges during rapid growth phases</li>
+            <li><strong>Reimbursement Policy:</strong> Changes in healthcare payment structures</li>
+          </ul>
+        </div>
+
+        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+          <h5 class="font-semibold text-green-800 mb-3 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            Low Risk Factors
+          </h5>
+          <ul class="text-green-700 text-sm space-y-2">
+            <li><strong>Currency Risk:</strong> Nordic market exposure with Euro denomination</li>
+            <li><strong>Economic Downturn:</strong> Healthcare spending relatively recession-resistant</li>
+            <li><strong>Integration Complexity:</strong> Well-established APIs and EHR connections</li>
+            <li><strong>Talent Acquisition:</strong> Strong employer brand in Nordic tech market</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+        <h5 class="font-semibold text-blue-800 mb-4 flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" clip-rule="evenodd"/>
+          </svg>
+          Risk Mitigation Strategies
+        </h5>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h6 class="font-medium text-blue-700 mb-3">Regulatory & Compliance</h6>
+            <ul class="text-blue-600 text-sm space-y-1">
+              <li>• Dedicated legal and compliance team monitoring regulatory changes</li>
+              <li>• Proactive engagement with healthcare regulators across Nordic countries</li>
+              <li>• Comprehensive data privacy framework exceeding GDPR requirements</li>
+              <li>• Regular compliance audits and certifications</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h6 class="font-medium text-blue-700 mb-3">Operational & Strategic</h6>
+            <ul class="text-blue-600 text-sm space-y-1">
+              <li>• Customer diversification plan targeting 100+ enterprise clients</li>
+              <li>• Key person insurance and comprehensive succession planning</li>
+              <li>• Proven cloud infrastructure with auto-scaling capabilities</li>
+              <li>• Multiple revenue streams reducing single-point failures</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h6 class="font-medium text-blue-700 mb-3">Technology & Security</h6>
+            <ul class="text-blue-600 text-sm space-y-1">
+              <li>• Enterprise-grade cybersecurity with ISO 27001 certification</li>
+              <li>• Regular penetration testing and security audits</li>
+              <li>• Comprehensive cyber insurance coverage (€10M liability)</li>
+              <li>• Advanced threat monitoring and incident response protocols</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h6 class="font-medium text-blue-700 mb-3">Financial & Market</h6>
+            <ul class="text-blue-600 text-sm space-y-1">
+              <li>• Diversified funding sources and strong cash management</li>
+              <li>• Competitive moats through network effects and switching costs</li>
+              <li>• Multiple exit strategies reducing liquidity risk</li>
+              <li>• Strong balance sheet with 18+ months runway</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="border border-gray-200 rounded-lg p-4">
+        <h6 class="font-medium text-gray-800 mb-3">Risk Monitoring & Governance</h6>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+          <div>
+            <p><strong>Quarterly Risk Reviews:</strong> Comprehensive risk assessment with management team and board</p>
+            <p><strong>Key Risk Indicators:</strong> Monitoring customer concentration, churn rates, and regulatory changes</p>
+            <p><strong>Escalation Procedures:</strong> Clear protocols for material risk events and decision-making</p>
+          </div>
+          <div>
+            <p><strong>Insurance Coverage:</strong> D&O, E&O, cyber liability, and key person insurance in place</p>
+            <p><strong>Legal Framework:</strong> Comprehensive legal documentation and IP protection</p>
+            <p><strong>Board Oversight:</strong> 2 board seats providing direct oversight and strategic guidance</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 border border-gray-300 rounded-lg p-4">
+        <h6 class="font-medium text-gray-800 mb-2">Overall Risk Assessment</h6>
+        <p class="text-gray-700 text-sm"><strong>Risk Rating: MODERATE</strong> - While several risk factors exist, comprehensive mitigation strategies are in place. The management team has demonstrated strong risk management capabilities, and the business model provides multiple defensive characteristics. Regular monitoring and proactive management significantly reduce overall investment risk profile.</p>
+      </div>
+    </div>`,
+
     regulatoryRisks: 'GDPR compliance, medical device regulations, cross-border healthcare licensing, data localization requirements',
     operationalRisks: 'Platform scalability, key person dependency, customer concentration, cybersecurity threats',
     marketRisks: 'Competitive pressure, regulatory changes, economic downturn impact, reimbursement policy shifts',

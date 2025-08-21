@@ -14,6 +14,7 @@ import {
   MessageSquare, 
   AlertTriangle, 
   User, 
+  Users,
   Calendar, 
   Filter,
   Plus,
@@ -32,6 +33,11 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const [isClientRequestModalOpen, setIsClientRequestModalOpen] = useState(false);
   const [isTeamRequestModalOpen, setIsTeamRequestModalOpen] = useState(false);
+  
+  // Show/hide states for merged view
+  const [showTasks, setShowTasks] = useState(true);
+  const [showClientRequests, setShowClientRequests] = useState(true);
+  const [showTeamRequests, setShowTeamRequests] = useState(true);
 
   // Mock data - replace with actual data fetching
   const [tasks, setTasks] = useState([
@@ -309,79 +315,123 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
         />
       </div>
 
-      {/* Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="tasks">Tasks ({tasks.length})</TabsTrigger>
-          <TabsTrigger value="client-requests">Client Requests ({clientRequests.length})</TabsTrigger>
-          <TabsTrigger value="team-requests">Team Requests ({teamRequests.length})</TabsTrigger>
-        </TabsList>
-
-        {/* Filters */}
-        <div className="flex items-center gap-4 py-4">
-          <div className="relative flex-1 max-w-sm">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-          <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[150px]">
-              <SelectValue placeholder="All Status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Status</SelectItem>
-              <SelectItem value="in-progress">In Progress</SelectItem>
-              <SelectItem value="pending">Pending</SelectItem>
-              <SelectItem value="completed">Completed</SelectItem>
-              <SelectItem value="not-started">Not Started</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-            <SelectTrigger className="w-[150px]">
-              <SelectValue placeholder="All Priority" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Priority</SelectItem>
-              <SelectItem value="high">High</SelectItem>
-              <SelectItem value="medium">Medium</SelectItem>
-              <SelectItem value="low">Low</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button variant="outline" size="sm">
-            <Filter className="h-4 w-4 mr-2" />
-            Advanced Filters
-          </Button>
+      {/* Type Filter Pills */}
+      <div className="flex items-center gap-2 mb-4">
+        <span className="text-sm font-medium text-muted-foreground">Show:</span>
+        <div className="flex gap-2">
+          <Badge 
+            variant={showTasks ? "default" : "outline"} 
+            className="cursor-pointer hover:bg-primary/80" 
+            onClick={() => setShowTasks(!showTasks)}
+          >
+            <CheckSquare className="h-3 w-3 mr-1" />
+            Tasks ({tasks.length})
+          </Badge>
+          <Badge 
+            variant={showClientRequests ? "default" : "outline"} 
+            className="cursor-pointer hover:bg-primary/80" 
+            onClick={() => setShowClientRequests(!showClientRequests)}
+          >
+            <MessageSquare className="h-3 w-3 mr-1" />
+            Client Requests ({clientRequests.length})
+          </Badge>
+          <Badge 
+            variant={showTeamRequests ? "default" : "outline"} 
+            className="cursor-pointer hover:bg-primary/80" 
+            onClick={() => setShowTeamRequests(!showTeamRequests)}
+          >
+            <Users className="h-3 w-3 mr-1" />
+            Team Requests ({teamRequests.length})
+          </Badge>
         </div>
+      </div>
 
-        <TabsContent value="tasks" className="space-y-4">
-          {tasks.map((task) => (
+      {/* Filters */}
+      <div className="flex items-center gap-4 py-4">
+        <div className="relative flex-1 max-w-sm">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Search..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-10"
+          />
+        </div>
+        <Select value={statusFilter} onValueChange={setStatusFilter}>
+          <SelectTrigger className="w-[150px]">
+            <SelectValue placeholder="All Status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Status</SelectItem>
+            <SelectItem value="in-progress">In Progress</SelectItem>
+            <SelectItem value="pending">Pending</SelectItem>
+            <SelectItem value="completed">Completed</SelectItem>
+            <SelectItem value="not-started">Not Started</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={priorityFilter} onValueChange={setPriorityFilter}>
+          <SelectTrigger className="w-[150px]">
+            <SelectValue placeholder="All Priority" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Priority</SelectItem>
+            <SelectItem value="high">High</SelectItem>
+            <SelectItem value="medium">Medium</SelectItem>
+            <SelectItem value="low">Low</SelectItem>
+          </SelectContent>
+        </Select>
+        <Button variant="outline" size="sm">
+          <Filter className="h-4 w-4 mr-2" />
+          Advanced Filters
+        </Button>
+      </div>
+
+      {/* Merged Content */}
+      <div className="space-y-4">
+        {/* Tasks */}
+        {showTasks && tasks.map((task) => (
+          <div key={`task-${task.id}`} className="relative">
+            <div className="absolute -left-3 top-4 w-2 h-2 bg-blue-500 rounded-full"></div>
             <TaskItem 
-              key={task.id} 
               task={task} 
               onToggle={(id: string) => {
-                // Handle task toggle
                 console.log('Toggle task:', id);
               }}
             />
-          ))}
-        </TabsContent>
-
-        <TabsContent value="client-requests" className="space-y-4">
-          {clientRequests.map((request) => (
-            <RequestItem key={request.id} request={request} />
-          ))}
-        </TabsContent>
-
-        <TabsContent value="team-requests" className="space-y-4">
-          {teamRequests.map((request) => (
-            <RequestItem key={request.id} request={request} />
-          ))}
-        </TabsContent>
-      </Tabs>
+          </div>
+        ))}
+        
+        {/* Client Requests */}
+        {showClientRequests && clientRequests.map((request) => (
+          <div key={`client-${request.id}`} className="relative">
+            <div className="absolute -left-3 top-4 w-2 h-2 bg-purple-500 rounded-full"></div>
+            <div className="border-l-4 border-l-purple-500 pl-4">
+              <RequestItem request={request} />
+            </div>
+          </div>
+        ))}
+        
+        {/* Team Requests */}
+        {showTeamRequests && teamRequests.map((request) => (
+          <div key={`team-${request.id}`} className="relative">
+            <div className="absolute -left-3 top-4 w-2 h-2 bg-green-500 rounded-full"></div>
+            <div className="border-l-4 border-l-green-500 pl-4">
+              <RequestItem request={request} />
+            </div>
+          </div>
+        ))}
+        
+        {/* Empty State */}
+        {(!showTasks || tasks.length === 0) && 
+         (!showClientRequests || clientRequests.length === 0) && 
+         (!showTeamRequests || teamRequests.length === 0) && (
+          <div className="text-center py-8 text-muted-foreground">
+            <CheckSquare className="h-12 w-12 mx-auto mb-4 opacity-50" />
+            <p>No items to display</p>
+            <p className="text-sm">Try adjusting your filters or create new items</p>
+          </div>
+        )}
+      </div>
 
       <AddTaskModal
         isOpen={isTaskModalOpen}

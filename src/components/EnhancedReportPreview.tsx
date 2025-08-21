@@ -346,7 +346,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   // Section rendering functions
   const renderExecutiveSummary = () => (
-    <ReportSectionCard title="Executive Summary" badge="Key Highlights & Strategic Fit" onEdit={() => onFieldClick('opportunityDescription')}>
+    <ReportSectionCard 
+      title="Executive Summary" 
+      badge="Key Highlights & Strategic Fit" 
+      onEdit={() => onFieldClick('opportunityDescription')}
+      onCommentClick={() => console.log('Comments for Executive Summary')}
+      commentCount={3}
+      unresolvedCommentCount={1}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-4">
           <div className="text-gray-700 leading-relaxed prose prose-sm max-w-none" dangerouslySetInnerHTML={{
@@ -434,7 +441,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   );
 
   const renderFinancialOverview = () => (
-    <ReportSectionCard title="Financial Overview" badge="Performance Targets" onEdit={() => onFieldClick('targetIrrGrossFrom')}>
+    <ReportSectionCard 
+      title="Financial Overview" 
+      badge="Performance Targets" 
+      onEdit={() => onFieldClick('targetIrrGrossFrom')}
+      onCommentClick={() => console.log('Comments for Financial Overview')}
+      commentCount={2}
+      unresolvedCommentCount={0}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="space-y-4">
           <h4 className="font-medium text-gray-900 mb-4 cursor-pointer hover:text-primary transition-colors p-2 hover:bg-muted/20 rounded" onClick={() => onFieldClick('performanceTargetsSection')} title="Click to edit performance targets section">
@@ -499,7 +513,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   const renderFundStrategyStructure = () => (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <ReportSectionCard title="Fund Strategy" onEdit={() => onFieldClick('fundStrategy')}>
+      <ReportSectionCard 
+        title="Fund Strategy" 
+        onEdit={() => onFieldClick('fundStrategy')}
+        onCommentClick={() => console.log('Comments for Fund Strategy')}
+        commentCount={1}
+        unresolvedCommentCount={1}
+      >
         <div className="space-y-4">
           <div className="text-gray-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
           __html: formData.fundStrategy || 'Fund strategy details to be provided'
@@ -532,7 +552,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
       </ReportSectionCard>
 
-      <ReportSectionCard title="Fee Structure" onEdit={() => onFieldClick('managementFee')}>
+      <ReportSectionCard 
+        title="Fee Structure" 
+        onEdit={() => onFieldClick('managementFee')}
+        onCommentClick={() => console.log('Comments for Fee Structure')}
+        commentCount={0}
+        unresolvedCommentCount={0}
+      >
         <div className="space-y-4">
           <div className="space-y-3">
             <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg cursor-pointer hover:bg-blue-100" onClick={() => onFieldClick('managementFee')} title="Click to edit management fee">
@@ -571,7 +597,14 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   );
 
   const renderTrackRecord = () => (
-    <ReportSectionCard title="Track Record & Performance" badge="Historical Performance" onEdit={() => onFieldClick('trackRecordBrief')}>
+    <ReportSectionCard 
+      title="Track Record & Performance" 
+      badge="Historical Performance" 
+      onEdit={() => onFieldClick('trackRecordBrief')}
+      onCommentClick={() => console.log('Comments for Track Record')}
+      commentCount={4}
+      unresolvedCommentCount={2}
+    >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <div className="text-gray-700 mb-4 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
@@ -610,7 +643,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   const renderTeamPortfolio = () => (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <ReportSectionCard title="Team Overview" onEdit={() => onFieldClick('managementTeamOverview')}>
+      <ReportSectionCard 
+        title="Team Overview" 
+        onEdit={() => onFieldClick('managementTeamOverview')}
+        onCommentClick={() => console.log('Comments for Team Overview')}
+        commentCount={1}
+        unresolvedCommentCount={0}
+      >
         <div className="space-y-4">
           <div className="text-gray-700 text-sm prose prose-sm max-w-none" dangerouslySetInnerHTML={{
           __html: formData.managementTeamOverview || 'Team information to be provided'
@@ -651,7 +690,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
       </ReportSectionCard>
 
-      <ReportSectionCard title="Current Portfolio" onEdit={() => onFieldClick('currentPortfolioBrief')}>
+      <ReportSectionCard 
+        title="Current Portfolio" 
+        onEdit={() => onFieldClick('currentPortfolioBrief')}
+        onCommentClick={() => console.log('Comments for Current Portfolio')}
+        commentCount={2}
+        unresolvedCommentCount={1}
+      >
         <div className="space-y-4">
           <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-lg">
             <p className="text-3xl font-bold text-blue-600">{formData.numberOfActiveCompanies || 'N/A'}</p>
@@ -697,7 +742,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
 
   const renderRiskMerits = () => (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <ReportSectionCard title="Key Merits" badge="Investment Strengths" onEdit={() => {
+      <ReportSectionCard 
+        title="Key Merits" 
+        badge="Investment Strengths" 
+        onEdit={() => {
       // Pre-populate current data when editing
       if (formData.keyMerits && !prePopulatedFields.has('keyMerits')) {
         const currentValue = Array.isArray(formData.keyMerits) ? formData.keyMerits.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyMerits;
@@ -711,7 +759,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         setPrePopulatedFields(prev => new Set(prev).add('keyMerits'));
       }
       onFieldClick('keyMerits');
-    }}>
+    }}
+        onCommentClick={() => console.log('Comments for Key Merits')}
+        commentCount={3}
+        unresolvedCommentCount={1}
+      >
         <div className="space-y-3">
           {toList(formData.keyMerits).map((merit: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg cursor-pointer hover:bg-green-100 transition-colors" onClick={() => {
           // Pre-populate current data when editing individual item
@@ -752,7 +804,10 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         </div>
       </ReportSectionCard>
 
-      <ReportSectionCard title="Key Risks" badge="Risk Assessment" onEdit={() => {
+      <ReportSectionCard 
+        title="Key Risks" 
+        badge="Risk Assessment" 
+        onEdit={() => {
       // Pre-populate current data when editing
       if (formData.keyRisks && !prePopulatedFields.has('keyRisks')) {
         const currentValue = Array.isArray(formData.keyRisks) ? formData.keyRisks.map((item: any) => typeof item === 'string' ? item : item?.text || item?.value || '').join('\n') : formData.keyRisks;
@@ -766,7 +821,11 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
         setPrePopulatedFields(prev => new Set(prev).add('keyRisks'));
       }
       onFieldClick('keyRisks');
-    }}>
+    }}
+        onCommentClick={() => console.log('Comments for Key Risks')}
+        commentCount={5}
+        unresolvedCommentCount={3}
+      >
         <div className="space-y-3">
           {toList(formData.keyRisks).map((risk: string, index: number) => <div key={index} className="flex items-start space-x-3 p-3 bg-red-50 rounded-lg cursor-pointer hover:bg-red-100 transition-colors" onClick={() => {
           // Pre-populate current data when editing individual item
@@ -810,7 +869,13 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   );
 
   const renderAdditionalConsiderations = () => (
-    <ReportSectionCard title="Additional Considerations" onEdit={() => onFieldClick('specialConditions')}>
+    <ReportSectionCard 
+      title="Additional Considerations" 
+      onEdit={() => onFieldClick('specialConditions')}
+      onCommentClick={() => console.log('Comments for Additional Considerations')}
+      commentCount={1}
+      unresolvedCommentCount={0}
+    >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div>
           <h4 className="font-medium text-gray-900 mb-3">Special Conditions</h4>

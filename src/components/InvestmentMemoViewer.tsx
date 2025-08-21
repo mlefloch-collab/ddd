@@ -816,6 +816,22 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
       ]
     },
     
+    
+    // Insights and recommendations for each section
+    investmentThesisInsights: 'This investment thesis demonstrates exceptional strategic alignment with our healthcare technology focus. The four-pillar approach (market leadership, scalable technology, expansion opportunity, value creation) provides a robust foundation for achieving target returns. Recommend proceeding with conviction given the compelling investment rationale and clear value creation pathways.',
+    
+    marketAnalysisInsights: 'The healthcare technology market presents exceptional growth potential with 15% CAGR and strong regulatory tailwinds. Nordic Healthcare Platform is well-positioned to capitalize on digital transformation trends. The competitive landscape favors established players with deep customer relationships and comprehensive platforms. Recommend leveraging market leadership position for aggressive European expansion.',
+    
+    financialAnalysisInsights: 'Outstanding financial performance with 92% gross margins and 45% EBITDA margins demonstrating exceptional operational efficiency. Strong unit economics with 8-month payback period and 125% net revenue retention indicate healthy business fundamentals. The 37% revenue growth trajectory supports premium valuation. Recommend monitoring customer concentration risk while accelerating growth investments.',
+    
+    riskAssessmentInsights: 'Risk profile is manageable with well-defined mitigation strategies in place. High-priority risks (customer concentration, competitive pressure) are offset by strong market position and customer loyalty. Technology disruption risk is mitigated through continuous R&D investment. Overall risk-return profile supports investment recommendation with appropriate monitoring protocols.',
+    
+    managementTeamInsights: 'Exceptional management team with perfect complementary skill sets across healthcare, technology, and finance. CEO John Smith brings proven scaling experience (€10M to €500M), while CTO Mike Chen provides deep technical expertise (PhD, 20+ patents). Strong succession planning and retention strategies in place. This leadership team significantly de-risks the investment and enhances execution probability.',
+    
+    investmentStructureInsights: 'Investment structure is market-standard for Series B with appropriate investor protections. 20% ownership stake provides meaningful influence while allowing management retention of control. Use of proceeds allocation is well-balanced between growth initiatives (50% sales/marketing) and product development (30%). Board representation (2/7 seats) ensures adequate oversight without excessive control. Terms align investor and management interests effectively.',
+    
+    exitStrategyInsights: 'Multiple high-probability exit pathways provide excellent optionality. Strategic acquisition (75% probability) offers premium valuation of 12-15x revenue due to platform synergies with major healthcare technology companies. The 3-5 year timeline aligns with optimal market positioning and scale achievement. Base case projections of 28% IRR with 3-5x multiple exceed target return thresholds significantly.',
+
     ...initialData
   }));
   const [isPanelOpen, setIsPanelOpen] = useState(false);

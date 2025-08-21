@@ -999,6 +999,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             }}
           />
         </div>
+        
+        {/* Investment Thesis Insights */}
+        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('investmentThesisInsights')} title="Click to edit Insights & Recommendations">
+          <div className="flex items-center justify-between mb-1">
+            <div className="text-sm font-medium">Insights & Recommendations</div>
+            <SentimentBadge sentiment="positive" />
+          </div>
+          <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('investmentThesisInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+            <Edit3 className="h-3 w-3 text-blue-600" />
+          </button>
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.investmentThesisInsights || 'This investment thesis demonstrates exceptional strategic alignment with our healthcare technology focus. The four-pillar approach (market leadership, scalable technology, expansion opportunity, value creation) provides a robust foundation for achieving target returns. Recommend proceeding with conviction given the compelling investment rationale and clear value creation pathways.'
+          }} />
+        </div>
       </div>
     </ReportSectionCard>
   );
@@ -1036,6 +1053,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           />
         </div>
       </div>
+      
+      {/* Market Analysis Insights */}
+      <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('marketAnalysisInsights')} title="Click to edit Insights & Recommendations">
+        <div className="flex items-center justify-between mb-1">
+          <div className="text-sm font-medium">Insights & Recommendations</div>
+          <SentimentBadge sentiment="positive" />
+        </div>
+        <button onClick={e => {
+          e.stopPropagation();
+          onFieldClick('marketAnalysisInsights');
+        }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+          <Edit3 className="h-3 w-3 text-blue-600" />
+        </button>
+        <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+          __html: formData.marketAnalysisInsights || 'The healthcare technology market presents exceptional growth potential with 15% CAGR and strong regulatory tailwinds. Nordic Healthcare Platform is well-positioned to capitalize on digital transformation trends. The competitive landscape favors established players with deep customer relationships and comprehensive platforms. Recommend leveraging market leadership position for aggressive European expansion.'
+        }} />
+      </div>
     </ReportSectionCard>
   );
 
@@ -1058,6 +1092,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             __html: formData.financialSummary || '<span class="text-gray-400">Click to add financial analysis...</span>'
           }}
         />
+        
+        {/* Financial Analysis Insights */}
+        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('financialAnalysisInsights')} title="Click to edit Insights & Recommendations">
+          <div className="flex items-center justify-between mb-1">
+            <div className="text-sm font-medium">Insights & Recommendations</div>
+            <SentimentBadge sentiment="positive" />
+          </div>
+          <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('financialAnalysisInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+            <Edit3 className="h-3 w-3 text-blue-600" />
+          </button>
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.financialAnalysisInsights || 'Outstanding financial performance with 92% gross margins and 45% EBITDA margins demonstrating exceptional operational efficiency. Strong unit economics with 8-month payback period and 125% net revenue retention indicate healthy business fundamentals. The 37% revenue growth trajectory supports premium valuation. Recommend monitoring customer concentration risk while accelerating growth investments.'
+          }} />
+        </div>
       </div>
     </ReportSectionCard>
   );
@@ -1323,28 +1374,22 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
           </div>
         </div>
 
-        {/* Detailed Team Analysis */}
-        <div className="bg-white border border-gray-200 rounded-lg">
-          <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 rounded-t-lg">
-            <h4 className="font-medium text-gray-900 flex items-center">
-              <FileText className="h-4 w-4 mr-2 text-blue-600" />
-              Management Team Assessment
-            </h4>
-          </div>
-          <div 
-            className="p-6 prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 transition-colors min-h-[120px] relative group animate-fade-in"
-            onClick={() => onFieldClick("managementTeam")}
-          >
-            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <Edit3 className="h-4 w-4 text-blue-600" />
+        {/* Management Team Insights */}
+        <div className="bg-gray-50 p-4 rounded-lg">
+          <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('managementTeamInsights')} title="Click to edit Insights & Recommendations">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm font-medium">Insights & Recommendations</div>
+              <SentimentBadge sentiment="positive" />
             </div>
-            <div 
-              className="text-gray-700 leading-relaxed"
-              dangerouslySetInnerHTML={{
-                __html: formData.managementTeam || 
-                  '<div class="text-gray-400 italic text-center py-8 border-2 border-dashed border-gray-200 rounded-lg"><p>Click to add detailed management team assessment...</p><p class="text-sm mt-2">Include leadership capabilities, track record, and team dynamics</p></div>'
-              }}
-            />
+            <button onClick={e => {
+              e.stopPropagation();
+              onFieldClick('managementTeamInsights');
+            }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+              <Edit3 className="h-3 w-3 text-blue-600" />
+            </button>
+            <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+              __html: formData.managementTeamInsights || 'Exceptional management team with perfect complementary skill sets across healthcare, technology, and finance. CEO John Smith brings proven scaling experience (€10M to €500M), while CTO Mike Chen provides deep technical expertise (PhD, 20+ patents). Strong succession planning and retention strategies in place. This leadership team significantly de-risks the investment and enhances execution probability.'
+            }} />
           </div>
         </div>
       </div>
@@ -1370,6 +1415,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             __html: formData.investmentStructure || '<span class="text-gray-400">Click to add investment structure details...</span>'
           }}
         />
+        
+        {/* Investment Structure Insights */}
+        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('investmentStructureInsights')} title="Click to edit Insights & Recommendations">
+          <div className="flex items-center justify-between mb-1">
+            <div className="text-sm font-medium">Insights & Recommendations</div>
+            <SentimentBadge sentiment="neutral" />
+          </div>
+          <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('investmentStructureInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+            <Edit3 className="h-3 w-3 text-blue-600" />
+          </button>
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.investmentStructureInsights || 'Investment structure is market-standard for Series B with appropriate investor protections. 20% ownership stake provides meaningful influence while allowing management retention of control. Use of proceeds allocation is well-balanced between growth initiatives (50% sales/marketing) and product development (30%). Board representation (2/7 seats) ensures adequate oversight without excessive control. Terms align investor and management interests effectively.'
+          }} />
+        </div>
       </div>
     </ReportSectionCard>
   );
@@ -1393,6 +1455,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
             __html: formData.exitStrategy || '<span class="text-gray-400">Click to add exit strategy...</span>'
           }}
         />
+        
+        {/* Exit Strategy Insights */}
+        <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 cursor-pointer relative group" onClick={() => onFieldClick('exitStrategyInsights')} title="Click to edit Insights & Recommendations">
+          <div className="flex items-center justify-between mb-1">
+            <div className="text-sm font-medium">Insights & Recommendations</div>
+            <SentimentBadge sentiment="positive" />
+          </div>
+          <button onClick={e => {
+            e.stopPropagation();
+            onFieldClick('exitStrategyInsights');
+          }} className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded absolute top-2 right-2" aria-label="Edit Insights & Recommendations">
+            <Edit3 className="h-3 w-3 text-blue-600" />
+          </button>
+          <div className="text-sm text-slate-700 prose prose-sm max-w-none" dangerouslySetInnerHTML={{
+            __html: formData.exitStrategyInsights || 'Multiple high-probability exit pathways provide excellent optionality. Strategic acquisition (75% probability) offers premium valuation of 12-15x revenue due to platform synergies with major healthcare technology companies. The 3-5 year timeline aligns with optimal market positioning and scale achievement. Base case projections of 28% IRR with 3-5x multiple exceed target return thresholds significantly.'
+          }} />
+        </div>
       </div>
     </ReportSectionCard>
   );

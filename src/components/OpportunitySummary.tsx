@@ -47,11 +47,11 @@ const OpportunitySummary = () => {
   };
 
   const stages = [
-    { name: 'Sourcing', completed: true },
+    { name: 'New', completed: true },
     { name: 'Pre-screening', completed: false, current: true },
-    { name: 'IC Review', completed: false },
     { name: 'Due Diligence', completed: false },
-    { name: 'Execution', completed: false }
+    { name: 'IC Review', completed: false },
+    { name: 'Approved', completed: false }
   ];
 
   const deliverables = [
@@ -90,6 +90,43 @@ const OpportunitySummary = () => {
 
   return (
     <div className="space-y-6">
+      {/* Stage Progress - Compact Top Section */}
+      <div className="bg-gradient-to-r from-primary/5 to-primary/10 rounded-lg p-4 border border-primary/20">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-semibold text-foreground">Deal Progress</h2>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>Target Close: {opportunity.targetCloseDate}</span>
+          </div>
+        </div>
+        <div className="flex items-center justify-between">
+          {stages.map((stage, index) => (
+            <div key={stage.name} className="flex flex-col items-center relative">
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all ${
+                stage.completed ? 'bg-primary text-primary-foreground shadow-md' : 
+                stage.current ? 'bg-primary text-primary-foreground shadow-md ring-2 ring-primary/30' : 
+                'bg-muted text-muted-foreground border-2 border-muted-foreground/20'
+              }`}>
+                {stage.completed || stage.current ? (
+                  <CheckCircle2 className="h-5 w-5" />
+                ) : (
+                  <span>{index + 1}</span>
+                )}
+              </div>
+              <span className={`text-xs mt-2 text-center font-medium ${
+                stage.completed || stage.current ? 'text-primary' : 'text-muted-foreground'
+              }`}>
+                {stage.name}
+              </span>
+              {index < stages.length - 1 && (
+                <div className={`absolute top-5 left-8 w-16 h-0.5 ${
+                  stage.completed ? 'bg-primary' : 'bg-muted-foreground/30'
+                }`} />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -105,38 +142,12 @@ const OpportunitySummary = () => {
         </div>
       </div>
 
-      {/* Stage Progress */}
+      {/* Stage & Deliverables */}
       <Card>
         <CardHeader className="pb-4">
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-lg">Stage & Deliverables</CardTitle>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>Target Close Date</span>
-              <ChevronRight className="h-4 w-4" />
-            </div>
-          </div>
+          <CardTitle className="text-lg">Stage & Deliverables</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-between mb-6">
-            {stages.map((stage, index) => (
-              <div key={stage.name} className="flex flex-col items-center">
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${
-                  stage.completed ? 'bg-primary border-primary' : 
-                  stage.current ? 'bg-primary border-primary' : 'border-muted'
-                }`}>
-                  {stage.completed ? (
-                    <CheckCircle2 className="h-4 w-4 text-primary-foreground" />
-                  ) : stage.current ? (
-                    <CheckCircle2 className="h-4 w-4 text-primary-foreground" />
-                  ) : (
-                    <Circle className="h-4 w-4 text-muted-foreground" />
-                  )}
-                </div>
-                <span className="text-xs mt-2 text-center">{stage.name}</span>
-              </div>
-            ))}
-          </div>
-          
           <div className="space-y-3">
             {deliverables.map((deliverable, index) => (
               <div 

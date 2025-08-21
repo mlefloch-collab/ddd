@@ -187,12 +187,32 @@ const OpportunitySummary = () => {
     status: 'Not started',
     icon: FileText
   }];
-  const staticMeetings = [{
-    date: 'Apr 30, 2024',
-    time: '10:00 AM',
-    participants: ['John Doe', 'Sarah Lee'],
-    additionalCount: 1
-  }];
+  const staticMeetings = [
+    {
+      date: 'Apr 30, 2024',
+      time: '10:00 AM',
+      participants: ['John Doe', 'Sarah Lee'],
+      additionalCount: 1
+    },
+    {
+      date: 'May 2, 2024',
+      time: '2:00 PM',
+      participants: ['Michael Rodriguez', 'Anna Larsson'],
+      additionalCount: 0
+    },
+    {
+      date: 'May 5, 2024',
+      time: '9:30 AM',
+      participants: ['David Kim', 'Emily Chen'],
+      additionalCount: 2
+    },
+    {
+      date: 'May 8, 2024',
+      time: '11:15 AM',
+      participants: ['Robert Johnson', 'Lisa Wang', 'Mark Thompson'],
+      additionalCount: 0
+    }
+  ];
 
   // IC Meetings data for this opportunity
   const [selectedMeeting, setSelectedMeeting] = useState<string | null>(null);
@@ -622,9 +642,23 @@ const OpportunitySummary = () => {
                       ))}
                     </div>
                   ) : (
-                    <div className="space-y-3">
-                      <div className="text-sm font-medium">Research market trends</div>
-                      <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <div className="text-sm font-medium">Research market trends</div>
+                        <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="text-sm font-medium">Complete financial analysis</div>
+                        <div className="text-xs text-muted-foreground">May 3, 2024</div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="text-sm font-medium">Prepare management presentation</div>
+                        <div className="text-xs text-muted-foreground">May 7, 2024</div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="text-sm font-medium">Update investment memo</div>
+                        <div className="text-xs text-muted-foreground">May 10, 2024</div>
+                      </div>
                     </div>
                   )}
                 </div>

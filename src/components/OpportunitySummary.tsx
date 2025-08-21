@@ -265,12 +265,12 @@ const OpportunitySummary = () => {
       </div>
 
       {/* Opportunity Summary - Modern Design */}
-      <div className="bg-gradient-to-br from-background via-background/95 to-primary/5 backdrop-blur-sm border border-border/50 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="bg-gradient-to-br from-card via-card to-muted/20 backdrop-blur-sm border border-border/50 rounded-2xl shadow-2xl overflow-hidden">
         {/* Modern Header */}
-        <div className="relative bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 px-8 py-6 border-b border-border/20">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-50" />
+        <div className="relative bg-gradient-to-r from-muted/30 via-muted/20 to-accent/20 px-8 py-6 border-b border-border/20">
+          <div className="absolute inset-0 bg-gradient-to-r from-muted/10 to-accent/10 opacity-70" />
           <div className="relative">
-            <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold tracking-tight text-foreground">
               OPPORTUNITY OVERVIEW
             </h2>
             <p className="text-muted-foreground mt-2 font-medium">

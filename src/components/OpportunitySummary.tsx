@@ -17,9 +17,12 @@ import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, 
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 const OpportunitySummary = () => {
   const [isComposeEmailOpen, setIsComposeEmailOpen] = useState(false);
   const [emails, setEmails] = useState<any[]>([]);
+  const [isOpportunityInfoCollapsed, setIsOpportunityInfoCollapsed] = useState(false);
   const [meetings, setMeetings] = useState<any[]>([]);
   const [showActionsMenu, setShowActionsMenu] = useState(false);
   const [showCustomReportModal, setShowCustomReportModal] = useState(false);
@@ -345,15 +348,29 @@ const OpportunitySummary = () => {
         </div>
       </div>
 
-      {/* Main Content Layout */}
-      <div className="grid grid-cols-12 gap-6">
-        {/* Left Column - Opportunity Information */}
-        <div className="col-span-12 lg:col-span-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold">Opportunity Information</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+      {/* Collapsible Left Sidebar - Opportunity Information */}
+      <div className="flex min-h-screen">
+        <Collapsible 
+          open={!isOpportunityInfoCollapsed} 
+          onOpenChange={(open) => setIsOpportunityInfoCollapsed(!open)}
+          className="flex"
+        >
+          <div className={`${isOpportunityInfoCollapsed ? 'w-12' : 'w-80'} transition-all duration-300 border-r bg-card`}>
+            <CollapsibleTrigger asChild>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                className="absolute top-4 right-2 z-10 h-8 w-8 p-0"
+              >
+                {isOpportunityInfoCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+              </Button>
+            </CollapsibleTrigger>
+            
+            <CollapsibleContent className="h-full overflow-y-auto">
+              <div className="p-4 space-y-4">
+                <div className="pr-8">
+                  <h2 className="text-lg font-semibold mb-4">Opportunity Information</h2>
+                </div>
               {/* Fund Template Opportunity Information */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
@@ -459,13 +476,13 @@ const OpportunitySummary = () => {
                   See All Details
                 </Button>
               </div>
-            </CardContent>
-          </Card>
+                </div>
+            </CollapsibleContent>
+          </div>
+        </Collapsible>
 
-        </div>
-
-        {/* Right Column - Stage & Deliverables, Meetings, Tasks */}
-        <div className="col-span-12 lg:col-span-8 space-y-6">
+        {/* Main Content Area */}
+        <div className="flex-1 p-6 space-y-6">
           {/* Stage & Deliverables */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
@@ -617,6 +634,7 @@ const OpportunitySummary = () => {
               </CardContent>
             </Card>
           </div>
+        </div>
         </div>
       </div>
 
@@ -1089,6 +1107,8 @@ const OpportunitySummary = () => {
           </div>
         </DialogContent>
       </Dialog>
-    </div>;
+    </div>
+  );
 };
+
 export default OpportunitySummary;

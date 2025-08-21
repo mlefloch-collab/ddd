@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
+import ScheduleMeetingModal from './ScheduleMeetingModal';
 import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
 const OpportunitySummary = () => {
   const {
@@ -102,6 +103,7 @@ const OpportunitySummary = () => {
 
   // IC Meetings data for this opportunity
   const [selectedMeeting, setSelectedMeeting] = useState<string | null>(null);
+  const [showScheduleModal, setShowScheduleModal] = useState(false);
   const icMeetings = [
     {
       id: 'ic-2025-001',
@@ -470,7 +472,7 @@ const OpportunitySummary = () => {
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">Meetings</h3>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" onClick={() => setShowScheduleModal(true)}>
                   <Calendar className="h-4 w-4 mr-2" />
                   Schedule Meeting
                 </Button>
@@ -747,6 +749,13 @@ const OpportunitySummary = () => {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Schedule Meeting Modal */}
+      <ScheduleMeetingModal 
+        open={showScheduleModal}
+        onOpenChange={setShowScheduleModal}
+        opportunityId={opportunity.id}
+      />
     </div>;
 };
 export default OpportunitySummary;

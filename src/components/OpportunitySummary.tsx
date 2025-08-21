@@ -230,240 +230,238 @@ const OpportunitySummary = () => {
     }
   };
   return <div className="space-y-6">
-      {/* Header with Stage Progress */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            onClick={() => navigate('/opportunities')}
-            className="p-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <div>
+      {/* Header */}
+      <div className="bg-background border border-border rounded-lg px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Button
+              variant="ghost"
+              onClick={() => navigate('/opportunities')}
+              className="p-2"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
             <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
-            <div className="flex items-center gap-2 mt-2">
-              <span className="text-sm text-muted-foreground">Assigned Owner</span>
-              <Avatar className="h-6 w-6">
-                <AvatarImage src={opportunity.assignedOwner.avatar} />
-                <AvatarFallback className="text-xs">{opportunity.assignedOwner.initials}</AvatarFallback>
-              </Avatar>
-              <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
-            </div>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground">Assigned Owner</span>
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={opportunity.assignedOwner.avatar} />
+              <AvatarFallback className="text-xs">{opportunity.assignedOwner.initials}</AvatarFallback>
+            </Avatar>
+            <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
           </div>
         </div>
         
-        <div className="flex items-center gap-4">
-          {/* Quick Actions Dropdown */}
-          <div className="relative">
-            <Button
-              variant="outline"
-              className="flex items-center gap-2"
-              onClick={() => setShowActionsMenu(!showActionsMenu)}
-            >
-              <CheckSquare className="h-4 w-4" />
-              Quick Actions
-              <ChevronDown className="h-4 w-4" />
-            </Button>
-            
-            {showActionsMenu && (
-              <div className="absolute right-0 mt-2 w-56 bg-background border rounded-lg shadow-lg z-50">
-                <div className="py-2">
-                  <button 
-                    className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-muted transition-colors"
-                    onClick={() => {
-                      navigate(`/opportunities/${id}/details`);
-                      setShowActionsMenu(false);
-                    }}
-                  >
-                    <FileText className="h-4 w-4" />
-                    View Full Details
-                    <ChevronRight className="h-4 w-4 ml-auto" />
-                  </button>
-                  <button 
-                    className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-muted transition-colors"
-                    onClick={() => {
-                      navigate(`/opportunities/${id}/activity`);
-                      setShowActionsMenu(false);
-                    }}
-                  >
-                    <TrendingUp className="h-4 w-4" />
-                    Activity Timeline
-                    <ChevronRight className="h-4 w-4 ml-auto" />
-                  </button>
-                  <button 
-                    className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-muted transition-colors"
-                    onClick={() => setShowActionsMenu(false)}
-                  >
-                    <Share className="h-4 w-4" />
-                    Share Opportunity
-                    <ChevronRight className="h-4 w-4 ml-auto" />
-                  </button>
-                </div>
+        {/* Stage Workflow */}
+        <div className="flex items-center justify-center mt-6 gap-4">
+          {stages.map((stage, index) => (
+            <div key={stage.name} className="flex items-center">
+              <div className={`flex items-center gap-2 px-4 py-2 rounded-lg border transition-all ${
+                stage.current ? 'bg-primary text-primary-foreground border-primary' : 
+                stage.completed ? 'bg-muted text-muted-foreground border-border' : 
+                'bg-background text-muted-foreground border-border'
+              }`}>
+                <span className="text-sm font-medium">{stage.name}</span>
               </div>
-            )}
-          </div>
-          
-          {/* Compact Stage Progress */}
-          <div className="flex items-center gap-1">
-            {stages.map((stage, index) => <div key={stage.name} className="flex items-center">
-                <div className={`flex items-center gap-1 px-2 py-1 rounded-md transition-all ${stage.completed ? 'bg-primary text-primary-foreground' : stage.current ? 'bg-primary text-primary-foreground ring-2 ring-primary/30' : 'bg-muted text-muted-foreground'}`}>
-                  <stage.icon className="h-3 w-3" />
-                  <span className="text-xs font-medium">{stage.name}</span>
-                </div>
-                {index < stages.length - 1 && <ChevronRight className="h-3 w-3 mx-1 text-muted-foreground" />}
-              </div>)}
-          </div>
+              {index < stages.length - 1 && (
+                <ChevronRight className="h-4 w-4 mx-2 text-muted-foreground" />
+              )}
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Opportunity Summary - Modern Design */}
-      <div className="bg-gradient-to-br from-card via-card to-muted/20 backdrop-blur-sm border border-border/50 rounded-2xl shadow-2xl overflow-hidden">
-        {/* Modern Header */}
-        <div className="relative bg-gradient-to-r from-muted/30 via-muted/20 to-accent/20 px-8 py-6 border-b border-border/20">
-          <div className="absolute inset-0 bg-gradient-to-r from-muted/10 to-accent/10 opacity-70" />
-          <div className="relative">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground">
-              OPPORTUNITY OVERVIEW
-            </h2>
-            <p className="text-muted-foreground mt-2 font-medium">
-              Complete investment analysis and key metrics
-            </p>
-          </div>
-        </div>
-
-        <div className="p-8 space-y-8">
-          {/* Key Metrics Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950/20 dark:to-green-900/10 border-green-200/50 dark:border-green-800/30 hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-green-500/10 rounded-lg">
-                    <TrendingUp className="h-5 w-5 text-green-600 dark:text-green-400" />
-                  </div>
-                  <span className="text-sm font-medium text-green-700 dark:text-green-300">Investment Size</span>
-                </div>
-                <div className="text-2xl font-bold text-green-800 dark:text-green-200">{opportunity.investmentSize}</div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/20 dark:to-blue-900/10 border-blue-200/50 dark:border-blue-800/30 hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-blue-500/10 rounded-lg">
-                    <Target className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <span className="text-sm font-medium text-blue-700 dark:text-blue-300">Target Return</span>
-                </div>
-                <div className="text-2xl font-bold text-blue-800 dark:text-blue-200">{opportunity.targetReturn}</div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-950/20 dark:to-purple-900/10 border-purple-200/50 dark:border-purple-800/30 hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-purple-500/10 rounded-lg">
-                    <Building className="h-5 w-5 text-purple-600 dark:text-purple-400" />
-                  </div>
-                  <span className="text-sm font-medium text-purple-700 dark:text-purple-300">Asset Class</span>
-                </div>
-                <div className="text-lg font-bold text-purple-800 dark:text-purple-200">{opportunity.assetClass}</div>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-gradient-to-br from-orange-50 to-orange-100/50 dark:from-orange-950/20 dark:to-orange-900/10 border-orange-200/50 dark:border-orange-800/30 hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-orange-500/10 rounded-lg">
-                    <AlertTriangle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
-                  </div>
-                  <span className="text-sm font-medium text-orange-700 dark:text-orange-300">Priority</span>
-                </div>
-                <Badge variant={opportunity.priority === 'High' ? 'destructive' : 'secondary'} className="text-lg font-bold px-3 py-1">
-                  {opportunity.priority}
-                </Badge>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Main Information Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Investment Details */}
-            <Card className="bg-gradient-to-br from-background to-muted/20 hover:shadow-lg transition-all duration-300">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5" />
-                  Investment Details
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center py-2 border-b border-border/30">
-                    <span className="text-sm text-muted-foreground">Investment Type</span>
-                    <Badge variant="outline" className="font-medium">{opportunity.investmentType}</Badge>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-border/30">
-                    <span className="text-sm text-muted-foreground">Sector Focus</span>
-                    <span className="font-medium">{opportunity.sectorFocus}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-border/30">
-                    <span className="text-sm text-muted-foreground">Asset Manager</span>
-                    <span className="font-medium">{opportunity.assetManager}</span>
-                  </div>
-                  <div className="flex justify-between items-start py-2">
-                    <span className="text-sm text-muted-foreground">Geography</span>
-                    <span className="font-medium text-right text-sm max-w-[60%]">{opportunity.geoAllocation}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Timeline & Status */}
-            <Card className="bg-gradient-to-br from-background to-muted/20 hover:shadow-lg transition-all duration-300">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
-                  <Clock className="h-5 w-5" />
-                  Timeline & Status
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center py-2 border-b border-border/30">
-                    <span className="text-sm text-muted-foreground">Current Stage</span>
-                    <Badge variant="default" className="font-medium">{opportunity.stage}</Badge>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-border/30">
-                    <span className="text-sm text-muted-foreground">Closing Date</span>
-                    <span className="font-medium">{opportunity.closingDate}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-border/30">
-                    <span className="text-sm text-muted-foreground">Created</span>
-                    <span className="font-medium">{opportunity.created}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2">
-                    <span className="text-sm text-muted-foreground">Source</span>
-                    <Badge variant="outline" className="font-medium">{opportunity.source}</Badge>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-          </div>
-
-          {/* Investment Thesis */}
-          <Card className="bg-gradient-to-br from-accent/5 to-accent/10 border-accent/20 hover:shadow-lg transition-all duration-300">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
-                <FileText className="h-5 w-5" />
-                Investment Thesis
-              </CardTitle>
+      {/* Main Content Layout */}
+      <div className="grid grid-cols-12 gap-6">
+        {/* Left Column - Opportunity Information */}
+        <div className="col-span-12 lg:col-span-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">Opportunity Information</CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="bg-background/50 backdrop-blur-sm p-6 rounded-xl border border-border/50">
-                <p className="text-foreground leading-relaxed font-medium">{opportunity.investmentThesis}</p>
+            <CardContent className="space-y-4">
+              <div className="space-y-3">
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Deal Type</span>
+                  <span className="text-sm font-medium">{opportunity.dealType}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Sector</span>
+                  <span className="text-sm font-medium">{opportunity.sector}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Geography</span>
+                  <span className="text-sm font-medium">{opportunity.geography}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Stage</span>
+                  <span className="text-sm font-medium">{opportunity.fundStage}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
+                  <span className="text-sm font-medium">{opportunity.fundSize}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
+                  <span className="text-sm font-medium">{opportunity.ticketSize}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">IRR Target</span>
+                  <span className="text-sm font-medium">{opportunity.irrTarget}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-muted-foreground">Linked</span>
+                  <span className="text-sm font-medium">{opportunity.linkedContact}</span>
+                </div>
               </div>
             </CardContent>
           </Card>
+
+          {/* Deliverables */}
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">Deliverables</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {deliverables.map((deliverable, index) => (
+                <div 
+                  key={index} 
+                  className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
+                  onClick={() => {
+                    if (deliverable.name === 'Prescreening Report') {
+                      navigate(`/opportunities/${id}/prescreening`);
+                    } else if (deliverable.name === 'Investment Memo') {
+                      navigate(`/opportunities/${id}/memo`);
+                    }
+                  }}
+                >
+                  <div className="flex items-center gap-3">
+                    <deliverable.icon className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm font-medium">{deliverable.name}</span>
+                  </div>
+                  <Badge variant="secondary" className="text-xs">{deliverable.status}</Badge>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Right Column - Stage & Deliverables, Meetings, Tasks */}
+        <div className="col-span-12 lg:col-span-8 space-y-6">
+          {/* Stage & Deliverables */}
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-lg font-semibold">Stage & Deliverables</CardTitle>
+              <span className="text-sm text-muted-foreground flex items-center gap-1">
+                Target Close Date
+                <ChevronRight className="h-4 w-4" />
+              </span>
+            </CardHeader>
+            <CardContent>
+              {/* Progress Steps */}
+              <div className="flex items-center justify-between mb-6">
+                {['Sourcing', 'Pre-screening', 'IC Review', 'Due Diligence', 'Execution'].map((stage, index) => (
+                  <div key={stage} className="flex flex-col items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${
+                      index === 1 ? 'bg-primary border-primary text-primary-foreground' : 
+                      index === 0 ? 'bg-muted border-border text-muted-foreground' : 
+                      'bg-background border-border text-muted-foreground'
+                    }`}>
+                      {index === 1 ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
+                    </div>
+                    <span className="text-xs font-medium mt-2">{stage}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Deliverables List */}
+              <div className="space-y-3">
+                {deliverables.map((deliverable, index) => (
+                  <div key={index} className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Circle className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm font-medium">{deliverable.name}</span>
+                    </div>
+                    <Badge variant="secondary" className="text-xs">{deliverable.status}</Badge>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Meetings and Tasks Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Meetings */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold">Meetings</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {staticMeetings.map((meeting, index) => (
+                  <div key={index} className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <div>
+                        <div className="text-sm font-medium">{meeting.date}</div>
+                        <div className="text-sm text-muted-foreground">{meeting.time}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="flex -space-x-2">
+                        {meeting.participants.map((participant, pIndex) => (
+                          <Avatar key={pIndex} className="h-6 w-6 border-2 border-background">
+                            <AvatarFallback className="text-xs">{participant.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                          </Avatar>
+                        ))}
+                      </div>
+                      <span className="text-sm text-muted-foreground">{meeting.participants.join(', ')}</span>
+                      {meeting.additionalCount > 0 && (
+                        <span className="text-xs text-muted-foreground">+{meeting.additionalCount} additional</span>
+                      )}
+                    </div>
+                    <Button 
+                      variant="default" 
+                      size="sm" 
+                      className="w-full"
+                      onClick={() => setShowScheduleModal(true)}
+                    >
+                      Schedule Meeting
+                    </Button>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+            {/* Tasks */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold">Tasks</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {opportunityTasks.length > 0 ? (
+                  <div className="space-y-3">
+                    {opportunityTasks.slice(0, 3).map((task) => (
+                      <div key={task.id} className="space-y-2">
+                        <div className="flex items-start justify-between">
+                          <span className="text-sm font-medium">{task.title}</span>
+                        </div>
+                        <div className="text-xs text-muted-foreground">{task.dueDate}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="text-sm font-medium">Research market trends</div>
+                    <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
+                  </div>
+                )}
+                <Button variant="default" size="sm" className="w-full mt-4">
+                  Create Task
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
 
@@ -472,10 +470,10 @@ const OpportunitySummary = () => {
       {/* Navigation Tabs */}
       <Tabs defaultValue="stage" className="w-full">
         <TabsList className="grid w-full grid-cols-5">
+          <TabsTrigger value="stage">Stage</TabsTrigger>
           <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
           <TabsTrigger value="todo">To-do</TabsTrigger>
           <TabsTrigger value="communication">Communication</TabsTrigger>
-          <TabsTrigger value="meetings">Meetings</TabsTrigger>
           <TabsTrigger value="comments">Comments</TabsTrigger>
         </TabsList>
         <TabsContent value="meetings" className="mt-6">

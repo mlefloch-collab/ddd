@@ -7,30 +7,18 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
-import { 
-  CalendarDays,
-  Users,
-  Clock,
-  Plus,
-  FileText,
-  TrendingUp,
-  MessageCircle,
-  CheckCircle2,
-  Circle,
-  ChevronRight,
-  Calendar,
-  User2,
-  Target,
-  Search,
-  Gavel,
-  ThumbsUp,
-  AlertTriangle
-} from 'lucide-react';
-
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle } from 'lucide-react';
 const OpportunitySummary = () => {
-  const { id } = useParams<{ id: string }>();
+  const {
+    id
+  } = useParams<{
+    id: string;
+  }>();
   const navigate = useNavigate();
-  const { tasks: allTasks, completeTask } = useTaskManagement();
+  const {
+    tasks: allTasks,
+    completeTask
+  } = useTaskManagement();
 
   // Mock data - replace with actual data fetching
   const opportunity = {
@@ -53,45 +41,61 @@ const OpportunitySummary = () => {
     linkedContact: 'John Doe',
     targetCloseDate: '2024-12-31'
   };
-
-  const stages = [
-    { name: 'New', completed: true, icon: Target },
-    { name: 'Pre-screening', completed: false, current: true, icon: Search },
-    { name: 'Due Diligence', completed: false, icon: FileText },
-    { name: 'IC Review', completed: false, icon: Gavel },
-    { name: 'Approved', completed: false, icon: ThumbsUp }
-  ];
-
-  const deliverables = [
-    { name: 'Prescreening Report', status: 'In progress', icon: Circle },
-    { name: 'Investment Memo', status: 'Not started', icon: FileText }
-  ];
-
-  const meetings = [
-    {
-      date: 'Apr 30, 2024',
-      time: '10:00 AM',
-      participants: ['John Doe', 'Sarah Lee'],
-      additionalCount: 1
-    }
-  ];
+  const stages = [{
+    name: 'New',
+    completed: true,
+    icon: Target
+  }, {
+    name: 'Pre-screening',
+    completed: false,
+    current: true,
+    icon: Search
+  }, {
+    name: 'Due Diligence',
+    completed: false,
+    icon: FileText
+  }, {
+    name: 'IC Review',
+    completed: false,
+    icon: Gavel
+  }, {
+    name: 'Approved',
+    completed: false,
+    icon: ThumbsUp
+  }];
+  const deliverables = [{
+    name: 'Prescreening Report',
+    status: 'In progress',
+    icon: Circle
+  }, {
+    name: 'Investment Memo',
+    status: 'Not started',
+    icon: FileText
+  }];
+  const meetings = [{
+    date: 'Apr 30, 2024',
+    time: '10:00 AM',
+    participants: ['John Doe', 'Sarah Lee'],
+    additionalCount: 1
+  }];
 
   // Get tasks related to this opportunity
   const opportunityTasks = allTasks.filter(task => task.opportunity === opportunity.id);
-  
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'urgent': return 'text-destructive';
-      case 'high': return 'text-orange-500';
-      case 'medium': return 'text-yellow-500';
-      default: return 'text-muted-foreground';
+      case 'urgent':
+        return 'text-destructive';
+      case 'high':
+        return 'text-orange-500';
+      case 'medium':
+        return 'text-yellow-500';
+      default:
+        return 'text-muted-foreground';
     }
   };
-  
   const isOverdue = (dueDate: string) => {
     return new Date(dueDate) < new Date();
   };
-
   const handleTabNavigation = (tab: string) => {
     switch (tab) {
       case 'opportunity-info':
@@ -104,9 +108,7 @@ const OpportunitySummary = () => {
         break;
     }
   };
-
-  return (
-    <div className="space-y-6">
+  return <div className="space-y-6">
       {/* Header with Stage Progress */}
       <div className="flex items-center justify-between">
         <div>
@@ -123,21 +125,13 @@ const OpportunitySummary = () => {
         
         {/* Compact Stage Progress */}
         <div className="flex items-center gap-1">
-          {stages.map((stage, index) => (
-            <div key={stage.name} className="flex items-center">
-              <div className={`flex items-center gap-1 px-2 py-1 rounded-md transition-all ${
-                stage.completed ? 'bg-primary text-primary-foreground' : 
-                stage.current ? 'bg-primary text-primary-foreground ring-2 ring-primary/30' : 
-                'bg-muted text-muted-foreground'
-              }`}>
+          {stages.map((stage, index) => <div key={stage.name} className="flex items-center">
+              <div className={`flex items-center gap-1 px-2 py-1 rounded-md transition-all ${stage.completed ? 'bg-primary text-primary-foreground' : stage.current ? 'bg-primary text-primary-foreground ring-2 ring-primary/30' : 'bg-muted text-muted-foreground'}`}>
                 <stage.icon className="h-3 w-3" />
                 <span className="text-xs font-medium">{stage.name}</span>
               </div>
-              {index < stages.length - 1 && (
-                <ChevronRight className="h-3 w-3 mx-1 text-muted-foreground" />
-              )}
-            </div>
-          ))}
+              {index < stages.length - 1 && <ChevronRight className="h-3 w-3 mx-1 text-muted-foreground" />}
+            </div>)}
         </div>
       </div>
 
@@ -148,23 +142,17 @@ const OpportunitySummary = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {deliverables.map((deliverable, index) => (
-              <div 
-                key={index} 
-                className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
-                onClick={() => {
-                  if (deliverable.name === 'Prescreening Report') {
-                    navigate(`/opportunities/${id}/prescreening`);
-                  }
-                }}
-              >
+            {deliverables.map((deliverable, index) => <div key={index} className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => {
+            if (deliverable.name === 'Prescreening Report') {
+              navigate(`/opportunities/${id}/prescreening`);
+            }
+          }}>
                 <div className="flex items-center gap-3">
                   <deliverable.icon className="h-4 w-4 text-muted-foreground" />
                   <span className="font-medium">{deliverable.name}</span>
                 </div>
                 <Badge variant="secondary">{deliverable.status}</Badge>
-              </div>
-            ))}
+              </div>)}
           </div>
         </CardContent>
       </Card>
@@ -212,11 +200,7 @@ const OpportunitySummary = () => {
             </div>
             
             <div className="pt-4 border-t">
-              <Button 
-                className="w-full" 
-                variant="outline"
-                onClick={() => navigate(`/opportunities/${id}/details`)}
-              >
+              <Button className="w-full" variant="outline" onClick={() => navigate(`/opportunities/${id}/details`)}>
                 <FileText className="h-4 w-4 mr-2" />
                 View All Opportunity Details
                 <ChevronRight className="h-4 w-4 ml-auto" />
@@ -232,8 +216,7 @@ const OpportunitySummary = () => {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {meetings.map((meeting, index) => (
-                <div key={index} className="space-y-2">
+              {meetings.map((meeting, index) => <div key={index} className="space-y-2">
                   <div className="flex items-center gap-2 text-sm">
                     <Calendar className="h-4 w-4 text-muted-foreground" />
                     <span>{meeting.date} {meeting.time}</span>
@@ -242,13 +225,10 @@ const OpportunitySummary = () => {
                     <User2 className="h-4 w-4 text-muted-foreground" />
                     <div className="text-sm">
                       {meeting.participants.join(', ')}
-                      {meeting.additionalCount > 0 && (
-                        <span className="text-muted-foreground"> +{meeting.additionalCount} additional</span>
-                      )}
+                      {meeting.additionalCount > 0 && <span className="text-muted-foreground"> +{meeting.additionalCount} additional</span>}
                     </div>
                   </div>
-                </div>
-              ))}
+                </div>)}
               <Button className="w-full" variant="outline">
                 Schedule Meeting
               </Button>
@@ -276,20 +256,9 @@ const OpportunitySummary = () => {
               </TabsList>
               
               <TabsContent value="tasks" className="space-y-3">
-                {opportunityTasks.length > 0 ? (
-                  opportunityTasks.slice(0, 3).map((task) => (
-                    <div 
-                      key={task.id} 
-                      className={`p-3 border rounded-lg space-y-2 ${
-                        isOverdue(task.dueDate) ? 'border-destructive/50 bg-destructive/5' : ''
-                      }`}
-                    >
+                {opportunityTasks.length > 0 ? opportunityTasks.slice(0, 3).map(task => <div key={task.id} className={`p-3 border rounded-lg space-y-2 ${isOverdue(task.dueDate) ? 'border-destructive/50 bg-destructive/5' : ''}`}>
                       <div className="flex items-start gap-3">
-                        <Checkbox 
-                          checked={task.completed}
-                          onCheckedChange={() => completeTask(task.id)}
-                          className="mt-0.5"
-                        />
+                        <Checkbox checked={task.completed} onCheckedChange={() => completeTask(task.id)} className="mt-0.5" />
                         <div className="flex-1 space-y-1">
                           <div className={`text-sm font-medium ${task.completed ? 'line-through text-muted-foreground' : ''}`}>
                             {task.title}
@@ -299,19 +268,13 @@ const OpportunitySummary = () => {
                               {task.priority}
                             </Badge>
                             <span className="text-muted-foreground">Due: {task.dueDate}</span>
-                            {isOverdue(task.dueDate) && !task.completed && (
-                              <AlertTriangle className="h-3 w-3 text-destructive" />
-                            )}
+                            {isOverdue(task.dueDate) && !task.completed && <AlertTriangle className="h-3 w-3 text-destructive" />}
                           </div>
                         </div>
                       </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="text-center text-muted-foreground text-sm py-4">
+                    </div>) : <div className="text-center text-muted-foreground text-sm py-4">
                     No tasks for this opportunity
-                  </div>
-                )}
+                  </div>}
               </TabsContent>
               
               <TabsContent value="client-requests" className="space-y-3">
@@ -338,7 +301,7 @@ const OpportunitySummary = () => {
       {/* Navigation Tabs */}
       <Tabs defaultValue="stage" className="w-full">
         <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="stage">Stage</TabsTrigger>
+          
           <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
           <TabsTrigger value="todo">To-do</TabsTrigger>
           <TabsTrigger value="communication">Communication</TabsTrigger>
@@ -356,11 +319,7 @@ const OpportunitySummary = () => {
         <TabsContent value="deliverables" className="mt-6">
           <Card>
             <CardContent className="pt-6">
-              <Button 
-                onClick={() => handleTabNavigation('opportunity-info')}
-                variant="outline" 
-                className="w-full justify-start"
-              >
+              <Button onClick={() => handleTabNavigation('opportunity-info')} variant="outline" className="w-full justify-start">
                 <FileText className="h-4 w-4 mr-2" />
                 View Opportunity Information
                 <ChevronRight className="h-4 w-4 ml-auto" />
@@ -371,11 +330,7 @@ const OpportunitySummary = () => {
         <TabsContent value="todo" className="mt-6">
           <Card>
             <CardContent className="pt-6">
-              <Button 
-                onClick={() => handleTabNavigation('activity')}
-                variant="outline" 
-                className="w-full justify-start"
-              >
+              <Button onClick={() => handleTabNavigation('activity')} variant="outline" className="w-full justify-start">
                 <CheckCircle2 className="h-4 w-4 mr-2" />
                 View Opportunity Activity
                 <ChevronRight className="h-4 w-4 ml-auto" />
@@ -402,8 +357,6 @@ const OpportunitySummary = () => {
           </Card>
         </TabsContent>
       </Tabs>
-    </div>
-  );
+    </div>;
 };
-
 export default OpportunitySummary;

@@ -6,9 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
-import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
@@ -27,10 +25,7 @@ const OpportunitySummary = () => {
   const [meetings, setMeetings] = useState<any[]>([]);
   const [showActionsMenu, setShowActionsMenu] = useState(false);
   const [showCustomReportModal, setShowCustomReportModal] = useState(false);
-  const [aiSummary, setAiSummary] = useState<string>('');
-  const [perplexityApiKey, setPerplexityApiKey] = useState<string>('');
-  const [isGeneratingSummary, setIsGeneratingSummary] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(true);
   const { toast } = useToast();
   
   const {
@@ -44,7 +39,7 @@ const OpportunitySummary = () => {
     completeTask
   } = useTaskManagement();
 
-  // Mock data - replace with actual data fetching
+  // Mock data
   const opportunity = {
     id: id || 'OP-2025-001',
     name: 'Nordic Healthcare Platform',
@@ -67,7 +62,6 @@ const OpportunitySummary = () => {
     irrTarget: '25%',
     linkedContact: 'John Doe',
     targetCloseDate: '2024-12-31',
-    // Extended opportunity data
     assetManager: 'Nordic Ventures',
     geoAllocation: 'Nordic Region (60%), DACH (40%)',
     sectorFocus: 'Healthcare',
@@ -150,14 +144,13 @@ const OpportunitySummary = () => {
     }
   ];
 
-  // Get tasks related to this opportunity
   const opportunityTasks = allTasks.filter(task => task.opportunity === opportunity.id);
   const [isScheduleMeetingOpen, setIsScheduleMeetingOpen] = useState(false);
 
   return (
-    <div className="space-y-6">
+    <div className="flex h-screen bg-background">
       {/* Header */}
-      <div className="bg-background border border-border rounded-lg px-6 py-4">
+      <div className="fixed top-0 left-0 right-0 z-30 bg-background border-b px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Button
@@ -186,119 +179,81 @@ const OpportunitySummary = () => {
         </div>
       </div>
 
-      {/* Collapsible Left Sidebar - Opportunity Information */}
-      <div className="flex min-h-screen">
+      {/* Main Content Area */}
+      <div className="flex w-full pt-24">
+        {/* Left Sidebar - Opportunity Information */}
         <Collapsible 
           open={!isOpportunityInfoCollapsed} 
           onOpenChange={(open) => setIsOpportunityInfoCollapsed(!open)}
           className="flex"
         >
-          <div className={`${isOpportunityInfoCollapsed ? 'w-12' : 'w-80'} transition-all duration-300 border-r bg-card`}>
-            <CollapsibleTrigger asChild>
+          <div className={`${isOpportunityInfoCollapsed ? 'w-12' : 'w-80'} transition-all duration-300 border-r bg-card flex flex-col`}>
+            <div className="p-4 border-b">
               <Button 
                 variant="ghost" 
                 size="sm" 
-                className="absolute top-4 right-2 z-10 h-8 w-8 p-0"
+                onClick={() => setIsOpportunityInfoCollapsed(!isOpportunityInfoCollapsed)}
+                className="w-full flex items-center justify-center"
               >
                 {isOpportunityInfoCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
               </Button>
-            </CollapsibleTrigger>
+            </div>
             
-            <CollapsibleContent className="h-full overflow-y-auto">
+            <CollapsibleContent className="flex-1 overflow-y-auto">
               <div className="p-4 space-y-4">
                 <div className="pr-8">
                   <h2 className="text-lg font-semibold mb-4">Opportunity Information</h2>
                 </div>
-              {/* Fund Template Opportunity Information */}
-              <div className="space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
-                  <span className="text-sm font-medium text-right">{opportunity.name}</span>
+                
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
+                    <span className="text-sm font-medium text-right">{opportunity.name}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>
+                    <span className="text-sm font-medium">{opportunity.assetManager}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Asset Class</span>
+                    <span className="text-sm font-medium">{opportunity.assetClass}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Geography</span>
+                    <span className="text-sm font-medium">{opportunity.geography}</span>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>
-                  <span className="text-sm font-medium">{opportunity.assetManager}</span>
+
+                <Separator />
+
+                <div className="space-y-3">
+                  <h4 className="text-sm font-semibold text-foreground">Investment Terms</h4>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
+                    <span className="text-sm font-medium">{opportunity.fundSize}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Target IRR</span>
+                    <span className="text-sm font-medium">{opportunity.irrTarget}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
+                    <span className="text-sm font-medium">{opportunity.ticketSize}</span>
+                  </div>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Asset Class</span>
-                  <span className="text-sm font-medium">{opportunity.assetClass}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Sub Asset Class</span>
-                  <span className="text-sm font-medium">{opportunity.subAssetClass}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Geography</span>
-                  <span className="text-sm font-medium">{opportunity.geography}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Investment Strategy</span>
-                  <span className="text-sm font-medium">{opportunity.investmentType}</span>
+
+                <div className="pt-4">
+                  <Button variant="outline" size="sm" className="w-full">
+                    See All Details
+                  </Button>
                 </div>
               </div>
-
-              <Separator />
-
-              {/* Investment Terms */}
-              <div className="space-y-3">
-                <h4 className="text-sm font-semibold text-foreground">Investment Terms</h4>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
-                  <span className="text-sm font-medium">{opportunity.fundSize}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target IRR Range</span>
-                  <span className="text-sm font-medium">{opportunity.irrTarget}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target MOIC Range</span>
-                  <span className="text-sm font-medium">2.5x - 3.5x</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target Yield Range</span>
-                  <span className="text-sm font-medium">8% - 12%</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target Holding Period</span>
-                  <span className="text-sm font-medium">5-7 years</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
-                  <span className="text-sm font-medium">{opportunity.ticketSize}</span>
-                </div>
-              </div>
-
-              <Separator />
-
-              {/* Timeline & Process */}
-              <div className="space-y-3">
-                <h4 className="text-sm font-semibold text-foreground">Timeline & Process</h4>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Receive Date</span>
-                  <span className="text-sm font-medium">{opportunity.created}</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Expected IC Date</span>
-                  <span className="text-sm font-medium">TBD</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Target Close Date</span>
-                  <span className="text-sm font-medium">{opportunity.targetCloseDate}</span>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <Button variant="outline" size="sm" className="w-full">
-                  See All Details
-                </Button>
-              </div>
-                </div>
             </CollapsibleContent>
           </div>
         </Collapsible>
 
-        {/* Main Content Area */}
-        <div className="flex-1 p-6 space-y-6">
+        {/* Center Content */}
+        <div className={`flex-1 p-6 space-y-6 overflow-y-auto ${isRightSidebarOpen ? 'mr-80' : 'mr-16'} transition-all duration-300`}>
           {/* Stage & Deliverables */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
@@ -308,7 +263,7 @@ const OpportunitySummary = () => {
             <CardContent>
               <div className="flex items-center justify-between mb-6">
                 {stages.map((stage, index) => (
-                  <div key={stage.name} className="flex flex-col items-center">
+                  <div key={stage.name} className="flex flex-col items-center relative">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
                       stage.completed ? 'bg-primary text-primary-foreground' : 
                       stage.current ? 'bg-primary/20 text-primary border-2 border-primary' : 
@@ -318,7 +273,7 @@ const OpportunitySummary = () => {
                     </div>
                     <span className="text-xs mt-2 text-center">{stage.name}</span>
                     {index < stages.length - 1 && (
-                      <div className="absolute w-16 h-0.5 bg-muted mt-4 ml-16" />
+                      <div className="absolute top-4 left-8 w-16 h-0.5 bg-muted" />
                     )}
                   </div>
                 ))}
@@ -387,74 +342,52 @@ const OpportunitySummary = () => {
                 <CardTitle className="text-lg font-semibold">New Tasks</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">
-                <div className="flex-1">
-                  <div className="space-y-4">
-                    {/* Show existing tasks from task management */}
-                    {opportunityTasks.length > 0 && (
-                      <div className="space-y-3">
-                        {opportunityTasks.slice(0, 2).map((task) => (
-                          <div key={task.id} className="border-l-2 border-gray-200 pl-3 space-y-2">
-                            <div className="flex items-center gap-2">
-                              <CheckSquare className="h-4 w-4 text-muted-foreground" />
-                              <div className="text-sm font-medium">{task.title}</div>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <div className="text-xs text-muted-foreground">{task.dueDate}</div>
-                              <div className="text-xs text-muted-foreground">Assigned: {task.assignee || 'Unassigned'}</div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    
-                    {/* Always show static tasks */}
-                    <div className="border-l-2 border-primary/20 pl-3 space-y-2">
-                      <div className="flex items-center gap-2">
-                        <CheckSquare className="h-4 w-4 text-primary" />
-                        <div className="text-sm font-medium">Research market trends</div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
-                        <div className="text-xs text-muted-foreground">Assigned: Sarah Lee</div>
-                      </div>
+                <div className="flex-1 space-y-4">
+                  <div className="border-l-2 border-primary/20 pl-3 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <CheckSquare className="h-4 w-4 text-primary" />
+                      <div className="text-sm font-medium">Research market trends</div>
                     </div>
-                    <div className="border-l-2 border-primary/20 pl-3 space-y-2">
-                      <div className="flex items-center gap-2">
-                        <CheckSquare className="h-4 w-4 text-primary" />
-                        <div className="text-sm font-medium">Complete financial analysis</div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="text-xs text-muted-foreground">May 3, 2024</div>
-                        <div className="text-xs text-muted-foreground">Assigned: Michael Rodriguez</div>
-                      </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
+                      <div className="text-xs text-muted-foreground">Assigned: Sarah Lee</div>
                     </div>
-                    <div className="border-l-2 border-primary/20 pl-3 space-y-2">
-                      <div className="flex items-center gap-2">
-                        <CheckSquare className="h-4 w-4 text-primary" />
-                        <div className="text-sm font-medium">Prepare management presentation</div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="text-xs text-muted-foreground">May 7, 2024</div>
-                        <div className="text-xs text-muted-foreground">Assigned: Anna Larsson</div>
-                      </div>
+                  </div>
+                  <div className="border-l-2 border-primary/20 pl-3 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <CheckSquare className="h-4 w-4 text-primary" />
+                      <div className="text-sm font-medium">Complete financial analysis</div>
                     </div>
-                    <div className="border-l-2 border-primary/20 pl-3 space-y-2">
-                      <div className="flex items-center gap-2">
-                        <CheckSquare className="h-4 w-4 text-primary" />
-                        <div className="text-sm font-medium">Update investment memo</div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="text-xs text-muted-foreground">May 10, 2024</div>
-                        <div className="text-xs text-muted-foreground">Assigned: David Kim</div>
-                      </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs text-muted-foreground">May 3, 2024</div>
+                      <div className="text-xs text-muted-foreground">Assigned: Michael Rodriguez</div>
                     </div>
-                    
-                    {/* Indication for more tasks */}
-                    <div className="pt-2 border-t border-border">
-                      <p className="text-xs text-muted-foreground text-center">
-                        View all tasks in the <span className="font-medium">To-do</span> tab below
-                      </p>
+                  </div>
+                  <div className="border-l-2 border-primary/20 pl-3 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <CheckSquare className="h-4 w-4 text-primary" />
+                      <div className="text-sm font-medium">Prepare management presentation</div>
                     </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs text-muted-foreground">May 7, 2024</div>
+                      <div className="text-xs text-muted-foreground">Assigned: Anna Larsson</div>
+                    </div>
+                  </div>
+                  <div className="border-l-2 border-primary/20 pl-3 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <CheckSquare className="h-4 w-4 text-primary" />
+                      <div className="text-sm font-medium">Update investment memo</div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs text-muted-foreground">May 10, 2024</div>
+                      <div className="text-xs text-muted-foreground">Assigned: David Kim</div>
+                    </div>
+                  </div>
+                  
+                  <div className="pt-2 border-t border-border">
+                    <p className="text-xs text-muted-foreground text-center">
+                      View all tasks in the right sidebar
+                    </p>
                   </div>
                 </div>
                 <Button variant="default" size="sm" className="w-full mt-4">
@@ -464,125 +397,186 @@ const OpportunitySummary = () => {
             </Card>
           </div>
         </div>
-      </div>
 
-      {/* Right Side Drawer Trigger */}
-      <div className="fixed right-4 top-1/2 -translate-y-1/2 z-40">
-        <Sheet open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-          <SheetTrigger asChild>
-            <div className="flex flex-col gap-2">
-              <Button variant="outline" size="sm" className="h-12 w-12 p-0 flex flex-col items-center justify-center gap-1">
-                <FileText className="h-4 w-4" />
-                <span className="text-xs bg-primary text-primary-foreground rounded-full h-4 w-4 flex items-center justify-center">2</span>
-              </Button>
-              <Button variant="outline" size="sm" className="h-12 w-12 p-0 flex flex-col items-center justify-center gap-1">
-                <CheckSquare className="h-4 w-4" />
-                <span className="text-xs bg-primary text-primary-foreground rounded-full h-4 w-4 flex items-center justify-center">4</span>
-              </Button>
-              <Button variant="outline" size="sm" className="h-12 w-12 p-0 flex flex-col items-center justify-center gap-1">
-                <Mail className="h-4 w-4" />
-                <span className="text-xs bg-primary text-primary-foreground rounded-full h-4 w-4 flex items-center justify-center">3</span>
-              </Button>
-              <Button variant="outline" size="sm" className="h-12 w-12 p-0 flex flex-col items-center justify-center gap-1">
-                <MessageCircle className="h-4 w-4" />
-                <span className="text-xs bg-primary text-primary-foreground rounded-full h-4 w-4 flex items-center justify-center">1</span>
-              </Button>
-            </div>
-          </SheetTrigger>
-          
-          <SheetContent side="right" className="w-[600px] sm:w-[800px]">
-            <SheetHeader>
-              <SheetTitle>Opportunity Details</SheetTitle>
-            </SheetHeader>
-            
-            <Tabs defaultValue="deliverables" className="w-full mt-6">
-              <TabsList className="grid w-full grid-cols-4">
-                <TabsTrigger value="deliverables" className="flex items-center gap-2">
-                  <FileText className="h-4 w-4" />
-                  Deliverables
-                  <Badge variant="secondary" className="ml-1">2</Badge>
-                </TabsTrigger>
-                <TabsTrigger value="todo" className="flex items-center gap-2">
-                  <CheckSquare className="h-4 w-4" />
-                  To-do
-                  <Badge variant="secondary" className="ml-1">4</Badge>
-                </TabsTrigger>
-                <TabsTrigger value="communication" className="flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
-                  Communication
-                  <Badge variant="secondary" className="ml-1">3</Badge>
-                </TabsTrigger>
-                <TabsTrigger value="comments" className="flex items-center gap-2">
-                  <MessageCircle className="h-4 w-4" />
-                  Comments
-                  <Badge variant="secondary" className="ml-1">1</Badge>
-                </TabsTrigger>
-              </TabsList>
-              
-              <TabsContent value="deliverables" className="mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Stage & Deliverables</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
+        {/* Right Sidebar */}
+        <div className={`fixed right-0 top-24 bottom-0 ${isRightSidebarOpen ? 'w-80' : 'w-16'} transition-all duration-300 border-l bg-card flex flex-col z-20`}>
+          {/* Sidebar Toggle */}
+          <div className="p-4 border-b">
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => setIsRightSidebarOpen(!isRightSidebarOpen)}
+              className="w-full flex items-center justify-center"
+            >
+              {isRightSidebarOpen ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+            </Button>
+          </div>
+
+          {/* Sidebar Content */}
+          <div className="flex-1 overflow-y-auto">
+            {!isRightSidebarOpen ? (
+              /* Collapsed State - Icon Menu */
+              <div className="flex flex-col gap-4 p-2">
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="h-12 w-12 p-0 flex flex-col items-center justify-center relative"
+                  onClick={() => setIsRightSidebarOpen(true)}
+                >
+                  <FileText className="h-5 w-5" />
+                  <span className="absolute -top-1 -right-1 text-xs bg-primary text-primary-foreground rounded-full h-5 w-5 flex items-center justify-center">2</span>
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="h-12 w-12 p-0 flex flex-col items-center justify-center relative"
+                  onClick={() => setIsRightSidebarOpen(true)}
+                >
+                  <CheckSquare className="h-5 w-5" />
+                  <span className="absolute -top-1 -right-1 text-xs bg-primary text-primary-foreground rounded-full h-5 w-5 flex items-center justify-center">4</span>
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="h-12 w-12 p-0 flex flex-col items-center justify-center relative"
+                  onClick={() => setIsRightSidebarOpen(true)}
+                >
+                  <Mail className="h-5 w-5" />
+                  <span className="absolute -top-1 -right-1 text-xs bg-primary text-primary-foreground rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="h-12 w-12 p-0 flex flex-col items-center justify-center relative"
+                  onClick={() => setIsRightSidebarOpen(true)}
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  <span className="absolute -top-1 -right-1 text-xs bg-primary text-primary-foreground rounded-full h-5 w-5 flex items-center justify-center">1</span>
+                </Button>
+              </div>
+            ) : (
+              /* Expanded State - Full Content */
+              <div className="p-4">
+                <h3 className="text-lg font-semibold mb-4">Opportunity Details</h3>
+                
+                <Tabs defaultValue="deliverables" className="w-full">
+                  <TabsList className="grid w-full grid-cols-2 gap-1 mb-4">
+                    <TabsTrigger value="deliverables" className="text-xs p-2 flex items-center gap-1">
+                      <FileText className="h-3 w-3" />
+                      <span>Deliverables</span>
+                      <Badge variant="secondary" className="text-xs h-4 px-1">2</Badge>
+                    </TabsTrigger>
+                    <TabsTrigger value="todo" className="text-xs p-2 flex items-center gap-1">
+                      <CheckSquare className="h-3 w-3" />
+                      <span>To-do</span>
+                      <Badge variant="secondary" className="text-xs h-4 px-1">4</Badge>
+                    </TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsList className="grid w-full grid-cols-2 gap-1 mb-4">
+                    <TabsTrigger value="communication" className="text-xs p-2 flex items-center gap-1">
+                      <Mail className="h-3 w-3" />
+                      <span>Communication</span>
+                      <Badge variant="secondary" className="text-xs h-4 px-1">3</Badge>
+                    </TabsTrigger>
+                    <TabsTrigger value="comments" className="text-xs p-2 flex items-center gap-1">
+                      <MessageCircle className="h-3 w-3" />
+                      <span>Comments</span>
+                      <Badge variant="secondary" className="text-xs h-4 px-1">1</Badge>
+                    </TabsTrigger>
+                  </TabsList>
+                  
+                  <TabsContent value="deliverables" className="mt-4">
+                    <div className="space-y-3">
+                      <h4 className="font-medium text-sm">Current Deliverables</h4>
                       {deliverables.map((deliverable, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                          <div className="flex items-center gap-3">
-                            <deliverable.icon className="h-4 w-4 text-muted-foreground" />
+                        <div key={index} className="flex items-center justify-between p-2 border rounded text-xs">
+                          <div className="flex items-center gap-2">
+                            <deliverable.icon className="h-3 w-3 text-muted-foreground" />
                             <span className="font-medium">{deliverable.name}</span>
                           </div>
-                          <Badge variant={deliverable.status === 'In progress' ? 'default' : 'secondary'}>
+                          <Badge variant={deliverable.status === 'In progress' ? 'default' : 'secondary'} className="text-xs">
                             {deliverable.status}
                           </Badge>
                         </div>
                       ))}
+                      <Button size="sm" variant="outline" className="w-full text-xs">View All Deliverables</Button>
                     </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              
-              <TabsContent value="todo" className="mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>To-do Tasks</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <TodoManagement opportunityId={opportunity.id} />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              
-              <TabsContent value="communication" className="mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Communication Center</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <p className="text-sm text-muted-foreground">Track emails, calls, and meetings related to this opportunity.</p>
-                      <Button onClick={() => setIsComposeEmailOpen(true)} className="w-full">
-                        <Mail className="h-4 w-4 mr-2" />
+                  </TabsContent>
+                  
+                  <TabsContent value="todo" className="mt-4">
+                    <div className="space-y-3">
+                      <h4 className="font-medium text-sm">Recent Tasks</h4>
+                      <div className="space-y-2">
+                        <div className="p-2 border rounded text-xs">
+                          <div className="flex items-center gap-2 mb-1">
+                            <CheckSquare className="h-3 w-3 text-primary" />
+                            <span className="font-medium">Research market trends</span>
+                          </div>
+                          <div className="text-xs text-muted-foreground">Due: Apr 30, 2024 • Sarah Lee</div>
+                        </div>
+                        <div className="p-2 border rounded text-xs">
+                          <div className="flex items-center gap-2 mb-1">
+                            <CheckSquare className="h-3 w-3 text-primary" />
+                            <span className="font-medium">Financial analysis</span>
+                          </div>
+                          <div className="text-xs text-muted-foreground">Due: May 3, 2024 • Michael Rodriguez</div>
+                        </div>
+                        <div className="p-2 border rounded text-xs">
+                          <div className="flex items-center gap-2 mb-1">
+                            <CheckSquare className="h-3 w-3 text-primary" />
+                            <span className="font-medium">Management presentation</span>
+                          </div>
+                          <div className="text-xs text-muted-foreground">Due: May 7, 2024 • Anna Larsson</div>
+                        </div>
+                        <div className="p-2 border rounded text-xs">
+                          <div className="flex items-center gap-2 mb-1">
+                            <CheckSquare className="h-3 w-3 text-primary" />
+                            <span className="font-medium">Investment memo update</span>
+                          </div>
+                          <div className="text-xs text-muted-foreground">Due: May 10, 2024 • David Kim</div>
+                        </div>
+                      </div>
+                      <Button size="sm" className="w-full text-xs">View All Tasks</Button>
+                    </div>
+                  </TabsContent>
+                  
+                  <TabsContent value="communication" className="mt-4">
+                    <div className="space-y-3">
+                      <h4 className="font-medium text-sm">Communication</h4>
+                      <Button onClick={() => setIsComposeEmailOpen(true)} size="sm" className="w-full text-xs">
+                        <Mail className="h-3 w-3 mr-1" />
                         Compose Email
                       </Button>
+                      <div className="space-y-2">
+                        <div className="p-2 border rounded text-xs">
+                          <div className="font-medium">Last email</div>
+                          <div className="text-muted-foreground">To: john.doe@company.com</div>
+                          <div className="text-muted-foreground">Re: Due diligence materials</div>
+                        </div>
+                      </div>
+                      <Button size="sm" variant="outline" className="w-full text-xs">View All Communications</Button>
                     </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              
-              <TabsContent value="comments" className="mt-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Comments & Notes</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CommentingSystem opportunityId={opportunity.id} />
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-          </SheetContent>
-        </Sheet>
+                  </TabsContent>
+                  
+                  <TabsContent value="comments" className="mt-4">
+                    <div className="space-y-3">
+                      <h4 className="font-medium text-sm">Comments & Notes</h4>
+                      <div className="space-y-2">
+                        <div className="p-2 border rounded text-xs">
+                          <div className="font-medium">Sarah Lee</div>
+                          <div className="text-muted-foreground">Great potential for market expansion...</div>
+                          <div className="text-xs text-muted-foreground mt-1">2 hours ago</div>
+                        </div>
+                      </div>
+                      <Button size="sm" variant="outline" className="w-full text-xs">Add Comment</Button>
+                    </div>
+                  </TabsContent>
+                </Tabs>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Compose Email Modal */}

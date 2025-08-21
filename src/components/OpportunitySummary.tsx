@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft } from 'lucide-react';
 const OpportunitySummary = () => {
   const {
     id
@@ -132,15 +132,24 @@ const OpportunitySummary = () => {
   return <div className="space-y-6">
       {/* Header with Stage Progress */}
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
-          <div className="flex items-center gap-2 mt-2">
-            <span className="text-sm text-muted-foreground">Assigned Owner</span>
-            <Avatar className="h-6 w-6">
-              <AvatarImage src={opportunity.assignedOwner.avatar} />
-              <AvatarFallback className="text-xs">{opportunity.assignedOwner.initials}</AvatarFallback>
-            </Avatar>
-            <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
+        <div className="flex items-center gap-3">
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/opportunities')}
+            className="p-2"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
+            <div className="flex items-center gap-2 mt-2">
+              <span className="text-sm text-muted-foreground">Assigned Owner</span>
+              <Avatar className="h-6 w-6">
+                <AvatarImage src={opportunity.assignedOwner.avatar} />
+                <AvatarFallback className="text-xs">{opportunity.assignedOwner.initials}</AvatarFallback>
+              </Avatar>
+              <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
+            </div>
           </div>
         </div>
         

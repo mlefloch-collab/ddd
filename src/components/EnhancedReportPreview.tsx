@@ -86,20 +86,20 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   const [sectionOrder, setSectionOrder] = React.useState(() => {
     if (reportType === 'investment-memo') {
       return [
-        'executive-summary',
-        'financial-overview',
-        'investment-thesis', 
-        'market-analysis',
-        'financial-analysis',
-        'fund-strategy-structure',
-        'track-record',
-        'team-portfolio',
-        'risk-assessment',
-        'risk-merits',
-        'management-team',
-        'investment-structure',
-        'exit-strategy',
-        'recommendations'
+        'executive-summary',          // 1. Overview & Decision
+        'investment-thesis',          // 2. Why this investment
+        'market-analysis',           // 3. Market context & opportunity
+        'management-team',           // 4. Who's executing the plan
+        'financial-overview',        // 5. Current performance metrics
+        'financial-analysis',        // 6. Detailed financial analysis
+        'risk-assessment',           // 7. Investment risks
+        'risk-merits',              // 8. Investment strengths vs risks
+        'investment-structure',      // 9. Deal terms & structure
+        'exit-strategy',            // 10. Exit planning
+        'fund-strategy-structure',   // 11. Fund context (if relevant)
+        'track-record',             // 12. Fund track record (if relevant)
+        'team-portfolio',           // 13. Fund team context (if relevant)
+        'recommendations'           // 14. Final decision & next steps
       ];
     }
     return [

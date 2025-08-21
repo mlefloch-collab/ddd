@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
+import { CommentingSystem } from './CommentingSystem';
 import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle } from 'lucide-react';
 const OpportunitySummary = () => {
   const {
@@ -271,7 +272,7 @@ const OpportunitySummary = () => {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
         {/* Stage & Deliverables */}
         <Card>
           <CardHeader className="pb-4">
@@ -379,6 +380,19 @@ const OpportunitySummary = () => {
                 Add New
               </Button>
             </Tabs>
+          </CardContent>
+        </Card>
+
+        {/* Comments & Notes */}
+        <Card>
+          <CardHeader className="pb-4">
+            <CardTitle className="text-lg">Comments & Notes</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CommentingSystem 
+              opportunityId={opportunity.id} 
+              mode="view"
+            />
           </CardContent>
         </Card>
       </div>

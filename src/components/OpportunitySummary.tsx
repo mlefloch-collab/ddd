@@ -592,7 +592,7 @@ const OpportunitySummary = () => {
                 <div className="pt-4 border-t border-border">
                   <Button 
                     variant="default" 
-                    className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md" 
+                    className="w-full bg-black hover:bg-gray-800 text-white" 
                     onClick={() => navigate(`/opportunities/${id}/details`)}
                   >
                     <Eye className="h-4 w-4 mr-2" />

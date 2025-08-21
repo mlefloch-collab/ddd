@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import AddTaskModal from './AddTaskModal';
+import AddRequestModal from './AddRequestModal';
 import { 
   CheckSquare, 
   Clock, 
@@ -27,16 +29,12 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [priorityFilter, setPriorityFilter] = useState('all');
+  const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
+  const [isClientRequestModalOpen, setIsClientRequestModalOpen] = useState(false);
+  const [isTeamRequestModalOpen, setIsTeamRequestModalOpen] = useState(false);
 
   // Mock data - replace with actual data fetching
-  const stats = {
-    totalTasks: 3,
-    inProgress: 1,
-    clientRequests: 2,
-    highPriority: 1
-  };
-
-  const tasks = [
+  const [tasks, setTasks] = useState([
     {
       id: 'task-1',
       title: 'Complete Investment Memo for Nordic Healthcare',
@@ -73,9 +71,11 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
       opportunityId: 'OP-2025-001',
       completed: false
     }
-  ];
+  ]);
 
-  const clientRequests = [
+  const [clientRequests, setClientRequests] = useState([
+
+  
     {
       id: 'req-1',
       title: 'Additional Financial Information',
@@ -96,9 +96,11 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
       status: 'In Progress',
       type: 'Meeting Request'
     }
-  ];
+  ]);
 
-  const teamRequests = [
+  const [teamRequests, setTeamRequests] = useState([
+
+  
     {
       id: 'team-1',
       title: 'Technical DD Support',
@@ -109,7 +111,38 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
       status: 'Assigned',
       assignee: 'Tech Team'
     }
-  ];
+  ]);
+
+  const stats = {
+    totalTasks: tasks.length,
+    inProgress: tasks.filter(t => t.status === 'In Progress').length,
+    clientRequests: clientRequests.length,
+    highPriority: [...tasks, ...clientRequests, ...teamRequests].filter(item => item.priority === 'High').length
+  };
+
+  const handleAddTask = (newTask: any) => {
+    const task = {
+      ...newTask,
+      id: `task-${Date.now()}`,
+    };
+    setTasks(prev => [...prev, task]);
+  };
+
+  const handleAddClientRequest = (newRequest: any) => {
+    const request = {
+      ...newRequest,
+      id: `req-${Date.now()}`,
+    };
+    setClientRequests(prev => [...prev, request]);
+  };
+
+  const handleAddTeamRequest = (newRequest: any) => {
+    const request = {
+      ...newRequest,
+      id: `team-${Date.now()}`,
+    };
+    setTeamRequests(prev => [...prev, request]);
+  };
 
   const getPriorityColor = (priority: string) => {
     switch (priority.toLowerCase()) {
@@ -230,11 +263,17 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
             <p className="text-muted-foreground">Manage tasks and client requests for opportunity activities</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" onClick={() => setIsTaskModalOpen(true)}>
               <Plus className="h-4 w-4 mr-2" />
               New Task
             </Button>
-            <Button size="sm">
+            <Button size="sm" onClick={() => {
+              if (activeTab === 'client-requests') {
+                setIsClientRequestModalOpen(true);
+              } else {
+                setIsTeamRequestModalOpen(true);
+              }
+            }}>
               <Plus className="h-4 w-4 mr-2" />
               New Request
             </Button>
@@ -343,6 +382,29 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
           ))}
         </TabsContent>
       </Tabs>
+
+      <AddTaskModal
+        isOpen={isTaskModalOpen}
+        onClose={() => setIsTaskModalOpen(false)}
+        onSave={handleAddTask}
+        opportunityId={opportunityId}
+      />
+
+      <AddRequestModal
+        isOpen={isClientRequestModalOpen}
+        onClose={() => setIsClientRequestModalOpen(false)}
+        onSave={handleAddClientRequest}
+        opportunityId={opportunityId}
+        requestType="client"
+      />
+
+      <AddRequestModal
+        isOpen={isTeamRequestModalOpen}
+        onClose={() => setIsTeamRequestModalOpen(false)}
+        onSave={handleAddTeamRequest}
+        opportunityId={opportunityId}
+        requestType="team"
+      />
     </div>
   );
 };

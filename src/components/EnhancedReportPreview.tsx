@@ -10,7 +10,7 @@ import { SectionBuilder } from '@/components/ui/section-builder';
 import { CustomSectionRenderer } from '@/components/ui/custom-section-renderer';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS } from '@/config/prescreeningFields';
 import { INVESTMENT_MEMO_FIELDS, INVESTMENT_MEMO_SECTIONS } from '@/config/investmentMemoFields';
-import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical } from 'lucide-react';
+import { TrendingUp, Users, MapPin, Building, DollarSign, Target, Calendar, Award, AlertTriangle, CheckCircle, Edit3, GripVertical, FileText, Clock } from 'lucide-react';
 import {
   DndContext,
   closestCenter,
@@ -1165,14 +1165,76 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       sectionName="Recommendations"
       fieldName="recommendations"
     >
-      <div className="space-y-4">
-        <div 
-          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
-          onClick={() => onFieldClick('recommendations')}
-          dangerouslySetInnerHTML={{
-            __html: formData.recommendations || '<span class="text-gray-400">Click to add recommendations...</span>'
-          }}
-        />
+      <div className="space-y-6">
+        {/* Investment Decision Banner */}
+        <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-lg p-4">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center space-x-2">
+              <CheckCircle className="h-5 w-5 text-green-600" />
+              <h3 className="font-semibold text-green-800">Investment Committee Decision</h3>
+            </div>
+            <Badge className="bg-green-100 text-green-800 border-green-300">
+              {formData.investmentDecision || "PROCEED"}
+            </Badge>
+          </div>
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div className="bg-white/50 rounded-lg p-3">
+              <div className="text-2xl font-bold text-green-700">{formData.investmentAmount || "$45M"}</div>
+              <div className="text-sm text-green-600">Investment Amount</div>
+            </div>
+            <div className="bg-white/50 rounded-lg p-3">
+              <div className="text-2xl font-bold text-blue-700">3-5x</div>
+              <div className="text-sm text-blue-600">Target Multiple</div>
+            </div>
+            <div className="bg-white/50 rounded-lg p-3">
+              <div className="text-2xl font-bold text-purple-700">25-35%</div>
+              <div className="text-sm text-purple-600">Target IRR</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Detailed Recommendations */}
+        <div className="bg-white border border-gray-200 rounded-lg">
+          <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 rounded-t-lg">
+            <h4 className="font-medium text-gray-900 flex items-center">
+              <FileText className="h-4 w-4 mr-2 text-blue-600" />
+              Investment Committee Recommendations
+            </h4>
+          </div>
+          <div 
+            className="p-6 prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 transition-colors min-h-[120px] relative group"
+            onClick={() => onFieldClick("recommendations")}
+          >
+            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <Edit3 className="h-4 w-4 text-blue-600" />
+            </div>
+            <div 
+              className="text-gray-700 leading-relaxed"
+              dangerouslySetInnerHTML={{
+                __html: formData.recommendations || 
+                  '<div class="text-gray-400 italic text-center py-8 border-2 border-dashed border-gray-200 rounded-lg"><p>Click to add detailed investment committee recommendations...</p><p class="text-sm mt-2">Include conditions, next steps, and rationale</p></div>'
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Next Steps Action Items */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h4 className="font-medium text-blue-900 mb-3 flex items-center">
+            <Clock className="h-4 w-4 mr-2" />
+            Immediate Next Steps
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-white rounded-lg p-3 cursor-pointer hover:bg-blue-50 transition-colors" onClick={() => onFieldClick("nextSteps")}>
+              <div className="font-medium text-sm text-blue-800">Due Diligence</div>
+              <div className="text-sm text-blue-600">6-8 weeks completion</div>
+            </div>
+            <div className="bg-white rounded-lg p-3 cursor-pointer hover:bg-blue-50 transition-colors" onClick={() => onFieldClick("nextSteps")}>
+              <div className="font-medium text-sm text-blue-800">Documentation</div>
+              <div className="text-sm text-blue-600">Legal & financial review</div>
+            </div>
+          </div>
+        </div>
       </div>
     </ReportSectionCard>
   );

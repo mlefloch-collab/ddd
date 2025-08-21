@@ -2337,7 +2337,7 @@ export const OpportunityDetails = () => {
                         </div>
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          {/* Sniff Test Report */}
+                          {/* Prescreening Report */}
                           <Card className="border-2 border-primary/20 hover:border-primary/40 transition-colors">
                             <CardHeader className="pb-4">
                               <div className="flex items-center justify-between">
@@ -2346,7 +2346,7 @@ export const OpportunityDetails = () => {
                                     <Target className="h-5 w-5 text-primary" />
                                   </div>
                                   <div>
-                                    <CardTitle className="text-lg">Sniff Test Report</CardTitle>
+                                    <CardTitle className="text-lg">Prescreening Report</CardTitle>
                                   </div>
                                 </div>
                               </div>
@@ -2390,7 +2390,7 @@ export const OpportunityDetails = () => {
                                   size="sm" 
                                   variant="outline" 
                                   className="flex-1"
-                                  onClick={() => setSniffTestWizardOpen(true)}
+                                  onClick={() => navigate(`/opportunities/${opportunityData.id || id}/prescreening`)}
                                 >
                                   <Edit className="h-4 w-4 mr-2" />
                                   Edit
@@ -2399,14 +2399,7 @@ export const OpportunityDetails = () => {
                                   size="sm" 
                                   variant="outline" 
                                   className="flex-1"
-                                  onClick={() => {
-                                    setSelectedDeliverable({
-                                      id: 'sniff-test-001',
-                                      title: 'Sniff Test Report - Nordic Digital Health Solutions',
-                                      type: 'sniff-test'
-                                    });
-                                    setDeliverablesViewerOpen(true);
-                                  }}
+                                  onClick={() => navigate(`/opportunities/${opportunityData.id || id}/prescreening`)}
                                 >
                                   <Eye className="h-4 w-4 mr-2" />
                                   View

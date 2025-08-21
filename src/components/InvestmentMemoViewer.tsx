@@ -387,29 +387,33 @@ Next Steps:
   const renderReportPreview = () => {
     return (
       <div className="space-y-8 max-w-6xl mx-auto">
-        {/* Investment Memo Header */}
-        <div className="text-center space-y-4 p-8 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950/20 dark:to-indigo-900/20 rounded-lg border">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <FileCheck className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold text-foreground">
-              Investment Memo
-            </h1>
-          </div>
-          <h2 className="text-2xl font-semibold text-foreground">
-            {formData.opportunityName || 'TechCorp Solutions'}
-          </h2>
-          <p className="text-lg text-muted-foreground">Comprehensive Investment Analysis & Recommendation</p>
-          <div className="flex justify-center space-x-6 text-sm text-muted-foreground">
-            <span>Prepared: {new Date().toLocaleDateString()}</span>
-            <span>•</span>
-            <span>Status: {formData.investmentDecision || 'Under Review'}</span>
-            <span>•</span>
-            <span>Investment Size: {formData.investmentAmount || formData.investmentSizeRecommended || '$45M'}</span>
-          </div>
-        </div>
+        {/* Use EnhancedReportPreview for the header and summary data */}
+        <EnhancedReportPreview 
+          formData={formData}
+          reportType="investment-memo"
+          onFieldClick={(fieldName) => {
+            setSelectedField(fieldName);
+            setOriginalFieldValue(formData[fieldName] || '');
+            setActiveSection('edit');
+            setIsPanelOpen(true);
+          }}
+          onCommentClick={(sectionName, fieldName) => {
+            setSelectedCommentSection(sectionName);
+            setSelectedField(fieldName || null);
+            setActiveSection('comments');
+            setIsPanelOpen(true);
+          }}
+          comments={comments}
+        />
 
-        {/* Render each section with full content */}
-        {renderMemoSections()}
+        {/* Comprehensive Investment Memo Sections */}
+        <div className="mt-12 space-y-8">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl font-bold text-foreground mb-2">Detailed Investment Analysis</h2>
+            <p className="text-muted-foreground">Comprehensive investment memo with detailed analysis and recommendations</p>
+          </div>
+          {renderMemoSections()}
+        </div>
       </div>
     );
   };

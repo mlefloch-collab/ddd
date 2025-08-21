@@ -968,7 +968,7 @@ const OpportunitySummary = () => {
                 <CardContent>
                   <CommentingSystem 
                     opportunityId={opportunity.id} 
-                    mode="view"
+                    mode="edit"
                   />
                 </CardContent>
               </Card>

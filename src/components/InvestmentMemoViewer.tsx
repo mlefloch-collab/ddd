@@ -75,202 +75,747 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
 }) => {
   const { toast } = useToast();
   const [formData, setFormData] = useState<any>(() => ({
-    // Comprehensive investment memo data
-    opportunityName: 'TechCorp Solutions',
-    sector: 'Technology',
-    geography: 'North America',
-    investmentAmount: '$45M',
-    assetClass: 'Private Equity',
+    // Basic Information
+    title: 'Nordic Healthcare Platform Investment Memo',
+    opportunityName: 'Nordic Healthcare Platform',
+    sector: 'Healthcare Technology',
+    geography: [{ region: 'Nordic Region', percentage: 80 }, { region: 'European Union', percentage: 20 }],
+    investmentAmount: '$45,000,000',
+    assetClass: 'Growth Equity',
+    prescreeningRecordType: 'Growth Equity',
+    stageOfInvestment: 'Series B',
+    companyLogo: '/lovable-uploads/d41d50c5-ea9d-46c6-b1af-903845b046c1.png',
     
-    // Executive Summary
-    executiveSummary: `TechCorp Solutions represents a compelling investment opportunity in the rapidly growing enterprise software sector. The company has established itself as a market leader with a comprehensive SaaS platform serving Fortune 500 enterprises.
+    // Fund Metrics
+    fundSize: 750000000,
+    targetIrrNetFrom: 25,
+    targetIrrNetTo: 35,
+    targetIrrGrossFrom: 28,
+    targetIrrGrossTo: 38,
+    targetMoicNetFrom: 2.5,
+    targetMoicNetTo: 4.0,
+    targetMoicGrossFrom: 3.0,
+    targetMoicGrossTo: 4.5,
+    fundTerm: 10,
+    investingPeriod: 5,
+    numberOfAcquisitions: 12,
+    
+    // Investment Decision
+    investmentDecision: 'PROCEED',
+    investmentSizeRecommended: '$45,000,000',
+    
+    // Executive Summary & Description
+    opportunityDescription: `<div class="space-y-4">
+      <p><strong>Nordic Healthcare Platform</strong> represents a compelling investment opportunity in the rapidly growing digital healthcare sector. The company has established itself as the market-leading healthcare technology platform serving over 2.5 million patients across the Nordic region.</p>
+      
+      <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+        <h4 class="font-semibold text-blue-900 mb-2">Key Investment Highlights:</h4>
+        <ul class="space-y-1 text-blue-800">
+          <li>• Market-leading position with 65% market share in Nordic healthcare technology</li>
+          <li>• Strong recurring revenue model with 92% customer retention rate</li>
+          <li>• Proven management team with deep healthcare and technology expertise</li>
+          <li>• Clear expansion opportunities across European markets</li>
+          <li>• Attractive unit economics with strong cash generation</li>
+        </ul>
+      </div>
+      
+      <p>The investment aligns perfectly with our healthcare technology investment thesis and target return profile of 25-35% IRR.</p>
+    </div>`,
 
-Key Investment Highlights:
-• Market-leading position with 35% market share in core segment
-• Strong financial performance with 40% EBITDA margins
-• Experienced management team with proven track record
-• Clear expansion opportunities in adjacent markets
-• Attractive valuation at 8.5x EBITDA
-
-Investment Recommendation: We recommend proceeding with the $45M investment at the proposed valuation, subject to satisfactory completion of due diligence.`,
-
-    // Investment Thesis  
-    investmentThesis: `Core Investment Thesis:
-
-1. Market Leadership: TechCorp has achieved dominant market position through superior technology platform and strong customer relationships. The company's solutions are mission-critical for enterprise customers, resulting in high switching costs and customer loyalty.
-
-2. Scalable Business Model: SaaS-based model provides predictable recurring revenue with strong unit economics. 85% of revenue is recurring with industry-leading retention rates above 95%.
-
-3. Growth Opportunities: Multiple expansion vectors including international markets, adjacent product categories, and strategic acquisitions. Total addressable market expected to grow at 15% CAGR.
-
-4. Strong Management: Proven leadership team with relevant industry experience and successful track record of value creation.
-
-5. Exit Pathway: Multiple exit options including strategic sale to larger technology companies or IPO in 3-5 year timeframe.`,
+    // Investment Thesis
+    investmentThesis: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Core Investment Thesis</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-green-50 p-4 rounded-lg">
+          <h4 class="font-semibold text-green-900 mb-3">Market Leadership</h4>
+          <p class="text-green-800">Nordic Healthcare Platform has achieved dominant market position through superior technology platform and deep customer relationships. The company's solutions are mission-critical for healthcare providers, resulting in high switching costs and exceptional customer loyalty.</p>
+        </div>
+        
+        <div class="bg-blue-50 p-4 rounded-lg">
+          <h4 class="font-semibold text-blue-900 mb-3">Scalable Technology</h4>
+          <p class="text-blue-800">SaaS-based platform with advanced AI/ML capabilities provides significant competitive advantages. The architecture supports rapid scaling with minimal incremental costs, enabling strong unit economics and margin expansion.</p>
+        </div>
+        
+        <div class="bg-purple-50 p-4 rounded-lg">
+          <h4 class="font-semibold text-purple-900 mb-3">Expansion Opportunity</h4>
+          <p class="text-purple-800">Clear pathway for European expansion with total addressable market of €8.5B. Management team has identified key target markets and established preliminary partnerships for market entry.</p>
+        </div>
+        
+        <div class="bg-orange-50 p-4 rounded-lg">
+          <h4 class="font-semibold text-orange-900 mb-3">Value Creation</h4>
+          <p class="text-orange-800">Multiple value creation levers including geographic expansion, product enhancement, strategic acquisitions, and operational improvements. Management has clear 3-year plan to achieve 3-4x revenue growth.</p>
+        </div>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-2">Investment Strategy</h4>
+        <p class="text-gray-700">This investment represents a core holding in our healthcare technology portfolio, leveraging our sector expertise and network to accelerate company growth and market expansion.</p>
+      </div>
+    </div>`,
 
     // Market Analysis
-    marketSizeOverview: `Market Size & Growth Analysis:
+    marketSizeOverview: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Market Size & Growth Analysis</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-blue-100 p-4 rounded-lg text-center">
+          <div class="text-2xl font-bold text-blue-900">€25B</div>
+          <div class="text-sm text-blue-700">Total Addressable Market (TAM)</div>
+        </div>
+        <div class="bg-green-100 p-4 rounded-lg text-center">
+          <div class="text-2xl font-bold text-green-900">€8.5B</div>
+          <div class="text-sm text-green-700">Serviceable Addressable Market (SAM)</div>
+        </div>
+        <div class="bg-purple-100 p-4 rounded-lg text-center">
+          <div class="text-2xl font-bold text-purple-900">€1.2B</div>
+          <div class="text-sm text-purple-700">Serviceable Obtainable Market (SOM)</div>
+        </div>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-3">Market Growth Drivers</h4>
+        <ul class="space-y-2 text-gray-700">
+          <li>• <strong>Digital Transformation:</strong> Healthcare sector undergoing rapid digitization driven by COVID-19 acceleration</li>
+          <li>• <strong>Regulatory Support:</strong> Government initiatives promoting digital health solutions and interoperability</li>
+          <li>• <strong>Cost Pressures:</strong> Healthcare systems seeking efficiency gains through technology adoption</li>
+          <li>• <strong>Patient Expectations:</strong> Growing demand for digital health services and remote care capabilities</li>
+        </ul>
+      </div>
+      
+      <p class="text-gray-700">The healthcare technology market is expected to grow at 15% CAGR over the next 5 years, with Nordic markets showing above-average adoption rates due to progressive healthcare policies and high digital literacy.</p>
+    </div>`,
 
-Total Addressable Market (TAM): $25B globally
-Serviceable Addressable Market (SAM): $8.5B in target regions
-Serviceable Obtainable Market (SOM): $1.2B based on current capabilities
-
-Market Growth Drivers:
-• Digital transformation initiatives across enterprises
-• Increasing regulatory compliance requirements
-• Growing demand for data analytics and insights
-• Shift from on-premise to cloud-based solutions
-
-The market is expected to grow at 15% CAGR over the next 5 years, driven by increasing enterprise adoption of cloud technologies and data-driven decision making.`,
-
-    competitiveLandscape: `Competitive Landscape:
-
-Market Structure:
-• Fragmented market with no single dominant player controlling >40% share
-• Mix of established enterprise software companies and emerging technology startups
-• Barriers to entry include significant R&D investment, customer acquisition costs, and regulatory compliance
-
-Key Competitors:
-1. Enterprise Software Inc. - 25% market share, legacy technology platform
-2. CloudTech Solutions - 20% market share, strong in SMB segment  
-3. DataAnalytics Corp - 15% market share, focused on analytics vertical
-
-Competitive Advantages:
-• Superior technology platform with advanced AI/ML capabilities
-• Comprehensive product suite vs. point solutions
-• Strong customer relationships and high Net Promoter Score (72)
-• Cost leadership through operational efficiency`,
+    competitiveLandscape: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Competitive Landscape Analysis</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Key Competitors</h4>
+          <div class="space-y-3">
+            <div class="border rounded-lg p-3">
+              <div class="font-medium text-red-700">HealthTech Europe - 25% market share</div>
+              <div class="text-sm text-gray-600">Legacy technology platform, slower innovation cycle</div>
+            </div>
+            <div class="border rounded-lg p-3">
+              <div class="font-medium text-orange-700">MedConnect Solutions - 20% market share</div>
+              <div class="text-sm text-gray-600">Strong in SMB segment, limited enterprise capabilities</div>
+            </div>
+            <div class="border rounded-lg p-3">
+              <div class="font-medium text-yellow-700">CareCloud Nordic - 15% market share</div>
+              <div class="text-sm text-gray-600">Focused on specific verticals, narrower product suite</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Competitive Advantages</h4>
+          <div class="space-y-3">
+            <div class="bg-green-50 p-3 rounded-lg">
+              <div class="font-medium text-green-800">Technology Leadership</div>
+              <div class="text-sm text-green-700">Advanced AI/ML capabilities and modern cloud architecture</div>
+            </div>
+            <div class="bg-blue-50 p-3 rounded-lg">
+              <div class="font-medium text-blue-800">Market Position</div>
+              <div class="text-sm text-blue-700">65% market share with strong customer relationships</div>
+            </div>
+            <div class="bg-purple-50 p-3 rounded-lg">
+              <div class="font-medium text-purple-800">Comprehensive Platform</div>
+              <div class="text-sm text-purple-700">End-to-end solution vs. competitors' point solutions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`,
 
     // Financial Analysis
-    financialSummary: `Financial Performance Summary:
+    financialSummary: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Financial Performance Summary</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Revenue Growth</h4>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+              <span class="text-gray-700">2021:</span>
+              <span class="font-semibold">€45M (+32% YoY)</span>
+            </div>
+            <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+              <span class="text-gray-700">2022:</span>
+              <span class="font-semibold">€62M (+38% YoY)</span>
+            </div>
+            <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
+              <span class="text-gray-700">2023:</span>
+              <span class="font-semibold">€85M (+37% YoY)</span>
+            </div>
+            <div class="flex justify-between items-center bg-blue-50 p-2 rounded border border-blue-200">
+              <span class="text-blue-700 font-medium">2024E:</span>
+              <span class="font-bold text-blue-900">€115M (+35% YoY)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Key Metrics</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-green-100 p-3 rounded-lg text-center">
+              <div class="text-xl font-bold text-green-900">92%</div>
+              <div class="text-xs text-green-700">Gross Margin</div>
+            </div>
+            <div class="bg-blue-100 p-3 rounded-lg text-center">
+              <div class="text-xl font-bold text-blue-900">45%</div>
+              <div class="text-xs text-blue-700">EBITDA Margin</div>
+            </div>
+            <div class="bg-purple-100 p-3 rounded-lg text-center">
+              <div class="text-xl font-bold text-purple-900">€38M</div>
+              <div class="text-xs text-purple-700">ARR</div>
+            </div>
+            <div class="bg-orange-100 p-3 rounded-lg text-center">
+              <div class="text-xl font-bold text-orange-900">125%</div>
+              <div class="text-xs text-orange-700">Net Revenue Retention</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-3">Financial Highlights</h4>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-700">
+          <li>• Annual Recurring Revenue: €68M (80% of total revenue)</li>
+          <li>• Customer Acquisition Cost: €4,200</li>
+          <li>• Customer Lifetime Value: €45,000</li>
+          <li>• Payback Period: 8 months</li>
+          <li>• Free Cash Flow Margin: 38%</li>
+          <li>• Revenue per Employee: €425K</li>
+        </ul>
+      </div>
+    </div>`,
 
-Revenue Growth:
-• 2021: $85M (+28% YoY)
-• 2022: $110M (+29% YoY) 
-• 2023: $145M (+32% YoY)
-• 2024E: $185M (+28% YoY)
+    // Risk Assessment
+    riskAssessment: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Comprehensive Risk Assessment</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-red-800">High Priority Risks</h4>
+          <div class="space-y-3">
+            <div class="bg-red-50 border-l-4 border-red-500 p-3">
+              <div class="font-medium text-red-800">Market Concentration Risk</div>
+              <div class="text-sm text-red-700">Top 10 customers represent 45% of revenue. Loss of major customer could significantly impact performance.</div>
+              <div class="text-xs text-red-600 mt-1"><strong>Mitigation:</strong> Customer diversification strategy, enhanced customer success programs</div>
+            </div>
+            <div class="bg-red-50 border-l-4 border-red-500 p-3">
+              <div class="font-medium text-red-800">Competitive Pressure</div>
+              <div class="text-sm text-red-700">Well-funded competitors entering Nordic market could pressure pricing and market share.</div>
+              <div class="text-xs text-red-600 mt-1"><strong>Mitigation:</strong> Continuous innovation, patent protection, customer lock-in strategies</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <h4 class="font-semibold text-orange-800">Medium Priority Risks</h4>
+          <div class="space-y-3">
+            <div class="bg-orange-50 border-l-4 border-orange-500 p-3">
+              <div class="font-medium text-orange-800">Technology Disruption</div>
+              <div class="text-sm text-orange-700">Rapid evolution of AI/ML and blockchain could impact competitive position.</div>
+              <div class="text-xs text-orange-600 mt-1"><strong>Mitigation:</strong> R&D investment (15% of revenue), technology partnerships</div>
+            </div>
+            <div class="bg-orange-50 border-l-4 border-orange-500 p-3">
+              <div class="font-medium text-orange-800">Talent Retention</div>
+              <div class="text-sm text-orange-700">High demand for technical talent could lead to increased costs and turnover.</div>
+              <div class="text-xs text-orange-600 mt-1"><strong>Mitigation:</strong> Competitive compensation, equity programs, strong culture</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <h4 class="font-semibold text-blue-900 mb-3">Risk Management Framework</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="text-center">
+            <div class="font-medium text-blue-800">Operational Controls</div>
+            <div class="text-sm text-blue-700">Process improvements, quality assurance, compliance monitoring</div>
+          </div>
+          <div class="text-center">
+            <div class="font-medium text-blue-800">Financial Hedging</div>
+            <div class="text-sm text-blue-700">Currency hedging, insurance coverage, cash management</div>
+          </div>
+          <div class="text-center">
+            <div class="font-medium text-blue-800">Strategic Planning</div>
+            <div class="text-sm text-blue-700">Scenario planning, contingency preparation, market monitoring</div>
+          </div>
+        </div>
+      </div>
+    </div>`,
 
-Profitability:
-• Gross Margin: 82% (industry-leading)
-• EBITDA Margin: 40% (best-in-class)
-• Free Cash Flow Margin: 35%
+    // Management Team
+    managementTeam: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Management Team Assessment</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Executive Leadership</h4>
+          
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-12 h-12 bg-purple-200 rounded-full flex items-center justify-center">
+                <span class="text-purple-800 font-bold">JS</span>
+              </div>
+              <div>
+                <div class="font-semibold text-purple-900">John Smith</div>
+                <div class="text-sm text-purple-700">Chief Executive Officer</div>
+              </div>
+            </div>
+            <div class="text-sm text-purple-800">
+              <p>15+ years in healthcare technology. Former VP of Product at major healthcare platform (€2B revenue). Successfully scaled previous company from €10M to €500M revenue. Strong track record of product innovation and international expansion.</p>
+            </div>
+          </div>
+          
+          <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-12 h-12 bg-green-200 rounded-full flex items-center justify-center">
+                <span class="text-green-800 font-bold">SJ</span>
+              </div>
+              <div>
+                <div class="font-semibold text-green-900">Sarah Johnson</div>
+                <div class="text-sm text-green-700">Chief Financial Officer</div>
+              </div>
+            </div>
+            <div class="text-sm text-green-800">
+              <p>CPA with 12+ years in SaaS finance. Former Finance Director at public healthcare company. Led successful Series B fundraising and profitability initiatives. Strong financial planning and capital markets experience.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Technical & Operations</h4>
+          
+          <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-12 h-12 bg-orange-200 rounded-full flex items-center justify-center">
+                <span class="text-orange-800 font-bold">MC</span>
+              </div>
+              <div>
+                <div class="font-semibold text-orange-900">Mike Chen</div>
+                <div class="text-sm text-orange-700">Chief Technology Officer</div>
+              </div>
+            </div>
+            <div class="text-sm text-orange-800">
+              <p>PhD Computer Science from Stanford. Co-founder and technical architect of core platform. 20+ patents in healthcare AI/ML. Deep expertise in scalable cloud architecture and data security.</p>
+            </div>
+          </div>
+          
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center">
+                <span class="text-blue-800 font-bold">LW</span>
+              </div>
+              <div>
+                <div class="font-semibold text-blue-900">Lisa Wang</div>
+                <div class="text-sm text-blue-700">Chief Operating Officer</div>
+              </div>
+            </div>
+            <div class="text-sm text-blue-800">
+              <p>MBA from INSEAD with 14+ years in healthcare operations. Former VP Operations at leading Nordic healthcare provider. Expert in healthcare compliance, process optimization, and international expansion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-3">Team Strengths & Assessment</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <h5 class="font-medium text-gray-800 mb-2">Key Strengths</h5>
+            <ul class="text-sm text-gray-700 space-y-1">
+              <li>• Complementary skill sets across technology, healthcare, and finance</li>
+              <li>• Proven track record of scaling technology companies</li>
+              <li>• Deep domain expertise in healthcare sector</li>
+              <li>• Strong execution capabilities and cultural alignment</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-medium text-gray-800 mb-2">Succession Planning</h5>
+            <ul class="text-sm text-gray-700 space-y-1">
+              <li>• Strong bench strength in senior management roles</li>
+              <li>• Clear development paths for key personnel</li>
+              <li>• Retention agreements for critical executives</li>
+              <li>• External advisory board with industry experts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>`,
 
-Key Metrics:
-• Annual Recurring Revenue: $125M (85% of total revenue)
-• Customer Acquisition Cost: $8,500
-• Customer Lifetime Value: $85,000
-• Payback Period: 11 months
-• Net Revenue Retention: 115%`,
+    // Investment Structure
+    investmentStructure: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Investment Structure & Terms</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h4 class="font-semibold text-blue-900 mb-3">Transaction Overview</h4>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-blue-700">Investment Amount:</span>
+              <span class="font-semibold text-blue-900">€45M</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-700">Pre-money Valuation:</span>
+              <span class="font-semibold text-blue-900">€180M</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-700">Post-money Valuation:</span>
+              <span class="font-semibold text-blue-900">€225M</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-700">Ownership:</span>
+              <span class="font-semibold text-blue-900">20.0%</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-blue-700">Security Type:</span>
+              <span class="font-semibold text-blue-900">Series B Preferred</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+          <h4 class="font-semibold text-green-900 mb-3">Investment Terms</h4>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-green-700">Dividend Rate:</span>
+              <span class="font-semibold text-green-900">8% Non-cumulative</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-green-700">Liquidation Preference:</span>
+              <span class="font-semibold text-green-900">1x Non-participating</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-green-700">Anti-dilution:</span>
+              <span class="font-semibold text-green-900">Weighted Average</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-green-700">Board Representation:</span>
+              <span class="font-semibold text-green-900">2 of 7 seats</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-green-700">Protective Provisions:</span>
+              <span class="font-semibold text-green-900">Standard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+        <h4 class="font-semibold text-purple-900 mb-3">Use of Proceeds</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-purple-700">Sales & Marketing:</span>
+              <span class="font-semibold text-purple-900">€22.5M (50%)</span>
+            </div>
+            <div class="text-xs text-purple-600">Geographic expansion, customer acquisition, brand building</div>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-purple-700">Product Development:</span>
+              <span class="font-semibold text-purple-900">€13.5M (30%)</span>
+            </div>
+            <div class="text-xs text-purple-600">R&D, platform enhancements, AI/ML capabilities</div>
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-purple-700">Working Capital:</span>
+              <span class="font-semibold text-purple-900">€6.75M (15%)</span>
+            </div>
+            <div class="text-xs text-purple-600">General corporate purposes, operational scaling</div>
+            
+            <div class="flex items-center justify-between">
+              <span class="text-purple-700">Strategic Acquisitions:</span>
+              <span class="font-semibold text-purple-900">€2.25M (5%)</span>
+            </div>
+            <div class="text-xs text-purple-600">Opportunistic acquisitions, technology integration</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-3">Key Covenants & Restrictions</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+          <div>
+            <h5 class="font-medium text-gray-800 mb-1">Affirmative Covenants</h5>
+            <ul class="space-y-1">
+              <li>• Monthly financial reporting</li>
+              <li>• Annual business plan approval</li>
+              <li>• Board meeting attendance</li>
+              <li>• Insurance maintenance</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-medium text-gray-800 mb-1">Negative Covenants</h5>
+            <ul class="space-y-1">
+              <li>• No material acquisitions without approval</li>
+              <li>• Management compensation limits</li>
+              <li>• Restricted dividend payments</li>
+              <li>• Change of control restrictions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>`,
 
-    riskAssessment: `Risk Assessment & Mitigation:
+    // Exit Strategy
+    exitStrategy: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Exit Strategy & Valuation Analysis</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-blue-100 p-4 rounded-lg text-center">
+          <div class="text-2xl font-bold text-blue-900">3-5 Years</div>
+          <div class="text-sm text-blue-700">Target Exit Timeline</div>
+        </div>
+        <div class="bg-green-100 p-4 rounded-lg text-center">
+          <div class="text-2xl font-bold text-green-900">3-5x</div>
+          <div class="text-sm text-green-700">Target Multiple</div>
+        </div>
+        <div class="bg-purple-100 p-4 rounded-lg text-center">
+          <div class="text-2xl font-bold text-purple-900">28% IRR</div>
+          <div class="text-sm text-purple-700">Projected IRR</div>
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Exit Options Analysis</h4>
+          
+          <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+            <div class="font-semibold text-green-900 mb-2">Strategic Acquisition (Primary)</div>
+            <div class="text-sm text-green-800 space-y-2">
+              <p><strong>Potential Acquirers:</strong> Epic Systems, Allscripts, Cerner, Philips Healthcare</p>
+              <p><strong>Valuation Multiple:</strong> 12-15x revenue</p>
+              <p><strong>Strategic Value:</strong> Platform integration, market expansion, technology enhancement</p>
+              <p><strong>Probability:</strong> High (75%)</p>
+            </div>
+          </div>
+          
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="font-semibold text-blue-900 mb-2">Financial Sponsor Exit (Secondary)</div>
+            <div class="text-sm text-blue-800 space-y-2">
+              <p><strong>Potential Buyers:</strong> Larger growth equity firms, healthcare-focused PE</p>
+              <p><strong>Valuation Multiple:</strong> 10-12x EBITDA</p>
+              <p><strong>Strategic Value:</strong> Continued growth trajectory under new ownership</p>
+              <p><strong>Probability:</strong> Medium (20%)</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Exit Valuation Scenarios</h4>
+          
+          <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+            <div class="font-semibold text-orange-900 mb-2">IPO (Upside)</div>
+            <div class="text-sm text-orange-800 space-y-2">
+              <p><strong>Revenue Requirement:</strong> €200M+ annual revenue</p>
+              <p><strong>Valuation Multiple:</strong> 8-12x revenue</p>
+              <p><strong>Market Conditions:</strong> Strong public market appetite for profitable SaaS</p>
+              <p><strong>Probability:</strong> Low (5%)</p>
+            </div>
+          </div>
+          
+          <div class="bg-gray-100 border border-gray-300 rounded-lg p-4">
+            <h5 class="font-medium text-gray-800 mb-2">Exit Readiness Factors</h5>
+            <ul class="text-sm text-gray-700 space-y-1">
+              <li>• Strong financial performance and growth</li>
+              <li>• Market leadership position</li>
+              <li>• Scalable business model</li>
+              <li>• Professional management team</li>
+              <li>• Clean cap table and governance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-3">Financial Projections (Exit Scenarios)</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-200">
+              <tr>
+                <th class="text-left p-2">Scenario</th>
+                <th class="text-left p-2">Year 5 Revenue</th>
+                <th class="text-left p-2">Exit Multiple</th>
+                <th class="text-left p-2">Enterprise Value</th>
+                <th class="text-left p-2">Our Return</th>
+                <th class="text-left p-2">IRR</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700">
+              <tr class="border-b">
+                <td class="p-2 font-medium">Base Case</td>
+                <td class="p-2">€250M</td>
+                <td class="p-2">10x</td>
+                <td class="p-2">€2.5B</td>
+                <td class="p-2">€500M</td>
+                <td class="p-2 font-semibold text-green-700">28% IRR</td>
+              </tr>
+              <tr class="border-b">
+                <td class="p-2 font-medium">Upside Case</td>
+                <td class="p-2">€350M</td>
+                <td class="p-2">12x</td>
+                <td class="p-2">€4.2B</td>
+                <td class="p-2">€840M</td>
+                <td class="p-2 font-semibold text-green-700">42% IRR</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-medium">Downside Case</td>
+                <td class="p-2">€180M</td>
+                <td class="p-2">8x</td>
+                <td class="p-2">€1.44B</td>
+                <td class="p-2">€288M</td>
+                <td class="p-2 font-semibold text-orange-700">18% IRR</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>`,
 
-High Risk Factors:
-• Technology Disruption: Rapid evolution of AI/ML could impact competitive position
-• Key Customer Concentration: Top 10 customers represent 45% of revenue
-• Regulatory Changes: Evolving data privacy regulations could impact operations
+    // Recommendations
+    recommendations: `<div class="space-y-6">
+      <h3 class="text-lg font-semibold text-gray-900 border-b pb-2">Investment Committee Recommendations</h3>
+      
+      <div class="bg-green-50 border-l-4 border-green-500 p-4">
+        <div class="flex items-center space-x-2 mb-3">
+          <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+            <span class="text-white font-bold text-sm">✓</span>
+          </div>
+          <h4 class="font-bold text-green-900 text-lg">RECOMMENDATION: PROCEED WITH INVESTMENT</h4>
+        </div>
+        <p class="text-green-800">The Investment Committee unanimously recommends proceeding with the €45M Series B investment in Nordic Healthcare Platform. This opportunity aligns perfectly with our healthcare technology investment thesis and offers attractive risk-adjusted returns.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Key Supporting Factors</h4>
+          <div class="space-y-3">
+            <div class="bg-blue-50 p-3 rounded-lg">
+              <div class="font-medium text-blue-900">Market Leadership</div>
+              <div class="text-sm text-blue-800">Dominant 65% market share with strong competitive moats</div>
+            </div>
+            <div class="bg-green-50 p-3 rounded-lg">
+              <div class="font-medium text-green-900">Strong Financials</div>
+              <div class="text-sm text-green-800">92% gross margins, 45% EBITDA margins, strong cash generation</div>
+            </div>
+            <div class="bg-purple-50 p-3 rounded-lg">
+              <div class="font-medium text-purple-900">Experienced Team</div>
+              <div class="text-sm text-purple-800">Proven management with relevant experience and track record</div>
+            </div>
+            <div class="bg-orange-50 p-3 rounded-lg">
+              <div class="font-medium text-orange-900">Clear Growth Path</div>
+              <div class="text-sm text-orange-800">European expansion opportunity with €8.5B addressable market</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="space-y-4">
+          <h4 class="font-semibold text-gray-900">Conditions Precedent</h4>
+          <div class="space-y-2">
+            <div class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div class="text-sm text-gray-700">Satisfactory completion of financial, legal, and technical due diligence</div>
+            </div>
+            <div class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div class="text-sm text-gray-700">Management reference checks and background verification</div>
+            </div>
+            <div class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div class="text-sm text-gray-700">Customer reference calls and commercial validation</div>
+            </div>
+            <div class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div class="text-sm text-gray-700">Technology architecture review and security assessment</div>
+            </div>
+            <div class="flex items-start space-x-2">
+              <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+              <div class="text-sm text-gray-700">Negotiation of definitive investment agreements</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <h4 class="font-semibold text-blue-900 mb-3">Next Steps & Timeline</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="font-medium text-blue-800">Immediate Actions (1-2 weeks)</div>
+            <ul class="text-sm text-blue-700 space-y-1">
+              <li>• Execute Letter of Intent (LOI)</li>
+              <li>• Assemble due diligence team</li>
+              <li>• Begin preliminary legal review</li>
+              <li>• Schedule management presentations</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <div class="font-medium text-blue-800">Due Diligence Phase (6-8 weeks)</div>
+            <ul class="text-sm text-blue-700 space-y-1">
+              <li>• Financial and operational due diligence</li>
+              <li>• Legal and regulatory compliance review</li>
+              <li>• Technology and security assessment</li>
+              <li>• Customer and market validation</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 p-3 bg-blue-100 rounded-lg">
+          <div class="font-medium text-blue-900">Target Closing: 12 weeks from LOI execution</div>
+          <div class="text-sm text-blue-800">Final Investment Committee approval targeted for Week 10, with closing by Week 12</div>
+        </div>
+      </div>
+    </div>`,
 
-Medium Risk Factors:
-• Competition: Well-funded competitors entering market
-• Talent Retention: High demand for technical talent in market
-• Economic Sensitivity: Enterprise spending could decline in recession
+    // Fund context data
+    managementTeamOverview: `Exceptional leadership team with complementary skills across healthcare, technology, and finance. CEO John Smith brings 15+ years of healthcare technology experience with proven track record of scaling companies from €10M to €500M revenue. Strong technical leadership under CTO Mike Chen (PhD, 20+ patents) with deep expertise in healthcare AI/ML and scalable cloud architecture.`,
+    
+    fundStrategy: `Our healthcare technology investment strategy focuses on market-leading platforms serving mission-critical functions in the healthcare ecosystem. We target companies with strong recurring revenue models, proven management teams, and clear expansion opportunities in the rapidly growing digital health market.`,
+    
+    keyMerits: [
+      'Market-leading position with 65% market share in Nordic healthcare technology',
+      'Strong recurring revenue model with 92% customer retention and €68M ARR',
+      'Exceptional management team with proven track record in healthcare technology',
+      'Advanced AI/ML technology platform with significant competitive advantages',
+      'Clear European expansion opportunity with €8.5B addressable market',
+      'Strong unit economics with 92% gross margins and 45% EBITDA margins',
+      'Mission-critical platform with high switching costs and customer loyalty'
+    ],
+    
+    keyRisks: [
+      'Customer concentration risk with top 10 customers representing 45% of revenue',
+      'Competitive pressure from well-funded technology companies entering Nordic market',
+      'Technology disruption risk from rapid evolution of AI/ML and healthcare technologies',
+      'Talent retention challenges in competitive Nordic technology market',
+      'Regulatory changes in healthcare data privacy and security requirements'
+    ],
 
-Mitigation Strategies:
-• Continuous R&D investment (15% of revenue)
-• Customer diversification strategy to reduce concentration
-• Strong compliance framework and legal oversight
-• Competitive compensation and equity programs
-• Focus on mission-critical use cases with high switching costs`,
-
-    managementTeam: `Management Team Assessment:
-
-CEO - John Smith (8 years tenure):
-• Former VP of Product at major enterprise software company
-• 15+ years experience in enterprise software industry  
-• Successfully scaled previous company from $10M to $500M revenue
-• Strong track record of product innovation and team building
-
-CFO - Sarah Johnson (3 years tenure):
-• Former Finance Director at public SaaS company
-• CPA with investment banking background
-• Led successful Series B fundraising and profitability initiatives
-
-CTO - Mike Chen (10 years tenure):
-• Co-founder and technical architect of core platform
-• PhD in Computer Science from Stanford
-• 20+ patents in data analytics and machine learning
-
-Overall Assessment: Exceptional management team with complementary skills, relevant experience, and strong execution track record. Team is well-positioned to execute growth strategy and drive value creation.`,
-
-    investmentStructure: `Investment Structure:
-
-Investment Amount: $45M
-Valuation: $225M pre-money, $270M post-money
-Ownership: 16.7% fully diluted
-Security Type: Series C Preferred Stock
-
-Terms:
-• 8% non-cumulative dividend preference
-• 1x liquidation preference, non-participating
-• Anti-dilution protection (weighted average narrow-based)
-• Standard drag-along and tag-along rights
-• Board representation: 2 of 7 seats
-
-Use of Proceeds:
-• Sales & Marketing (50%): $22.5M - Geographic expansion and customer acquisition
-• Product Development (30%): $13.5M - R&D and platform enhancements  
-• Working Capital (15%): $6.75M - General corporate purposes
-• Strategic Acquisitions (5%): $2.25M - Opportunistic acquisitions`,
-
-    exitStrategy: `Exit Strategy & Valuation:
-
-Exit Timeline: 3-5 years
-Target Returns: 3-5x multiple, 25-35% IRR
-
-Strategic Exit Options:
-1. Strategic Acquisition by Large Technology Company
-   • Potential acquirers: Microsoft, Oracle, Salesforce, SAP
-   • Valuation multiple: 12-15x revenue
-   • Strategic value for platform integration
-
-2. Financial Sponsor Exit  
-   • Sale to larger private equity firm
-   • Valuation multiple: 10-12x EBITDA
-   • Continued growth trajectory under new ownership
-
-3. Initial Public Offering
-   • Public market comparable trading at 8-12x revenue
-   • Requires scale of $200M+ annual revenue
-   • Strong public market appetite for profitable SaaS companies
-
-Base Case Projection: $300M revenue in Year 5, 10x revenue multiple = $3B valuation
-Projected Exit Value: $500M (16.7% ownership)
-Projected Returns: 11x multiple, 62% IRR`,
-
-    recommendations: `Investment Committee Recommendations:
-
-RECOMMEND TO PROCEED with $45M investment subject to:
-
-Conditions Precedent:
-1. Satisfactory completion of financial, legal, and technical due diligence
-2. Management reference checks and background verification
-3. Customer reference calls and market validation
-4. Technology architecture review and security assessment
-5. Negotiation of definitive investment agreements
-
-Key Focus Areas for Due Diligence:
-• Customer concentration and churn analysis
-• Technology scalability and security framework  
-• Competitive positioning and differentiation
-• Management team depth and succession planning
-• Financial projections validation and scenario analysis
-
-Investment Rationale: TechCorp represents an exceptional opportunity to invest in a market-leading technology company with strong fundamentals, experienced management, and clear growth trajectory. The investment aligns with our portfolio strategy and provides attractive risk-adjusted returns.
-
-Next Steps:
-1. Execute Letter of Intent (LOI) - Target: 1 week
-2. Commence due diligence process - Duration: 6-8 weeks  
-3. Investment Committee final approval - Target: 10 weeks
-4. Closing and funding - Target: 12 weeks`,
-
+    // Investment targets
+    investmentTargets: ['IT-2025-005', 'IT-2025-006'],
+    
+    // Track record metrics
+    grossMOICFlagshipFunds: 3.2,
+    lossRatio: 15,
+    numberOfActiveCompanies: 24,
+    sectorsInPortfolio: 'Healthcare Technology, Financial Services, Enterprise Software',
+    yearsOfExperience: 15,
+    numberOfPartners: 8,
+    notableAchievements: `Led €500M+ in successful healthcare technology investments across Nordic region. Portfolio includes 3 successful exits generating 4x+ returns. Recognized as "Healthcare Technology Investor of the Year" by Nordic Private Equity Association.`,
+    keyPartnersExpertise: `Deep domain expertise in healthcare technology, regulatory compliance, and international expansion. Strong network of healthcare executives, technology leaders, and strategic acquirers across European markets.`,
+    
+    // Performance scenarios
+    performanceScenario: {
+      type: 'bar',
+      data: [
+        { name: 'Downside', value: 1.8 },
+        { name: 'Base', value: 3.2 },
+        { name: 'Upside', value: 4.8 }
+      ]
+    },
+    
     ...initialData
   }));
   const [isPanelOpen, setIsPanelOpen] = useState(false);

@@ -18,6 +18,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
 import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { SectionCommentSystem, Comment } from '@/components/SectionCommentSystem';
+import { AICopilot } from '@/components/AICopilot';
 import { 
   FileText, 
   Edit3, 
@@ -68,12 +69,11 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   
   // State management
   const [formData, setFormData] = React.useState<any>(initialData);
-  const [activeSection, setActiveSection] = React.useState<'edit' | 'questions' | 'comments' | 'ai'>('edit');
+  const [activeSection, setActiveSection] = React.useState<'edit' | 'questions' | 'comments'>('edit');
   const [selectedField, setSelectedField] = React.useState<string | null>(null);
   const [originalFieldValue, setOriginalFieldValue] = React.useState<string>('');
   const [isPanelOpen, setIsPanelOpen] = React.useState(false);
-  const [aiPrompt, setAiPrompt] = React.useState('');
-  const [showAIPrompt, setShowAIPrompt] = React.useState(false);
+  const [isAICopilotOpen, setIsAICopilotOpen] = React.useState(false);
   const [questions, setQuestions] = React.useState<Question[]>([]);
   const [comments, setComments] = React.useState<Record<string, Comment[]>>({});
   const [selectedCommentSection, setSelectedCommentSection] = React.useState<string | null>(null);
@@ -285,26 +285,22 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             </Button>
           </div>
 
-          {/* Panel Tabs */}
-          <Tabs value={activeSection} onValueChange={(value) => setActiveSection(value as any)} className="flex-1 flex flex-col">
-            <TabsList className="grid w-full grid-cols-4 m-4">
-              <TabsTrigger value="edit" className="text-xs">
-                <Edit3 className="h-3 w-3 mr-1" />
-                Edit
-              </TabsTrigger>
-              <TabsTrigger value="questions" className="text-xs">
-                <HelpCircle className="h-3 w-3 mr-1" />
-                Questions
-              </TabsTrigger>
-              <TabsTrigger value="comments" className="text-xs">
-                <MessageSquare className="h-3 w-3 mr-1" />
-                Comments
-              </TabsTrigger>
-              <TabsTrigger value="ai" className="text-xs">
-                <Sparkles className="h-3 w-3 mr-1" />
-                AI
-              </TabsTrigger>
-            </TabsList>
+           {/* Panel Tabs */}
+           <Tabs value={activeSection} onValueChange={(value) => setActiveSection(value as any)} className="flex-1 flex flex-col">
+             <TabsList className="grid w-full grid-cols-3 m-4">
+               <TabsTrigger value="edit" className="text-xs">
+                 <Edit3 className="h-3 w-3 mr-1" />
+                 Edit
+               </TabsTrigger>
+               <TabsTrigger value="questions" className="text-xs">
+                 <HelpCircle className="h-3 w-3 mr-1" />
+                 Questions
+               </TabsTrigger>
+               <TabsTrigger value="comments" className="text-xs">
+                 <MessageSquare className="h-3 w-3 mr-1" />
+                 Comments
+               </TabsTrigger>
+             </TabsList>
 
             <div className="flex-1 overflow-auto">
               <TabsContent value="edit" className="m-0">
@@ -315,21 +311,16 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
                   <p className="text-gray-500">Questions panel</p>
                 </div>
               </TabsContent>
-              <TabsContent value="comments" className="m-0">
-                <SectionCommentSystem
-                  selectedSection={selectedCommentSection}
-                  comments={comments}
-                  onAddComment={addComment}
-                  onToggleResolved={toggleCommentResolved}
-                  onDeleteComment={deleteComment}
-                  selectedField={selectedField}
-                />
-              </TabsContent>
-              <TabsContent value="ai" className="m-0">
-                <div className="p-4">
-                  <p className="text-gray-500">AI panel</p>
-                </div>
-              </TabsContent>
+               <TabsContent value="comments" className="m-0">
+                 <SectionCommentSystem
+                   selectedSection={selectedCommentSection}
+                   comments={comments}
+                   onAddComment={addComment}
+                   onToggleResolved={toggleCommentResolved}
+                   onDeleteComment={deleteComment}
+                   selectedField={selectedField}
+                 />
+               </TabsContent>
             </div>
           </Tabs>
         </div>
@@ -355,22 +346,38 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
             )}
           </div>
           
-          <div className="flex items-center space-x-2">
-            <Button onClick={handleSave} className="bg-blue-600 hover:bg-blue-700">
-              <Save className="h-4 w-4 mr-2" />
-              Save Draft
-            </Button>
-            <Button variant="outline">
-              Send for Validation
-            </Button>
-          </div>
+           <div className="flex items-center space-x-2">
+             <Button 
+               variant="outline"
+               onClick={() => setIsAICopilotOpen(true)}
+               className="border-purple-200 text-purple-700 hover:bg-purple-50"
+             >
+               <Sparkles className="h-4 w-4 mr-2" />
+               AI Copilot
+             </Button>
+             <Button onClick={handleSave} className="bg-blue-600 hover:bg-blue-700">
+               <Save className="h-4 w-4 mr-2" />
+               Save Draft
+             </Button>
+             <Button variant="outline">
+               Send for Validation
+             </Button>
+           </div>
         </div>
 
-        {/* Report Preview */}
-        <div className="flex-1 overflow-auto p-6">
-          {renderReportPreview()}
-        </div>
-      </div>
-    </div>
-  );
-};
+         {/* Report Preview */}
+         <div className="flex-1 overflow-auto p-6">
+           {renderReportPreview()}
+         </div>
+       </div>
+
+       {/* AI Copilot */}
+       <AICopilot
+         formData={formData}
+         onFieldUpdate={handleFieldChange}
+         isOpen={isAICopilotOpen}
+         onClose={() => setIsAICopilotOpen(false)}
+       />
+     </div>
+   );
+ };

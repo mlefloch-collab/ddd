@@ -557,13 +557,13 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Target Return:</span>
-                    <span className="font-medium">{opportunity.targetReturn}</span>
+                    <span className="font-medium text-right">{opportunity.targetReturn}</span>
                     <span className="text-muted-foreground">Target MOIC:</span>
-                    <span>2.5x - 3.5x</span>
+                    <span className="text-right">2.5x - 3.5x</span>
                     <span className="text-muted-foreground">Target Yield:</span>
-                    <span>8% - 12%</span>
+                    <span className="text-right">8% - 12%</span>
                     <span className="text-muted-foreground">Holding Period:</span>
-                    <span>5-7 years</span>
+                    <span className="text-right">5-7 years</span>
                   </div>
                 </div>
 

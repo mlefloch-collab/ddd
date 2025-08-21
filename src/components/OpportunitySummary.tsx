@@ -189,24 +189,28 @@ const OpportunitySummary = () => {
   }];
   const staticMeetings = [
     {
+      name: 'Due Diligence Review',
       date: 'Apr 30, 2024',
       time: '10:00 AM',
       participants: ['John Doe', 'Sarah Lee'],
       additionalCount: 1
     },
     {
+      name: 'Management Presentation',
       date: 'May 2, 2024',
       time: '2:00 PM',
       participants: ['Michael Rodriguez', 'Anna Larsson'],
       additionalCount: 0
     },
     {
+      name: 'Investment Committee Meeting',
       date: 'May 5, 2024',
       time: '9:30 AM',
       participants: ['David Kim', 'Emily Chen'],
       additionalCount: 2
     },
     {
+      name: 'Final Review Session',
       date: 'May 8, 2024',
       time: '11:15 AM',
       participants: ['Robert Johnson', 'Lisa Wang', 'Mark Thompson'],
@@ -587,20 +591,22 @@ const OpportunitySummary = () => {
                 <CardTitle className="text-lg font-semibold">Upcoming Meetings</CardTitle>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col">
-                <div className="flex-1">
+                <div className="flex-1 space-y-4">
                   {staticMeetings.map((meeting, index) => (
-                    <div key={index} className="space-y-3">
-                      <div className="flex items-start gap-3">
-                        <div>
-                          <div className="text-sm font-medium">{meeting.date}</div>
-                          <div className="text-sm text-muted-foreground">{meeting.time}</div>
-                        </div>
-                      </div>
+                    <div key={index} className="border-l-2 border-primary/20 pl-3 space-y-2">
                       <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">{meeting.participants.join(', ')}</span>
+                        <Calendar className="h-4 w-4 text-primary" />
+                        <span className="text-sm font-medium">{meeting.name}</span>
+                      </div>
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                        <span>{meeting.date}</span>
+                        <span>•</span>
+                        <span>{meeting.time}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <span>{meeting.participants.join(', ')}</span>
                         {meeting.additionalCount > 0 && (
-                          <span className="text-xs text-muted-foreground">+{meeting.additionalCount} additional</span>
+                          <span className="text-xs">+{meeting.additionalCount} additional</span>
                         )}
                       </div>
                     </div>

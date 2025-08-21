@@ -56,10 +56,23 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
   onFieldClick,
   onCommentClick,
-  comments = {},
-  getCommentCount = () => 0,
-  getUnresolvedCommentCount = () => 0
+  comments = {}
 }) => {
+  // Helper functions for comments
+  const getCommentsForSection = (sectionName: string) => {
+    return comments[sectionName] || [];
+  };
+
+  const getCommentCount = (sectionName: string) => {
+    const sectionComments = getCommentsForSection(sectionName);
+    return sectionComments.length;
+  };
+
+  const getUnresolvedCommentCount = (sectionName: string) => {
+    const sectionComments = getCommentsForSection(sectionName);
+    return sectionComments.filter(comment => !comment.resolved).length;
+  };
+
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
   const [companyLogo, setCompanyLogo] = React.useState<string | null>(formData.companyLogo || null);

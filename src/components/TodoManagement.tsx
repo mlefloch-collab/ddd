@@ -252,7 +252,7 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold">To-Do</h2>
+            
             <p className="text-muted-foreground">Manage tasks and client requests for opportunity activities</p>
           </div>
           <div className="flex gap-2">

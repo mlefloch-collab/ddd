@@ -39,10 +39,12 @@ interface CustomSection {
 interface EnhancedReportPreviewProps {
   formData: any;
   onFieldClick: (fieldName: string) => void;
+  onCommentClick?: (section: string, fieldName?: string) => void;
 }
 export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
   formData,
-  onFieldClick
+  onFieldClick,
+  onCommentClick
 }) => {
   // Track if we've pre-populated data to avoid duplicate events
   const [prePopulatedFields, setPrePopulatedFields] = React.useState<Set<string>>(new Set());
@@ -350,7 +352,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Executive Summary" 
       badge="Key Highlights & Strategic Fit" 
       onEdit={() => onFieldClick('opportunityDescription')}
-      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+      onCommentClick={onCommentClick}
       commentCount={0}
       unresolvedCommentCount={0}
       sectionName="Executive Summary"
@@ -447,7 +449,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Financial Overview" 
       badge="Performance Targets" 
       onEdit={() => onFieldClick('targetIrrGrossFrom')}
-      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+      onCommentClick={onCommentClick}
       commentCount={0}
       unresolvedCommentCount={0}
       sectionName="Financial Overview"
@@ -520,7 +522,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Fund Strategy" 
         onEdit={() => onFieldClick('fundStrategy')}
-        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+        onCommentClick={onCommentClick}
         commentCount={0}
         unresolvedCommentCount={0}
         sectionName="Fund Strategy"
@@ -561,7 +563,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Fee Structure" 
         onEdit={() => onFieldClick('managementFee')}
-        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+        onCommentClick={onCommentClick}
         commentCount={0}
         unresolvedCommentCount={0}
         sectionName="Fee Structure"
@@ -609,7 +611,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       title="Track Record & Performance" 
       badge="Historical Performance" 
       onEdit={() => onFieldClick('trackRecordBrief')}
-      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+      onCommentClick={onCommentClick}
       commentCount={0}
       unresolvedCommentCount={0}
       sectionName="Track Record"
@@ -656,7 +658,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Team Overview" 
         onEdit={() => onFieldClick('managementTeamOverview')}
-        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+        onCommentClick={onCommentClick}
         commentCount={0}
         unresolvedCommentCount={0}
         sectionName="Team Overview"
@@ -705,7 +707,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       <ReportSectionCard 
         title="Current Portfolio" 
         onEdit={() => onFieldClick('currentPortfolioBrief')}
-        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+        onCommentClick={onCommentClick}
         commentCount={0}
         unresolvedCommentCount={0}
         sectionName="Current Portfolio"
@@ -774,7 +776,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       }
       onFieldClick('keyMerits');
     }}
-        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+        onCommentClick={onCommentClick}
         commentCount={0}
         unresolvedCommentCount={0}
         sectionName="Key Merits"
@@ -838,7 +840,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       }
       onFieldClick('keyRisks');
     }}
-        onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+        onCommentClick={onCommentClick}
         commentCount={0}
         unresolvedCommentCount={0}
         sectionName="Key Risks"
@@ -890,7 +892,7 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
     <ReportSectionCard 
       title="Additional Considerations" 
       onEdit={() => onFieldClick('specialConditions')}
-      onCommentClick={(section, fieldName) => console.log('Comments for', section, fieldName)}
+      onCommentClick={onCommentClick}
       commentCount={0}
       unresolvedCommentCount={0}
       sectionName="Additional Considerations"

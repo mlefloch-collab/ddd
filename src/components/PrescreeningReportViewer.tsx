@@ -367,6 +367,11 @@ Recommendations: ${recs.join(' ')}`;
           setActiveSection('edit');
           setIsPanelOpen(true);
         }}
+        onCommentClick={(section, fieldName) => {
+          setSelectedField(fieldName || section);
+          setActiveSection('comments');
+          setIsPanelOpen(true);
+        }}
       />
     );
   };

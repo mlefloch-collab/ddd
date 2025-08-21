@@ -116,52 +116,52 @@ const opportunitySchema = z.object({
 // Mock data - replace with actual data fetching
 const MOCK_OPPORTUNITY: Opportunity = {
   id: 'OP-2025-001',
-  opportunityName: 'Nordic Healthcare Platform',
-  fullLegalName: 'Nordic Healthcare Digital Solutions AB',
+  opportunityName: 'TechCorp Solutions',
+  fullLegalName: 'TechCorp Enterprise Software Solutions Inc.',
   opportunityOwner: 'sarah.johnson@firm.com',
   createdBy: 'john.doe@firm.com',
   createdOn: new Date('2025-01-15'),
   dealStatus: 'Due Diligence',
   assetClass: 'Private Equity',
-  subAssetClass: 'Healthcare Technology',
+  subAssetClass: 'Enterprise Software',
   geography: [
-    { region: 'Nordic Region', percentage: 60 },
-    { region: 'DACH', percentage: 40 }
+    { region: 'North America', percentage: 70 },
+    { region: 'Europe', percentage: 30 }
   ],
-  sector: 'Healthcare',
-  subSector: 'Digital Health',
-  opportunityDescription: `<h2>Platform Overview</h2>
-<p>Nordic Healthcare Platform represents a leading digital healthcare ecosystem serving over <strong>2M+ patients</strong> across Scandinavia with integrated telemedicine, electronic health records (EHR), and patient management solutions.</p>
+  sector: 'Technology',
+  subSector: 'Enterprise Software',
+  opportunityDescription: `<h2>Company Overview</h2>
+<p>TechCorp Solutions is a leading provider of enterprise software solutions serving <strong>Fortune 500 companies</strong> across North America and Europe with comprehensive SaaS-based platform for business intelligence, analytics, and process automation.</p>
 
 <h3>Market Position</h3>
 <ul>
-<li><strong>Market Leadership</strong> in Sweden and Norway with 35% market share</li>
-<li><strong>Expanding Presence</strong> in Denmark and Finland targeting 15% market penetration by 2026</li>
-<li><strong>Strategic Partnerships</strong> with 150+ healthcare providers and 25 hospital networks</li>
+<li><strong>Market Leadership</strong> with 35% market share in core enterprise software segment</li>
+<li><strong>Strong Customer Base</strong> of 500+ enterprise clients with 95%+ retention rate</li>
+<li><strong>Technology Innovation</strong> with proprietary AI/ML platform providing competitive advantage</li>
 </ul>
 
-<h3>Technology Stack</h3>
-<p>The platform leverages cutting-edge AI/ML capabilities for predictive analytics, automated diagnosis support, and personalized treatment recommendations, positioning it as a next-generation healthcare solution.</p>`,
+<h3>Platform Capabilities</h3>
+<p>The platform combines advanced analytics, machine learning, and process automation to help enterprises optimize operations, reduce costs, and drive digital transformation initiatives.</p>`,
   investmentType: 'Primary',
-  investmentSize: 85000000,
-  targetIRR: { min: 15, max: 20 },
-  targetMOICRange: { min: 2.0, max: 2.5 },
-  targetYieldRange: { min: 6, max: 8 },
-  minMaxCommitment: { min: 10000000, max: 50000000 },
+  investmentSize: 45000000,
+  targetIRR: { min: 20, max: 25 },
+  targetMOICRange: { min: 3.0, max: 5.0 },
+  targetYieldRange: { min: 8, max: 12 },
+  minMaxCommitment: { min: 5000000, max: 25000000 },
   gpInvestmentPercent: 2.5,
   carriedInterest: 20,
   hurdleRate: 8,
-  fundTerm: 10,
-  investingPeriod: 5,
-  assetManager: 'Nordic Capital Partners',
-  fundSize: 500000000,
+  fundTerm: 8,
+  investingPeriod: 4,
+  assetManager: 'Technology Growth Partners',
+  fundSize: 750000000,
   vintageYear: 2025,
-  revenue: 45000000,
-  ebitda: 12000000,
-  growth: 35,
-  fitScore: 94,
+  revenue: 145000000,
+  ebitda: 58000000,
+  growth: 28,
+  fitScore: 96,
   riskProfile: 'Medium',
-  investmentThesis: "Nordic Healthcare Platform represents a compelling investment opportunity at the intersection of healthcare digitization and demographic tailwinds across the Nordic region. The company has established itself as the leading digital health platform with 35% market share in Sweden and Norway, serving over 2 million patients and 500+ healthcare providers. The investment thesis centers on three key pillars: 1) Market Leadership in a fragmented but rapidly consolidating healthcare IT market, 2) Technology Differentiation through proprietary AI-powered diagnostic tools with 94% accuracy rates, and 3) Demographic and Regulatory Tailwinds including aging populations driving healthcare demand and supportive regulatory frameworks promoting digital health adoption. The platform's network effects create a defensible moat, with integration complexity and switching costs providing customer retention advantages. Management has a proven track record with previous successful exits totaling over €500M in aggregate value creation. The investment offers an attractive risk-adjusted return profile in a defensive healthcare sector with secular growth drivers.",
+  investmentThesis: "TechCorp Solutions represents an exceptional investment opportunity in the rapidly growing enterprise software sector. The company has established itself as a market leader with 35% market share in core business intelligence and analytics software, serving over 500 Fortune 500 clients. The investment thesis centers on four key pillars: 1) Market Dominance in a large and growing total addressable market of $85B globally, with software continuing to eat the world, 2) Technology Leadership through proprietary AI/ML platform providing 40%+ efficiency gains for enterprise customers, 3) Scalable Business Model with 85% recurring revenue, 95%+ customer retention, and attractive unit economics with 18-month payback periods, and 4) Experienced Management Team with proven track record including previous successful exits totaling $2B+ in aggregate value creation. The platform's mission-critical nature creates strong switching costs and network effects, while the management team's deep enterprise software expertise positions the company for continued market leadership. The investment offers compelling risk-adjusted returns in a defensive technology sector with multiple expansion opportunities including international markets, adjacent product categories, and strategic acquisitions.",
   swotAnalysis: `
     <div class="space-y-6">
       <h2 class="text-xl font-bold text-primary mb-4">SWOT Analysis</h2>
@@ -178,19 +178,19 @@ const MOCK_OPPORTUNITY: Opportunity = {
           <ul class="space-y-2 text-sm">
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
-              <span>Market-leading AI diagnostic platform (94% accuracy)</span>
+              <span>Market-leading enterprise software platform (35% market share)</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
-              <span>Strong regulatory compliance across Nordic region</span>
+              <span>Strong recurring revenue model (85% ARR)</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
-              <span>Proven management team with healthcare exits</span>
+              <span>Exceptional customer retention rate (95%+)</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-green-500 rounded-full mt-1.5"></div>
-              <span>Network effects with 500+ healthcare providers</span>
+              <span>Proven management team with successful track record</span>
             </li>
           </ul>
         </div>
@@ -206,15 +206,15 @@ const MOCK_OPPORTUNITY: Opportunity = {
           <ul class="space-y-2 text-sm">
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
-              <span>Limited geographic presence outside Nordics</span>
+              <span>High customer concentration (top 10 customers = 45% revenue)</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
-              <span>High customer concentration (top 5 = 45% revenue)</span>
+              <span>Legacy technology components need modernization</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
-              <span>Technology infrastructure requires modernization</span>
+              <span>Limited international presence outside core markets</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-red-500 rounded-full mt-1.5"></div>
@@ -234,19 +234,19 @@ const MOCK_OPPORTUNITY: Opportunity = {
           <ul class="space-y-2 text-sm">
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
-              <span>Market consolidation through strategic acquisitions</span>
+              <span>International expansion to European and Asian markets</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
-              <span>EU expansion driven by digital health regulations</span>
+              <span>AI/ML capabilities for advanced analytics and automation</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
-              <span>AI/ML advancements in predictive healthcare</span>
+              <span>Strategic acquisitions to expand product portfolio</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-blue-500 rounded-full mt-1.5"></div>
-              <span>Value-based care model adoption</span>
+              <span>SMB market penetration with self-service platform</span>
             </li>
           </ul>
         </div>
@@ -262,19 +262,19 @@ const MOCK_OPPORTUNITY: Opportunity = {
           <ul class="space-y-2 text-sm">
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
-              <span>Big Tech entry (Google Health, Amazon Healthcare)</span>
+              <span>Big Tech competition (Microsoft, Google, Amazon)</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
-              <span>Regulatory changes affecting data privacy</span>
+              <span>Economic downturn reducing enterprise IT spending</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
-              <span>Economic downturn reducing healthcare IT spending</span>
+              <span>Rapid technology evolution requiring constant innovation</span>
             </li>
             <li class="flex items-start space-x-2">
               <div class="w-2 h-2 bg-amber-500 rounded-full mt-1.5"></div>
-              <span>Cybersecurity threats in healthcare sector</span>
+              <span>Cybersecurity threats and data privacy regulations</span>
             </li>
           </ul>
         </div>
@@ -286,15 +286,15 @@ const MOCK_OPPORTUNITY: Opportunity = {
         <div class="grid grid-cols-3 gap-4 text-sm">
           <div class="bg-white p-3 rounded border border-slate-200">
             <div class="font-medium text-green-700 mb-1">Leverage S+O</div>
-            <div class="text-xs">Use AI leadership to drive EU expansion</div>
+            <div class="text-xs">Use market leadership to drive international expansion</div>
           </div>
           <div class="bg-white p-3 rounded border border-slate-200">
             <div class="font-medium text-blue-700 mb-1">Improve W+O</div>
-            <div class="text-xs">Acquisitions to expand geography and reduce concentration</div>
+            <div class="text-xs">Acquisitions to reduce customer concentration and expand capabilities</div>
           </div>
           <div class="bg-white p-3 rounded border border-slate-200">
             <div class="font-medium text-amber-700 mb-1">Defend S+T</div>
-            <div class="text-xs">Strengthen cybersecurity and build competitive moats</div>
+            <div class="text-xs">Strengthen technology moats and accelerate innovation</div>
           </div>
         </div>
       </div>

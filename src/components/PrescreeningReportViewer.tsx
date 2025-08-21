@@ -358,7 +358,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
 
           {/* Panel Tabs */}
           <Tabs value={activeSection} onValueChange={(value) => setActiveSection(value as any)} className="flex-1 flex flex-col">
-            <TabsList className="grid w-full grid-cols-4 m-4">
+            <TabsList className="grid w-full grid-cols-4 mx-2 my-4 h-9">
               <TabsTrigger value="edit" className="text-xs">
                 <Edit3 className="h-3 w-3 mr-1" />
                 Edit

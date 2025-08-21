@@ -16,6 +16,7 @@ const OpportunitySummary = () => {
   const [isComposeEmailOpen, setIsComposeEmailOpen] = useState(false);
   const [emails, setEmails] = useState<any[]>([]);
   const [meetings, setMeetings] = useState<any[]>([]);
+  const [showActionsMenu, setShowActionsMenu] = useState(false);
   const {
     id
   } = useParams<{
@@ -252,15 +253,67 @@ const OpportunitySummary = () => {
           </div>
         </div>
         
-        {/* Compact Stage Progress */}
-        <div className="flex items-center gap-1">
-          {stages.map((stage, index) => <div key={stage.name} className="flex items-center">
-              <div className={`flex items-center gap-1 px-2 py-1 rounded-md transition-all ${stage.completed ? 'bg-primary text-primary-foreground' : stage.current ? 'bg-primary text-primary-foreground ring-2 ring-primary/30' : 'bg-muted text-muted-foreground'}`}>
-                <stage.icon className="h-3 w-3" />
-                <span className="text-xs font-medium">{stage.name}</span>
+        <div className="flex items-center gap-4">
+          {/* Quick Actions Dropdown */}
+          <div className="relative">
+            <Button
+              variant="outline"
+              className="flex items-center gap-2"
+              onClick={() => setShowActionsMenu(!showActionsMenu)}
+            >
+              <CheckSquare className="h-4 w-4" />
+              Quick Actions
+              <ChevronDown className="h-4 w-4" />
+            </Button>
+            
+            {showActionsMenu && (
+              <div className="absolute right-0 mt-2 w-56 bg-background border rounded-lg shadow-lg z-50">
+                <div className="py-2">
+                  <button 
+                    className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-muted transition-colors"
+                    onClick={() => {
+                      navigate(`/opportunities/${id}/details`);
+                      setShowActionsMenu(false);
+                    }}
+                  >
+                    <FileText className="h-4 w-4" />
+                    View Full Details
+                    <ChevronRight className="h-4 w-4 ml-auto" />
+                  </button>
+                  <button 
+                    className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-muted transition-colors"
+                    onClick={() => {
+                      navigate(`/opportunities/${id}/activity`);
+                      setShowActionsMenu(false);
+                    }}
+                  >
+                    <TrendingUp className="h-4 w-4" />
+                    Activity Timeline
+                    <ChevronRight className="h-4 w-4 ml-auto" />
+                  </button>
+                  <button 
+                    className="w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-muted transition-colors"
+                    onClick={() => setShowActionsMenu(false)}
+                  >
+                    <Share className="h-4 w-4" />
+                    Share Opportunity
+                    <ChevronRight className="h-4 w-4 ml-auto" />
+                  </button>
+                </div>
               </div>
-              {index < stages.length - 1 && <ChevronRight className="h-3 w-3 mx-1 text-muted-foreground" />}
-            </div>)}
+            )}
+          </div>
+          
+          {/* Compact Stage Progress */}
+          <div className="flex items-center gap-1">
+            {stages.map((stage, index) => <div key={stage.name} className="flex items-center">
+                <div className={`flex items-center gap-1 px-2 py-1 rounded-md transition-all ${stage.completed ? 'bg-primary text-primary-foreground' : stage.current ? 'bg-primary text-primary-foreground ring-2 ring-primary/30' : 'bg-muted text-muted-foreground'}`}>
+                  <stage.icon className="h-3 w-3" />
+                  <span className="text-xs font-medium">{stage.name}</span>
+                </div>
+                {index < stages.length - 1 && <ChevronRight className="h-3 w-3 mx-1 text-muted-foreground" />}
+              </div>)}
+          </div>
         </div>
       </div>
 
@@ -334,7 +387,7 @@ const OpportunitySummary = () => {
           </div>
 
           {/* Main Information Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Investment Details */}
             <Card className="bg-gradient-to-br from-background to-muted/20 hover:shadow-lg transition-all duration-300">
               <CardHeader className="pb-4">
@@ -395,43 +448,6 @@ const OpportunitySummary = () => {
               </CardContent>
             </Card>
 
-            {/* Quick Actions */}
-            <Card className="bg-gradient-to-br from-background to-muted/20 hover:shadow-lg transition-all duration-300">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
-                  <CheckSquare className="h-5 w-5" />
-                  Quick Actions
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button 
-                  className="w-full justify-start" 
-                  variant="ghost" 
-                  onClick={() => navigate(`/opportunities/${id}/details`)}
-                >
-                  <FileText className="h-4 w-4 mr-3" />
-                  View Full Details
-                  <ChevronRight className="h-4 w-4 ml-auto" />
-                </Button>
-                <Button 
-                  className="w-full justify-start" 
-                  variant="ghost" 
-                  onClick={() => navigate(`/opportunities/${id}/activity`)}
-                >
-                  <TrendingUp className="h-4 w-4 mr-3" />
-                  Activity Timeline
-                  <ChevronRight className="h-4 w-4 ml-auto" />
-                </Button>
-                <Button 
-                  className="w-full justify-start" 
-                  variant="ghost"
-                >
-                  <Share className="h-4 w-4 mr-3" />
-                  Share Opportunity
-                  <ChevronRight className="h-4 w-4 ml-auto" />
-                </Button>
-              </CardContent>
-            </Card>
           </div>
 
           {/* Investment Thesis */}

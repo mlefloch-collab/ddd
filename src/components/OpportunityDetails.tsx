@@ -27,7 +27,7 @@ import { DeliverablesViewer } from '@/components/DeliverablesViewer';
 import { DDQManagement } from '@/components/DDQManagement';
 
 import { FieldRenderer } from '@/components/ui/field-renderer';
-import { CommentingSystem } from '@/components/CommentingSystem';
+import CommentingSystem from '@/components/CommentingSystem';
 import { AIService } from '@/services/aiService';
 import { InvestmentTargetSelector } from '@/components/ui/investment-target-selector';
 import { getAISuggestedPrompts } from '@/utils/aiPrompts';

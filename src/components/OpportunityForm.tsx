@@ -19,7 +19,7 @@ import { GeographySelector } from '@/components/ui/geography-selector';
 import { LiquidityTermsStructured } from '@/components/ui/liquidity-terms-structured';
 import { LockupPeriodsStructured } from '@/components/ui/lockup-periods-structured';
 import { TagSelector } from '@/components/ui/tag-selector';
-import { CommentingSystem } from '@/components/CommentingSystem';
+import CommentingSystem from '@/components/CommentingSystem';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { OPPORTUNITY_FIELDS, OPPORTUNITY_SECTIONS, getFieldsBySection } from '@/config/opportunityFields';

@@ -14,7 +14,7 @@ import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload, Settings, BarChart3, Archive, Shield } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
@@ -1059,161 +1059,374 @@ const OpportunitySummary = () => {
         </TabsContent>
 
         <TabsContent value="deal-properties" className="mt-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Left Column - Basic Information */}
+          <div className="space-y-6">
+            {/* Visibility Level Filter */}
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-2">
+                <Eye className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">Detail Level:</span>
+                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                  L0 Basic
+                </Badge>
+              </div>
+            </div>
+
+            {/* Key Metrics Overview */}
+            <div className="space-y-4">
+              <h2 className="text-xl font-semibold">Key Investment Metrics</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center space-x-2">
+                      <Building className="h-5 w-5 text-blue-600" />
+                      <span className="text-sm font-medium text-muted-foreground">Investment Size</span>
+                    </div>
+                    <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                      L0
+                    </Badge>
+                  </div>
+                  <div className="text-2xl font-bold">{opportunity.investmentSize}</div>
+                  <div className="text-sm text-muted-foreground">Available allocation</div>
+                </Card>
+
+                <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center space-x-2">
+                      <TrendingUp className="h-5 w-5 text-green-600" />
+                      <span className="text-sm font-medium text-muted-foreground">Target Return</span>
+                    </div>
+                    <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                      L0
+                    </Badge>
+                  </div>
+                  <div className="text-2xl font-bold">{opportunity.targetReturn}</div>
+                  <div className="text-sm text-muted-foreground">IRR projection</div>
+                </Card>
+
+                <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center space-x-2">
+                      <Shield className="h-5 w-5 text-purple-600" />
+                      <span className="text-sm font-medium text-muted-foreground">Investment Type</span>
+                    </div>
+                    <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                      L0
+                    </Badge>
+                  </div>
+                  <div className="text-2xl font-bold">{opportunity.investmentType}</div>
+                  <div className="text-sm text-muted-foreground">Deal structure</div>
+                </Card>
+
+                <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="flex items-center space-x-2">
+                      <Clock className="h-5 w-5 text-orange-600" />
+                      <span className="text-sm font-medium text-muted-foreground">Investment Period</span>
+                    </div>
+                    <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                      L0
+                    </Badge>
+                  </div>
+                  <div className="text-2xl font-bold">{opportunity.investmentPeriod}</div>
+                  <div className="text-sm text-muted-foreground">Investment period</div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Opportunity Overview Section */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg font-semibold">Basic Information</CardTitle>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-xl font-semibold flex items-center gap-2">
+                      <Building className="h-5 w-5" />
+                      Opportunity Overview
+                    </CardTitle>
+                    <p className="text-muted-foreground mt-1">Core investment details and thesis</p>
+                  </div>
+                  <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                    6 fields
+                  </Badge>
+                </div>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Opportunity Name</span>
-                    <span className="text-sm font-medium text-right">{opportunity.name}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>
-                    <span className="text-sm font-medium">{opportunity.assetManager}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Asset Class</span>
-                    <span className="text-sm font-medium">{opportunity.assetClass}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Sub Asset Class</span>
-                    <span className="text-sm font-medium">{opportunity.subAssetClass}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Geography</span>
-                    <span className="text-sm font-medium">{opportunity.geography}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Investment Strategy</span>
-                    <span className="text-sm font-medium">{opportunity.investmentType}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Sector</span>
-                    <span className="text-sm font-medium">{opportunity.sector}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Deal Type</span>
-                    <span className="text-sm font-medium">{opportunity.dealType}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Fund Stage</span>
-                    <span className="text-sm font-medium">{opportunity.fundStage}</span>
-                  </div>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Asset Manager</span>
+                        <div className="flex items-center space-x-2 mt-1">
+                          <Building className="h-4 w-4 text-muted-foreground" />
+                          <span className="font-medium">{opportunity.assetManager}</span>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Geography</span>
+                        <div className="font-medium mt-1">{opportunity.geography}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Sector Focus</span>
+                        <div className="font-medium mt-1">{opportunity.sector}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Asset Class</span>
+                        <div className="font-medium mt-1">{opportunity.assetClass}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Fund Stage</span>
+                        <div className="font-medium mt-1">{opportunity.fundStage}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Deal Type</span>
+                        <div className="font-medium mt-1">{opportunity.dealType}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Middle Column - Investment Terms */}
+            {/* Investment Terms Section */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg font-semibold">Investment Terms</CardTitle>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-xl font-semibold flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5" />
+                      Investment Terms
+                    </CardTitle>
+                    <p className="text-muted-foreground mt-1">Financial metrics and return expectations</p>
+                  </div>
+                  <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                    8 fields
+                  </Badge>
+                </div>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
-                    <span className="text-sm font-medium">{opportunity.fundSize}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Target IRR Range</span>
-                    <span className="text-sm font-medium">{opportunity.irrTarget}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Target MOIC Range</span>
-                    <span className="text-sm font-medium">2.5x - 3.5x</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Target Yield Range</span>
-                    <span className="text-sm font-medium">8% - 12%</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Target Holding Period</span>
-                    <span className="text-sm font-medium">5-7 years</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
-                    <span className="text-sm font-medium">{opportunity.ticketSize}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Investment Size</span>
-                    <span className="text-sm font-medium">{opportunity.investmentSize}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Target Return</span>
-                    <span className="text-sm font-medium">{opportunity.targetReturn}</span>
-                  </div>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Fund Size</span>
+                        <div className="font-medium mt-1">{opportunity.fundSize}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Target IRR Range</span>
+                        <div className="font-medium mt-1">{opportunity.irrTarget}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Target MOIC Range</span>
+                        <div className="font-medium mt-1">2.5x - 3.5x</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Target Yield Range</span>
+                        <div className="font-medium mt-1">8% - 12%</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Target Holding Period</span>
+                        <div className="font-medium mt-1">5-7 years</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Ticket Size</span>
+                        <div className="font-medium mt-1">{opportunity.ticketSize}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Right Column - Timeline & Process */}
+            {/* Timeline & Process Section */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg font-semibold">Timeline & Process</CardTitle>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="text-xl font-semibold flex items-center gap-2">
+                      <Calendar className="h-5 w-5" />
+                      Timeline & Process
+                    </CardTitle>
+                    <p className="text-muted-foreground mt-1">Important dates and process information</p>
+                  </div>
+                  <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                    7 fields
+                  </Badge>
+                </div>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Target Close Date</span>
-                    <span className="text-sm font-medium">{opportunity.targetCloseDate}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Current Stage</span>
-                    <span className="text-sm font-medium">{opportunity.stage}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Priority</span>
-                    <span className="text-sm font-medium">{opportunity.priority}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Source</span>
-                    <span className="text-sm font-medium">{opportunity.source}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Created Date</span>
-                    <span className="text-sm font-medium">{opportunity.created}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Linked Contact</span>
-                    <span className="text-sm font-medium">{opportunity.linkedContact}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Investment Period</span>
-                    <span className="text-sm font-medium">{opportunity.investmentPeriod}</span>
-                  </div>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Target Close Date</span>
+                        <div className="font-medium mt-1">{opportunity.targetCloseDate}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Current Stage</span>
+                        <div className="font-medium mt-1">{opportunity.stage}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Priority</span>
+                        <div className="font-medium mt-1">{opportunity.priority}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Source</span>
+                        <div className="font-medium mt-1">{opportunity.source}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Created Date</span>
+                        <div className="font-medium mt-1">{opportunity.created}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Linked Contact</span>
+                        <div className="font-medium mt-1">{opportunity.linkedContact}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
+                  
+                  <Card className="p-4 hover:shadow-lg transition-shadow duration-200">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">Investment Period</span>
+                        <div className="font-medium mt-1">{opportunity.investmentPeriod}</div>
+                      </div>
+                      <Badge variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                        L0
+                      </Badge>
+                    </div>
+                  </Card>
                 </div>
               </CardContent>
             </Card>
           </div>
-
-          {/* Full Description Section */}
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold">Opportunity Description & Thesis</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Description</h4>
-                  <p className="text-sm text-muted-foreground">{opportunity.opportunityDescription}</p>
-                </div>
-                <Separator />
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Investment Thesis</h4>
-                  <p className="text-sm text-muted-foreground">{opportunity.investmentThesis}</p>
-                </div>
-                <Separator />
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Geographic Allocation</h4>
-                  <p className="text-sm text-muted-foreground">{opportunity.geoAllocation}</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </TabsContent>
       </Tabs>
 

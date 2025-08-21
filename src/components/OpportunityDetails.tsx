@@ -2027,186 +2027,297 @@ export const OpportunityDetails = () => {
               <div className="flex-1">
                 {activeActivityTab === 'dashboard' && (
                   <div className="space-y-6">
-                    {/* Due Diligence Progress */}
+                    {/* Activity Stream Header */}
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h2 className="text-xl font-semibold">Activity Stream</h2>
+                        <p className="text-sm text-muted-foreground">Complete timeline of opportunity lifecycle</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Select defaultValue="all">
+                          <SelectTrigger className="w-40">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Activities</SelectItem>
+                            <SelectItem value="status">Status Changes</SelectItem>
+                            <SelectItem value="reports">Reports</SelectItem>
+                            <SelectItem value="edits">Field Edits</SelectItem>
+                            <SelectItem value="meetings">Meetings</SelectItem>
+                            <SelectItem value="documents">Documents</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <Button variant="outline" size="sm">
+                          <Calendar className="h-4 w-4 mr-2" />
+                          Filter by Date
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Activity Timeline */}
                     <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center">
-                          <BarChart3 className="h-5 w-5 mr-2" />
-                          Due Diligence Progress
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-6">
-                          {/* Overall Progress */}
-                          <div>
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="text-sm font-medium">Overall Progress</span>
-                              <span className="text-sm text-muted-foreground">65%</span>
-                            </div>
-                            <Progress value={65} className="h-3" />
-                          </div>
-
-                          {/* Stage Progress */}
-                          <div className="space-y-4">
-                            <h4 className="font-medium text-sm">Stage Progress</h4>
-                            
-                            {/* Pre-Screening */}
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-2">
-                                  <CheckCircle className="h-4 w-4 text-green-500" />
-                                  <span className="text-sm font-medium">Pre-Screening</span>
-                                </div>
-                                <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
+                      <CardContent className="p-6">
+                        <div className="relative">
+                          {/* Vertical Timeline Line */}
+                          <div className="absolute left-8 top-0 bottom-0 w-px bg-border"></div>
+                          
+                          {/* Activity Items */}
+                          <div className="space-y-8">
+                            {/* Today */}
+                            <div className="relative">
+                              <div className="sticky top-0 bg-background py-2 mb-4">
+                                <Badge variant="outline" className="text-xs">Today - December 15, 2024</Badge>
                               </div>
-                              <Progress value={100} className="h-2" />
-                            </div>
-
-                            {/* Sniff Test */}
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-2">
-                                  <CheckCircle className="h-4 w-4 text-green-500" />
-                                  <span className="text-sm font-medium">Sniff Test</span>
+                              
+                              {/* Field Edit Activity */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-blue-500 rounded-full ring-4 ring-blue-100"></div>
                                 </div>
-                                <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
-                              </div>
-                              <Progress value={100} className="h-2" />
-                            </div>
-
-                            {/* Due Diligence */}
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-2">
-                                  <div className="h-4 w-4 border-2 border-blue-500 rounded-full bg-blue-500 flex items-center justify-center">
-                                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <Edit className="h-4 w-4 text-blue-500" />
+                                    <span className="font-medium">Field Updated</span>
+                                    <Badge variant="outline" className="text-xs">15:30</Badge>
                                   </div>
-                                  <span className="text-sm font-medium">Due Diligence</span>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Sarah Lee</span> updated the Investment Thesis field
+                                  </div>
+                                  <div className="bg-muted/50 p-3 rounded-lg text-sm">
+                                    <div className="font-medium mb-1">Investment Thesis</div>
+                                    <div className="text-muted-foreground line-through">Leading digital health platform with strong market position.</div>
+                                    <div className="text-foreground">Leading digital health platform with strong market position and proven scalability across Nordic markets with expansion potential.</div>
+                                  </div>
                                 </div>
-                                <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">In Progress</span>
                               </div>
-                              <Progress value={60} className="h-2" />
+
+                              {/* Document Upload */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-green-500 rounded-full ring-4 ring-green-100"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <Upload className="h-4 w-4 text-green-500" />
+                                    <span className="font-medium">Document Uploaded</span>
+                                    <Badge variant="outline" className="text-xs">14:15</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Michael Chen</span> uploaded financial statements
+                                  </div>
+                                  <div className="flex items-center gap-2 bg-muted/50 p-3 rounded-lg">
+                                    <FileText className="h-4 w-4" />
+                                    <span className="text-sm font-medium">Nordic_Healthcare_Financials_Q3_2024.pdf</span>
+                                    <Badge variant="outline" className="text-xs">2.3 MB</Badge>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Comment Added */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-purple-500 rounded-full ring-4 ring-purple-100"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <MessageCircle className="h-4 w-4 text-purple-500" />
+                                    <span className="font-medium">Comment Added</span>
+                                    <Badge variant="outline" className="text-xs">11:45</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Anna Larsson</span> commented on Due Diligence section
+                                  </div>
+                                  <div className="bg-muted/50 p-3 rounded-lg text-sm">
+                                    "The market analysis looks comprehensive. Need to verify the TAM calculations for DACH region expansion."
+                                  </div>
+                                </div>
+                              </div>
                             </div>
 
-                            {/* IC Review */}
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-2">
-                                  <div className="h-4 w-4 border-2 border-muted rounded-full"></div>
-                                  <span className="text-sm text-muted-foreground">IC Review</span>
-                                </div>
-                                <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">Pending</span>
+                            {/* Yesterday */}
+                            <div className="relative">
+                              <div className="sticky top-0 bg-background py-2 mb-4">
+                                <Badge variant="outline" className="text-xs">Yesterday - December 14, 2024</Badge>
                               </div>
-                              <Progress value={0} className="h-2" />
+
+                              {/* Status Change */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-orange-500 rounded-full ring-4 ring-orange-100"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <TrendingUp className="h-4 w-4 text-orange-500" />
+                                    <span className="font-medium">Status Changed</span>
+                                    <Badge variant="outline" className="text-xs">16:22</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">System</span> moved opportunity from Pre-screening to Due Diligence
+                                  </div>
+                                  <div className="flex items-center gap-4 bg-muted/50 p-3 rounded-lg">
+                                    <div className="flex items-center gap-2">
+                                      <Badge variant="outline">Pre-screening</Badge>
+                                      <ArrowRight className="h-4 w-4" />
+                                      <Badge variant="default">Due Diligence</Badge>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Report Generated */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-indigo-500 rounded-full ring-4 ring-indigo-100"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <FileCheck className="h-4 w-4 text-indigo-500" />
+                                    <span className="font-medium">Report Generated</span>
+                                    <Badge variant="outline" className="text-xs">15:45</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">AI System</span> generated Prescreening Report
+                                  </div>
+                                  <div className="bg-muted/50 p-3 rounded-lg">
+                                    <div className="flex items-center gap-2 mb-2">
+                                      <FileText className="h-4 w-4" />
+                                      <span className="text-sm font-medium">Prescreening Report - Nordic Healthcare Platform</span>
+                                    </div>
+                                    <div className="text-xs text-muted-foreground">
+                                      Generated using AI analysis of opportunity data • 12 pages • PDF format
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Meeting Scheduled */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-teal-500 rounded-full ring-4 ring-teal-100"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <Calendar className="h-4 w-4 text-teal-500" />
+                                    <span className="font-medium">Meeting Scheduled</span>
+                                    <Badge variant="outline" className="text-xs">09:30</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Sarah Lee</span> scheduled Due Diligence kickoff meeting
+                                  </div>
+                                  <div className="bg-muted/50 p-3 rounded-lg text-sm">
+                                    <div className="font-medium">Due Diligence Kickoff</div>
+                                    <div className="text-muted-foreground">December 18, 2024 at 2:00 PM</div>
+                                    <div className="text-muted-foreground">Attendees: Sarah Lee, Michael Chen, Anna Larsson, John Doe</div>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
 
-                            {/* Final Approval */}
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between">
-                                <div className="flex items-center space-x-2">
-                                  <div className="h-4 w-4 border-2 border-muted rounded-full"></div>
-                                  <span className="text-sm text-muted-foreground">Final Approval</span>
-                                </div>
-                                <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">Pending</span>
+                            {/* Last Week */}
+                            <div className="relative">
+                              <div className="sticky top-0 bg-background py-2 mb-4">
+                                <Badge variant="outline" className="text-xs">December 12, 2024</Badge>
                               </div>
-                              <Progress value={0} className="h-2" />
-                            </div>
-                          </div>
 
-                          {/* Key Metrics */}
-                          <div className="grid grid-cols-2 gap-4 pt-4 border-t">
-                            <div className="text-center">
-                              <div className="text-2xl font-bold text-blue-600">28</div>
-                              <div className="text-xs text-muted-foreground">Days to IC</div>
+                              {/* Task Completed */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-green-500 rounded-full ring-4 ring-green-100"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <CheckCircle className="h-4 w-4 text-green-500" />
+                                    <span className="font-medium">Task Completed</span>
+                                    <Badge variant="outline" className="text-xs">17:15</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Michael Chen</span> completed market research task
+                                  </div>
+                                  <div className="bg-muted/50 p-3 rounded-lg text-sm">
+                                    <div className="font-medium">Complete Nordic healthcare market analysis</div>
+                                    <div className="text-muted-foreground">Research market size, key players, and growth projections for the Nordic healthcare technology sector</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Multiple Field Updates */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-blue-500 rounded-full ring-4 ring-blue-100"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <Edit className="h-4 w-4 text-blue-500" />
+                                    <span className="font-medium">Multiple Fields Updated</span>
+                                    <Badge variant="outline" className="text-xs">14:20</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Sarah Lee</span> updated investment details
+                                  </div>
+                                  <div className="bg-muted/50 p-3 rounded-lg text-sm space-y-2">
+                                    <div className="grid grid-cols-2 gap-4">
+                                      <div>
+                                        <span className="font-medium">Investment Size:</span> $45,000,000
+                                      </div>
+                                      <div>
+                                        <span className="font-medium">Target Return:</span> 18-25%
+                                      </div>
+                                      <div>
+                                        <span className="font-medium">Geography:</span> Nordic Region (60%), DACH (40%)
+                                      </div>
+                                      <div>
+                                        <span className="font-medium">Asset Manager:</span> Nordic Ventures
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
-                            <div className="text-center">
-                              <div className="text-2xl font-bold text-green-600">12/18</div>
-                              <div className="text-xs text-muted-foreground">Tasks Complete</div>
+
+                            {/* Creation */}
+                            <div className="relative">
+                              <div className="sticky top-0 bg-background py-2 mb-4">
+                                <Badge variant="outline" className="text-xs">October 12, 2024</Badge>
+                              </div>
+
+                              {/* Opportunity Created */}
+                              <div className="flex gap-4 pb-6">
+                                <div className="relative flex-shrink-0">
+                                  <div className="w-4 h-4 bg-primary rounded-full ring-4 ring-primary/20"></div>
+                                </div>
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2">
+                                    <Plus className="h-4 w-4 text-primary" />
+                                    <span className="font-medium">Opportunity Created</span>
+                                    <Badge variant="outline" className="text-xs">04:00</Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Sarah Lee</span> created this opportunity via manual entry
+                                  </div>
+                                  <div className="bg-muted/50 p-3 rounded-lg text-sm">
+                                    <div className="font-medium mb-2">Nordic Healthcare Platform</div>
+                                    <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+                                      <div>Asset Class: Private Equity</div>
+                                      <div>Sector: Healthcare</div>
+                                      <div>Source: Manual Entry</div>
+                                      <div>Initial Status: New</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
                             </div>
                           </div>
                         </div>
                       </CardContent>
                     </Card>
 
-                    {/* Recent Activity */}
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center">
-                          <Activity className="h-5 w-5 mr-2" />
-                          Recent Activity
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                            <FileText className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-blue-900">Sniff Test Report completed and approved</p>
-                              <p className="text-xs text-blue-700 mt-1">2 hours ago • Sarah Johnson</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
-                            <MessageCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-green-900">Investment thesis reviewed and commented</p>
-                              <p className="text-xs text-green-700 mt-1">5 hours ago • Michael Chen</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-3 bg-purple-50 rounded-lg border-l-4 border-purple-500">
-                            <CheckSquare className="h-5 w-5 text-purple-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-purple-900">Management presentation scheduled</p>
-                              <p className="text-xs text-purple-700 mt-1">1 day ago • Emma Wilson</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-3 bg-amber-50 rounded-lg border-l-4 border-amber-500">
-                            <Users className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-amber-900">Team members assigned to due diligence</p>
-                              <p className="text-xs text-amber-700 mt-1">2 days ago • David Rodriguez</p>
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    {/* Next Steps */}
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="text-lg flex items-center">
-                          <ArrowRight className="h-5 w-5 mr-2" />
-                          Next Steps
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="flex items-start space-x-3 p-4 bg-red-50 rounded-lg border border-red-200">
-                            <div className="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-red-900">High Priority</p>
-                              <p className="text-sm text-red-800 mt-1">Complete financial due diligence analysis</p>
-                              <p className="text-xs text-red-600 mt-2">Due: Jan 25, 2025 • Assigned: Financial Team</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-4 bg-orange-50 rounded-lg border border-orange-200">
-                            <div className="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-orange-900">Medium Priority</p>
-                              <p className="text-sm text-orange-800 mt-1">Conduct management interviews</p>
-                              <p className="text-xs text-orange-600 mt-2">Due: Jan 30, 2025 • Assigned: Sarah Johnson</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-blue-900">Low Priority</p>
-                              <p className="text-sm text-blue-800 mt-1">Legal documentation review</p>
-                              <p className="text-xs text-blue-600 mt-2">Due: Feb 5, 2025 • Assigned: Legal Team</p>
-                            </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                    {/* Load More */}
+                    <div className="text-center">
+                      <Button variant="outline">
+                        Load Earlier Activities
+                        <ChevronDown className="h-4 w-4 ml-2" />
+                      </Button>
+                    </div>
                   </div>
                 )}
 

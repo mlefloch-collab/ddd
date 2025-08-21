@@ -16,6 +16,7 @@ import { InvestmentTargetSelector } from '@/components/ui/investment-target-sele
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
 import { RichTextEditor } from '@/components/ui/rich-text-editor';
+import CommentingSystem from '@/components/CommentingSystem';
 import { 
   FileText, 
   Edit3, 
@@ -924,6 +925,19 @@ Recommendations: ${recs.join(' ')}`;
     );
   };
 
+  const renderCommentsPanel = () => {
+    return (
+      <div className="p-4">
+        <CommentingSystem
+          opportunityId={formData.id || 'prescreening-report'}
+          mode="edit"
+          section={selectedField ? PRESCREENING_FIELDS.find(f => f.name === selectedField)?.section : undefined}
+          fieldName={selectedField || undefined}
+        />
+      </div>
+    );
+  };
+
   const renderAIPanel = () => {
     return (
       <div className="space-y-4 p-6">
@@ -1003,6 +1017,7 @@ Recommendations: ${recs.join(' ')}`;
                 {[
                   { id: 'edit', label: 'Edit Fields', icon: Edit3 },
                   { id: 'questions', label: 'Questions', icon: MessageSquare },
+                  { id: 'comments', label: 'Comments', icon: MessageSquare },
                   { id: 'ai', label: 'AI Enhance', icon: Sparkles }
                 ].map((tab) => (
                   <Button
@@ -1022,6 +1037,7 @@ Recommendations: ${recs.join(' ')}`;
             <div className="flex-1 overflow-y-auto">
               {activeSection === 'edit' && renderEditPanel()}
               {activeSection === 'questions' && renderQuestionsPanel()}
+              {activeSection === 'comments' && renderCommentsPanel()}
               {activeSection === 'ai' && renderAIPanel()}
             </div>
           </div>

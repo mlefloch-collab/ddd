@@ -441,7 +441,7 @@ const OpportunitySummary = () => {
 
       {/* Main Tabs */}
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="w-full justify-start">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="overview">OVERVIEW</TabsTrigger>
           <TabsTrigger value="activities">ACTIVITIES</TabsTrigger>
           <TabsTrigger value="activity-stream">ACTIVITY STREAM</TabsTrigger>

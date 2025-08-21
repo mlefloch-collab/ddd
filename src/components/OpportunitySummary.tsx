@@ -441,10 +441,19 @@ const OpportunitySummary = () => {
 
       {/* Main Tabs */}
       <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="overview">OVERVIEW</TabsTrigger>
-          <TabsTrigger value="activities">ACTIVITIES</TabsTrigger>
-          <TabsTrigger value="activity-stream">ACTIVITY STREAM</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-3 h-12">
+          <TabsTrigger value="overview" className="flex items-center gap-2 px-4">
+            <Eye className="h-4 w-4" />
+            OVERVIEW
+          </TabsTrigger>
+          <TabsTrigger value="activities" className="flex items-center gap-2 px-4">
+            <CheckSquare className="h-4 w-4" />
+            ACTIVITIES
+          </TabsTrigger>
+          <TabsTrigger value="activity-stream" className="flex items-center gap-2 px-4">
+            <BarChart3 className="h-4 w-4" />
+            ACTIVITY STREAM
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview" className="mt-6">

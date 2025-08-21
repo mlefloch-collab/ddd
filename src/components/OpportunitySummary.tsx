@@ -716,331 +716,22 @@ const OpportunitySummary = () => {
           <TabsTrigger value="communication">Communication</TabsTrigger>
           <TabsTrigger value="comments">Comments</TabsTrigger>
         </TabsList>
-        <TabsContent value="meetings" className="mt-6">
-          <div className="space-y-4">
-            {/* Meeting Management Actions */}
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">Meetings</h3>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={() => setShowScheduleModal(true)}>
-                  <Calendar className="h-4 w-4 mr-2" />
-                  Schedule Meeting
-                </Button>
-                <Button variant="outline" size="sm">
-                  <Download className="h-4 w-4 mr-2" />
-                  Export
-                </Button>
-              </div>
-            </div>
 
-            {/* Meetings List */}
-            {/* Scheduled Meetings */}
-            {meetings.length > 0 && (
-              <div className="space-y-4">
-                <h4 className="text-md font-medium text-muted-foreground">Scheduled Meetings</h4>
-                {meetings.map((meeting) => (
-                  <Card key={meeting.id} className="border-l-4 border-l-green-500">
-                    <CardContent className="p-4">
-                      <div className="flex items-start justify-between mb-2">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge variant="default">Scheduled</Badge>
-                            <Badge variant="outline" className={
-                              meeting.type === 'due-diligence' ? 'border-blue-500 text-blue-700' :
-                              meeting.type === 'management-presentation' ? 'border-purple-500 text-purple-700' :
-                              meeting.type === 'ic-meeting' ? 'border-red-500 text-red-700' :
-                              'border-gray-500 text-gray-700'
-                            }>
-                              {meeting.type?.replace('-', ' ') || 'General'}
-                            </Badge>
-                          </div>
-                          <h4 className="font-semibold text-sm">{meeting.title}</h4>
-                          <p className="text-xs text-muted-foreground">
-                            {meeting.date} at {meeting.time}
-                          </p>
-                          {meeting.location && (
-                            <p className="text-xs text-muted-foreground">
-                              Location: {meeting.location}
-                            </p>
-                          )}
-                        </div>
-                        <span className="text-xs text-muted-foreground">
-                          {meeting.createdAt.toLocaleString()}
-                        </span>
-                      </div>
-                      {meeting.attendees && meeting.attendees.length > 0 && (
-                        <div className="flex items-center gap-2 mt-2">
-                          <span className="text-xs text-muted-foreground">Attendees:</span>
-                          <div className="flex flex-wrap gap-1">
-                            {meeting.attendees.split(',').map((attendee: string, idx: number) => (
-                              <Badge key={idx} variant="outline" className="text-xs">
-                                {attendee.trim()}
-                              </Badge>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                      {meeting.agenda && meeting.agenda.length > 0 && (
-                        <div className="mt-2">
-                          <span className="text-xs text-muted-foreground">Agenda:</span>
-                          <ul className="text-xs text-muted-foreground mt-1 ml-4">
-                            {meeting.agenda.split('\n').filter((item: string) => item.trim()).map((item: string, idx: number) => (
-                              <li key={idx} className="list-disc">{item.trim()}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
-
-            {/* IC Meetings */}
-            <div className="space-y-4">
-              <h4 className="text-md font-medium text-muted-foreground">IC Meetings</h4>
-            {icMeetings.map((meeting) => (
-              <Card 
-                key={meeting.id} 
-                className={`hover:shadow-md transition-shadow ${
-                  selectedMeeting === meeting.id ? 'ring-2 ring-primary' : ''
-                }`}
-              >
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-4 mb-2">
-                        <h4 className="text-lg font-semibold">{meeting.title}</h4>
-                        <Badge className={getStatusColor(meeting.status)}>
-                          {meeting.status}
-                        </Badge>
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <span>{meeting.date}</span>
-                          <span>•</span>
-                          <span>Created by {meeting.presenter}</span>
-                        </div>
-                      </div>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="h-4 w-4" />
-                          <span>{meeting.date} at {meeting.time}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <User2 className="h-4 w-4" />
-                          <span>Presenter: {meeting.presenter}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Clock className="h-4 w-4" />
-                          <span>{meeting.duration}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Target className="h-4 w-4" />
-                          <span>Decision: {meeting.decision}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className="bg-green-50 text-green-700">
-                        Final
-                      </Badge>
-                      <Button size="sm" variant="outline" onClick={(e) => e.stopPropagation()}>
-                        <Download className="h-4 w-4 mr-1" />
-                        Export
-                      </Button>
-                      <Button size="sm" variant="outline" onClick={(e) => e.stopPropagation()}>
-                        <Edit className="h-4 w-4 mr-1" />
-                        Edit
-                      </Button>
-                      {selectedMeeting === meeting.id ? (
-                        <ChevronDown 
-                          className="h-5 w-5 text-muted-foreground cursor-pointer" 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedMeeting(null);
-                          }}
-                        />
-                      ) : (
-                        <ChevronRight 
-                          className="h-5 w-5 text-muted-foreground cursor-pointer" 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedMeeting(meeting.id);
-                          }}
-                        />
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Expanded Meeting Details */}
-                  {selectedMeeting === meeting.id && (
-                    <div className="mt-6 pt-6 border-t">
-                      <Tabs defaultValue="discussions" className="w-full" onClick={(e) => e.stopPropagation()}>
-                        <TabsList className="grid w-full grid-cols-4">
-                          <TabsTrigger value="discussions">Discussions</TabsTrigger>
-                          <TabsTrigger value="decisions">Decisions</TabsTrigger>
-                          <TabsTrigger value="actions">Actions</TabsTrigger>
-                          <TabsTrigger value="agenda">Agenda</TabsTrigger>
-                        </TabsList>
-                        
-                        <TabsContent value="discussions" className="mt-4">
-                          <Card>
-                            <CardContent className="pt-6">
-                              <div className="space-y-6">
-                                {/* Key Points */}
-                                <div>
-                                  <h5 className="font-semibold mb-3">Key Points:</h5>
-                                  <div className="space-y-2">
-                                    {meeting.minutes.keyPoints.map((point, index) => (
-                                      <div key={index} className="flex items-start gap-2">
-                                        <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5" />
-                                        <span className="text-sm">{point}</span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-
-                                {/* Concerns */}
-                                <div>
-                                  <h5 className="font-semibold mb-3">Concerns:</h5>
-                                  <div className="space-y-2">
-                                    {meeting.minutes.concerns.map((concern, index) => (
-                                      <div key={index} className="flex items-start gap-2">
-                                        <AlertTriangle className="h-4 w-4 text-yellow-500 mt-0.5" />
-                                        <span className="text-sm">{concern}</span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-
-                                {/* Voting Results */}
-                                <div>
-                                  <h5 className="font-semibold mb-3">Voting Results:</h5>
-                                  <div className="flex items-center gap-6 text-sm">
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-green-600 font-medium">Proceed: {meeting.minutes.votingResults.proceed}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-red-600 font-medium">Pass: {meeting.minutes.votingResults.pass}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-gray-600 font-medium">Abstain: {meeting.minutes.votingResults.abstain}</span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </TabsContent>
-                        
-                        <TabsContent value="decisions" className="mt-4">
-                          <Card>
-                            <CardContent className="pt-6">
-                              <div className="space-y-4">
-                                {meeting.minutes.decisions.map((decision, index) => (
-                                  <div key={index} className="p-4 border rounded-lg">
-                                    <div className="flex items-start justify-between mb-2">
-                                      <h5 className="font-medium text-sm">{decision.title}</h5>
-                                      <Badge variant="default" className="text-xs bg-green-100 text-green-800">
-                                        {decision.decision}
-                                      </Badge>
-                                    </div>
-                                    <p className="text-sm text-muted-foreground mb-3">{decision.description}</p>
-                                    {decision.conditions && decision.conditions.length > 0 && (
-                                      <div className="space-y-1">
-                                        <span className="text-xs font-medium text-muted-foreground">Conditions:</span>
-                                        {decision.conditions.map((condition, idx) => (
-                                          <div key={idx} className="text-xs text-muted-foreground ml-2">
-                                            • {condition}
-                                          </div>
-                                        ))}
-                                      </div>
-                                    )}
-                                  </div>
-                                ))}
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </TabsContent>
-                        
-                        <TabsContent value="actions" className="mt-4">
-                          <Card>
-                            <CardContent className="pt-6">
-                              <div className="space-y-3">
-                                {meeting.minutes.actions.map((action, index) => (
-                                  <div key={index} className="flex items-start gap-3 p-3 border rounded-lg">
-                                    <CheckCircle2 className={`h-4 w-4 mt-0.5 ${
-                                      action.status === 'Completed' ? 'text-green-500' : 'text-muted-foreground'
-                                    }`} />
-                                    <div className="flex-1">
-                                      <p className="text-sm font-medium">{action.title}</p>
-                                      <p className="text-xs text-muted-foreground mt-1">{action.description}</p>
-                                      <div className="flex items-center gap-4 mt-2">
-                                        <Badge variant="outline" className="text-xs">
-                                          {action.assignee}
-                                        </Badge>
-                                        <span className="text-xs text-muted-foreground">
-                                          Due: {action.dueDate}
-                                        </span>
-                                        <Badge variant={action.priority === 'High' ? 'destructive' : 'secondary'} className="text-xs">
-                                          {action.priority}
-                                        </Badge>
-                                        <Badge variant="outline" className="text-xs">
-                                          {action.status}
-                                        </Badge>
-                                      </div>
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </TabsContent>
-                        
-                        <TabsContent value="agenda" className="mt-4">
-                          <Card>
-                            <CardContent className="pt-6">
-                              <div className="text-center py-8 text-muted-foreground">
-                                <FileText className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                                <p>Meeting agenda details would be displayed here</p>
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </TabsContent>
-                      </Tabs>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-            </div>
-          </div>
-        </TabsContent>
-        <TabsContent value="stage" className="mt-6">
-          <Card>
-            <CardContent className="pt-6">
-              <div className="text-center text-muted-foreground">
-                Current stage: {opportunity.stage}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
         <TabsContent value="deliverables" className="mt-6">
           <Card>
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-semibold">Deliverables</h3>
-                <Button onClick={() => setShowCustomReportModal(true)} size="sm">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Create Custom Report
-                </Button>
-              </div>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-lg font-semibold">Deliverables</CardTitle>
+              <Button onClick={() => setShowCustomReportModal(true)} size="sm" variant="outline">
+                <Plus className="h-4 w-4 mr-2" />
+                Create Custom Report
+              </Button>
+            </CardHeader>
+            <CardContent>
               <div className="space-y-3">
                 {deliverables.map((deliverable, index) => (
                   <div 
                     key={index} 
-                    className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" 
+                    className="flex items-center justify-between p-4 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" 
                     onClick={() => {
                       if (deliverable.name === 'Prescreening Report') {
                         navigate(`/opportunities/${id}/prescreening`);
@@ -1050,7 +741,7 @@ const OpportunitySummary = () => {
                     }}
                   >
                     <div className="flex items-center gap-3">
-                      <deliverable.icon className="h-4 w-4 text-muted-foreground" />
+                      <deliverable.icon className="h-5 w-5 text-muted-foreground" />
                       <span className="font-medium">{deliverable.name}</span>
                     </div>
                     <Badge variant="secondary">{deliverable.status}</Badge>
@@ -1060,85 +751,94 @@ const OpportunitySummary = () => {
             </CardContent>
           </Card>
         </TabsContent>
+
         <TabsContent value="todo" className="mt-6">
-          <TodoManagement opportunityId={opportunity.id} />
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">To-do Tasks</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <TodoManagement opportunityId={opportunity.id} />
+            </CardContent>
+          </Card>
         </TabsContent>
+
         <TabsContent value="communication" className="mt-6">
           <Card>
-            <CardContent className="pt-6">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-semibold">Communications</h3>
-                <Button onClick={() => setIsComposeEmailOpen(true)}>
-                  <Plus className="h-4 w-4 mr-2" />
-                  Compose Email
-                </Button>
-              </div>
-              
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-lg font-semibold">Communications</CardTitle>
+              <Button onClick={() => setIsComposeEmailOpen(true)} size="sm" variant="outline">
+                <Plus className="h-4 w-4 mr-2" />
+                Compose Email
+              </Button>
+            </CardHeader>
+            <CardContent>
               <div className="space-y-4">
                 {emails.length > 0 ? (
                   emails.map((email) => (
-                    <Card key={email.id} className="border-l-4 border-l-blue-500">
-                      <CardContent className="p-4">
-                        <div className="flex items-start justify-between mb-2">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <Badge variant={email.type === 'sent' ? 'default' : 'secondary'}>
-                                {email.type === 'sent' ? 'Sent' : 'Received'}
-                              </Badge>
-                              <Badge variant="outline" className={
-                                email.priority === 'high' ? 'border-red-500 text-red-700' :
-                                email.priority === 'medium' ? 'border-yellow-500 text-yellow-700' :
-                                'border-green-500 text-green-700'
-                              }>
-                                {email.priority} priority
-                              </Badge>
-                            </div>
-                            <h4 className="font-semibold text-sm">{email.subject}</h4>
-                            <p className="text-xs text-muted-foreground">
-                              {email.type === 'sent' ? `To: ${email.to}` : `From: ${email.from}`}
-                            </p>
+                    <div key={email.id} className="border rounded-lg p-4 border-l-4 border-l-primary">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge variant={email.type === 'sent' ? 'default' : 'secondary'}>
+                              {email.type === 'sent' ? 'Sent' : 'Received'}
+                            </Badge>
+                            <Badge variant="outline" className={
+                              email.priority === 'high' ? 'border-red-500 text-red-700' :
+                              email.priority === 'medium' ? 'border-yellow-500 text-yellow-700' :
+                              'border-green-500 text-green-700'
+                            }>
+                              {email.priority} priority
+                            </Badge>
                           </div>
-                          <span className="text-xs text-muted-foreground">
-                            {email.timestamp.toLocaleString()}
-                          </span>
-                        </div>
-                        <p className="text-sm text-muted-foreground line-clamp-2">
-                          {email.message}
-                        </p>
-                        <div className="flex items-center gap-2 mt-2">
-                          <Badge variant="outline" className="text-xs">
-                            {email.category}
-                          </Badge>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))
-                ) : (
-                  <Card>
-                    <CardContent className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <h4 className="font-medium">Recent Communications</h4>
-                          <p className="text-sm text-muted-foreground">
-                            All emails related to this opportunity will appear here
+                          <h4 className="font-semibold text-sm mb-1">{email.subject}</h4>
+                          <p className="text-xs text-muted-foreground">
+                            {email.type === 'sent' ? `To: ${email.to}` : `From: ${email.from}`}
                           </p>
                         </div>
-                        <Badge variant="outline">0 emails</Badge>
+                        <span className="text-xs text-muted-foreground">
+                          {email.timestamp.toLocaleString()}
+                        </span>
                       </div>
-                    </CardContent>
-                  </Card>
+                      <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
+                        {email.message}
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline" className="text-xs">
+                          {email.category}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="border rounded-lg p-4 text-center">
+                    <div className="flex flex-col items-center gap-2">
+                      <MessageCircle className="h-8 w-8 text-muted-foreground" />
+                      <div>
+                        <h4 className="font-medium">No Communications Yet</h4>
+                        <p className="text-sm text-muted-foreground">
+                          All emails related to this opportunity will appear here
+                        </p>
+                      </div>
+                      <Badge variant="outline">0 emails</Badge>
+                    </div>
+                  </div>
                 )}
               </div>
             </CardContent>
           </Card>
         </TabsContent>
+
         <TabsContent value="comments" className="mt-6">
           <Card>
-            <CardContent className="pt-6">
-             <CommentingSystem 
-               opportunityId={opportunity.id} 
-               mode="view"
-             />
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">Comments & Notes</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <CommentingSystem 
+                opportunityId={opportunity.id} 
+                mode="view"
+              />
             </CardContent>
           </Card>
         </TabsContent>

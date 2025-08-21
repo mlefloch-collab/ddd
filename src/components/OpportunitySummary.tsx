@@ -447,6 +447,18 @@ const OpportunitySummary = () => {
                   <span className="text-sm font-medium">{opportunity.linkedContact}</span>
                 </div>
               </div>
+
+              {/* See All Details Link */}
+              <div className="pt-4 border-t border-border">
+                <Button 
+                  variant="outline" 
+                  className="w-full" 
+                  onClick={() => navigate(`/opportunities/${id}/details`)}
+                >
+                  <Eye className="h-4 w-4 mr-2" />
+                  See All Details
+                </Button>
+              </div>
             </CardContent>
           </Card>
 

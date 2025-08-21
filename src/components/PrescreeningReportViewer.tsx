@@ -287,30 +287,63 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
 
            {/* Panel Tabs */}
            <Tabs value={activeSection} onValueChange={(value) => setActiveSection(value as any)} className="flex-1 flex flex-col">
-             <TabsList className="grid w-full grid-cols-3 m-4">
-               <TabsTrigger value="edit" className="text-xs">
-                 <Edit3 className="h-3 w-3 mr-1" />
-                 Edit
-               </TabsTrigger>
-               <TabsTrigger value="questions" className="text-xs">
-                 <HelpCircle className="h-3 w-3 mr-1" />
-                 Questions
-               </TabsTrigger>
-               <TabsTrigger value="comments" className="text-xs">
-                 <MessageSquare className="h-3 w-3 mr-1" />
-                 Comments
-               </TabsTrigger>
-             </TabsList>
+             <TabsList className="grid w-full grid-cols-3 mx-2 my-4">
+                <TabsTrigger value="edit" className="text-xs px-2">
+                  <Edit3 className="h-3 w-3 mr-1" />
+                  Edit
+                </TabsTrigger>
+                <TabsTrigger value="questions" className="text-xs px-2">
+                  <HelpCircle className="h-3 w-3 mr-1" />
+                  Questions
+                </TabsTrigger>
+                <TabsTrigger value="comments" className="text-xs px-2">
+                  <MessageSquare className="h-3 w-3 mr-1" />
+                  Comments
+                </TabsTrigger>
+              </TabsList>
 
-            <div className="flex-1 overflow-auto">
-              <TabsContent value="edit" className="m-0">
-                {renderEditPanel()}
-              </TabsContent>
-              <TabsContent value="questions" className="m-0">
-                <div className="p-4">
-                  <p className="text-gray-500">Questions panel</p>
-                </div>
-              </TabsContent>
+             <div className="flex-1 overflow-auto">
+               <TabsContent value="edit" className="m-0">
+                 {renderEditPanel()}
+               </TabsContent>
+               <TabsContent value="questions" className="m-0">
+                 <div className="p-4 space-y-4">
+                   <div className="flex items-center justify-between">
+                     <h3 className="font-semibold">Outstanding Questions</h3>
+                     <Badge variant="outline">{questions.length}</Badge>
+                   </div>
+                   {questions.length > 0 ? (
+                     <div className="space-y-3">
+                       {questions.map((question) => (
+                         <Card key={question.id} className="p-3">
+                           <div className="flex items-start justify-between mb-2">
+                             <Badge variant={question.priority === 'high' ? 'destructive' : question.priority === 'medium' ? 'default' : 'secondary'}>
+                               {question.priority}
+                             </Badge>
+                             <Button
+                               variant="ghost"
+                               size="sm"
+                               onClick={() => setQuestions(prev => prev.map(q => q.id === question.id ? {...q, answered: !q.answered} : q))}
+                             >
+                               {question.answered ? <CheckCircle className="h-4 w-4 text-green-600" /> : <Circle className="h-4 w-4" />}
+                             </Button>
+                           </div>
+                           <p className="text-sm mb-2">{question.text}</p>
+                           <div className="flex items-center text-xs text-muted-foreground">
+                             <Badge variant="outline" className="mr-2">{question.category}</Badge>
+                             {question.answered && <span className="text-green-600">Answered</span>}
+                           </div>
+                         </Card>
+                       ))}
+                     </div>
+                   ) : (
+                     <div className="text-center py-8">
+                       <HelpCircle className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                       <p className="text-muted-foreground">No outstanding questions</p>
+                     </div>
+                   )}
+                 </div>
+               </TabsContent>
                <TabsContent value="comments" className="m-0">
                  <SectionCommentSystem
                    selectedSection={selectedCommentSection}

@@ -13,7 +13,7 @@ import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
 import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
-import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft } from 'lucide-react';
+import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare, Sparkles, Bot, Star, Eye, Award, ChevronLeft, Upload } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { CustomReportGenerator } from './CustomReportGenerator';
@@ -860,17 +860,131 @@ const OpportunitySummary = () => {
 
         <TabsContent value="activity-stream" className="mt-6">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-lg font-semibold">Activity Stream</CardTitle>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div>
+                <CardTitle className="text-lg font-semibold">Activity Stream</CardTitle>
+                <p className="text-sm text-muted-foreground mt-1">Complete timeline of opportunity lifecycle</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm">
+                  All Activities
+                  <ChevronDown className="h-4 w-4 ml-2" />
+                </Button>
+                <Button variant="outline" size="sm">
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Filter by Date
+                </Button>
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
-                <div className="text-center py-8">
-                  <TrendingUp className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-medium mb-2">Activity Stream</h3>
-                  <p className="text-muted-foreground">
-                    All activities and updates for this opportunity will be displayed here
-                  </p>
+              <div className="space-y-6">
+                {/* Today's Activities */}
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground mb-4">Today - December 15, 2024</h3>
+                  <div className="space-y-4">
+                    {/* Field Updated Activity */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                        <Edit className="h-4 w-4 text-blue-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-medium">Field Updated</span>
+                          <span className="text-xs text-muted-foreground">15:30</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Sarah Lee updated the Investment Thesis field
+                        </p>
+                        <div className="bg-muted/50 rounded-lg p-3 text-sm">
+                          <div className="font-medium text-foreground mb-2">Investment Thesis</div>
+                          <div className="space-y-1">
+                            <p className="line-through text-muted-foreground">Leading digital health platform with strong market position.</p>
+                            <p className="text-foreground">Leading digital health platform with strong market position and proven scalability across Nordic markets with expansion potential.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Document Uploaded Activity */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                        <Upload className="h-4 w-4 text-green-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-medium">Document Uploaded</span>
+                          <span className="text-xs text-muted-foreground">14:15</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Michael Chen uploaded financial statements
+                        </p>
+                        <div className="flex items-center gap-2 p-2 bg-muted/50 rounded-lg">
+                          <FileText className="h-4 w-4 text-muted-foreground" />
+                          <span className="text-sm font-medium">Nordic_Healthcare_Financials_Q3_2024.pdf</span>
+                          <span className="text-xs text-muted-foreground ml-auto">2.3 MB</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Comment Added Activity */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+                        <MessageCircle className="h-4 w-4 text-purple-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-medium">Comment Added</span>
+                          <span className="text-xs text-muted-foreground">11:45</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground mb-2">
+                          Anna Larsson commented on Due Diligence section
+                        </p>
+                        <div className="bg-muted/50 rounded-lg p-3">
+                          <p className="text-sm text-foreground">
+                            "The market analysis looks comprehensive. Need to verify the TAM calculations for DACH region expansion."
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Yesterday's Activities */}
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground mb-4">Yesterday - December 14, 2024</h3>
+                  <div className="space-y-4">
+                    {/* Status Changed Activity */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+                        <TrendingUp className="h-4 w-4 text-orange-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-medium">Status Changed</span>
+                          <span className="text-xs text-muted-foreground">16:22</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          David Kim moved opportunity from <span className="font-medium">New</span> to <span className="font-medium">Pre-screening</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Meeting Scheduled Activity */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                        <Calendar className="h-4 w-4 text-blue-600" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-sm font-medium">Meeting Scheduled</span>
+                          <span className="text-xs text-muted-foreground">09:30</span>
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          Sarah Lee scheduled "Due Diligence Review" for December 20, 2024 at 10:00 AM
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </CardContent>

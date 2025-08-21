@@ -587,8 +587,6 @@ const OpportunitySummary = () => {
                   </div>
                 </div>
 
-                <Separator />
-
 
                 {/* Action Button */}
                 <div className="pt-4 border-t border-border">

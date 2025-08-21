@@ -339,7 +339,7 @@ export const PrescreeningReportViewer: React.FC<PrescreeningReportViewerProps> =
   return (
     <div className="min-h-screen bg-gray-50 flex">
       {/* Collapsible Left Panel */}
-      <div className={`bg-white shadow-lg transition-all duration-300 ${isPanelOpen ? 'w-96' : 'w-0'} overflow-hidden`}>
+      <div className={`bg-white shadow-lg transition-all duration-300 ${isPanelOpen ? 'w-[480px]' : 'w-0'} overflow-hidden`}>
         <div className="h-full flex flex-col">
           {/* Panel Header */}
           <div className="flex items-center justify-between p-4 border-b">

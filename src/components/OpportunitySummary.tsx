@@ -282,24 +282,14 @@ const OpportunitySummary = () => {
       </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Stage & Deliverables */}
+        {/* Stage */}
         <Card>
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Stage & Deliverables</CardTitle>
+            <CardTitle className="text-lg">Stage</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-3">
-              {deliverables.map((deliverable, index) => <div key={index} className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => {
-              if (deliverable.name === 'Prescreening Report') {
-                navigate(`/opportunities/${id}/prescreening`);
-              }
-            }}>
-                  <div className="flex items-center gap-3">
-                    <deliverable.icon className="h-4 w-4 text-muted-foreground" />
-                    <span className="font-medium">{deliverable.name}</span>
-                  </div>
-                  <Badge variant="secondary">{deliverable.status}</Badge>
-                </div>)}
+            <div className="text-center text-muted-foreground">
+              Current stage: {opportunity.stage}
             </div>
           </CardContent>
         </Card>
@@ -416,11 +406,19 @@ const OpportunitySummary = () => {
         <TabsContent value="deliverables" className="mt-6">
           <Card>
             <CardContent className="pt-6">
-              <Button onClick={() => handleTabNavigation('opportunity-info')} variant="outline" className="w-full justify-start">
-                <FileText className="h-4 w-4 mr-2" />
-                View Opportunity Information
-                <ChevronRight className="h-4 w-4 ml-auto" />
-              </Button>
+              <div className="space-y-3">
+                {deliverables.map((deliverable, index) => <div key={index} className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => {
+                if (deliverable.name === 'Prescreening Report') {
+                  navigate(`/opportunities/${id}/prescreening`);
+                }
+              }}>
+                    <div className="flex items-center gap-3">
+                      <deliverable.icon className="h-4 w-4 text-muted-foreground" />
+                      <span className="font-medium">{deliverable.name}</span>
+                    </div>
+                    <Badge variant="secondary">{deliverable.status}</Badge>
+                  </div>)}
+              </div>
             </CardContent>
           </Card>
         </TabsContent>

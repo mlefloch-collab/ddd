@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Edit3 } from 'lucide-react';
+import { Edit3, MessageSquare } from 'lucide-react';
 
 interface EditableSection {
   label: string;
@@ -19,6 +19,9 @@ interface ReportSectionCardProps {
   onInsightsEdit?: () => void;
   sentiment?: 'positive' | 'neutral' | 'negative';
   editableSections?: EditableSection[];
+  onCommentClick?: () => void;
+  commentCount?: number;
+  unresolvedCommentCount?: number;
 }
 
 export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
@@ -30,7 +33,10 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
   insights,
   onInsightsEdit,
   sentiment,
-  editableSections
+  editableSections,
+  onCommentClick,
+  commentCount = 0,
+  unresolvedCommentCount = 0
 }) => {
   const SentimentBadge: React.FC<{ sentiment: 'positive' | 'neutral' | 'negative' }> = ({ sentiment }) => {
     const map = {
@@ -53,6 +59,28 @@ export const ReportSectionCard: React.FC<ReportSectionCardProps> = ({
           <CardTitle className="text-lg font-semibold text-gray-900">{title}</CardTitle>
           <div className="flex items-center space-x-2">
             {badge && <Badge variant="outline" className="text-xs">{badge}</Badge>}
+            
+            {/* Comments Icon with Indicator */}
+            {onCommentClick && (
+              <button
+                onClick={onCommentClick}
+                className="relative opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-blue-50 rounded"
+                aria-label={`View comments for ${title}`}
+                title={`${commentCount} comments${unresolvedCommentCount > 0 ? `, ${unresolvedCommentCount} unresolved` : ''}`}
+              >
+                <MessageSquare className="h-3 w-3 text-blue-600" />
+                {(commentCount > 0 || unresolvedCommentCount > 0) && (
+                  <span className={`absolute -top-1 -right-1 h-4 w-4 text-[10px] font-medium rounded-full flex items-center justify-center ${
+                    unresolvedCommentCount > 0 
+                      ? 'bg-red-500 text-white' 
+                      : 'bg-blue-500 text-white'
+                  }`}>
+                    {unresolvedCommentCount > 0 ? unresolvedCommentCount : commentCount}
+                  </span>
+                )}
+              </button>
+            )}
+            
             {onEdit && (
               <button
                 onClick={onEdit}

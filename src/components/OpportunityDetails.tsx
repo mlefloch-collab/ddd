@@ -683,7 +683,7 @@ export const OpportunityDetails = () => {
   const [selectedTemplate, setSelectedTemplate] = useState('');
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [memoStatus, setMemoStatus] = useState<'none' | 'draft' | 'review' | 'approved' | 'final'>('draft');
-  const [activeTab, setActiveTab] = useState<'information'>('information');
+  
 
   // Navigation state removed - no activity tab functionality
   const [generatedMemos, setGeneratedMemos] = useState<Array<{
@@ -1211,22 +1211,6 @@ export const OpportunityDetails = () => {
           <div className="flex items-center space-x-2">
 
             {/* Memo Status Indicator */}
-            {/* Information and Activity Tabs */}
-            <div className="flex-1 max-w-md">
-              <div className="flex bg-gray-100 p-1 rounded-lg border">
-                <button 
-                  className={cn(
-                    "flex-1 px-6 py-3 text-base font-semibold rounded-md transition-all",
-                    activeTab === "information" 
-                      ? "bg-white text-black shadow-md border" 
-                      : "text-black hover:bg-gray-50"
-                  )}
-                  onClick={() => setActiveTab("information")}
-                >
-                  Information
-                </button>
-              </div>
-            </div>
 
             {/* Actions Dropdown */}
             <DropdownMenu>
@@ -1291,9 +1275,8 @@ export const OpportunityDetails = () => {
           </div>
         </div>
 
-        {/* Tab Content */}
-        {activeTab === "information" && (
-          <div className="space-y-6 mt-6">
+        {/* Main Content */}
+        <div className="space-y-6 mt-6">
             {/* Visibility Level Filter */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center space-x-2">
@@ -1921,7 +1904,6 @@ export const OpportunityDetails = () => {
               />
             </div>
           </div>
-        )}
 
 
         {/* AI Populate Dialog */}

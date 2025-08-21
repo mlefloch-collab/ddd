@@ -514,68 +514,72 @@ const OpportunitySummary = () => {
           {/* Meetings and Tasks Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Meetings */}
-            <Card>
+            <Card className="flex flex-col h-full">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold">Meetings</CardTitle>
               </CardHeader>
-              <CardContent>
-                {staticMeetings.map((meeting, index) => (
-                  <div key={index} className="space-y-3">
-                    <div className="flex items-start gap-3">
-                      <div>
-                        <div className="text-sm font-medium">{meeting.date}</div>
-                        <div className="text-sm text-muted-foreground">{meeting.time}</div>
+              <CardContent className="flex-1 flex flex-col">
+                <div className="flex-1">
+                  {staticMeetings.map((meeting, index) => (
+                    <div key={index} className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <div>
+                          <div className="text-sm font-medium">{meeting.date}</div>
+                          <div className="text-sm text-muted-foreground">{meeting.time}</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="flex -space-x-2">
+                          {meeting.participants.map((participant, pIndex) => (
+                            <Avatar key={pIndex} className="h-6 w-6 border-2 border-background">
+                              <AvatarFallback className="text-xs">{participant.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                            </Avatar>
+                          ))}
+                        </div>
+                        <span className="text-sm text-muted-foreground">{meeting.participants.join(', ')}</span>
+                        {meeting.additionalCount > 0 && (
+                          <span className="text-xs text-muted-foreground">+{meeting.additionalCount} additional</span>
+                        )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <div className="flex -space-x-2">
-                        {meeting.participants.map((participant, pIndex) => (
-                          <Avatar key={pIndex} className="h-6 w-6 border-2 border-background">
-                            <AvatarFallback className="text-xs">{participant.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                          </Avatar>
-                        ))}
-                      </div>
-                      <span className="text-sm text-muted-foreground">{meeting.participants.join(', ')}</span>
-                      {meeting.additionalCount > 0 && (
-                        <span className="text-xs text-muted-foreground">+{meeting.additionalCount} additional</span>
-                      )}
-                    </div>
-                    <Button 
-                      variant="default" 
-                      size="sm" 
-                      className="w-full"
-                      onClick={() => setShowScheduleModal(true)}
-                    >
-                      Schedule Meeting
-                    </Button>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <Button 
+                  variant="default" 
+                  size="sm" 
+                  className="w-full mt-4"
+                  onClick={() => setShowScheduleModal(true)}
+                >
+                  Schedule Meeting
+                </Button>
               </CardContent>
             </Card>
 
             {/* Tasks */}
-            <Card>
+            <Card className="flex flex-col h-full">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold">Tasks</CardTitle>
               </CardHeader>
-              <CardContent>
-                {opportunityTasks.length > 0 ? (
-                  <div className="space-y-3">
-                    {opportunityTasks.slice(0, 3).map((task) => (
-                      <div key={task.id} className="space-y-2">
-                        <div className="flex items-start justify-between">
-                          <span className="text-sm font-medium">{task.title}</span>
+              <CardContent className="flex-1 flex flex-col">
+                <div className="flex-1">
+                  {opportunityTasks.length > 0 ? (
+                    <div className="space-y-3">
+                      {opportunityTasks.slice(0, 3).map((task) => (
+                        <div key={task.id} className="space-y-2">
+                          <div className="flex items-start justify-between">
+                            <span className="text-sm font-medium">{task.title}</span>
+                          </div>
+                          <div className="text-xs text-muted-foreground">{task.dueDate}</div>
                         </div>
-                        <div className="text-xs text-muted-foreground">{task.dueDate}</div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    <div className="text-sm font-medium">Research market trends</div>
-                    <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
-                  </div>
-                )}
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <div className="text-sm font-medium">Research market trends</div>
+                      <div className="text-xs text-muted-foreground">Apr 30, 2024</div>
+                    </div>
+                  )}
+                </div>
                 <Button variant="default" size="sm" className="w-full mt-4">
                   Create Task
                 </Button>

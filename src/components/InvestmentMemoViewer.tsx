@@ -566,6 +566,102 @@ Nordic Healthcare Platform operates in a competitive but fragmented market with 
     
     // Investment Committee Recommendation
     recommendation: 'APPROVE - Strong Recommend with Unanimous Support',
+    recommendations: `<div class="space-y-6">
+      <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+        <h5 class="font-semibold text-green-800 mb-2 flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          Final Recommendation: UNANIMOUS APPROVAL
+        </h5>
+        <p class="text-green-700">The Investment Committee unanimously recommends proceeding with this €25M Series B investment in Nordic Healthcare Platform AB at a €100M pre-money valuation.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h6 class="font-medium text-blue-800 mb-2">Investment Highlights</h6>
+          <ul class="text-blue-700 text-sm space-y-1">
+            <li>• Market leader in €45B Nordic digital health market</li>
+            <li>• 150% YoY revenue growth with clear profitability path</li>
+            <li>• Exceptional management team with proven track record</li>
+            <li>• Strong unit economics (LTV/CAC 8:1, 6-month payback)</li>
+            <li>• Multiple viable exit opportunities (4-6 year timeline)</li>
+          </ul>
+        </div>
+        
+        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+          <h6 class="font-medium text-purple-800 mb-2">Target Returns</h6>
+          <ul class="text-purple-700 text-sm space-y-1">
+            <li>• <strong>Net IRR:</strong> 15-20% target return</li>
+            <li>• <strong>Net MOIC:</strong> 2.0-3.2x multiple</li>
+            <li>• <strong>Investment Period:</strong> 4-6 years</li>
+            <li>• <strong>Exit Strategy:</strong> Strategic acquisition (60%) or IPO (25%)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border border-gray-200 rounded-lg p-4">
+        <h6 class="font-medium text-gray-800 mb-3">Committee Decision Rationale</h6>
+        <div class="text-gray-700 space-y-3">
+          <p><strong>Strategic Fit:</strong> This investment perfectly aligns with our healthcare transformation thesis and provides valuable geographic diversification into the attractive Nordic market with established regulatory frameworks.</p>
+          
+          <p><strong>Market Opportunity:</strong> The Nordic digital health market represents a €45B opportunity growing at 25% CAGR, with favorable regulatory tailwinds and post-COVID acceleration in telehealth adoption.</p>
+          
+          <p><strong>Competitive Position:</strong> Nordic Healthcare Platform has established a strong competitive moat through regulatory compliance, network effects, and first-mover advantage in integrated telehealth services.</p>
+          
+          <p><strong>Management Quality:</strong> The leadership team brings exceptional healthcare and technology expertise, with proven execution capability evidenced by consistent growth and operational metrics.</p>
+        </div>
+      </div>
+
+      <div class="border-l-4 border-amber-400 bg-amber-50 p-4">
+        <h6 class="font-medium text-amber-800 mb-2">Conditions Precedent</h6>
+        <ul class="text-amber-700 text-sm space-y-1">
+          <li>• Completion of final legal documentation review</li>
+          <li>• Confirmation of co-investor participation (€5M strategic investor)</li>
+          <li>• Management team completion of employment agreements</li>
+          <li>• Board composition and governance structure finalization</li>
+          <li>• Regulatory compliance certification across Nordic jurisdictions</li>
+        </ul>
+      </div>
+
+      <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+        <h6 class="font-medium text-gray-800 mb-3">Next Steps & Timeline</h6>
+        <div class="space-y-2 text-sm text-gray-700">
+          <div class="flex justify-between">
+            <span><strong>Week 1-2:</strong> Term sheet finalization and legal documentation</span>
+            <span class="text-blue-600 font-medium">Aug 28 - Sep 8</span>
+          </div>
+          <div class="flex justify-between">
+            <span><strong>Week 3:</strong> Co-investor coordination and final due diligence</span>
+            <span class="text-blue-600 font-medium">Sep 9 - Sep 15</span>
+          </div>
+          <div class="flex justify-between">
+            <span><strong>Week 4:</strong> Closing conditions satisfaction and fund transfer</span>
+            <span class="text-blue-600 font-medium">Sep 16 - Sep 22</span>
+          </div>
+          <div class="flex justify-between">
+            <span><strong>Target Closing:</strong> Investment completion and board appointment</span>
+            <span class="text-green-600 font-bold">September 30, 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-100 border border-slate-300 rounded-lg p-4">
+        <h6 class="font-medium text-slate-800 mb-2">Committee Vote Record</h6>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div>
+            <p class="text-slate-700"><strong>Sarah Johnson (Lead Partner):</strong> <span class="text-green-600 font-medium">APPROVE</span></p>
+            <p class="text-slate-700"><strong>Michael Chen (Principal):</strong> <span class="text-green-600 font-medium">APPROVE</span></p>
+            <p class="text-slate-700"><strong>Lisa Anderson (Partner):</strong> <span class="text-green-600 font-medium">APPROVE</span></p>
+          </div>
+          <div>
+            <p class="text-slate-700"><strong>David Kumar (Managing Director):</strong> <span class="text-green-600 font-medium">APPROVE</span></p>
+            <p class="text-slate-700"><strong>Emma Wilson (Investment Director):</strong> <span class="text-green-600 font-medium">APPROVE</span></p>
+            <p class="text-slate-700 mt-2"><strong>Final Vote:</strong> <span class="text-green-600 font-bold">5/5 UNANIMOUS APPROVAL</span></p>
+          </div>
+        </div>
+      </div>
+    </div>`,
     votingRecommendation: 'UNANIMOUS APPROVAL (5/5 committee members)',
     investmentCommitteeDate: '2024-08-21',
     

@@ -1993,7 +1993,7 @@ export const OpportunityDetails = () => {
                   {/* Navigation Items */}
                   <div className="space-y-1">
                      {[
-                       { id: 'dashboard', label: 'Dashboard', icon: Activity },
+                       { id: 'dashboard', label: 'Activity Stream', icon: Activity },
                        { id: 'deliverables', label: 'Deliverables', icon: FileText },
                        { id: 'todo', label: 'To-Do', icon: CheckSquare },
                        { id: 'communication', label: 'Communication', icon: MessageCircle },

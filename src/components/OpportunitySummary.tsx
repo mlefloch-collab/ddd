@@ -9,9 +9,11 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
+import ComposeEmailModal from './ComposeEmailModal';
 import TodoManagement from './TodoManagement';
 import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
 const OpportunitySummary = () => {
+  const [isComposeEmailOpen, setIsComposeEmailOpen] = useState(false);
   const {
     id
   } = useParams<{
@@ -736,8 +738,29 @@ const OpportunitySummary = () => {
         <TabsContent value="communication" className="mt-6">
           <Card>
             <CardContent className="pt-6">
-              <div className="text-center text-muted-foreground">
-                Communication tools will be displayed here
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg font-semibold">Communications</h3>
+                <Button onClick={() => setIsComposeEmailOpen(true)}>
+                  <Plus className="h-4 w-4 mr-2" />
+                  Compose Email
+                </Button>
+              </div>
+              
+              <div className="space-y-4">
+                {/* Email threads - placeholder for now */}
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="font-medium">Recent Communications</h4>
+                        <p className="text-sm text-muted-foreground">
+                          All emails related to this opportunity will appear here
+                        </p>
+                      </div>
+                      <Badge variant="outline">0 emails</Badge>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </CardContent>
           </Card>
@@ -759,6 +782,14 @@ const OpportunitySummary = () => {
         open={showScheduleModal}
         onOpenChange={setShowScheduleModal}
         opportunityId={opportunity.id}
+      />
+
+      {/* Compose Email Modal */}
+      <ComposeEmailModal 
+        isOpen={isComposeEmailOpen}
+        onClose={() => setIsComposeEmailOpen(false)}
+        opportunityId={opportunity.id}
+        opportunityName={opportunity.name}
       />
     </div>;
 };

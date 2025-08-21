@@ -178,19 +178,6 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
     }
   };
 
-  const StatCard = ({ title, value, icon: Icon, color }: any) => (
-    <Card>
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-muted-foreground">{title}</p>
-            <p className="text-2xl font-bold">{value}</p>
-          </div>
-          <Icon className={`h-8 w-8 ${color}`} />
-        </div>
-      </CardContent>
-    </Card>
-  );
 
   const TaskItem = ({ task, onToggle }: any) => (
     <div className="flex items-start gap-3 p-4 border rounded-lg hover:bg-muted/50 transition-colors">
@@ -287,33 +274,6 @@ const TodoManagement = ({ opportunityId }: TodoManagementProps) => {
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard 
-          title="Total Tasks" 
-          value={stats.totalTasks} 
-          icon={CheckSquare} 
-          color="text-blue-500" 
-        />
-        <StatCard 
-          title="In Progress" 
-          value={stats.inProgress} 
-          icon={Clock} 
-          color="text-orange-500" 
-        />
-        <StatCard 
-          title="Client Requests" 
-          value={stats.clientRequests} 
-          icon={MessageSquare} 
-          color="text-purple-500" 
-        />
-        <StatCard 
-          title="High Priority" 
-          value={stats.highPriority} 
-          icon={AlertTriangle} 
-          color="text-red-500" 
-        />
-      </div>
 
       {/* Type Filter Pills */}
       <div className="flex items-center gap-2 mb-4">

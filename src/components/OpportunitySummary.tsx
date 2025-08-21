@@ -703,10 +703,9 @@ const OpportunitySummary = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
               {deliverables.map((deliverable, index) => (
-                <Button
-                  key={index}
-                  variant="outline"
-                  className="flex items-center justify-between p-3 h-auto w-full"
+                <div 
+                  key={index} 
+                  className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
                   onClick={() => {
                     if (deliverable.name === 'Prescreening Report') {
                       navigate(`/opportunities/${id}/prescreening`);
@@ -720,7 +719,7 @@ const OpportunitySummary = () => {
                     <span className="text-sm font-medium">{deliverable.name}</span>
                   </div>
                   <Badge variant="secondary" className="text-xs">{deliverable.status}</Badge>
-                </Button>
+                </div>
               ))}
             </CardContent>
           </Card>

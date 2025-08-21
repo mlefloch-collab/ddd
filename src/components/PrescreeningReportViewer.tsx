@@ -1129,10 +1129,6 @@ Recommendations: ${recs.join(' ')}`;
                 <Save className="h-4 w-4 mr-2" />
                 Save Draft
               </Button>
-              <Button onClick={handleCreateOpportunity}>
-                <Plus className="h-4 w-4 mr-2" />
-                Create Opportunity
-              </Button>
             </div>
           </div>
 

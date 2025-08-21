@@ -344,46 +344,48 @@ const OpportunitySummary = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-background border border-border rounded-lg px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
+      <div className="bg-background border border-border rounded-lg px-8 py-6">
+        <div className="flex items-start justify-between gap-8">
+          {/* Left Section */}
+          <div className="flex items-start gap-4 flex-1">
             <Button
               variant="ghost"
               onClick={() => navigate('/opportunities')}
-              className="p-2"
+              className="p-2 mt-1"
             >
               <ArrowLeft className="h-4 w-4" />
             </Button>
-            <div className="flex-1">
-              <h1 className="text-2xl font-bold text-foreground">{opportunity.name}</h1>
+            <div className="flex-1 min-w-0">
+              <h1 className="text-3xl font-bold text-foreground mb-3">{opportunity.name}</h1>
               
               {/* Tags/Badges Section */}
-              <div className="flex items-center gap-2 mt-2 mb-3">
+              <div className="flex items-center gap-2 mb-4">
                 <Badge variant="default" className="bg-blue-100 text-blue-800 hover:bg-blue-200">
                   {opportunity.stage}
                 </Badge>
-                <Badge variant="outline">
+                <Badge variant="outline" className="border-border">
                   {opportunity.assetClass}
                 </Badge>
-                <Badge variant="outline">
+                <Badge variant="outline" className="border-border">
                   {opportunity.source}
                 </Badge>
-                <Badge variant="outline" className="text-muted-foreground">
+                <Badge variant="outline" className="text-muted-foreground border-border">
                   Created: {opportunity.created}
                 </Badge>
               </div>
               
-              <p className="text-sm text-muted-foreground max-w-3xl">
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-4xl">
                 {opportunity.opportunityDescription}
               </p>
             </div>
           </div>
           
-          <div className="flex items-center gap-4">
+          {/* Right Section */}
+          <div className="flex flex-col items-end gap-4 flex-shrink-0">
             {/* Actions Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline">
+                <Button variant="outline" size="default" className="min-w-[120px]">
                   <Settings className="h-4 w-4 mr-2" />
                   Actions
                   <ChevronDown className="h-4 w-4 ml-2" />
@@ -422,13 +424,16 @@ const OpportunitySummary = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">Assigned Owner</span>
-              <Avatar className="h-8 w-8">
+            {/* Assigned Owner */}
+            <div className="flex items-center gap-3 bg-muted/30 rounded-lg px-4 py-2">
+              <div className="text-right">
+                <span className="text-xs text-muted-foreground block">Assigned Owner</span>
+                <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
+              </div>
+              <Avatar className="h-10 w-10">
                 <AvatarImage src={opportunity.assignedOwner.avatar} />
-                <AvatarFallback className="text-xs">{opportunity.assignedOwner.initials}</AvatarFallback>
+                <AvatarFallback className="text-sm font-medium">{opportunity.assignedOwner.initials}</AvatarFallback>
               </Avatar>
-              <span className="text-sm font-medium">{opportunity.assignedOwner.name}</span>
             </div>
           </div>
         </div>

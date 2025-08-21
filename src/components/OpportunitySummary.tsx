@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { useTaskManagement } from '@/hooks/useTaskManagement';
 import { CommentingSystem } from './CommentingSystem';
 import ScheduleMeetingModal from './ScheduleMeetingModal';
+import TodoManagement from './TodoManagement';
 import { CalendarDays, Users, Clock, Plus, FileText, TrendingUp, MessageCircle, CheckCircle2, Circle, ChevronRight, ChevronDown, Calendar, User2, Target, Search, Gavel, ThumbsUp, AlertTriangle, ArrowLeft, Edit, Share, Building, Download, Filter, CheckSquare } from 'lucide-react';
 const OpportunitySummary = () => {
   const {
@@ -730,15 +731,7 @@ const OpportunitySummary = () => {
           </Card>
         </TabsContent>
         <TabsContent value="todo" className="mt-6">
-          <Card>
-            <CardContent className="pt-6">
-              <Button onClick={() => handleTabNavigation('activity')} variant="outline" className="w-full justify-start">
-                <CheckCircle2 className="h-4 w-4 mr-2" />
-                View Opportunity Activity
-                <ChevronRight className="h-4 w-4 ml-auto" />
-              </Button>
-            </CardContent>
-          </Card>
+          <TodoManagement opportunityId={opportunity.id} />
         </TabsContent>
         <TabsContent value="communication" className="mt-6">
           <Card>

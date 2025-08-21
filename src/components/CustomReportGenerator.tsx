@@ -27,7 +27,8 @@ import {
   Database,
   Target,
   Clock,
-  Users
+  Users,
+  Globe
 } from 'lucide-react';
 import { PRESCREENING_FIELDS, PRESCREENING_SECTIONS, PrescreeningFieldConfig } from '@/config/prescreeningFields';
 import { OpportunityFormData } from '@/types/opportunity';
@@ -370,6 +371,159 @@ export const CustomReportGenerator: React.FC<CustomReportGeneratorProps> = ({
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Document Links Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <FileText className="h-5 w-5" />
+            Document Links & References
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {/* Document Upload */}
+          <div>
+            <Label className="text-sm font-medium mb-2 block">Upload Supporting Documents</Label>
+            <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-4">
+              <div className="flex items-center justify-center text-center">
+                <Upload className="h-6 w-6 text-muted-foreground mr-2" />
+                <div>
+                  <p className="text-sm font-medium">Upload Documents</p>
+                  <p className="text-xs text-muted-foreground">PDF, DOCX, PPTX files up to 10MB each</p>
+                </div>
+              </div>
+              <Input
+                type="file"
+                multiple
+                accept=".pdf,.docx,.pptx"
+                onChange={(e) => {
+                  const files = Array.from(e.target.files || []);
+                  setFormData(prev => ({
+                    ...prev,
+                    supportingDocuments: [...(prev.supportingDocuments || []), ...files.map(file => ({
+                      name: file.name,
+                      size: `${(file.size / 1024 / 1024).toFixed(1)} MB`,
+                      type: file.type,
+                      file
+                    }))]
+                  }));
+                }}
+                className="mt-2"
+              />
+            </div>
+            
+            {formData.supportingDocuments && formData.supportingDocuments.length > 0 && (
+              <div className="mt-3 space-y-2">
+                <Label>Uploaded Documents ({formData.supportingDocuments.length})</Label>
+                <div className="max-h-32 overflow-y-auto space-y-2">
+                  {formData.supportingDocuments.map((doc: any, index: number) => (
+                    <div key={index} className="flex items-center justify-between p-2 border rounded-lg">
+                      <div className="flex items-center space-x-2">
+                        <FileText className="h-4 w-4 text-blue-600" />
+                        <div>
+                          <p className="text-sm font-medium">{doc.name}</p>
+                          <p className="text-xs text-muted-foreground">{doc.size}</p>
+                        </div>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          setFormData(prev => ({
+                            ...prev,
+                            supportingDocuments: prev.supportingDocuments?.filter((_: any, i: number) => i !== index) || []
+                          }));
+                        }}
+                      >
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <Separator />
+
+          {/* Web Links */}
+          <div>
+            <Label className="text-sm font-medium mb-2 block">Reference Links</Label>
+            <div className="flex space-x-2">
+              <Input
+                placeholder="Enter website URL (e.g., https://company.com)"
+                value={formData.linkInput || ''}
+                onChange={(e) => setFormData(prev => ({ ...prev, linkInput: e.target.value }))}
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter' && formData.linkInput?.trim()) {
+                    setFormData(prev => ({
+                      ...prev,
+                      referenceLinks: [...(prev.referenceLinks || []), {
+                        url: prev.linkInput.trim(),
+                        title: prev.linkInput.trim(),
+                        description: ''
+                      }],
+                      linkInput: ''
+                    }));
+                  }
+                }}
+              />
+              <Button 
+                onClick={() => {
+                  if (formData.linkInput?.trim()) {
+                    setFormData(prev => ({
+                      ...prev,
+                      referenceLinks: [...(prev.referenceLinks || []), {
+                        url: prev.linkInput.trim(),
+                        title: prev.linkInput.trim(),
+                        description: ''
+                      }],
+                      linkInput: ''
+                    }));
+                  }
+                }}
+                disabled={!formData.linkInput?.trim()}
+              >
+                Add
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              Add relevant websites, research links, or external resources
+            </p>
+
+            {formData.referenceLinks && formData.referenceLinks.length > 0 && (
+              <div className="mt-3 space-y-2">
+                <Label>Reference Links ({formData.referenceLinks.length})</Label>
+                <div className="max-h-32 overflow-y-auto space-y-2">
+                  {formData.referenceLinks.map((link: any, index: number) => (
+                    <div key={index} className="flex items-center justify-between p-2 border rounded-lg">
+                      <div className="flex items-center space-x-2 flex-1">
+                        <Globe className="h-4 w-4 text-green-600" />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium truncate">{link.title}</p>
+                          <p className="text-xs text-muted-foreground truncate">{link.url}</p>
+                        </div>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          setFormData(prev => ({
+                            ...prev,
+                            referenceLinks: prev.referenceLinks?.filter((_: any, i: number) => i !== index) || []
+                          }));
+                        }}
+                      >
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>

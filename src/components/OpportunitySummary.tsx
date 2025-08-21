@@ -468,7 +468,7 @@ const OpportunitySummary = () => {
           <div className="space-y-4">
             {/* Meeting Management Actions */}
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">IC Meetings</h3>
+              <h3 className="text-lg font-semibold">Meetings</h3>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm">
                   <Calendar className="h-4 w-4 mr-2" />

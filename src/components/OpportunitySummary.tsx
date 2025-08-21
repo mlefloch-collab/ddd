@@ -458,11 +458,10 @@ const OpportunitySummary = () => {
       {/* Navigation Tabs */}
       <Tabs defaultValue="stage" className="w-full">
         <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="meetings">Meetings</TabsTrigger>
-          
           <TabsTrigger value="deliverables">Deliverables</TabsTrigger>
           <TabsTrigger value="todo">To-do</TabsTrigger>
           <TabsTrigger value="communication">Communication</TabsTrigger>
+          <TabsTrigger value="meetings">Meetings</TabsTrigger>
           <TabsTrigger value="comments">Comments</TabsTrigger>
         </TabsList>
         <TabsContent value="meetings" className="mt-6">

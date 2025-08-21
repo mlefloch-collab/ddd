@@ -1073,14 +1073,123 @@ export const EnhancedReportPreview: React.FC<EnhancedReportPreviewProps> = ({
       sectionName="Risk Assessment"
       fieldName="riskAssessment"
     >
-      <div className="space-y-4">
-        <div 
-          className="prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 p-3 rounded border-dashed border border-transparent hover:border-gray-300 transition-colors"
-          onClick={() => onFieldClick('riskAssessment')}
-          dangerouslySetInnerHTML={{
-            __html: formData.riskAssessment || '<span class="text-gray-400">Click to add risk assessment...</span>'
-          }}
-        />
+      <div className="space-y-6">
+        {/* Risk Overview Dashboard */}
+        <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-lg p-4">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-2">
+              <AlertTriangle className="h-5 w-5 text-red-600" />
+              <h3 className="font-semibold text-red-800">Risk Assessment Overview</h3>
+            </div>
+            <Badge className="bg-orange-100 text-orange-800 border-orange-300">
+              Medium Risk
+            </Badge>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div className="bg-white/60 rounded-lg p-3 text-center animate-fade-in">
+              <div className="text-2xl font-bold text-red-600">High</div>
+              <div className="text-xs text-red-500">Market Risk</div>
+            </div>
+            <div className="bg-white/60 rounded-lg p-3 text-center animate-fade-in">
+              <div className="text-2xl font-bold text-orange-600">Medium</div>
+              <div className="text-xs text-orange-500">Operational</div>
+            </div>
+            <div className="bg-white/60 rounded-lg p-3 text-center animate-fade-in">
+              <div className="text-2xl font-bold text-yellow-600">Low</div>
+              <div className="text-xs text-yellow-500">Financial</div>
+            </div>
+            <div className="bg-white/60 rounded-lg p-3 text-center animate-fade-in">
+              <div className="text-2xl font-bold text-green-600">Low</div>
+              <div className="text-xs text-green-500">Regulatory</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Risk Categories */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* High Priority Risks */}
+          <div className="bg-red-50 border border-red-200 rounded-lg p-4 hover-scale">
+            <div className="flex items-center space-x-2 mb-3">
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+              <h4 className="font-medium text-red-800">High Priority Risks</h4>
+            </div>
+            <div className="space-y-2 text-sm text-red-700">
+              <div className="flex items-start space-x-2 cursor-pointer hover:bg-red-100 p-2 rounded transition-colors" onClick={() => onFieldClick("highPriorityRisks")}>
+                <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                <span>Market concentration & competitive pressure</span>
+              </div>
+              <div className="flex items-start space-x-2 cursor-pointer hover:bg-red-100 p-2 rounded transition-colors" onClick={() => onFieldClick("highPriorityRisks")}>
+                <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                <span>Key customer dependency</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Medium Priority Risks */}
+          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 hover-scale">
+            <div className="flex items-center space-x-2 mb-3">
+              <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+              <h4 className="font-medium text-orange-800">Medium Priority Risks</h4>
+            </div>
+            <div className="space-y-2 text-sm text-orange-700">
+              <div className="flex items-start space-x-2 cursor-pointer hover:bg-orange-100 p-2 rounded transition-colors" onClick={() => onFieldClick("mediumPriorityRisks")}>
+                <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                <span>Technology disruption risks</span>
+              </div>
+              <div className="flex items-start space-x-2 cursor-pointer hover:bg-orange-100 p-2 rounded transition-colors" onClick={() => onFieldClick("mediumPriorityRisks")}>
+                <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                <span>Talent retention challenges</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Detailed Risk Analysis */}
+        <div className="bg-white border border-gray-200 rounded-lg">
+          <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 rounded-t-lg">
+            <h4 className="font-medium text-gray-900 flex items-center">
+              <FileText className="h-4 w-4 mr-2 text-blue-600" />
+              Comprehensive Risk Analysis & Mitigation
+            </h4>
+          </div>
+          <div 
+            className="p-6 prose prose-sm max-w-none cursor-pointer hover:bg-gray-50 transition-colors min-h-[120px] relative group animate-fade-in"
+            onClick={() => onFieldClick("riskAssessment")}
+          >
+            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <Edit3 className="h-4 w-4 text-blue-600" />
+            </div>
+            <div 
+              className="text-gray-700 leading-relaxed"
+              dangerouslySetInnerHTML={{
+                __html: formData.riskAssessment || 
+                  '<div class="text-gray-400 italic text-center py-8 border-2 border-dashed border-gray-200 rounded-lg"><p>Click to add comprehensive risk assessment...</p><p class="text-sm mt-2">Include risk identification, analysis, and mitigation strategies</p></div>'
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Risk Mitigation Actions */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <h4 className="font-medium text-blue-900 mb-3 flex items-center">
+            <CheckCircle className="h-4 w-4 mr-2" />
+            Risk Mitigation Strategies
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="bg-white rounded-lg p-3 cursor-pointer hover:bg-blue-50 transition-colors hover-scale" onClick={() => onFieldClick("riskMitigation")}>
+              <div className="font-medium text-sm text-blue-800">Operational Controls</div>
+              <div className="text-sm text-blue-600">Process improvements</div>
+            </div>
+            <div className="bg-white rounded-lg p-3 cursor-pointer hover:bg-blue-50 transition-colors hover-scale" onClick={() => onFieldClick("riskMitigation")}>
+              <div className="font-medium text-sm text-blue-800">Financial Hedging</div>
+              <div className="text-sm text-blue-600">Risk transfer mechanisms</div>
+            </div>
+            <div className="bg-white rounded-lg p-3 cursor-pointer hover:bg-blue-50 transition-colors hover-scale" onClick={() => onFieldClick("riskMitigation")}>
+              <div className="font-medium text-sm text-blue-800">Strategic Planning</div>
+              <div className="text-sm text-blue-600">Scenario preparedness</div>
+            </div>
+          </div>
+        </div>
       </div>
     </ReportSectionCard>
   );

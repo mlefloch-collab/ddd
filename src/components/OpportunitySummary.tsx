@@ -262,48 +262,75 @@ const OpportunitySummary = () => {
             <CardTitle className="text-lg">To-Do</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              {opportunityTasks.length > 0 ? (
-                opportunityTasks.slice(0, 3).map((task) => (
-                  <div 
-                    key={task.id} 
-                    className={`p-3 border rounded-lg space-y-2 ${
-                      isOverdue(task.dueDate) ? 'border-destructive/50 bg-destructive/5' : ''
-                    }`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <Checkbox 
-                        checked={task.completed}
-                        onCheckedChange={() => completeTask(task.id)}
-                        className="mt-0.5"
-                      />
-                      <div className="flex-1 space-y-1">
-                        <div className={`text-sm font-medium ${task.completed ? 'line-through text-muted-foreground' : ''}`}>
-                          {task.title}
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <Badge variant="outline" className={getPriorityColor(task.priority)}>
-                            {task.priority}
-                          </Badge>
-                          <span className="text-muted-foreground">Due: {task.dueDate}</span>
-                          {isOverdue(task.dueDate) && !task.completed && (
-                            <AlertTriangle className="h-3 w-3 text-destructive" />
-                          )}
+            <Tabs defaultValue="tasks" className="w-full">
+              <TabsList className="grid w-full grid-cols-3 mb-4">
+                <TabsTrigger value="tasks" className="text-xs">
+                  Tasks ({opportunityTasks.length})
+                </TabsTrigger>
+                <TabsTrigger value="client-requests" className="text-xs">
+                  Client Requests (0)
+                </TabsTrigger>
+                <TabsTrigger value="team-requests" className="text-xs">
+                  Team Requests (0)
+                </TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="tasks" className="space-y-3">
+                {opportunityTasks.length > 0 ? (
+                  opportunityTasks.slice(0, 3).map((task) => (
+                    <div 
+                      key={task.id} 
+                      className={`p-3 border rounded-lg space-y-2 ${
+                        isOverdue(task.dueDate) ? 'border-destructive/50 bg-destructive/5' : ''
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <Checkbox 
+                          checked={task.completed}
+                          onCheckedChange={() => completeTask(task.id)}
+                          className="mt-0.5"
+                        />
+                        <div className="flex-1 space-y-1">
+                          <div className={`text-sm font-medium ${task.completed ? 'line-through text-muted-foreground' : ''}`}>
+                            {task.title}
+                          </div>
+                          <div className="flex items-center gap-2 text-xs">
+                            <Badge variant="outline" className={getPriorityColor(task.priority)}>
+                              {task.priority}
+                            </Badge>
+                            <span className="text-muted-foreground">Due: {task.dueDate}</span>
+                            {isOverdue(task.dueDate) && !task.completed && (
+                              <AlertTriangle className="h-3 w-3 text-destructive" />
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
+                  ))
+                ) : (
+                  <div className="text-center text-muted-foreground text-sm py-4">
+                    No tasks for this opportunity
                   </div>
-                ))
-              ) : (
+                )}
+              </TabsContent>
+              
+              <TabsContent value="client-requests" className="space-y-3">
                 <div className="text-center text-muted-foreground text-sm py-4">
-                  No tasks for this opportunity
+                  No client requests for this opportunity
                 </div>
-              )}
-              <Button className="w-full" variant="outline">
+              </TabsContent>
+              
+              <TabsContent value="team-requests" className="space-y-3">
+                <div className="text-center text-muted-foreground text-sm py-4">
+                  No team requests for this opportunity
+                </div>
+              </TabsContent>
+              
+              <Button className="w-full mt-4" variant="outline">
                 <Plus className="h-4 w-4 mr-2" />
                 Create Task
               </Button>
-            </div>
+            </Tabs>
           </CardContent>
         </Card>
       </div>

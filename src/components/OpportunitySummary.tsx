@@ -484,11 +484,12 @@ const OpportunitySummary = () => {
           {/* Stage & Deliverables */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg font-semibold">Stage & Deliverables</CardTitle>
-              <span className="text-sm text-muted-foreground flex items-center gap-1">
-                {opportunity.targetCloseDate || opportunity.closingDate || 'TBD'}
+              <CardTitle className="text-lg font-semibold">Stage</CardTitle>
+              <div className="text-sm text-muted-foreground flex items-center gap-1">
+                <span>Target Close Date:</span>
+                <span className="font-medium">{opportunity.targetCloseDate || opportunity.closingDate || 'TBD'}</span>
                 <ChevronRight className="h-4 w-4" />
-              </span>
+              </div>
             </CardHeader>
             <CardContent>
               {/* Progress Steps */}

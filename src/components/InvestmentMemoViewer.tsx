@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Switch } from '@/components/ui/switch';
+import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TableEditor } from '@/components/ui/table-editor';
 import { ListEditor } from '@/components/ui/list-editor';
@@ -65,6 +65,19 @@ interface Question {
   category: string;
   priority: 'high' | 'medium' | 'low';
   answered: boolean;
+  fieldName?: string;
+  sectionName?: string;
+  createdAt: Date;
+}
+
+interface SourceInfo {
+  type: 'document' | 'website' | 'manual';
+  source: string;
+  section?: string;
+  page?: number;
+  confidence?: number;
+  extractedAt?: Date;
+  extractedBy?: string;
 }
 
 export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
@@ -839,9 +852,70 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
   const [selectedField, setSelectedField] = useState<string | null>(null);
   const [originalFieldValue, setOriginalFieldValue] = useState<any>(null);
   const [isAICopilotOpen, setIsAICopilotOpen] = useState(false);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const [questions, setQuestions] = useState<Question[]>([
+    {
+      id: '1',
+      text: 'What is the minimum investment amount?',
+      category: 'Investment Terms',
+      priority: 'high',
+      answered: false,
+      fieldName: 'investmentAmount',
+      sectionName: 'Investment Structure',
+      createdAt: new Date('2025-01-15T10:30:00')
+    },
+    {
+      id: '2', 
+      text: 'Are there any geographic restrictions?',
+      category: 'Investment Terms',
+      priority: 'medium',
+      answered: false,
+      fieldName: 'geography',
+      sectionName: 'Opportunity Overview',
+      createdAt: new Date('2025-01-15T11:15:00')
+    },
+    {
+      id: '3',
+      text: 'What is the expected time to first close?',
+      category: 'Timeline',
+      priority: 'medium', 
+      answered: false,
+      fieldName: 'exitStrategy',
+      sectionName: 'Exit Strategy',
+      createdAt: new Date('2025-01-15T14:20:00')
+    }
+  ]);
   const [comments, setComments] = useState<Record<string, Comment[]>>({});
   const [selectedCommentSection, setSelectedCommentSection] = useState<string | null>(null);
+  const [newQuestionText, setNewQuestionText] = useState('');
+  
+  // Source information for fields
+  const [fieldSources, setFieldSources] = useState<Record<string, SourceInfo>>({
+    fundSize: {
+      type: 'document',
+      source: 'Investment_Deck.pdf',
+      section: 'Fund Overview',
+      page: 3,
+      confidence: 98,
+      extractedAt: new Date('2025-01-15T09:00:00'),
+      extractedBy: 'AI Document Parser'
+    },
+    financialSummary: {
+      type: 'document', 
+      source: 'Financial_Statements_2023.pdf',
+      section: 'Income Statement',
+      page: 1,
+      confidence: 95,
+      extractedAt: new Date('2025-01-15T09:30:00'),
+      extractedBy: 'AI Document Parser'
+    },
+    managementTeam: {
+      type: 'website',
+      source: 'company-website.com/about-us',
+      confidence: 90,
+      extractedAt: new Date('2025-01-15T10:00:00'),
+      extractedBy: 'Web Scraper'
+    }
+  });
 
   
   // Initialize with sample comment
@@ -904,7 +978,53 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
     }));
   };
 
-  const deleteComment = (sectionName: string, commentId: string) => {
+  
+  // Question management functions
+  const addQuestion = (text: string, fieldName?: string, sectionName?: string, priority: 'high' | 'medium' | 'low' = 'medium') => {
+    const newQuestion: Question = {
+      id: Date.now().toString(),
+      text,
+      category: sectionName || 'General',
+      priority,
+      answered: false,
+      fieldName,
+      sectionName,
+      createdAt: new Date()
+    };
+    
+    setQuestions(prev => [...prev, newQuestion]);
+  };
+
+  const toggleQuestionAnswered = (questionId: string) => {
+    setQuestions(prev => prev.map(q => 
+      q.id === questionId ? { ...q, answered: !q.answered } : q
+    ));
+  };
+
+  const deleteQuestion = (questionId: string) => {
+    setQuestions(prev => prev.filter(q => q.id !== questionId));
+  };
+
+  const editQuestion = (questionId: string, newText: string) => {
+    setQuestions(prev => prev.map(q =>
+      q.id === questionId ? { ...q, text: newText } : q
+    ));
+  };
+
+  const handleAddNewQuestion = () => {
+    if (newQuestionText.trim()) {
+      addQuestion(newQuestionText, selectedField || undefined, selectedCommentSection || undefined);
+      setNewQuestionText('');
+    }
+  };
+
+  const getQuestionsForField = (fieldName: string) => {
+    return questions.filter(q => q.fieldName === fieldName);
+  };
+
+  const getSourceInfo = (fieldName: string): SourceInfo | null => {
+    return fieldSources[fieldName] || null;
+  };
     setComments(prev => ({
       ...prev,
       [sectionName]: (prev[sectionName] || []).filter(comment => comment.id !== commentId)
@@ -978,6 +1098,9 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
     }
 
     const field = INVESTMENT_MEMO_FIELDS.find(f => f.name === selectedField);
+    const sourceInfo = getSourceInfo(selectedField);
+    const fieldQuestions = getQuestionsForField(selectedField);
+    
     if (!field) {
       return (
         <div className="p-4">
@@ -1029,6 +1152,86 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
             />
           )}
         </div>
+
+        {/* Source Information */}
+        {sourceInfo && (
+          <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
+            <div className="flex items-center space-x-2 mb-2">
+              <FileText className="h-4 w-4 text-blue-600" />
+              <span className="text-sm font-medium text-gray-900">Source Information</span>
+            </div>
+            <div className="space-y-2 text-sm">
+              <div className="flex items-center space-x-2">
+                <Badge variant="secondary" className="text-xs">
+                  {sourceInfo.type === 'document' ? 'Document' : sourceInfo.type === 'website' ? 'Website' : 'Manual'}
+                </Badge>
+                {sourceInfo.confidence && (
+                  <span className="text-green-600 font-medium">{sourceInfo.confidence}% confidence</span>
+                )}
+              </div>
+              <div>
+                <span className="text-gray-600">Source: </span>
+                <span className="text-blue-600 underline">{sourceInfo.source}</span>
+              </div>
+              {sourceInfo.section && (
+                <div>
+                  <span className="text-gray-600">Section: </span>
+                  <span className="text-gray-900">{sourceInfo.section} {sourceInfo.page && `(Page ${sourceInfo.page})`}</span>
+                </div>
+              )}
+              {sourceInfo.extractedAt && (
+                <div className="flex items-center space-x-1 text-gray-500">
+                  <Clock className="h-3 w-3" />
+                  <span>Extracted: {sourceInfo.extractedAt.toLocaleDateString()}</span>
+                  {sourceInfo.extractedBy && <span>by {sourceInfo.extractedBy}</span>}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Field Questions */}
+        {fieldQuestions.length > 0 && (
+          <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+            <div className="flex items-center space-x-2 mb-2">
+              <HelpCircle className="h-4 w-4 text-amber-600" />
+              <span className="text-sm font-medium text-amber-900">Outstanding Questions ({fieldQuestions.length})</span>
+            </div>
+            <div className="space-y-2">
+              {fieldQuestions.map((question) => (
+                <div key={question.id} className="text-sm text-amber-800 bg-amber-100 p-2 rounded">
+                  {question.text}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Add Question for Field */}
+        <div className="border-t pt-3">
+          <Label className="text-sm font-medium text-gray-700 mb-2 block">Ask Question About This Field</Label>
+          <div className="flex space-x-2">
+            <Input
+              placeholder="What information is missing or unclear?"
+              value={newQuestionText}
+              onChange={(e) => setNewQuestionText(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleAddNewQuestion()}
+              className="flex-1"
+            />
+            <Button 
+              onClick={() => {
+                if (newQuestionText.trim()) {
+                  addQuestion(newQuestionText, selectedField, field.section, 'medium');
+                  setNewQuestionText('');
+                }
+              }}
+              size="sm"
+              variant="outline"
+            >
+              <Plus className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
       </div>
     );
   };
@@ -1074,44 +1277,112 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
                <TabsContent value="edit" className="m-0">
                  {renderEditPanel()}
                </TabsContent>
-               <TabsContent value="questions" className="m-0">
-                 <div className="p-4 space-y-4">
-                   <div className="flex items-center justify-between">
-                     <h3 className="font-semibold">Outstanding Questions</h3>
-                     <Badge variant="outline">{questions.length}</Badge>
-                   </div>
-                   {questions.length > 0 ? (
-                     <div className="space-y-3">
-                       {questions.map((question) => (
-                         <Card key={question.id} className="p-3">
-                           <div className="flex items-start justify-between mb-2">
-                             <Badge variant={question.priority === 'high' ? 'destructive' : question.priority === 'medium' ? 'default' : 'secondary'}>
-                               {question.priority}
-                             </Badge>
-                             <Button
-                               variant="ghost"
-                               size="sm"
-                               onClick={() => setQuestions(prev => prev.map(q => q.id === question.id ? {...q, answered: !q.answered} : q))}
-                             >
-                               {question.answered ? <CheckCircle className="h-4 w-4 text-green-600" /> : <Circle className="h-4 w-4" />}
-                             </Button>
-                           </div>
-                           <p className="text-sm mb-2">{question.text}</p>
-                           <div className="flex items-center text-xs text-muted-foreground">
-                             <Badge variant="outline" className="mr-2">{question.category}</Badge>
-                             {question.answered && <span className="text-green-600">Answered</span>}
-                           </div>
-                         </Card>
-                       ))}
-                     </div>
-                   ) : (
-                     <div className="text-center py-8">
-                       <HelpCircle className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                       <p className="text-muted-foreground">No outstanding questions</p>
-                     </div>
-                   )}
-                 </div>
-               </TabsContent>
+                <TabsContent value="questions" className="m-0">
+                  <div className="p-4 space-y-4">
+                    {/* Add New Question */}
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
+                        <MessageSquare className="h-4 w-4 text-blue-600" />
+                        <h3 className="font-semibold text-gray-900">Questions & Missing Information</h3>
+                      </div>
+                      <div className="flex space-x-2">
+                        <Input
+                          placeholder="What information is missing or unclear?"
+                          value={newQuestionText}
+                          onChange={(e) => setNewQuestionText(e.target.value)}
+                          onKeyPress={(e) => e.key === 'Enter' && handleAddNewQuestion()}
+                          className="flex-1"
+                        />
+                        <Button 
+                          onClick={handleAddNewQuestion}
+                          size="sm"
+                          className="bg-gray-600 hover:bg-gray-700"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+
+                    <Separator />
+
+                    {/* Outstanding Questions */}
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold text-gray-900">Outstanding Questions ({questions.filter(q => !q.answered).length})</h4>
+                      <Badge variant="outline">{questions.length}</Badge>
+                    </div>
+                    
+                    {questions.length > 0 ? (
+                      <div className="space-y-3 max-h-96 overflow-y-auto">
+                        {questions.map((question) => (
+                          <Card key={question.id} className="p-3 border border-amber-200 bg-amber-50">
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex items-center space-x-2">
+                                <Badge 
+                                  variant={
+                                    question.priority === 'high' ? 'destructive' : 
+                                    question.priority === 'medium' ? 'default' : 'secondary'
+                                  }
+                                  className="text-xs"
+                                >
+                                  {question.priority}
+                                </Badge>
+                                {question.fieldName && (
+                                  <Badge variant="outline" className="text-xs">
+                                    {question.sectionName}
+                                  </Badge>
+                                )}
+                              </div>
+                              <div className="flex items-center space-x-1">
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => toggleQuestionAnswered(question.id)}
+                                  className="h-6 w-6 p-0"
+                                >
+                                  {question.answered ? 
+                                    <CheckCircle className="h-4 w-4 text-green-600" /> : 
+                                    <Circle className="h-4 w-4 text-gray-400" />
+                                  }
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => deleteQuestion(question.id)}
+                                  className="h-6 w-6 p-0"
+                                >
+                                  <X className="h-4 w-4 text-red-500" />
+                                </Button>
+                              </div>
+                            </div>
+                            <p className="text-sm text-amber-800 mb-2">{question.text}</p>
+                            <div className="flex items-center justify-between text-xs text-amber-600">
+                              <div className="flex items-center space-x-2">
+                                <Clock className="h-3 w-3" />
+                                <span>{question.createdAt.toLocaleDateString()}</span>
+                              </div>
+                              {question.answered && (
+                                <span className="text-green-600 font-medium">✓ Answered</span>
+                              )}
+                            </div>
+                          </Card>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-center py-8">
+                        <HelpCircle className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+                        <p className="text-muted-foreground">No outstanding questions</p>
+                        <p className="text-xs text-muted-foreground mt-1">Add questions using the input above</p>
+                      </div>
+                    )}
+
+                    {/* Preview Email Button */}
+                    <div className="pt-4 border-t">
+                      <Button className="w-full bg-gray-800 hover:bg-gray-900">
+                        Preview Email
+                      </Button>
+                    </div>
+                  </div>
+                </TabsContent>
                <TabsContent value="comments" className="m-0">
                  <SectionCommentSystem
                    selectedSection={selectedCommentSection}
@@ -1181,4 +1452,6 @@ export const InvestmentMemoViewer: React.FC<InvestmentMemoViewerProps> = ({
        />
      </div>
    );
- };
+};
+
+export default InvestmentMemoViewer;

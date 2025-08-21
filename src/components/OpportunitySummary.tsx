@@ -537,13 +537,13 @@ const OpportunitySummary = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <span className="text-muted-foreground">Fund Size:</span>
-                    <span className="font-medium">{opportunity.fundSize}</span>
+                    <span className="font-medium text-right">{opportunity.fundSize}</span>
                     <span className="text-muted-foreground">Target IRR:</span>
-                    <span className="font-medium">{opportunity.irrTarget}</span>
+                    <span className="font-medium text-right">{opportunity.irrTarget}</span>
                     <span className="text-muted-foreground">Ticket Size:</span>
-                    <span className="font-medium">{opportunity.ticketSize}</span>
+                    <span className="font-medium text-right">{opportunity.ticketSize}</span>
                     <span className="text-muted-foreground">Investment Size:</span>
-                    <span className="font-medium">{opportunity.investmentSize}</span>
+                    <span className="font-medium text-right">{opportunity.investmentSize}</span>
                   </div>
                 </div>
 

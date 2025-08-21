@@ -16,6 +16,7 @@ import { ChartEditor, ChartData } from '@/components/ui/chart-editor';
 import { InvestmentTargetSelector } from '@/components/ui/investment-target-selector';
 import { useToast } from '@/components/ui/use-toast';
 import { EnhancedReportPreview } from '@/components/EnhancedReportPreview';
+import { InvestmentMemoPreview } from '@/components/InvestmentMemoPreview';
 import { RichTextEditor } from '@/components/ui/rich-text-editor';
 import { SectionCommentSystem, Comment } from '@/components/SectionCommentSystem';
 import { AICopilot } from '@/components/AICopilot';
@@ -386,180 +387,22 @@ Next Steps:
 
   const renderReportPreview = () => {
     return (
-      <div className="space-y-8 max-w-6xl mx-auto">
-        {/* Use EnhancedReportPreview for the header and summary data */}
-        <EnhancedReportPreview 
-          formData={formData}
-          reportType="investment-memo"
-          onFieldClick={(fieldName) => {
-            setSelectedField(fieldName);
-            setOriginalFieldValue(formData[fieldName] || '');
-            setActiveSection('edit');
-            setIsPanelOpen(true);
-          }}
-          onCommentClick={(sectionName, fieldName) => {
-            setSelectedCommentSection(sectionName);
-            setSelectedField(fieldName || null);
-            setActiveSection('comments');
-            setIsPanelOpen(true);
-          }}
-          comments={comments}
-        />
-
-        {/* Comprehensive Investment Memo Sections */}
-        <div className="mt-12 space-y-8">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-foreground mb-2">Detailed Investment Analysis</h2>
-            <p className="text-muted-foreground">Comprehensive investment memo with detailed analysis and recommendations</p>
-          </div>
-          {renderMemoSections()}
-        </div>
-      </div>
-    );
-  };
-
-  const renderMemoSections = () => {
-    const sections = [
-      {
-        title: 'Executive Summary',
-        icon: <FileText className="h-5 w-5" />,
-        fields: [
-          { key: 'executiveSummary', label: 'Executive Summary', type: 'richtext' },
-          { key: 'investmentDecision', label: 'Investment Decision', type: 'text' },
-          { key: 'investmentAmount', label: 'Investment Amount', type: 'text' }
-        ]
-      },
-      {
-        title: 'Investment Thesis & Strategy',
-        icon: <Target className="h-5 w-5" />,
-        fields: [
-          { key: 'investmentThesis', label: 'Core Investment Thesis', type: 'richtext' }
-        ]
-      },
-      {
-        title: 'Market Analysis',
-        icon: <TrendingUp className="h-5 w-5" />,
-        fields: [
-          { key: 'marketSizeOverview', label: 'Market Size & Growth Analysis', type: 'richtext' },
-          { key: 'competitiveLandscape', label: 'Competitive Landscape', type: 'richtext' }
-        ]
-      },
-      {
-        title: 'Financial Analysis',
-        icon: <BarChart3 className="h-5 w-5" />,
-        fields: [
-          { key: 'financialSummary', label: 'Financial Performance Summary', type: 'richtext' }
-        ]
-      },
-      {
-        title: 'Risk Assessment',
-        icon: <Shield className="h-5 w-5" />,
-        fields: [
-          { key: 'riskAssessment', label: 'Risk Assessment & Mitigation', type: 'richtext' }
-        ]
-      },
-      {
-        title: 'Management Team',
-        icon: <Users className="h-5 w-5" />,
-        fields: [
-          { key: 'managementTeam', label: 'Management Team Assessment', type: 'richtext' }
-        ]
-      },
-      {
-        title: 'Investment Structure',
-        icon: <PieChart className="h-5 w-5" />,
-        fields: [
-          { key: 'investmentStructure', label: 'Investment Structure & Terms', type: 'richtext' }
-        ]
-      },
-      {
-        title: 'Exit Strategy',
-        icon: <Target className="h-5 w-5" />,
-        fields: [
-          { key: 'exitStrategy', label: 'Exit Strategy & Valuation', type: 'richtext' }
-        ]
-      },
-      {
-        title: 'Recommendations',
-        icon: <CheckCircle className="h-5 w-5" />,
-        fields: [
-          { key: 'recommendations', label: 'Investment Committee Recommendations', type: 'richtext' }
-        ]
-      }
-    ];
-
-    return (
-      <div className="space-y-8">
-        {sections.map((section, index) => (
-          <Card key={index} className="hover:shadow-lg transition-all duration-300">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-xl font-semibold text-foreground flex items-center gap-3 border-b border-border/50 pb-3">
-                {section.icon}
-                {section.title}
-                {getUnresolvedCommentCount(section.title) > 0 && (
-                  <Badge variant="destructive" className="ml-auto">
-                    {getUnresolvedCommentCount(section.title)} comments
-                  </Badge>
-                )}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {section.fields.map((field) => {
-                const value = formData[field.key];
-                if (!value) return null;
-                
-                return (
-                  <div 
-                    key={field.key} 
-                    className="space-y-2 cursor-pointer hover:bg-muted/20 p-4 rounded-lg transition-colors border border-transparent hover:border-border/50"
-                    onClick={() => {
-                      setSelectedField(field.key);
-                      setOriginalFieldValue(value);
-                      setActiveSection('edit');
-                      setIsPanelOpen(true);
-                    }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-medium text-foreground flex items-center gap-2">
-                        <Edit3 className="h-3 w-3 opacity-50" />
-                        {field.label}
-                      </h4>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedCommentSection(section.title);
-                          setSelectedField(field.key);
-                          setActiveSection('comments');
-                          setIsPanelOpen(true);
-                        }}
-                      >
-                        <MessageSquare className="h-3 w-3" />
-                        {getCommentCount(section.title) > 0 && (
-                          <span className="ml-1 text-xs">{getCommentCount(section.title)}</span>
-                        )}
-                      </Button>
-                    </div>
-                    <div className="text-muted-foreground">
-                      {field.type === 'richtext' ? (
-                        <div 
-                          className="prose prose-sm max-w-none"
-                          dangerouslySetInnerHTML={{ 
-                            __html: String(value).replace(/\n/g, '<br/>') 
-                          }}
-                        />
-                      ) : (
-                        <span className="text-sm">{String(value)}</span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <InvestmentMemoPreview 
+        formData={formData}
+        onFieldClick={(fieldName) => {
+          setSelectedField(fieldName);
+          setOriginalFieldValue(formData[fieldName] || '');
+          setActiveSection('edit');
+          setIsPanelOpen(true);
+        }}
+        onCommentClick={(sectionName, fieldName) => {
+          setSelectedCommentSection(sectionName);
+          setSelectedField(fieldName || null);
+          setActiveSection('comments');
+          setIsPanelOpen(true);
+        }}
+        comments={comments}
+      />
     );
   };
 

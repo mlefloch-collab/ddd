@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { PrescreeningReportEditor } from './PrescreeningReportEditor';
+import { PrescreeningReportViewer } from './PrescreeningReportViewer';
 import { OpportunityFormData } from '@/types/opportunity';
 import { useToast } from '@/components/ui/use-toast';
 
@@ -51,7 +51,7 @@ const OpportunityPrescreeningEditor = () => {
   };
 
   return (
-    <PrescreeningReportEditor
+    <PrescreeningReportViewer
       initialData={initialData}
       onSave={handleSave}
       onCancel={handleCancel}

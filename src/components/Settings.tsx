@@ -7,117 +7,10 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FieldManagement } from '@/components/FieldManagement';
-import { DDQTemplateManager } from '@/components/DDQTemplateManager';
 import { PrescreeningTemplateManager } from '@/components/PrescreeningTemplateManager';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Settings as SettingsIcon, Users, Bell, Database, Shield, Zap, Save, Plus, Edit } from 'lucide-react';
+import { Settings as SettingsIcon, Users, Bell, Database, Shield, Mail, Globe, Zap, Save, FileText, Plus, Edit, Trash2 } from 'lucide-react';
 export const Settings = () => {
   const [activeTab, setActiveTab] = useState('general');
-  const [isAddUserOpen, setIsAddUserOpen] = useState(false);
-  const [showTemplateManager, setShowTemplateManager] = useState(false);
-  const [editingUser, setEditingUser] = useState(null);
-  const [isEditUserOpen, setIsEditUserOpen] = useState(false);
-  const [editUserData, setEditUserData] = useState({
-    name: '',
-    email: '',
-    role: '',
-    department: '',
-    status: ''
-  });
-  const [newUser, setNewUser] = useState({
-    name: '',
-    email: '',
-    role: '',
-    department: ''
-  });
-  const [users, setUsers] = useState([
-    {
-      name: 'Sarah Chen',
-      role: 'Investment Analyst',
-      email: 'sarah.chen@invictus.com',
-      status: 'Active',
-      department: 'Investments',
-      lastLogin: '2 hours ago'
-    },
-    {
-      name: 'Mike Johnson',
-      role: 'Manager',
-      email: 'mike.johnson@invictus.com',
-      status: 'Active',
-      department: 'Research',
-      lastLogin: '1 day ago'
-    },
-    {
-      name: 'Lisa Wang',
-      role: 'Manager',
-      email: 'lisa.wang@invictus.com',
-      status: 'Active',
-      department: 'Investments',
-      lastLogin: '3 hours ago'
-    },
-    {
-      name: 'David Kim',
-      role: 'Admin',
-      email: 'david.kim@invictus.com',
-      status: 'Active',
-      department: 'Investments',
-      lastLogin: '30 minutes ago'
-    }
-  ]);
-
-  const handleAddUser = () => {
-    if (newUser.name && newUser.email && newUser.role && newUser.department) {
-      const user = {
-        name: newUser.name,
-        email: newUser.email,
-        role: newUser.role,
-        department: newUser.department,
-        status: 'Active',
-        lastLogin: 'Just now'
-      };
-      setUsers([...users, user]);
-      setNewUser({ name: '', email: '', role: '', department: '' });
-      setIsAddUserOpen(false);
-    }
-  };
-
-  const handleEditUser = (userIndex) => {
-    const user = users[userIndex];
-    setEditingUser(userIndex);
-    setEditUserData({
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      department: user.department,
-      status: user.status
-    });
-    setIsEditUserOpen(true);
-  };
-
-  const handleSaveUser = () => {
-    if (editUserData.name && editUserData.email && editUserData.role && editUserData.department) {
-      const updatedUsers = [...users];
-      updatedUsers[editingUser] = {
-        ...updatedUsers[editingUser],
-        name: editUserData.name,
-        email: editUserData.email,
-        role: editUserData.role,
-        department: editUserData.department,
-        status: editUserData.status
-      };
-      setUsers(updatedUsers);
-      setIsEditUserOpen(false);
-      setEditingUser(null);
-      setEditUserData({ name: '', email: '', role: '', department: '', status: '' });
-    }
-  };
-
-  const handleCancelEdit = () => {
-    setIsEditUserOpen(false);
-    setEditingUser(null);
-    setEditUserData({ name: '', email: '', role: '', department: '', status: '' });
-  };
   return <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
@@ -129,13 +22,16 @@ export const Settings = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-6">
+        <TabsList className="grid w-full grid-cols-9">
           <TabsTrigger value="general">General</TabsTrigger>
-          <TabsTrigger value="fields">Field Management</TabsTrigger>
-          <TabsTrigger value="templates">Templates</TabsTrigger>
+          <TabsTrigger value="fields">Fields</TabsTrigger>
+          <TabsTrigger value="prescreening">Prescreening</TabsTrigger>
           <TabsTrigger value="users">Users</TabsTrigger>
+          <TabsTrigger value="notifications">Notifications</TabsTrigger>
           <TabsTrigger value="integrations">Integrations</TabsTrigger>
           <TabsTrigger value="security">Security</TabsTrigger>
+          <TabsTrigger value="memos">Memo Templates</TabsTrigger>
+          <TabsTrigger value="automation">Automation</TabsTrigger>
         </TabsList>
 
         <TabsContent value="general" className="space-y-6">
@@ -210,21 +106,8 @@ export const Settings = () => {
           <FieldManagement />
         </TabsContent>
 
-        <TabsContent value="templates" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Template Management</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Button onClick={() => setShowTemplateManager(true)}>
-                Open Template Manager
-              </Button>
-            </CardContent>
-          </Card>
-          <DDQTemplateManager 
-            open={showTemplateManager} 
-            onOpenChange={setShowTemplateManager} 
-          />
+        <TabsContent value="prescreening" className="space-y-6">
+          <PrescreeningTemplateManager />
         </TabsContent>
 
         <TabsContent value="users" className="space-y-6">
@@ -239,177 +122,91 @@ export const Settings = () => {
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <h3 className="text-lg font-medium">Team Members</h3>
-                      <Dialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen}>
-                        <DialogTrigger asChild>
-                          <Button>
-                            <Plus className="h-4 w-4 mr-2" />
-                            Add New User
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Add New User</DialogTitle>
-                          </DialogHeader>
-                          <div className="space-y-4">
-                            <div>
-                              <Label htmlFor="userName">Full Name</Label>
-                              <Input 
-                                id="userName" 
-                                placeholder="Enter full name" 
-                                value={newUser.name}
-                                onChange={(e) => setNewUser({...newUser, name: e.target.value})}
-                              />
-                            </div>
-                            <div>
-                              <Label htmlFor="userEmail">Email Address</Label>
-                              <Input 
-                                id="userEmail" 
-                                type="email" 
-                                placeholder="Enter email address" 
-                                value={newUser.email}
-                                onChange={(e) => setNewUser({...newUser, email: e.target.value})}
-                              />
-                            </div>
-                            <div>
-                              <Label htmlFor="userRole">Role</Label>
-                              <Select value={newUser.role} onValueChange={(value) => setNewUser({...newUser, role: value})}>
-                                <SelectTrigger>
-                                  <SelectValue placeholder="Select role" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="Investment Analyst">Investment Analyst</SelectItem>
-                                  <SelectItem value="Admin">Admin</SelectItem>
-                                  <SelectItem value="Manager">Manager</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </div>
-                            <div>
-                              <Label htmlFor="userDepartment">Department</Label>
-                              <Select value={newUser.department} onValueChange={(value) => setNewUser({...newUser, department: value})}>
-                                <SelectTrigger>
-                                  <SelectValue placeholder="Select department" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="Investments">Investments</SelectItem>
-                                  <SelectItem value="Research">Research</SelectItem>
-                                  <SelectItem value="Operations">Operations</SelectItem>
-                                  <SelectItem value="Compliance">Compliance</SelectItem>
-                                  <SelectItem value="Finance">Finance</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </div>
-                            <div className="flex justify-end space-x-2 pt-4">
-                              <Button variant="outline" onClick={() => setIsAddUserOpen(false)}>Cancel</Button>
-                              <Button onClick={handleAddUser}>Add User</Button>
-                            </div>
-                          </div>
-                        </DialogContent>
-                      </Dialog>
+                  <Button>Add New User</Button>
                 </div>
                 
                 <div className="space-y-3">
-                  {users.map((user, index) =>
-                  <div key={index} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                        <span className="text-sm font-medium text-blue-600">
-                          {user.name.split(' ').map(n => n[0]).join('')}
-                        </span>
-                      </div>
+                  {[{
+                  name: 'Sarah Chen',
+                  role: 'Investment Analyst',
+                  email: 'sarah.chen@invictus.com',
+                  status: 'Active'
+                }, {
+                  name: 'Mike Johnson',
+                  role: 'Senior Associate',
+                  email: 'mike.johnson@invictus.com',
+                  status: 'Active'
+                }, {
+                  name: 'Lisa Wang',
+                  role: 'Investment Director',
+                  email: 'lisa.wang@invictus.com',
+                  status: 'Active'
+                }, {
+                  name: 'David Kim',
+                  role: 'Partner',
+                  email: 'david.kim@invictus.com',
+                  status: 'Active'
+                }].map((user, index) => <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                       <div>
                         <div className="font-medium">{user.name}</div>
                         <div className="text-sm text-slate-600">{user.email}</div>
-                        <div className="text-xs text-slate-500">Last login: {user.lastLogin}</div>
                       </div>
-                    </div>
-                    <div className="flex items-center space-x-4">
-                      <div className="text-right">
-                        <div className="text-sm font-medium">{user.role}</div>
-                        <div className="text-xs text-slate-500">{user.department}</div>
+                      <div className="flex items-center space-x-3">
+                        <span className="text-sm">{user.role}</span>
+                        <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
+                          {user.status}
+                        </span>
+                        <Button size="sm" variant="outline">Edit</Button>
                       </div>
-                      <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
-                        {user.status}
-                      </span>
-                      <Dialog open={isEditUserOpen && editingUser === index} onOpenChange={setIsEditUserOpen}>
-                        <DialogTrigger asChild>
-                          <Button size="sm" variant="outline" onClick={() => handleEditUser(index)}>
-                            <Edit className="h-4 w-4 mr-1" />
-                            Edit
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Edit User - {user.name}</DialogTitle>
-                          </DialogHeader>
-                          <div className="space-y-4">
-                            <div>
-                              <Label htmlFor="editUserName">Full Name</Label>
-                              <Input 
-                                id="editUserName" 
-                                value={editUserData.name}
-                                onChange={(e) => setEditUserData({...editUserData, name: e.target.value})}
-                              />
-                            </div>
-                            <div>
-                              <Label htmlFor="editUserEmail">Email Address</Label>
-                              <Input 
-                                id="editUserEmail" 
-                                type="email" 
-                                value={editUserData.email}
-                                onChange={(e) => setEditUserData({...editUserData, email: e.target.value})}
-                              />
-                            </div>
-                            <div>
-                              <Label htmlFor="editUserRole">Role</Label>
-                              <Select value={editUserData.role} onValueChange={(value) => setEditUserData({...editUserData, role: value})}>
-                                <SelectTrigger>
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="Investment Analyst">Investment Analyst</SelectItem>
-                                  <SelectItem value="Admin">Admin</SelectItem>
-                                  <SelectItem value="Manager">Manager</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </div>
-                            <div>
-                              <Label htmlFor="editUserDepartment">Department</Label>
-                              <Select value={editUserData.department} onValueChange={(value) => setEditUserData({...editUserData, department: value})}>
-                                <SelectTrigger>
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="Investments">Investments</SelectItem>
-                                  <SelectItem value="Research">Research</SelectItem>
-                                  <SelectItem value="Operations">Operations</SelectItem>
-                                  <SelectItem value="Compliance">Compliance</SelectItem>
-                                  <SelectItem value="Finance">Finance</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </div>
-                            <div>
-                              <Label htmlFor="editUserStatus">Status</Label>
-                              <Select value={editUserData.status} onValueChange={(value) => setEditUserData({...editUserData, status: value})}>
-                                <SelectTrigger>
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="Active">Active</SelectItem>
-                                  <SelectItem value="Inactive">Inactive</SelectItem>
-                                  <SelectItem value="Suspended">Suspended</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </div>
-                            <div className="flex justify-end space-x-2 pt-4">
-                              <Button variant="outline" onClick={handleCancelEdit}>Cancel</Button>
-                              <Button onClick={handleSaveUser}>Save Changes</Button>
-                            </div>
-                          </div>
-                        </DialogContent>
-                      </Dialog>
-                    </div>
+                    </div>)}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="notifications" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Bell className="h-5 w-5 mr-2" />
+                Notification Settings
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium">Email Notifications</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="newOpportunities">New Opportunities</Label>
+                    <Switch id="newOpportunities" defaultChecked />
                   </div>
-                )}
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="approvalRequests">Approval Requests</Label>
+                    <Switch id="approvalRequests" defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="taskReminders">Task Reminders</Label>
+                    <Switch id="taskReminders" defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="systemAlerts">System Alerts</Label>
+                    <Switch id="systemAlerts" defaultChecked />
+                  </div>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium">Push Notifications</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="icMeetings">IC Meetings</Label>
+                    <Switch id="icMeetings" defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="deadlines">Approaching Deadlines</Label>
+                    <Switch id="deadlines" defaultChecked />
+                  </div>
                 </div>
               </div>
             </CardContent>
@@ -427,19 +224,12 @@ export const Settings = () => {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <h3 className="text-lg font-medium">Cloud Storage</h3>
+                  <h3 className="text-lg font-medium">CRM Integration</h3>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 border rounded-lg">
                       <div>
-                        <div className="font-medium">Google Drive</div>
-                        <div className="text-sm text-slate-600">Document storage and synchronization</div>
-                      </div>
-                      <Switch defaultChecked />
-                    </div>
-                    <div className="flex items-center justify-between p-3 border rounded-lg">
-                      <div>
-                        <div className="font-medium">Microsoft OneDrive</div>
-                        <div className="text-sm text-slate-600">File sharing and collaboration</div>
+                        <div className="font-medium">Salesforce</div>
+                        <div className="text-sm text-slate-600">Contact and deal synchronization</div>
                       </div>
                       <Switch defaultChecked />
                     </div>
@@ -451,18 +241,31 @@ export const Settings = () => {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 border rounded-lg">
                       <div>
-                        <div className="font-medium">Gmail</div>
-                        <div className="text-sm text-slate-600">Email parsing and archiving</div>
-                      </div>
-                      <Switch defaultChecked />
-                    </div>
-                    <div className="flex items-center justify-between p-3 border rounded-lg">
-                      <div>
                         <div className="font-medium">Microsoft Outlook</div>
                         <div className="text-sm text-slate-600">Email parsing and archiving</div>
                       </div>
                       <Switch defaultChecked />
                     </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium">Data Sources</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <div className="font-medium">PitchBook</div>
+                      <div className="text-sm text-slate-600">Market data and analytics</div>
+                    </div>
+                    <Switch defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <div className="font-medium">Bloomberg Terminal</div>
+                      <div className="text-sm text-slate-600">Financial data feeds</div>
+                    </div>
+                    <Switch />
                   </div>
                 </div>
               </div>
@@ -503,6 +306,182 @@ export const Settings = () => {
                   <div className="flex items-center justify-between">
                     <Label htmlFor="auditLog">Audit Logging</Label>
                     <Switch id="auditLog" defaultChecked />
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="memos" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <FileText className="h-5 w-5 mr-2" />
+                  Investment Memo Templates
+                </div>
+                <Button>
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Template
+                </Button>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-lg">Standard Private Equity</CardTitle>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline">
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button size="sm" variant="outline">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Comprehensive PE investment memo template with 7 key sections
+                    </p>
+                    <div className="space-y-2">
+                      <div className="text-sm font-medium">Sections:</div>
+                      <div className="text-xs text-muted-foreground space-y-1">
+                        <div>• Executive Summary</div>
+                        <div>• Investment Thesis</div>
+                        <div>• Market Analysis</div>
+                        <div>• Company Overview</div>
+                        <div>• Financial Analysis</div>
+                        <div>• Risk Assessment</div>
+                        <div>• Investment Recommendation</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-lg">Venture Capital</CardTitle>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline">
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button size="sm" variant="outline">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      VC-focused memo for early-stage investments with startup-specific sections
+                    </p>
+                    <div className="space-y-2">
+                      <div className="text-sm font-medium">Sections:</div>
+                      <div className="text-xs text-muted-foreground space-y-1">
+                        <div>• Executive Summary</div>
+                        <div>• Problem & Solution</div>
+                        <div>• Market Opportunity</div>
+                        <div>• Team Assessment</div>
+                        <div>• Traction & Metrics</div>
+                        <div>• Competitive Advantage</div>
+                        <div>• Investment Terms</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-dashed border-gray-300">
+                  <CardContent className="flex items-center justify-center h-48">
+                    <div className="text-center">
+                      <Plus className="h-8 w-8 mx-auto mb-2 text-gray-400" />
+                      <div className="text-sm text-gray-500">Create Custom Template</div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium">Template Settings</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="autoSave">Auto-save drafts</Label>
+                    <Switch id="autoSave" defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="aiAssist">AI assistance by default</Label>
+                    <Switch id="aiAssist" defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="versionControl">Version control</Label>
+                    <Switch id="versionControl" defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="shareTracking">Share tracking</Label>
+                    <Switch id="shareTracking" defaultChecked />
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="automation" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Zap className="h-5 w-5 mr-2" />
+                Automation Settings
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium">AI Agent Configuration</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <div className="font-medium">Email Parsing Agent</div>
+                      <div className="text-sm text-slate-600">Automatically process incoming emails</div>
+                    </div>
+                    <Switch defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <div className="font-medium">KPI Extraction Agent</div>
+                      <div className="text-sm text-slate-600">Extract metrics from documents</div>
+                    </div>
+                    <Switch defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <div className="font-medium">Fit Scoring Agent</div>
+                      <div className="text-sm text-slate-600">Calculate opportunity fit scores</div>
+                    </div>
+                    <Switch defaultChecked />
+                  </div>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="text-lg font-medium">Workflow Automation</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <div className="font-medium">Auto Task Assignment</div>
+                      <div className="text-sm text-slate-600">Automatically assign tasks based on rules</div>
+                    </div>
+                    <Switch defaultChecked />
+                  </div>
+                  <div className="flex items-center justify-between p-3 border rounded-lg">
+                    <div>
+                      <div className="font-medium">Document Generation</div>
+                      <div className="text-sm text-slate-600">Auto-generate reports and memos</div>
+                    </div>
+                    <Switch defaultChecked />
                   </div>
                 </div>
               </div>

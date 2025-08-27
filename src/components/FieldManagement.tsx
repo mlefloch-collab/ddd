@@ -34,21 +34,12 @@ interface FieldPreferences {
   hiddenFields: string[];
   customLabels: Record<string, string>;
   customFields: CustomField[];
-  summaryFields: string[];
 }
-
-// Get L0 fields (summary fields) as default
-const getDefaultSummaryFields = () => {
-  return OPPORTUNITY_FIELDS
-    .filter(field => field.visibilityLevel === 'L0')
-    .map(field => field.name);
-};
 
 const DEFAULT_PREFERENCES: FieldPreferences = {
   hiddenFields: [],
   customLabels: {},
-  customFields: [],
-  summaryFields: getDefaultSummaryFields()
+  customFields: []
 };
 
 export const FieldManagement = () => {
@@ -160,16 +151,7 @@ export const FieldManagement = () => {
     savePreferences(newPrefs);
   };
 
-  // Toggle summary field inclusion
-  const toggleSummaryField = (fieldName: string) => {
-    const newPrefs = { ...preferences };
-    if (newPrefs.summaryFields.includes(fieldName)) {
-      newPrefs.summaryFields = newPrefs.summaryFields.filter(f => f !== fieldName);
-    } else {
-      newPrefs.summaryFields.push(fieldName);
-    }
-    savePreferences(newPrefs);
-  };
+
 
   // Reset all preferences
   const resetPreferences = () => {
@@ -369,58 +351,7 @@ export const FieldManagement = () => {
         </Card>
       </div>
 
-      {/* Summary Fields Selection */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Opportunity Summary Fields</CardTitle>
-          <p className="text-sm text-muted-foreground">
-            Select which fields should appear in the opportunity summary view
-          </p>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {allFields.map((field) => {
-              const isInSummary = preferences.summaryFields.includes(field.name);
-              const customLabel = preferences.customLabels[field.name];
-              const isCustom = 'isCustom' in field && field.isCustom;
-              
-              return (
-                <div key={field.name} className="flex items-center space-x-2 p-2 border rounded">
-                  <Checkbox
-                    id={`summary-${field.name}`}
-                    checked={isInSummary}
-                    onCheckedChange={() => toggleSummaryField(field.name)}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <Label 
-                      htmlFor={`summary-${field.name}`}
-                      className="text-sm cursor-pointer truncate block"
-                    >
-                      {customLabel || field.label}
-                    </Label>
-                    <div className="flex items-center space-x-1 mt-1">
-                      {isCustom && (
-                        <Badge variant="outline" className="text-xs">Custom</Badge>
-                      )}
-                      <Badge className={`text-xs ${getFieldTypeColor(field.type)}`}>
-                        {field.type}
-                      </Badge>
-                      <Badge className={`text-xs ${getVisibilityColor(field.visibilityLevel)}`}>
-                        {field.visibilityLevel}
-                      </Badge>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-4 p-3 bg-muted rounded-lg">
-            <p className="text-sm text-muted-foreground">
-              <strong>{preferences.summaryFields.length}</strong> fields selected for summary view
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+
 
       {/* Filters */}
       <Card>

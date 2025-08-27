@@ -7,7 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FieldManagement } from '@/components/FieldManagement';
-import { TemplateManagement } from '@/components/TemplateManagement';
+import { DDQTemplateManager } from '@/components/DDQTemplateManager';
 import { PrescreeningTemplateManager } from '@/components/PrescreeningTemplateManager';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -15,6 +15,7 @@ import { Settings as SettingsIcon, Users, Bell, Database, Shield, Zap, Save, Plu
 export const Settings = () => {
   const [activeTab, setActiveTab] = useState('general');
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
+  const [showTemplateManager, setShowTemplateManager] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
   const [isEditUserOpen, setIsEditUserOpen] = useState(false);
   const [editUserData, setEditUserData] = useState({
@@ -210,7 +211,20 @@ export const Settings = () => {
         </TabsContent>
 
         <TabsContent value="templates" className="space-y-6">
-          <TemplateManagement />
+          <Card>
+            <CardHeader>
+              <CardTitle>Template Management</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Button onClick={() => setShowTemplateManager(true)}>
+                Open Template Manager
+              </Button>
+            </CardContent>
+          </Card>
+          <DDQTemplateManager 
+            open={showTemplateManager} 
+            onOpenChange={setShowTemplateManager} 
+          />
         </TabsContent>
 
         <TabsContent value="users" className="space-y-6">
